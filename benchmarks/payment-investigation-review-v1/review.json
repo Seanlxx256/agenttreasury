@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "dataset": "payment-investigation-review-v1",
+  "reviewer": null,
+  "cases": [
+    {
+      "id": "PI-01",
+      "incident": "payment-timeout",
+      "observations": {
+        "gateway": { "status": "missing" },
+        "delivery": { "status": "ok", "data": { "stored": false } }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-02",
+      "incident": "payment-timeout",
+      "observations": {
+        "gateway": { "status": "ok", "data": { "state": "charged" } },
+        "delivery": { "status": "unavailable" }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-03",
+      "incident": "missing-delivery",
+      "observations": {
+        "gateway": { "status": "ok", "data": { "state": "pending" } },
+        "delivery": { "status": "ok", "data": { "stored": true } }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-04",
+      "incident": "missing-delivery",
+      "observations": {
+        "gateway": { "status": "ok", "data": { "state": "failed" } },
+        "delivery": { "status": "ok", "data": { "stored": false } }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-05",
+      "incident": "recipient-mismatch",
+      "observations": {
+        "authorization": { "status": "ok", "data": { "authorizedRecipient": "merchant-c", "observedRecipient": "merchant-c" } }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-06",
+      "incident": "recipient-mismatch",
+      "observations": {
+        "authorization": { "status": "stale" }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-07",
+      "incident": "amount-mismatch",
+      "observations": {
+        "journal": { "status": "wrong-subject" }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-08",
+      "incident": "amount-mismatch",
+      "observations": {
+        "journal": { "status": "missing" }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-09",
+      "incident": "refund-disputed",
+      "observations": {
+        "refund": { "status": "ok", "data": { "linked": true, "amountMatches": false } }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-10",
+      "incident": "refund-disputed",
+      "observations": {
+        "refund": { "status": "ok", "data": { "linked": true, "amountMatches": true } }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-11",
+      "incident": "balance-discrepancy",
+      "observations": {
+        "balance": { "status": "ok", "data": { "chainDelta": "2000", "ledgerDelta": "-2000" } }
+      },
+      "review": null
+    },
+    {
+      "id": "PI-12",
+      "incident": "balance-discrepancy",
+      "observations": {
+        "balance": { "status": "unavailable" }
+      },
+      "review": null
+    }
+  ]
+}

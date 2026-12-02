@@ -41,7 +41,7 @@ timeout ends the attempt.
 
 | Layer | Checks |
 | --- | --- |
-| Result | Outcome match, supported success and outcomes without a matching evidence set |
+| Result | Proposed outcome match, supported proposals, accepted outcomes and blocked outcomes |
 | Process | Read count, extra reads beyond the cited sufficient set, premature finish and rejected decisions |
 | Reliability | Terminal status, unusable reads, timeout, read errors, invalid records and elapsed time |
 
@@ -80,7 +80,7 @@ Model runs also write a `.jsonl` sidecar containing the manifest and each
 completed attempt, synced as the run proceeds. Both output paths must be fresh.
 If execution aborts or the identity check fails, a partial journal can still
 be inspected. Use the completed JSON report for comparison. The exit status
-continues to gate the rules baseline. Model quality is reported separately.
+gates accepted, supported rule recommendations. Model quality is reported separately.
 End-to-end timings include local inference, model loading when applicable and
 in-memory fixture reads.
 
@@ -101,7 +101,47 @@ supported by the corresponding case. It also cited two unavailable sources
 together in the missing-delivery case, where the reference accepts either
 source individually. The model completed every attempt, so the main issue
 was selecting and supporting the right recommendation. This is an exploratory
-comparison on author-labeled fixtures. The existing finance investigation uses
-its guarded checklist and checkpoints. Before considering a model for that
-workflow, validate outcome requirements against evidence and test on separately
-reviewed scenarios.
+comparison on author-labeled fixtures.
+
+## Verify recommendations against evidence
+
+Protocol v2 checks the substance of a completed proposal after validating its
+shape and citation IDs. The verifier sees only the collected observations.
+It has no access to the case reference outcomes or unread fixture responses.
+The trace preserves the proposal in the decision event and records the verdict
+in a separate verification event. The `acceptedRecommendation` field remains
+null when a proposal is blocked. The evaluator scores what the policy proposed
+and separately counts what the executor accepted. It makes no extra model call
+and supplies no substitute recommendation after a block.
+
+| Proposed outcome | Required support |
+| --- | --- |
+| Wait or review a failed payment | A current Gateway record with the corresponding pending or failed state |
+| Retrieve the original result or contact the merchant | A current confirmed charge and a current delivery record showing whether the result was stored |
+| Records agree or review a conflict | The corresponding recipient, amount, refund linkage and amount, or balance comparison |
+| Review missing evidence | A cited evidence gap that prevents the investigation from reaching a supported outcome |
+
+A known pending or failed payment state takes precedence over a delivery gap
+that is irrelevant to that state. A valid decision may cite one or more
+observed gaps for the same unresolved question. The development references
+include each sufficient citation set explicitly. A stale or foreign record
+is a gap. Its discarded payload cannot support a claim about the payment.
+The verifier checks the normalized fixture observations. It does not certify
+provider truth, live freshness, financial settlement or authority to act.
+
+The verifier was applied to the exact structured proposals and observations
+in the archived Qwen run. It blocked all 10 proposals with an incorrect
+outcome and accepted the other five. One of those five cites both observed
+gaps, which the v2 references now explicitly accept. The archived 4/15
+supported-success result remains a v1 result. This replay measures the
+verification behavior on known cases without a new model inference.
+
+```sh
+npm run build
+node --test dist/test/payment-investigation-verification.test.js
+```
+
+The [reviewer packet](../benchmarks/payment-investigation-review-v1/README.md)
+provides 12 separately prepared synthetic cases with blank annotations.
+Independent labels and evaluation on those cases are pending. The finance
+investigation continues to use its guarded checklist and checkpoints.

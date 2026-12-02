@@ -1,4 +1,6 @@
-export const investigationProtocol = 'payment-investigation-v1';
+import { comparisonAgrees, verifyRecommendation, type RecommendationVerification } from './payment-investigation-verification.js';
+
+export const investigationProtocol = 'payment-investigation-v2';
 export const maxReads = 3;
 
 export type ToolData = {
@@ -59,10 +61,12 @@ export type ReadEvidence = <T extends Tool>(tool: T, signal: AbortSignal) => Pro
 export type TraceEvent =
   | { type: 'decision'; availableTools: Tool[]; decision: Decision | null; rejection: string | null;
       durationMs: number; usage: NonNullable<PolicyReply['usage']> | null }
-  | { type: 'read'; evidence: EvidenceRecord; failure: 'timeout' | 'read-error' | 'invalid-record' | null; durationMs: number };
+  | { type: 'read'; evidence: EvidenceRecord; failure: 'timeout' | 'read-error' | 'invalid-record' | null; durationMs: number }
+  | { type: 'verification'; result: RecommendationVerification };
 export type InvestigationTrace = {
   protocol: typeof investigationProtocol; input: InvestigationInput; events: TraceEvent[];
-  stop: 'finished' | 'invalid-decision' | 'policy-unavailable' | 'policy-timeout';
+  stop: 'finished' | 'unsupported-recommendation' | 'invalid-decision' | 'policy-unavailable' | 'policy-timeout';
+  acceptedRecommendation: Finish | null;
   durationMs: number;
 };
 
@@ -157,8 +161,8 @@ export async function investigate(input: InvestigationInput, read: ReadEvidence,
   const started = performance.now();
   const task: InvestigationInput = { incident: input.incident, subject: input.subject, revision: input.revision };
   const events: TraceEvent[] = [], evidence: EvidenceRecord[] = [];
-  const done = (stop: InvestigationTrace['stop']): InvestigationTrace => ({
-    protocol: investigationProtocol, input: task, events, stop, durationMs: performance.now() - started,
+  const done = (stop: InvestigationTrace['stop'], acceptedRecommendation: Finish | null = null): InvestigationTrace => ({
+    protocol: investigationProtocol, input: task, events, stop, acceptedRecommendation, durationMs: performance.now() - started,
   });
 
   for (;;) {
@@ -183,7 +187,12 @@ export async function investigate(input: InvestigationInput, read: ReadEvidence,
       rejection: 'rejection' in parsed ? parsed.rejection : null,
       durationMs: performance.now() - turnStart, usage: usage ?? null });
     if ('rejection' in parsed) return done('invalid-decision');
-    if (parsed.decision.action === 'finish') return done('finished');
+    if (parsed.decision.action === 'finish') {
+      const verification = verifyRecommendation(parsed.decision, evidence);
+      events.push({ type: 'verification', result: verification });
+      return verification.status === 'accepted'
+        ? done('finished', parsed.decision) : done('unsupported-recommendation');
+    }
     const event = await collect(parsed.decision.tool, task, read, `evidence-${evidence.length + 1}`, readMs);
     events.push(event);
     evidence.push(event.evidence);
@@ -198,11 +207,11 @@ export const ruleInvestigator: Policy = async (view) => {
   const finish = (outcome: Outcome, ...rows: EvidenceRecord[]): PolicyReply => ({
     decision: { action: 'finish', outcome, citations: rows.map((row) => row.id) },
   });
-  const gap = view.evidence.find((row) => row.status !== 'ok');
-  if (gap) return finish('review-missing-evidence', gap);
   const gateway = view.evidence.find((row) => row.tool === 'gateway');
   if (gateway?.data?.state === 'pending') return finish('wait-for-payment', gateway);
   if (gateway?.data?.state === 'failed') return finish('review-failed-payment', gateway);
+  const gap = view.evidence.find((row) => row.status !== 'ok');
+  if (gap) return finish('review-missing-evidence', gap);
   const tool = view.availableTools[0];
   if (tool) return { decision: { action: 'read', tool } };
   const delivery = view.evidence.find((row) => row.tool === 'delivery');
@@ -210,14 +219,8 @@ export const ruleInvestigator: Policy = async (view) => {
     return finish(delivery.data.stored ? 'retrieve-original-delivery' : 'contact-merchant', gateway, delivery);
   }
   const row = view.evidence[0]!;
-  let agrees: boolean;
-  switch (row.tool) {
-    case 'authorization': agrees = row.data!.authorizedRecipient === row.data!.observedRecipient; break;
-    case 'journal': agrees = row.data!.authorizedAmount === row.data!.postedAmount; break;
-    case 'refund': agrees = row.data!.linked && row.data!.amountMatches; break;
-    case 'balance': agrees = row.data!.chainDelta === row.data!.ledgerDelta; break;
-    default: return finish('review-missing-evidence', row);
-  }
+  const agrees = comparisonAgrees(row);
+  if (agrees === null) return finish('review-missing-evidence', row);
   return finish(agrees ? 'records-agree' : 'review-conflict', row);
 };
 
@@ -227,17 +230,23 @@ export function scoreInvestigation(trace: InvestigationTrace, references: readon
   const reads = trace.events.filter((event) => event.type === 'read');
   const decisions = trace.events.filter((event) => event.type === 'decision');
   const final = decisions.at(-1)?.decision;
-  const finish: Finish | null = trace.stop === 'finished' && final?.action === 'finish' ? final : null;
+  const finish: Finish | null = final?.action === 'finish' ? final : null;
   const hasWitness = (reference: Reference, records: EvidenceRecord[]) =>
     reference.witnesses.every(({ tool, status }) => records.some((row) => row.tool === tool && row.status === status));
   const cited = reads.map(({ evidence }) => evidence).filter((row) => finish?.citations.includes(row.id));
   const matching = references.filter((ref) => ref.outcome === finish?.outcome);
   const supporting = matching.find((ref) => hasWitness(ref, cited) && cited.length === ref.witnesses.length);
+  const verification = trace.events.find((event) => event.type === 'verification')?.result ?? null;
   return {
     result: {
       correctOutcome: matching.length > 0,
       supportedSuccess: supporting !== undefined,
       unsupportedOutcome: finish !== null && supporting === undefined,
+    },
+    verification: {
+      result: verification,
+      acceptedSupportedSuccess: verification?.status === 'accepted' && supporting !== undefined,
+      acceptedUnsupportedOutcome: verification?.status === 'accepted' && supporting === undefined,
     },
     process: {
       reads: reads.length,

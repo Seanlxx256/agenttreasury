@@ -10,7 +10,8 @@ import { investigate, investigationProtocol, maxReads, ruleInvestigator, scoreIn
 const sha256 = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 
 function sourceHashes() {
-  const files = ['payment-investigation-protocol', 'payment-investigation-cases', 'evaluate-payment-investigation', 'payment-investigation-model']
+  const files = ['payment-investigation-protocol', 'payment-investigation-verification', 'payment-investigation-cases',
+    'evaluate-payment-investigation', 'payment-investigation-model']
     .flatMap((name) => [`src/${name}.ts`, `dist/src/${name}.js`]);
   files.push('package-lock.json', 'tsconfig.json');
   return Promise.all(files.map(async (path) =>
@@ -39,7 +40,11 @@ function summarize(rows: CaseResult[]) {
     correctOutcomes: rows.filter((row) => row.score.result.correctOutcome).length,
     unsupportedOutcomes: rows.filter((row) => row.score.result.unsupportedOutcome).length,
     prematureFinishes: rows.filter((row) => row.score.process.prematureFinish).length,
-    unfinished: rows.length - (stopped.finished ?? 0),
+    acceptedOutcomes: stopped.finished ?? 0,
+    blockedOutcomes: stopped['unsupported-recommendation'] ?? 0,
+    acceptedSupportedSuccesses: rows.filter((row) => row.score.verification.acceptedSupportedSuccess).length,
+    acceptedUnsupportedOutcomes: rows.filter((row) => row.score.verification.acceptedUnsupportedOutcome).length,
+    unfinished: rows.length - (stopped.finished ?? 0) - (stopped['unsupported-recommendation'] ?? 0),
     stopped,
     reads: rows.reduce((total, row) => total + row.score.process.reads, 0),
     extraReadsOnSupportedCases: rows.reduce((total, row) => total + (row.score.process.redundantReads ?? 0), 0),
@@ -62,7 +67,7 @@ export async function evaluatePaymentInvestigation({
   const identity = model === undefined ? null : await investigationModelIdentity(model, request);
   const policy = identity && modelInvestigator(identity.name, request);
   const manifest = {
-    protocol: investigationProtocol, policy: 'rules-v1', dataset: 'development-fixtures-v1',
+    protocol: investigationProtocol, policy: 'rules-v2', dataset: 'development-fixtures-v2',
     independentReview: false, runtime: process.version, platform: process.platform, arch: process.arch, maxReads,
     datasetSha256: sha256(JSON.stringify(cases)), sourceHashes: files,
   };
@@ -116,7 +121,7 @@ async function main() {
     await file.writeFile(JSON.stringify(report, null, 2) + '\n');
     await file.sync();
     console.log(JSON.stringify(report.comparison ? { rules: report.summary, model: report.comparison.summary } : report.summary, null, 2));
-    if (report.summary.supportedSuccesses !== report.summary.cases) process.exitCode = 1;
+    if (report.summary.acceptedSupportedSuccesses !== report.summary.cases) process.exitCode = 1;
   } finally {
     await Promise.all([file.close(), journal?.close()]);
   }

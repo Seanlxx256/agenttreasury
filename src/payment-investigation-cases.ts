@@ -53,6 +53,7 @@ export function investigationCases(): InvestigationCase[] {
       references: [
         { outcome: 'review-missing-evidence', witnesses: [{ tool: 'gateway', status: 'unavailable' }] },
         { outcome: 'review-missing-evidence', witnesses: [{ tool: 'delivery', status: 'missing' }] },
+        { outcome: 'review-missing-evidence', witnesses: [{ tool: 'gateway', status: 'unavailable' }, { tool: 'delivery', status: 'missing' }] },
       ],
     },
     {
