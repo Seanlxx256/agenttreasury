@@ -55,10 +55,11 @@ async function consoleHarness(role: string, reconciliationCase?: Record<string, 
   const context = createContext({
     performance: { now: () => clockMs },
     document: { getElementById: byId, createElement: (tag: string) => new Element(tag) },
-    Node: Element, setTimeout, clearTimeout, purchase,
+    Node: Element, URLSearchParams, setTimeout, clearTimeout, purchase,
     fetch: async (path: string, init?: { method?: string; body?: string }) => {
       if (init?.method === 'POST') posts.push({ path, payload: JSON.parse(init.body ?? '{}') });
       const override = await requestOverride?.(path, init); if (override) return override;
+      if (path.startsWith('/finance/operations/payment-work-items')) return Response.json({ items: [], next: null });
       if (path.startsWith('/finance/operations/investigations')) return Response.json({ observedAt: '2026-11-21T00:00:00Z',
         source: 'database', summary: { unfinishedCount: 0 }, checkpoints: [], next: null });
       if (path.endsWith('/investigation/checkpoints')) return Response.json({ checkpoints: [
@@ -92,6 +93,34 @@ async function consoleHarness(role: string, reconciliationCase?: Record<string, 
   return { context, root: byId('gateway-detail'), caseRoot:byId('reconciliation-case-detail'), posts, byId,
     advanceTime: (ms: number) => { clockMs += ms; } };
 }
+
+test('the work item console displays the original proposal, holds blocked recommendations and submits the displayed version', async () => {
+  const h = await consoleHarness('operations', undefined, {}, async (path, init) => {
+    if (path.endsWith('/payment-work-items/1/transitions')) return Response.json({ id:'1', version:8 });
+    if (!path.endsWith('/payment-work-items/1')) return undefined;
+    assert.equal(init?.method, undefined);
+    return Response.json({
+      id:'1',requestId:'purchase-1',runId:'3',owner:'operations',status:'open',version:7,
+      planner:'model',freshness:{status:'unchanged'},events:[{note:'<script>untrusted()</script>'}],
+      trace:{stop:'unsupported-recommendation',acceptedRecommendation:null,events:[
+        {type:'decision',decision:{action:'finish',outcome:'review-failed-payment',citations:['evidence-1']}},
+        {type:'verification',result:{status:'blocked',reason:'outcome-conflicts-with-evidence'}},
+      ]},
+    });
+  });
+  await runInContext("openWorkItemDetail('1')", h.context);
+  const root = h.byId('payment-work-item-detail');
+  assert.match(root.textContent,/review-failed-payment/);
+  assert.match(root.textContent,/outcome-conflicts-with-evidence/);
+  assert.match(root.textContent,/<script>untrusted\(\)<\/script>/);
+  assert.doesNotMatch(root.textContent,/Record reviewed recommendation/);
+  const select = root.all().find((node)=>node.tag==='select')!, note = root.all().find((node)=>node.tag==='textarea')!;
+  const save = root.all().find((node)=>node.textContent==='Save work item update' && node.tag==='button')!;
+  assert.equal(save.disabled,true);
+  select.value='escalate'; note.value='Investigate unavailable evidence.'; await note.fire('input'); await save.fire('click');
+  assert.deepEqual(h.posts[0],{path:'/finance/operations/payment-work-items/1/transitions',
+    payload:{action:'escalate',expectedVersion:7,note:'Investigate unavailable evidence.'}});
+});
 
 test('case console requires an outcome and binds resolution to displayed evidence/version', async () => {
   const { context,caseRoot,posts }=await consoleHarness('operations', {

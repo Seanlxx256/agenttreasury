@@ -46,6 +46,16 @@
         <ul id="investigation-queue" class="review-queue"></ul>
         <button id="investigations-more" hidden>Load more investigations</button>
         <div id="investigation-queue-detail" aria-live="polite"></div>
+        <h3>Payment investigation work items</h3>
+        <label for="payment-work-item-filter">Work item status</label>
+        <select id="payment-work-item-filter">
+          <option value="">Active</option><option value="open">Open</option>
+          <option value="escalated">Escalated</option><option value="reviewed">Reviewed</option>
+        </select>
+        <button id="payment-work-items-refresh">Refresh work items</button>
+        <ul id="payment-work-items" class="review-queue"></ul>
+        <button id="payment-work-items-more" hidden>Load more work items</button>
+        <div id="payment-work-item-detail" aria-live="polite"></div>
         <h3>Balance reconciliation cases</h3>
         <label for="case-filter">Case status</label>
         <select id="case-filter"><option value="all">All</option><option value="open">Open</option>

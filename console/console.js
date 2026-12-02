@@ -615,9 +615,12 @@ byId('logout').addEventListener('click', () => {
   gatewayLookup.reset();
   caseSelection++;
   investigationQueueGeneration++; investigationDetailSelection++; investigationPage = null;
+  workItemLoad++; workItemSelection++; workItemPage = null;
   for (const id of ['operations-metrics', 'reconciliation-cases', 'reconciliation-case-detail',
-    'investigation-queue-metrics', 'investigation-queue', 'investigation-queue-detail']) byId(id).replaceChildren();
+    'investigation-queue-metrics', 'investigation-queue', 'investigation-queue-detail',
+    'payment-work-items', 'payment-work-item-detail']) byId(id).replaceChildren();
   byId('investigations-more').hidden = true;
+  byId('payment-work-items-more').hidden = true;
   byId('cases-more').hidden = true;
   gatewayDetail.replaceChildren();
   gatewayQueue.replaceChildren();
@@ -638,7 +641,7 @@ let investigationDetailSelection = 0;
 
 async function refreshOperations() {
   const session = generation;
-  const [metrics] = await Promise.all([financeApi('/operations/metrics'), loadCases(), loadInvestigationQueue()]);
+  const [metrics] = await Promise.all([financeApi('/operations/metrics'), loadCases(), loadInvestigationQueue(), loadWorkItems()]);
   if (session !== generation) return;
   byId('operations-metrics').replaceChildren(metadata([
     ['Snapshot observed at', metrics.observedAt],
@@ -752,7 +755,7 @@ async function openCase(id) {
 byId('case-filter').addEventListener('change', () => showErrors(() => loadCases()));
 byId('cases-more').addEventListener('click', () => showErrors(() => loadCases(true)));
 
-function showInvestigation(container, report) {
+function showInvestigation(container, report, canOpenWorkItem = true) {
   container.replaceChildren(element('h3', 'Read-only investigation'), element('p',
     'Evidence gathering only. This report does not authorize payment, refund, budget release or case closure.'),
   metadata([['Run', report.runId], ['Planner', report.planner.status], ['Captured', timestamp(report.snapshot.capturedAt)],
@@ -766,7 +769,127 @@ function showInvestigation(container, report) {
     evidenceBlock('Selected checks and citations', report.planner.investigations));
   for (const check of report.checks) container.append(evidenceBlock(check.kind + ' · ' + check.status, check));
   container.append(evidenceBlock('Original local snapshot', report.snapshot.records));
+  if (canOpenWorkItem && /^\d+$/.test(report.runId ?? '') && report.snapshot.requestId
+    && report.staleAtCompletion === false && report.staleNow !== true && report.staleNow !== null) {
+    container.append(openWorkItemForm(report));
+  }
 }
+
+const workItemPath = '/operations/payment-work-items';
+const workItemIncidents = {
+  'payment-timeout': 'Payment timeout', 'missing-delivery': 'Missing delivery', 'amount-mismatch': 'Amount mismatch',
+};
+let workItemLoad = 0, workItemSelection = 0, workItemPage = null;
+
+function workItemSelect(label, values) {
+  const control = element('select');
+  control.setAttribute('aria-label', label);
+  for (const [value, title] of Object.entries(values)) {
+    const option = element('option', title);
+    option.value = value;
+    control.append(option);
+  }
+  return control;
+}
+
+function openWorkItemForm(report) {
+  const root = element('section');
+  const incident = workItemSelect('Payment incident type', workItemIncidents);
+  const planner = workItemSelect('Work item planner', { rules: 'Rules', model: 'Experimental model (if configured)' });
+  const button = element('button', 'Open payment work item');
+  root.append(incident, planner, button);
+  button.addEventListener('click', () => showErrors(async () => {
+    const session = generation;
+    button.disabled = true;
+    try {
+      const result = await financeApi('/gateway-purchases/' + report.snapshot.requestId
+        + '/investigation/' + report.runId + '/work-items', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ incident: incident.value, planner: planner.value }) });
+      if (session === generation && button.isConnected) await Promise.all([loadWorkItems(), openWorkItemDetail(result.id)]);
+    } finally { if (button.isConnected) button.disabled = false; }
+  }));
+  return root;
+}
+
+async function loadWorkItems(more = false) {
+  const session = generation, load = ++workItemLoad, root = byId('payment-work-items');
+  const button = byId('payment-work-items-more'), query = new URLSearchParams();
+  const status = byId('payment-work-item-filter').value;
+  if (status) query.set('status', status);
+  if (more && workItemPage) query.set('before', workItemPage);
+  button.disabled = true;
+  try {
+    const result = await financeApi(workItemPath + (query.size ? '?' + query : ''));
+    if (session !== generation || load !== workItemLoad) return;
+    workItemPage = result.next;
+    button.hidden = !result.next;
+    if (!more) root.replaceChildren();
+    if (!more && !result.items.length) root.append(element('li', 'No payment work items.'));
+    for (const item of result.items) {
+      const row = element('li'), show = element('button', (workItemIncidents[item.incident] ?? item.incident)
+        + ' · ' + item.owner + ' · ' + item.status + (item.overdue ? ' · overdue' : '') + ' · #' + item.id);
+      show.addEventListener('click', () => showErrors(() => openWorkItemDetail(item.id)));
+      row.append(show); root.append(row);
+    }
+  } finally { if (session === generation && load === workItemLoad) button.disabled = false; }
+}
+
+async function openWorkItemDetail(id) {
+  const session = generation, selectedItem = ++workItemSelection;
+  const isCurrent = () => session === generation && selectedItem === workItemSelection;
+  const item = await financeApi(workItemPath + '/' + id);
+  if (!isCurrent()) return;
+  const root = byId('payment-work-item-detail');
+  const decision = item.trace.events.filter((event) => event.type === 'decision').at(-1)?.decision;
+  const verification = item.trace.events.find((event) => event.type === 'verification')?.result;
+  const evidence = element('section'), view = element('button', 'View source investigation');
+  const purchase = element('button', 'Open related purchase');
+  root.replaceChildren(element('h4', 'Payment work item #' + item.id),
+    metadata([['Purchase', item.requestId], ['Investigation run', item.runId], ['Status', item.status], ['Assigned queue', item.owner],
+      ['Version', item.version], ['Planner', item.planner], ['Local snapshot', item.freshness.status],
+      ['Review due', timestamp(item.reviewDueAt)], ['Overdue', item.overdue ? 'Yes' : 'No']]),
+    evidenceBlock('Proposed recommendation', decision?.action === 'finish' ? decision : item.trace.stop),
+    evidenceBlock('Recommendation verification', verification ?? item.trace.stop),
+    evidenceBlock('Collected evidence', item.trace.events.filter((event) => event.type === 'read').map((event) => event.evidence)),
+    evidenceBlock('Recent work item history', item.events), view, purchase, evidence);
+  purchase.addEventListener('click', () => showErrors(() => lookupGatewayPurchase(item.requestId)));
+  view.addEventListener('click', () => showErrors(async () => {
+    const report = await financeApi(workItemPath + '/' + id + '/investigation');
+    if (isCurrent()) showInvestigation(evidence, report, false);
+  }));
+  if (item.status === 'reviewed' || (item.owner === 'finance' && role !== 'finance')) return;
+  const actions = { 'follow-up': 'Record follow-up' };
+  if (item.status !== 'escalated') {
+    actions.assign = 'Send to ' + (item.owner === 'finance' ? 'operations' : 'finance') + ' queue';
+    actions.escalate = 'Escalate to finance';
+  }
+  if (item.freshness.status === 'unchanged' && item.trace.acceptedRecommendation
+    && item.trace.acceptedRecommendation.outcome !== 'review-missing-evidence') {
+    actions.accept = 'Record reviewed recommendation';
+  }
+  const selectedAction = workItemSelect('Work item action', actions), note = element('textarea');
+  note.setAttribute('aria-label', 'Work item review note');
+  note.maxLength = 2000;
+  const save = element('button', 'Save work item update');
+  save.disabled = true;
+  root.append(selectedAction, note, save);
+  note.addEventListener('input', () => { save.disabled = !note.value.trim(); });
+  save.addEventListener('click', () => showErrors(async () => {
+    save.disabled = true;
+    try {
+      const action = selectedAction.value;
+      const payload = { action, expectedVersion: item.version, note: note.value.trim() };
+      if (action === 'assign') payload.owner = item.owner === 'finance' ? 'operations' : 'finance';
+      await financeApi(workItemPath + '/' + id + '/transitions', { method: 'POST',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (isCurrent()) await Promise.all([loadWorkItems(), openWorkItemDetail(id)]);
+    } finally { if (save.isConnected) save.disabled = !note.value.trim(); }
+  }));
+}
+
+byId('payment-work-items-refresh').addEventListener('click', () => showErrors(() => loadWorkItems()));
+byId('payment-work-items-more').addEventListener('click', () => showErrors(() => loadWorkItems(true)));
+byId('payment-work-item-filter').addEventListener('change', () => showErrors(() => loadWorkItems()));
 
 function casePacketPanel(path, session) {
   const root = element('section');

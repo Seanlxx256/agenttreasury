@@ -33,6 +33,8 @@ The [payment investigation evaluation](docs/payment-investigation-evaluation.md)
 adds a shared offline protocol, structured traces and a rules baseline for
 six incident types. It scores outcomes, evidence use and execution failures
 on synthetic development cases.
+The [payment work item queue](docs/payment-investigation-work-items.md) records
+proposals, evidence checks and operator handoffs against a saved investigation.
 
 The [next claim-review corpus](docs/claim-review-preparation.md) has 48 new inputs,
 a blank reviewer handoff and offline validation/comparison/label-freeze tooling.

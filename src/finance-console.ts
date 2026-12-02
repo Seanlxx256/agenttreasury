@@ -1,6 +1,7 @@
 import { registerGatewayInvestigation } from './gateway-investigation-api.js';
 import { registerGatewayCasePackets } from './gateway-case-packet-api.js';
 import { registerGatewayOperations } from './gateway-operations.js';
+import { registerGatewayWorkItems } from './gateway-work-item-api.js';
 import type { OperationsCache } from './operations-cache.js';
 import { readFile } from 'node:fs/promises';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
@@ -46,6 +47,7 @@ export function registerFinanceConsole(
   registerGatewayOperations(app, pool, authenticateConsole, operationsCache);
   registerGatewayInvestigation(app, pool, authenticateConsole);
   registerGatewayCasePackets(app, pool, authenticateConsole);
+  registerGatewayWorkItems(app, pool, authenticateConsole);
   async function gatewayPurchase(id: string) {
     const { rows: [purchase] } = await pool.query<ExpectedGatewayPayment & {
       issuedAt: Date; signingStartedAt: Date | null; buyerHasDelivery: boolean; sellerHasDelivery: boolean;
