@@ -1,7 +1,7 @@
 # Payment investigation evaluation
 
 The first stage of the investigation roadmap adds a versioned offline protocol
-for evaluating payment incident handling. The rules baseline and future model
+for evaluating payment incident handling. The rules baseline and optional model
 policies can use the same inputs, executor, limits and scorer. The existing
 finance API and historical evaluation entry points use their original protocols.
 
@@ -61,6 +61,47 @@ scores, source and compiled-file hashes, the dataset hash and the Node version.
 It exits nonzero if any case fails the supported-success gate. This command
 runs only the rules policy against in-memory fixtures.
 
-For the next phase, an experimental planner can implement the `Policy`
-interface and run the same comparison. The existing finance investigation
-continues to use its own guarded evidence collection and checkpoints.
+## Compare with a local model
+
+```sh
+npm run eval:payment-investigation -- --model qwen2.5:3b --output /tmp/payment-investigation-comparison.json
+```
+
+Start Ollama and use an already installed local model. The evaluator checks the
+model digest and server version before and after the run. It also checks the
+evaluation source and build hashes. The two methods run serially on the same
+cases with the same tool and read limits. Each model decision receives only the
+incident type, available tools, remaining read budget and normalized observations
+returned so far. The executor validates the model's choices and citations before
+reading or finishing. Format, transport and deadline failures remain failed
+attempts. Rules never substitute for a failed model result.
+
+Model runs also write a `.jsonl` sidecar containing the manifest and each
+completed attempt, synced as the run proceeds. Both output paths must be fresh.
+If execution aborts or the identity check fails, a partial journal can still
+be inspected. Use the completed JSON report for comparison. The exit status
+continues to gate the rules baseline. Model quality is reported separately.
+End-to-end timings include local inference, model loading when applicable and
+in-memory fixture reads.
+
+## First model comparison
+
+The [captured Qwen 2.5 3B run](evidence/payment-investigation-phase2-qwen3b.json)
+records one attempt per method per case.
+
+| Measure | Rules | Qwen 2.5 3B |
+| --- | ---: | ---: |
+| Correct outcome | 15/15 | 5/15 |
+| Supported success | 15/15 | 4/15 |
+| Reads | 18 | 20 |
+| Unfinished attempts | 0 | 0 |
+
+The model selected `review-failed-payment` 11 times. Only one selection was
+supported by the corresponding case. It also cited two unavailable sources
+together in the missing-delivery case, where the reference accepts either
+source individually. The model completed every attempt, so the main issue
+was selecting and supporting the right recommendation. This is an exploratory
+comparison on author-labeled fixtures. The existing finance investigation uses
+its guarded checklist and checkpoints. Before considering a model for that
+workflow, validate outcome requirements against evidence and test on separately
+reviewed scenarios.

@@ -48,7 +48,11 @@ export type InvestigationView = InvestigationInput & {
 export type PolicyReply = {
   decision: unknown;
   usage?: { inputTokens: number | null; outputTokens: number | null };
+  rejection?: 'invalid-model-json' | 'invalid-model-envelope' | 'model-response-too-large';
 };
+export class PolicyUnavailable extends Error {
+  constructor(readonly reason: 'model-http-error' | 'model-transport-error') { super(reason); }
+}
 export type Policy = (view: InvestigationView, signal: AbortSignal) => Promise<PolicyReply>;
 export type ReadEvidence = <T extends Tool>(tool: T, signal: AbortSignal) => Promise<Observation<T>>;
 
@@ -166,11 +170,12 @@ export async function investigate(input: InvestigationInput, read: ReadEvidence,
     try { reply = await bounded(policyMs, (signal) => policy(structuredClone(view), signal)); }
     catch (error) {
       const stop = error === deadline ? 'policy-timeout' : 'policy-unavailable';
-      events.push({ type: 'decision', availableTools, decision: null, rejection: stop,
+      const rejection = error instanceof PolicyUnavailable ? error.reason : stop;
+      events.push({ type: 'decision', availableTools, decision: null, rejection,
         durationMs: performance.now() - turnStart, usage: null });
       return done(stop);
     }
-    const parsed = validateDecision(reply?.decision, view);
+    const parsed = reply?.rejection ? { rejection: reply.rejection } : validateDecision(reply?.decision, view);
     const usage = reply?.usage && {
       inputTokens: tokenCount(reply.usage.inputTokens), outputTokens: tokenCount(reply.usage.outputTokens),
     };
