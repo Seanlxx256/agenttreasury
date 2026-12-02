@@ -122,6 +122,71 @@ test('the work item console displays the original proposal, holds blocked recomm
     payload:{action:'escalate',expectedVersion:7,note:'Investigate unavailable evidence.'}});
 });
 
+test('a personal session loads only the work queue and renders the granted actions', async () => {
+  const requests: string[] = [];
+  const h = await consoleHarness('finance', undefined, {}, async (path) => {
+    requests.push(path);
+    if (path.endsWith('/payment-work-items/9')) return Response.json({
+      id:'9', requestId:'case-1', runId:'8', owner:'finance', status:'open', version:1, events:[],
+      freshness:{status:'unchanged'}, trace:{events:[], acceptedRecommendation:{outcome:'wait-for-payment'}},
+    });
+    if (path.endsWith('/investigation/8/work-items')) return Response.json({id:'9',created:true});
+  });
+  requests.length = 0;
+  await runInContext("configureSession({role:'finance',operatorId:'sam',workItemPermissions:['read']}); refreshConsole()",h.context);
+  assert.deepEqual(requests,['/finance/operations/payment-work-items']);
+  assert.equal(h.byId('gateway-workspace').hidden,true);
+  assert.equal(h.byId('base-orders').hidden,true);
+  assert.equal(h.byId('work-item-intake').children.length,0);
+  await runInContext("openWorkItemDetail('9')",h.context);
+  const detail = h.byId('payment-work-item-detail');
+  assert.match(detail.textContent,/View source investigation/);
+  assert.doesNotMatch(detail.textContent,/Open related purchase|Save work item update/);
+  runInContext("configureSession({role:'finance',operatorId:'sam',workItemPermissions:['read','open','accept']})",h.context);
+  const form = h.byId('work-item-intake').all().find(node => node.tag === 'form')!;
+  const [purchase, run] = form.all().filter(node => node.tag === 'input');
+  purchase!.value = '00000000-0000-4000-8000-000000000001'; run!.value = '8';
+  const [incident, planner] = form.all().filter(node => node.tag === 'select');
+  incident!.value = 'payment-timeout'; planner!.value = 'rules';
+  const submit = form.listeners.get('submit') as unknown as (event: {preventDefault(): void}) => Promise<void>;
+  await submit({preventDefault() {}});
+  assert.deepEqual(h.posts[0],{path:'/finance/gateway-purchases/'+purchase!.value+'/investigation/8/work-items',
+    payload:{incident:'payment-timeout',planner:'rules'}});
+  assert.match(detail.textContent,/Record reviewed recommendation/);
+  assert.doesNotMatch(detail.textContent,/Record follow-up|Escalate to finance|Send to operations/);
+});
+
+test('an organization operator collects purchase evidence and opens an item from the returned run', async () => {
+  const purchaseId = '00000000-0000-4000-8000-000000000018';
+  const h = await consoleHarness('operations',undefined,{},async path => {
+    if (path.endsWith('/evidence')) return Response.json({view:'purchase-evidence',runId:'18',requestId:purchaseId,
+      capturedAt:'2026-11-21T00:00:00Z',staleAtCompletion:false,staleNow:false,checks:[{tool:'gateway',status:'missing'}]});
+    if (path.endsWith('/investigation/18/work-items')) return Response.json({id:'2',created:true});
+    if (path.endsWith('/payment-work-items/2')) return Response.json({id:'2',owner:'operations',status:'open',
+      freshness:{status:'unchanged'},trace:{events:[]},events:[]});
+  });
+  runInContext("configureSession({role:'operations',operatorId:'operator',organizationId:'north',workItemPermissions:['read','collect-evidence','open']})",h.context);
+  assert.match(h.byId('console-description').textContent,/north/);
+  const intake = h.byId('work-item-intake');
+  const section = intake.children[0] as Element;
+  const collect = section.all().find(node=>node.tag==='form')!;
+  collect.all().find(node=>node.tag==='input')!.value = purchaseId;
+  const submit = async (form: Element) => {
+    const handler = form.listeners.get('submit') as unknown as (event:{preventDefault():void})=>Promise<void>;
+    await handler({preventDefault(){}});
+  };
+  await submit(collect);
+  assert.match(section.textContent,/Gateway, delivery and journal checks/);
+  const open = section.all().find(node=>node.tag==='form' && node !== collect)!;
+  const selects = open.all().filter(node=>node.tag==='select');
+  selects[0]!.value='payment-timeout'; selects[1]!.value='rules';
+  await submit(open);
+  assert.deepEqual(h.posts,[
+    {path:'/finance/operations/payment-work-items/purchases/'+purchaseId+'/evidence',payload:{}},
+    {path:'/finance/gateway-purchases/'+purchaseId+'/investigation/18/work-items',payload:{incident:'payment-timeout',planner:'rules'}},
+  ]);
+});
+
 test('case console requires an outcome and binds resolution to displayed evidence/version', async () => {
   const { context,caseRoot,posts }=await consoleHarness('operations', {
     id:'case-1',status:'investigating',version:7,latest_discrepancy_id:'evidence-1',occurrenceCount:2,

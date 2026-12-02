@@ -14,7 +14,7 @@
       <div id="session-actions" class="form-actions" hidden><button id="refresh">Refresh</button><button id="logout">Sign out</button></div>
     </div>
     <form id="login" class="card login">
-      <label for="token">Finance or operations token</label>
+      <label for="token">Operator, finance or operations token</label>
       <div class="form-actions"><input id="token" type="password" required autocomplete="off"><button class="primary">Open console</button></div>
     </form>
     <p id="notice" role="status" aria-live="polite"></p>
@@ -24,7 +24,7 @@
         <ul id="orders"></ul>
       </section>
       <section class="card detail" id="detail" aria-label="Payment details"><p>Select a payment to view details.</p></section>
-      <section class="card detail gateway" aria-labelledby="gateway-heading">
+      <section id="gateway-workspace" class="card detail gateway" aria-labelledby="gateway-heading">
         <h2 id="gateway-heading">Arc Gateway purchase</h2>
         <h3>Review queue</h3>
         <ul id="gateway-queue" class="review-queue"></ul>
@@ -46,16 +46,6 @@
         <ul id="investigation-queue" class="review-queue"></ul>
         <button id="investigations-more" hidden>Load more investigations</button>
         <div id="investigation-queue-detail" aria-live="polite"></div>
-        <h3>Payment investigation work items</h3>
-        <label for="payment-work-item-filter">Work item status</label>
-        <select id="payment-work-item-filter">
-          <option value="">Active</option><option value="open">Open</option>
-          <option value="escalated">Escalated</option><option value="reviewed">Reviewed</option>
-        </select>
-        <button id="payment-work-items-refresh">Refresh work items</button>
-        <ul id="payment-work-items" class="review-queue"></ul>
-        <button id="payment-work-items-more" hidden>Load more work items</button>
-        <div id="payment-work-item-detail" aria-live="polite"></div>
         <h3>Balance reconciliation cases</h3>
         <label for="case-filter">Case status</label>
         <select id="case-filter"><option value="all">All</option><option value="open">Open</option>
@@ -65,6 +55,19 @@
         <div id="reconciliation-case-detail" aria-live="polite"></div>
         <h3>Cross-case patterns</h3>
         <ul id="gateway-patterns" class="review-queue"></ul>
+      </section>
+      <section class="card detail gateway" aria-labelledby="work-items-heading">
+        <h2 id="work-items-heading">Payment investigation work items</h2>
+        <div id="work-item-intake"></div>
+        <label for="payment-work-item-filter">Work item status</label>
+        <select id="payment-work-item-filter">
+          <option value="">Active</option><option value="open">Open</option>
+          <option value="escalated">Escalated</option><option value="reviewed">Reviewed</option>
+        </select>
+        <button id="payment-work-items-refresh">Refresh work items</button>
+        <ul id="payment-work-items" class="review-queue"></ul>
+        <button id="payment-work-items-more" hidden>Load more work items</button>
+        <div id="payment-work-item-detail" aria-live="polite"></div>
       </section>
     </div>
   </main>

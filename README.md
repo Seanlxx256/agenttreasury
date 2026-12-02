@@ -35,6 +35,11 @@ six incident types. It scores outcomes, evidence use and execution failures
 on synthetic development cases.
 The [payment work item queue](docs/payment-investigation-work-items.md) records
 proposals, evidence checks and operator handoffs against a saved investigation.
+Personal operator tokens grant individual work item actions and record who
+performed each change. The API can require personal credentials for all work
+item writes.
+Work items and purchase evidence are scoped to the operator's organization.
+The integration tests exercise two organizations using the same payer and merchant.
 
 The [next claim-review corpus](docs/claim-review-preparation.md) has 48 new inputs,
 a blank reviewer handoff and offline validation/comparison/label-freeze tooling.

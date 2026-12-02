@@ -2,6 +2,7 @@ import { registerGatewayInvestigation } from './gateway-investigation-api.js';
 import { registerGatewayCasePackets } from './gateway-case-packet-api.js';
 import { registerGatewayOperations } from './gateway-operations.js';
 import { registerGatewayWorkItems } from './gateway-work-item-api.js';
+import { workItemAuthenticator } from './work-item-access.js';
 import type { OperationsCache } from './operations-cache.js';
 import { readFile } from 'node:fs/promises';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
@@ -47,7 +48,10 @@ export function registerFinanceConsole(
   registerGatewayOperations(app, pool, authenticateConsole, operationsCache);
   registerGatewayInvestigation(app, pool, authenticateConsole);
   registerGatewayCasePackets(app, pool, authenticateConsole);
-  registerGatewayWorkItems(app, pool, authenticateConsole);
+  const namedWrites = process.env.WORK_ITEM_REQUIRE_NAMED_WRITES ?? 'false';
+  if (!['true','false'].includes(namedWrites)) throw new Error('WORK_ITEM_REQUIRE_NAMED_WRITES must be true or false');
+  const authenticateWorkItem = workItemAuthenticator(pool, authenticateConsole, namedWrites === 'true');
+  registerGatewayWorkItems(app, pool, authenticateWorkItem);
   async function gatewayPurchase(id: string) {
     const { rows: [purchase] } = await pool.query<ExpectedGatewayPayment & {
       issuedAt: Date; signingStartedAt: Date | null; buyerHasDelivery: boolean; sellerHasDelivery: boolean;
@@ -96,7 +100,10 @@ export function registerFinanceConsole(
 
   app.get('/finance/session', async (request, reply) => {
     reply.header('Cache-Control', 'no-store');
-    return { role: authenticateConsole(request) };
+    const actor = await authenticateWorkItem(request);
+    if (actor.operatorId !== null) return { role: actor.role, operatorId: actor.operatorId,
+      organizationId: actor.organizationId, workItemPermissions: actor.permissions };
+    return namedWrites === 'true' ? { role: actor.role, workItemPermissions: actor.permissions } : { role: actor.role };
   });
 
   app.get('/finance/gateway-purchases/review-queue', async (request, reply) => {

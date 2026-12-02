@@ -9,11 +9,11 @@ import { tokenDigest } from './payments.js';
 import { gatewayDemoConfig } from './gateway-x402.js';
 import { transaction } from './db.js';
 
-async function createDemoTask(client: PoolClient, budget: number, dailyLimit: number) {
+async function createDemoTask(client: PoolClient, budget: number, dailyLimit: number, organizationId = 'legacy') {
   const token = randomBytes(32).toString('base64url');
   const agentId = randomUUID();
   const taskId = randomUUID();
-  await client.query('INSERT INTO agents (id, token_digest) VALUES ($1, $2)', [agentId, tokenDigest(token)]);
+  await client.query('INSERT INTO agents (id, token_digest, organization_id) VALUES ($1, $2, $3)', [agentId, tokenDigest(token), organizationId]);
   await client.query(
     `INSERT INTO research_tasks (id, agent_id, active_until, budget, daily_limit)
      VALUES ($1, $2, now() + interval '7 days', $3, $4)`, [taskId, agentId, budget, dailyLimit],
@@ -38,12 +38,12 @@ export async function seed(pool: Pool, budget = 3000, dailyLimit = 3000, merchan
 }
 
 export async function seedGateway(
-  pool: Pool, grant: { origin: string; payer: string; recipient: string; network?: 'arc' | 'arcTestnet' },
+  pool: Pool, grant: { origin: string; payer: string; recipient: string; network?: 'arc' | 'arcTestnet'; organizationId?: string },
   budget = 3000, dailyLimit = 3000,
 ) {
   const network = grant.network ?? 'arcTestnet';
   return transaction(pool, async (client) => {
-    const task = await createDemoTask(client, budget, dailyLimit);
+    const task = await createDemoTask(client, budget, dailyLimit, grant.organizationId);
     const merchant = await client.query<{ id: string; version: number }>(
       `INSERT INTO gateway_merchants (id, recipient, endpoint_origin, network)
        VALUES ($1, $2, $3, $4)
@@ -70,7 +70,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (!payer || !isAddress(payer)) throw new Error('Set GATEWAY_PAYER_ADDRESS');
       const { origin, recipient } = gatewayDemoConfig();
       if (payer.toLowerCase() === recipient.toLowerCase()) throw new Error('Use distinct payer and merchant addresses');
-      console.log(JSON.stringify(await seedGateway(pool, { origin, payer, recipient }), null, 2));
+      console.log(JSON.stringify(await seedGateway(pool, { origin, payer, recipient, organizationId: process.env.GATEWAY_ORGANIZATION_ID }), null, 2));
     } else {
       console.log(JSON.stringify(await seed(pool, 3000, 3000, process.env.MERCHANT_ENDPOINT ? merchantConfig() : undefined), null, 2));
     }

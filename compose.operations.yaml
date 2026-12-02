@@ -50,6 +50,7 @@ services:
       HOST: 0.0.0.0
       FINANCE_APPROVAL_TOKEN: ${FINANCE_APPROVAL_TOKEN:?Set a finance token}
       GATEWAY_OPERATIONS_TOKEN: ${GATEWAY_OPERATIONS_TOKEN:?Set a distinct operations token}
+      WORK_ITEM_REQUIRE_NAMED_WRITES: ${WORK_ITEM_REQUIRE_NAMED_WRITES:-false}
       REDIS_URL: redis://redis:6379
       REDIS_CACHE_NAMESPACE: operations-testnet
     depends_on:

@@ -1,5 +1,5 @@
 import type { collectInvestigationSnapshot } from './gateway-investigation-run.js';
-import type { Observation, ReadEvidence, Tool } from './payment-investigation-protocol.js';
+import type { Observation, Tool } from './payment-investigation-protocol.js';
 
 export const workItemIncidents = ['payment-timeout', 'missing-delivery', 'amount-mismatch'] as const;
 export type WorkItemIncident = typeof workItemIncidents[number];
@@ -7,7 +7,7 @@ type Snapshot = Awaited<ReturnType<typeof collectInvestigationSnapshot>>;
 
 // This adapter uses only the saved, sanitized purchase snapshot. Gateway data
 // must agree with the local accounting state before it can support an outcome.
-export function workItemEvidence(snapshot: Snapshot): ReadEvidence {
+export function workItemEvidence(snapshot: Snapshot) {
   const { purchase, journal, observations } = snapshot.records;
   const byTool: { [T in Tool]?: Observation<T> } = {};
   const source = (sourceRef: string) => ({ subject: snapshot.requestId, revision: snapshot.fingerprint, sourceRef });
@@ -38,7 +38,7 @@ export function workItemEvidence(snapshot: Snapshot): ReadEvidence {
       && authorized.to === purchase.recipient && authorized.from === purchase.payer
       ? { ...journalSource, status: 'ok', data: { authorizedAmount: authorized.value, postedAmount: journal.amount } }
       : { ...journalSource, status: 'unavailable' };
-  return async (tool) => {
+  return async <T extends Tool>(tool: T): Promise<Observation<T>> => {
     const observation = byTool[tool];
     if (!observation) return { ...source(`purchase-snapshot:${snapshot.requestId}`), status: 'unavailable' };
     return observation;

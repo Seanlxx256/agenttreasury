@@ -12,6 +12,8 @@ const gatewayQueue = byId('gateway-queue');
 const gatewayPatterns = byId('gateway-patterns');
 let token = '';
 let role = '';
+let operatorId = null;
+let workItemPermissions = null;
 let selected = '';
 let generation = 0;
 let selection = 0;
@@ -569,46 +571,59 @@ async function showErrors(action) {
 }
 
 async function refreshConsole() {
+  if (operatorId) return loadWorkItems();
   await Promise.all([refreshGatewayQueue(), refreshGatewayPatterns(), refreshOperations(), role === 'finance' ? refresh() : undefined]);
 }
 
-login.addEventListener('submit', (event) => {
+function canWorkItem(action) {
+  return workItemPermissions === null || workItemPermissions.includes(action);
+}
+
+function configureSession(session) {
+  role = session.role;
+  operatorId = session.operatorId ?? null;
+  workItemPermissions = session.workItemPermissions ?? null;
+  byId('base-orders').hidden = !!operatorId || role !== 'finance';
+  detail.hidden = byId('base-orders').hidden;
+  byId('gateway-workspace').hidden = !!operatorId;
+  const intake = byId('work-item-intake');
+  intake.replaceChildren();
+  if (operatorId && canWorkItem('collect-evidence')) intake.append(collectEvidenceForm());
+  if (operatorId && canWorkItem('open')) intake.append(openWorkItemForm());
+  byId('console-description').textContent = operatorId ? [session.organizationId, operatorId + ' (' + role + ')'].filter(Boolean).join(' · ')
+    : role === 'finance' ? 'Review agent payments, refund requests, and settlement evidence.' : 'Review Arc Gateway payments and delivery incidents.';
+}
+
+login.addEventListener('submit', async (event) => {
   event.preventDefault();
   const input = byId('token');
   const button = login.querySelector('button');
   token = input.value.trim();
   input.value = '';
   button.disabled = true;
-  void showErrors(async () => {
-    try {
-      ({ role } = await financeApi('/session'));
-      byId('base-orders').hidden = role !== 'finance';
-      detail.hidden = role !== 'finance';
-      byId('console-description').textContent = role === 'finance'
-        ? 'Review agent payments, refund requests, and settlement evidence.'
-        : 'Review Arc Gateway payments and delivery incidents.';
-      await refreshConsole();
-      workspace.hidden = false;
-      login.hidden = true;
-      byId('session-actions').hidden = false;
-    } catch (error) {
-      token = '';
-      role = '';
-      list.replaceChildren();
-      detail.replaceChildren();
-      gatewayQueue.replaceChildren();
-      throw error;
-    } finally {
-      button.disabled = false;
-    }
-  });
+  notice.textContent = '';
+  try {
+    configureSession(await financeApi('/session'));
+    await refreshConsole();
+    workspace.hidden = false;
+    login.hidden = true;
+    byId('session-actions').hidden = false;
+  } catch (error) {
+    clearSession();
+    notice.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
 });
 byId('refresh').addEventListener('click', () => showErrors(refreshConsole));
-byId('logout').addEventListener('click', () => {
+byId('logout').addEventListener('click', clearSession);
+function clearSession() {
   clearTimeout(pollTimer);
   generation++;
   token = '';
   role = '';
+  operatorId = null;
+  workItemPermissions = null;
   selected = '';
   list.replaceChildren();
   detail.replaceChildren();
@@ -618,19 +633,20 @@ byId('logout').addEventListener('click', () => {
   workItemLoad++; workItemSelection++; workItemPage = null;
   for (const id of ['operations-metrics', 'reconciliation-cases', 'reconciliation-case-detail',
     'investigation-queue-metrics', 'investigation-queue', 'investigation-queue-detail',
-    'payment-work-items', 'payment-work-item-detail']) byId(id).replaceChildren();
+    'payment-work-items', 'payment-work-item-detail', 'work-item-intake']) byId(id).replaceChildren();
   byId('investigations-more').hidden = true;
   byId('payment-work-items-more').hidden = true;
   byId('cases-more').hidden = true;
   gatewayDetail.replaceChildren();
   gatewayQueue.replaceChildren();
+  gatewayPatterns.replaceChildren();
   workspace.hidden = true;
   login.hidden = false;
   byId('session-actions').hidden = true;
   byId('console-description').textContent = 'Review agent payments and settlement evidence.';
   notice.textContent = '';
   byId('token').focus();
-});
+}
 
 let caseSelection = 0;
 let casePage = null;
@@ -756,6 +772,16 @@ byId('case-filter').addEventListener('change', () => showErrors(() => loadCases(
 byId('cases-more').addEventListener('click', () => showErrors(() => loadCases(true)));
 
 function showInvestigation(container, report, canOpenWorkItem = true) {
+  if (report.view === 'purchase-evidence') {
+    container.replaceChildren(element('h3','Purchase evidence'), metadata([
+      ['Purchase',report.requestId], ['Saved run',report.runId], ['Captured',timestamp(report.capturedAt)],
+      ['Local snapshot', report.staleNow === false ? 'Unchanged' : report.staleNow === true ? 'Changed' : 'Unknown'],
+    ]), evidenceBlock('Gateway, delivery and journal checks',report.checks));
+    if (canOpenWorkItem && canWorkItem('open') && report.staleAtCompletion === false && report.staleNow === false) {
+      container.append(openWorkItemForm(report));
+    }
+    return;
+  }
   container.replaceChildren(element('h3', 'Read-only investigation'), element('p',
     'Evidence gathering only. This report does not authorize payment, refund, budget release or case closure.'),
   metadata([['Run', report.runId], ['Planner', report.planner.status], ['Captured', timestamp(report.snapshot.capturedAt)],
@@ -769,7 +795,7 @@ function showInvestigation(container, report, canOpenWorkItem = true) {
     evidenceBlock('Selected checks and citations', report.planner.investigations));
   for (const check of report.checks) container.append(evidenceBlock(check.kind + ' · ' + check.status, check));
   container.append(evidenceBlock('Original local snapshot', report.snapshot.records));
-  if (canOpenWorkItem && /^\d+$/.test(report.runId ?? '') && report.snapshot.requestId
+  if (canOpenWorkItem && canWorkItem('open') && /^\d+$/.test(report.runId ?? '') && report.snapshot.requestId
     && report.staleAtCompletion === false && report.staleNow !== true && report.staleNow !== null) {
     container.append(openWorkItemForm(report));
   }
@@ -780,6 +806,29 @@ const workItemIncidents = {
   'payment-timeout': 'Payment timeout', 'missing-delivery': 'Missing delivery', 'amount-mismatch': 'Amount mismatch',
 };
 let workItemLoad = 0, workItemSelection = 0, workItemPage = null;
+
+function collectEvidenceForm() {
+  const root = element('section'), form = element('form'), label = element('label','Purchase request ID');
+  const input = element('input'), button = element('button','Collect purchase evidence'), result = element('div');
+  input.required = true;
+  input.pattern = '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}';
+  label.append(input); form.append(label,button); root.append(form,result);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    return showErrors(async () => {
+      const session = generation;
+      button.disabled = true;
+      result.replaceChildren();
+      try {
+        const report = await financeApi(workItemPath + '/purchases/' + encodeURIComponent(input.value) + '/evidence',
+          {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+        if (session === generation && form.isConnected) showInvestigation(result,report);
+      } finally { if (form.isConnected) button.disabled = false; }
+    });
+  });
+  return root;
+}
 
 function workItemSelect(label, values) {
   const control = element('select');
@@ -793,21 +842,36 @@ function workItemSelect(label, values) {
 }
 
 function openWorkItemForm(report) {
-  const root = element('section');
+  const root = element('form');
+  const requestId = element('input'), runId = element('input');
+  if (!report) {
+    for (const [control, title, pattern] of [[requestId, 'Purchase request ID', '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}'],
+      [runId, 'Saved investigation run ID', '[1-9][0-9]{0,17}']]) {
+      const label = element('label', title);
+      control.required = true; control.pattern = pattern; label.append(control); root.append(label);
+    }
+  }
   const incident = workItemSelect('Payment incident type', workItemIncidents);
   const planner = workItemSelect('Work item planner', { rules: 'Rules', model: 'Experimental model (if configured)' });
   const button = element('button', 'Open payment work item');
   root.append(incident, planner, button);
-  button.addEventListener('click', () => showErrors(async () => {
-    const session = generation;
-    button.disabled = true;
-    try {
-      const result = await financeApi('/gateway-purchases/' + report.snapshot.requestId
-        + '/investigation/' + report.runId + '/work-items', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ incident: incident.value, planner: planner.value }) });
-      if (session === generation && button.isConnected) await Promise.all([loadWorkItems(), openWorkItemDetail(result.id)]);
-    } finally { if (button.isConnected) button.disabled = false; }
-  }));
+  root.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    return showErrors(async () => {
+      const session = generation;
+      button.disabled = true;
+      try {
+        const purchase = encodeURIComponent(report?.requestId ?? report?.snapshot?.requestId ?? requestId.value);
+        const run = encodeURIComponent(report?.runId ?? runId.value);
+        const result = await financeApi('/gateway-purchases/' + purchase + '/investigation/' + run + '/work-items', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ incident: incident.value, planner: planner.value }),
+        });
+        if (session === generation && button.isConnected) await Promise.all([loadWorkItems(), openWorkItemDetail(result.id)]);
+      } finally { if (button.isConnected) button.disabled = false; }
+    });
+  });
   return root;
 }
 
@@ -851,22 +915,28 @@ async function openWorkItemDetail(id) {
     evidenceBlock('Proposed recommendation', decision?.action === 'finish' ? decision : item.trace.stop),
     evidenceBlock('Recommendation verification', verification ?? item.trace.stop),
     evidenceBlock('Collected evidence', item.trace.events.filter((event) => event.type === 'read').map((event) => event.evidence)),
-    evidenceBlock('Recent work item history', item.events), view, purchase, evidence);
-  purchase.addEventListener('click', () => showErrors(() => lookupGatewayPurchase(item.requestId)));
+    evidenceBlock('Recent work item history', item.events), view);
+  if (!operatorId) {
+    root.append(purchase);
+    purchase.addEventListener('click', () => showErrors(() => lookupGatewayPurchase(item.requestId)));
+  }
+  root.append(evidence);
   view.addEventListener('click', () => showErrors(async () => {
     const report = await financeApi(workItemPath + '/' + id + '/investigation');
     if (isCurrent()) showInvestigation(evidence, report, false);
   }));
   if (item.status === 'reviewed' || (item.owner === 'finance' && role !== 'finance')) return;
-  const actions = { 'follow-up': 'Record follow-up' };
+  const actions = {};
+  if (canWorkItem('follow-up')) actions['follow-up'] = 'Record follow-up';
   if (item.status !== 'escalated') {
-    actions.assign = 'Send to ' + (item.owner === 'finance' ? 'operations' : 'finance') + ' queue';
-    actions.escalate = 'Escalate to finance';
+    if (canWorkItem('assign')) actions.assign = 'Send to ' + (item.owner === 'finance' ? 'operations' : 'finance') + ' queue';
+    if (canWorkItem('escalate')) actions.escalate = 'Escalate to finance';
   }
-  if (item.freshness.status === 'unchanged' && item.trace.acceptedRecommendation
+  if (canWorkItem('accept') && item.freshness.status === 'unchanged' && item.trace.acceptedRecommendation
     && item.trace.acceptedRecommendation.outcome !== 'review-missing-evidence') {
     actions.accept = 'Record reviewed recommendation';
   }
+  if (!Object.keys(actions).length) return;
   const selectedAction = workItemSelect('Work item action', actions), note = element('textarea');
   note.setAttribute('aria-label', 'Work item review note');
   note.maxLength = 2000;

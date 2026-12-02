@@ -4,6 +4,7 @@ import Fastify from 'fastify';
 import type { FastifyRequest } from 'fastify';
 import type { Pool } from 'pg';
 import { registerFinanceConsole } from './finance-console.js';
+import { operatorTokenFormat } from './work-item-access.js';
 import type { OperationsCache } from './operations-cache.js';
 import { deliverPayment } from './delivery.js';
 import type { MerchantConfig } from './merchant.js';
@@ -27,6 +28,9 @@ export function buildApp(
 ) {
   if (financeToken && financeToken === operationsToken) {
     throw new Error('Finance and Gateway operations tokens must be distinct');
+  }
+  if ([financeToken, operationsToken].some(token => token && operatorTokenFormat.test(token))) {
+    throw new Error('Shared tokens must be distinct from the personal work item credential format');
   }
   const app = Fastify({
     logger,
