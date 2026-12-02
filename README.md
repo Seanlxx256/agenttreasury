@@ -29,6 +29,11 @@ API process after a saved check, restarts it, and verifies recovery, one final
 report and unchanged financial records. It supports automatic HTTP execution
 and console-assisted recovery without a wallet or an existing database.
 
+The [payment investigation evaluation](docs/payment-investigation-evaluation.md)
+adds a shared offline protocol, structured traces and a rules baseline for
+six incident types. It scores outcomes, evidence use and execution failures
+on synthetic development cases.
+
 The [next claim-review corpus](docs/claim-review-preparation.md) has 48 new inputs,
 a blank reviewer handoff and offline validation/comparison/label-freeze tooling.
 It remains unreviewed and unevaluated; no new accuracy result is claimed.
