@@ -38,6 +38,11 @@ test('a lucky recommendation fails without both sources, while either read order
     script(read('gateway'), read('delivery'), finish(['evidence-1'])));
   assert.equal(scoreInvestigation(weakCitation, fixture.references).result.supportedSuccess, false);
   assert.equal(scoreInvestigation(weakCitation, fixture.references).process.prematureFinish, false);
+  assert.deepEqual(scoreInvestigation(weakCitation,fixture.references).citations,{matched:1,cited:1});
+  assert.equal(scoreInvestigation(weakCitation,fixture.references).result.supportedSuccess,false);
+  const pair = await investigate(fixture.input, readFrom(fixture), script(read('gateway'),read('delivery'),finish(['evidence-1','evidence-2'])));
+  const alternatives = fixture.references[0]!.witnesses.map(witness=>({outcome:fixture.references[0]!.outcome,witnesses:[witness]}));
+  assert.deepEqual(scoreInvestigation(pair,alternatives).citations,{matched:1,cited:2});
 });
 
 test('policy views exclude labels, unread records, stale payloads and foreign pointers', async () => {

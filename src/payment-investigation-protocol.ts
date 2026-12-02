@@ -236,8 +236,11 @@ export function scoreInvestigation(trace: InvestigationTrace, references: readon
   const cited = reads.map(({ evidence }) => evidence).filter((row) => finish?.citations.includes(row.id));
   const matching = references.filter((ref) => ref.outcome === finish?.outcome);
   const supporting = matching.find((ref) => hasWitness(ref, cited) && cited.length === ref.witnesses.length);
+  const matchedCitations = Math.max(0, ...matching.map(ref => cited.filter(row =>
+    ref.witnesses.some(witness => witness.tool === row.tool && witness.status === row.status)).length));
   const verification = trace.events.find((event) => event.type === 'verification')?.result ?? null;
   return {
+    citations: { matched: matchedCitations, cited: cited.length },
     result: {
       correctOutcome: matching.length > 0,
       supportedSuccess: supporting !== undefined,

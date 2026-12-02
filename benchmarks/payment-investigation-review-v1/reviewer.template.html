@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Payment investigation review</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f5f6f3;color:#182a27;font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:830px;margin:auto;padding:28px 18px 64px} h1,h2,h3{line-height:1.2;margin:.25em 0 .55em}
+section{margin:18px 0;background:white;border:1px solid #cbd5ce;border-radius:8px;padding:20px}
+p{margin:.55em 0} label{display:block;margin-top:12px} input,textarea,select,button{font:inherit;max-width:100%}
+textarea,select,input[type=text]{display:block;padding:6px;width:100%} textarea{min-height:70px}
+button{border:1px solid #546b61;background:white;border-radius:5px;padding:6px 12px;cursor:pointer}
+button.primary{background:#154e41;color:white} .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+fieldset{margin:12px 0;border:1px solid #ccd5cf} fieldset label{margin:5px 0}.inline{display:inline-block;margin-right:14px}
+table{width:100%;border-collapse:collapse} th,td{padding:6px 8px;text-align:left;border-bottom:1px solid #dce2dc;vertical-align:top}
+output{font-weight:600} #notice{min-height:1.5em}
+</style>
+<main>
+<h1>Payment investigation review</h1>
+<p>Review each synthetic incident using the supplied observations. Record the next action you would recommend and the smallest set of sources that supports it. You can accept several defensible paths. Work without model assistance or prior results.</p>
+<details><summary>Reading the evidence and recommendations</summary>
+<p><b>ok</b> means the observation is current and belongs to the purchase. <b>missing</b> means the lookup found no record. <b>unavailable</b> means it could not complete. <b>stale</b> identifies an older revision. <b>wrong-subject</b> identifies another purchase.</p>
+<p>Waiting means checking an unresolved payment again. Failure review inspects a documented failure. Retrieval seeks the originally purchased result. Merchant contact follows up on missing delivery. Conflict review examines records that disagree. Missing-evidence review seeks a source or escalates the gap. Agreement applies only to the named comparison.</p>
+<p>Every action is advisory. A stored result alone does not establish payment. Matching amounts alone do not establish a refund's linkage.</p></details>
+<section><label>Case <select id="case"></select></label><div class="bar"><output id="progress"></output><button id="next">Next case</button></div>
+<h2 id="incident"></h2><table><thead><tr><th>Source</th><th>Status</th><th>Observation</th></tr></thead><tbody id="observations"></tbody></table>
+<h3>Acceptable recommendations</h3><div id="paths"></div><button id="add">Add another path</button>
+<label>Reason for your judgment<textarea id="reason" maxlength="2000"></textarea></label>
+<label>Unanswered questions, one per line (optional)<textarea id="questions"></textarea></label></section>
+<section><h2>Reviewer declaration</h2>
+<label>Pseudonym (1–64 letters, digits, periods, underscores or hyphens)<input type="text" id="pseudonym" maxlength="64"></label>
+<label>Relationship to this project<select id="relationship"><option value="">Choose</option><option value="external-declared">External reviewer</option><option value="author-declared">Project author or collaborator</option><option value="simulation">Simulated review</option></select></label>
+<label>Did you use model assistance?<select id="assistance"><option value="">Choose</option><option>No</option><option>Yes</option></select></label>
+<label>Did you see prior answers or evaluation results?<select id="exposure"><option value="">Choose</option><option>No</option><option>Yes</option></select></label></section>
+<div class="bar"><button id="draft">Save draft</button><button id="finish" class="primary">Download completed review</button></div>
+<label>Resume from a saved JSON file<input id="resume" type="file" accept=".json,application/json"></label>
+<p>Edits stay in this tab. Download a draft before closing. Return the completed JSON file to the project team.</p>
+<p id="notice" role="status"></p>
+</main>
+<script id="data" type="application/json">__REVIEW_PACKET__</script>
+<script>
+'use strict';
+const {packet,outcomes}=JSON.parse(document.getElementById('data').textContent);
+const by=id=>document.getElementById(id);
+const node=(tag,text)=>{const el=document.createElement(tag); if(text!==undefined)el.textContent=text; return el;};
+const entries=packet.cases.map(()=>({acceptable:[],rationale:'',openQuestions:[]}));
+let index=0;
+for(const item of packet.cases)by('case').add(new Option(item.id+' · '+item.incident,item.id));
+function validPath(p,item){
+  return p && outcomes.includes(p.outcome) && Array.isArray(p.sources) && p.sources.length>0
+    && new Set(p.sources).size===p.sources.length && p.sources.every(s=>Object.hasOwn(item.observations,s));
+}
+function complete(review,item){
+  const paths=review.acceptable;
+  return review.rationale.trim() && review.rationale.length<=2000 && paths.length>0 && paths.length<=32
+    && paths.every(p=>validPath(p,item)) && new Set(paths.map(p=>JSON.stringify([p.outcome,[...p.sources].sort()]))).size===paths.length
+    && review.openQuestions.length<=32 && review.openQuestions.every(q=>q.trim() && q.length<=1000);
+}
+function progress(){by('progress').textContent=entries.filter((r,i)=>complete(r,packet.cases[i])).length+' / '+entries.length+' complete';}
+function draw(){
+  const item=packet.cases[index],r=entries[index];
+  by('case').selectedIndex=index;by('next').disabled=index===entries.length-1;
+  by('incident').textContent=item.incident.replaceAll('-',' ');
+  by('observations').replaceChildren();
+  for(const [source,obs] of Object.entries(item.observations)){
+    const tr=node('tr');tr.append(node('td',source),node('td',obs.status),node('td',obs.data?Object.entries(obs.data).map(([k,v])=>k+' = '+v).join(', '):'—'));by('observations').append(tr);
+  }
+  if(!r.acceptable.length)r.acceptable.push({outcome:'',sources:[]});
+  by('paths').replaceChildren();
+  for(const [i,path] of r.acceptable.entries()){
+    const box=node('fieldset'),label=node('label','Recommendation'),select=node('select');
+    select.add(new Option('Choose an action',''));for(const o of outcomes)select.add(new Option(o,o));select.value=path.outcome;
+    select.onchange=()=>{path.outcome=select.value;progress();};label.append(select);box.append(node('legend','Path '+(i+1)),label,node('p','Supporting sources'));
+    for(const source of Object.keys(item.observations)){
+      const name=node('label');name.className='inline';const check=node('input');check.type='checkbox';check.checked=path.sources.includes(source);
+      check.onchange=()=>{path.sources=check.checked?[...path.sources,source]:path.sources.filter(s=>s!==source);progress();};
+      name.append(check,' '+source);box.append(name);
+    }
+    if(r.acceptable.length>1){const remove=node('button','Remove path');remove.onclick=()=>{r.acceptable.splice(i,1);draw();};box.append(remove);}
+    by('paths').append(box);
+  }
+  by('reason').value=r.rationale;by('questions').value=r.openQuestions.join('\n');progress();
+}
+by('case').onchange=()=>{index=by('case').selectedIndex;draw();};
+by('next').onclick=()=>{if(index<entries.length-1){index++;draw();}};
+by('add').onclick=()=>{entries[index].acceptable.push({outcome:'',sources:[]});draw();};
+by('reason').oninput=()=>{entries[index].rationale=by('reason').value;progress();};
+by('questions').oninput=()=>{entries[index].openQuestions=by('questions').value.split('\n').map(q=>q.trim()).filter(Boolean);progress();};
+function answer(id){return by(id).value===''?null:by(id).value==='Yes';}
+function download(final){
+  const reviewer={pseudonym:by('pseudonym').value.trim(),relationship:by('relationship').value,completedAt:final?new Date().toISOString():null,
+    usedModelAssistance:answer('assistance'),sawPriorResults:answer('exposure')};
+  if(final){
+    const first=entries.findIndex((r,i)=>!complete(r,packet.cases[i]));
+    if(first>=0){index=first;draw();by('notice').textContent='Complete the paths, sources and rationale for '+packet.cases[first].id+'.';return;}
+    if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(reviewer.pseudonym)||!reviewer.relationship||reviewer.usedModelAssistance===null||reviewer.sawPriorResults===null){
+      by('notice').textContent='Complete the reviewer declaration.';return;
+    }
+  }
+  const form={...packet,reviewer,cases:packet.cases.map((item,i)=>({...item,review:entries[i]}))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(form,null,2)+'\n'],{type:'application/json'}));
+  const link=node('a');link.href=url;link.download=final?'payment-review-completed.json':'payment-review-draft.json';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  by('notice').textContent=final?'Completed review downloaded.':'Draft downloaded.';
+}
+by('draft').onclick=()=>download(false);by('finish').onclick=()=>download(true);
+by('resume').onchange=async event=>{
+  try{
+    const file=event.target.files[0];if(!file)return;if(file.size>1048576)throw Error();
+    const value=JSON.parse(await file.text());
+    if(value.schemaVersion!==packet.schemaVersion||value.dataset!==packet.dataset||value.cases.length!==entries.length)throw Error();
+    const imported=value.cases.map((row,i)=>{
+      const item=packet.cases[i],r=row.review??{acceptable:[],rationale:'',openQuestions:[]};
+      if(row.id!==item.id||row.incident!==item.incident||JSON.stringify(row.observations)!==JSON.stringify(item.observations)
+        ||typeof r.rationale!=='string'||!Array.isArray(r.openQuestions)||!r.openQuestions.every(q=>typeof q==='string')
+        ||!Array.isArray(r.acceptable)||r.acceptable.length>32||!r.acceptable.every(p=>p&&(p.outcome===''||outcomes.includes(p.outcome))
+          &&Array.isArray(p.sources)&&p.sources.every(s=>Object.hasOwn(item.observations,s))))throw Error();
+      return r;
+    });
+    const who=value.reviewer??{};by('pseudonym').value=who.pseudonym??'';by('relationship').value=who.relationship??'';
+    for(const [id,v] of [['assistance',who.usedModelAssistance],['exposure',who.sawPriorResults]])by(id).value=typeof v==='boolean'?(v?'Yes':'No'):'';
+    entries.splice(0,entries.length,...imported);index=Math.max(0,entries.findIndex((r,i)=>!complete(r,packet.cases[i])));draw();by('notice').textContent='Review loaded.';
+  }catch{by('notice').textContent='This file could not be loaded as a draft for the original packet.';}
+  event.target.value='';
+};
+draw();
+</script>
+</html>

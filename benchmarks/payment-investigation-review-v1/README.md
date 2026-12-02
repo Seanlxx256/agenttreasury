@@ -1,7 +1,7 @@
 # Payment investigation reviewer packet
 
 This packet contains 12 synthetic payment incidents prepared for external
-review. Send the reviewer only this guide and `review.json`. Reviewers should
+review. Use the generated standalone HTML form, or this guide and `review.json`. Reviewers should
 work without model output, prior scores or access to the evaluator. The packet
 has no prefilled labels. Keep the original inputs unchanged and return a
 separate copy with the reviewer and review fields filled in.
@@ -34,13 +34,18 @@ An amount match alone does not establish the linkage of a refund. A stored
 delivery alone does not establish payment. Mark ambiguities rather than
 supplying facts that do not appear in the packet.
 
-Set `reviewer` to an object with `pseudonym`, `relationship`,
-`completedAt` (ISO timestamp), `usedModelAssistance` and
+In the HTML form, use **Save draft** before closing the tab. Resume by opening
+the same HTML and selecting the saved JSON file. When all 12 cases are complete,
+fill in the declaration and choose **Download completed review**. Return that
+JSON file. The page works offline and does not submit anything automatically.
+
+When filling in JSON manually, set `reviewer` to an object with `pseudonym`,
+`relationship` (`external-declared`, `author-declared`, or `simulation`),
+`completedAt` (UTC ISO timestamp), `usedModelAssistance` and
 `sawPriorResults` (booleans). Replace each null `review` with an object
 containing `acceptable` (array of `{outcome, sources}` entries),
 `rationale` and `openQuestions` (array of strings).
 
-This is a handoff for manual review. The development evaluation CLI uses
-its built-in fixtures. Import and scoring of this packet will follow the
-review. The prepared packet does not count as an independently reviewed
-benchmark.
+The original packet stays blank. Each accepted path specifies an exact
+sufficient source set. If a different source set would also justify the
+action, add another path. Keep the reasons for ambiguity in the rationale.

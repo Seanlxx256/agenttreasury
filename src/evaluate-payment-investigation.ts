@@ -6,12 +6,13 @@ import { isDeepStrictEqual } from 'node:util';
 import { investigationCases, type InvestigationCase } from './payment-investigation-cases.js';
 import { investigationModelIdentity, investigationModelOptions, investigationModelPrompt, modelInvestigator } from './payment-investigation-model.js';
 import { investigate, investigationProtocol, maxReads, ruleInvestigator, scoreInvestigation, type Policy } from './payment-investigation-protocol.js';
+import { loadFrozenPaymentReview, loadSimulatedPaymentReview } from './payment-investigation-review.js';
 
 const sha256 = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 
-function sourceHashes() {
+function sourceHashes(reviewed: boolean) {
   const files = ['payment-investigation-protocol', 'payment-investigation-verification', 'payment-investigation-cases',
-    'evaluate-payment-investigation', 'payment-investigation-model']
+    'evaluate-payment-investigation', 'payment-investigation-model', ...(reviewed ? ['payment-investigation-review','claim-review'] : [])]
     .flatMap((name) => [`src/${name}.ts`, `dist/src/${name}.js`]);
   files.push('package-lock.json', 'tsconfig.json');
   return Promise.all(files.map(async (path) =>
@@ -34,8 +35,11 @@ function summarize(rows: CaseResult[]) {
   const decisions = rows.flatMap(({ trace }) => trace.events.filter((event) => event.type === 'decision'));
   const stopped: Record<string, number> = {};
   for (const { trace } of rows) stopped[trace.stop] = (stopped[trace.stop] ?? 0) + 1;
+  const cited = rows.reduce((n,row) => n + row.score.citations.cited,0);
+  const matched = rows.reduce((n,row) => n + row.score.citations.matched,0);
   return {
     cases: rows.length,
+    citations: { matched, cited, precision: cited ? matched / cited : null },
     supportedSuccesses: rows.filter((row) => row.score.result.supportedSuccess).length,
     correctOutcomes: rows.filter((row) => row.score.result.correctOutcome).length,
     unsupportedOutcomes: rows.filter((row) => row.score.result.unsupportedOutcome).length,
@@ -60,14 +64,21 @@ function summarize(rows: CaseResult[]) {
 }
 
 export async function evaluatePaymentInvestigation({
-  model, request = fetch, capture = async () => {},
-}: { model?: string; request?: typeof fetch; capture?: (event: unknown) => Promise<void> } = {}) {
-  const cases = investigationCases();
-  const files = await sourceHashes();
+  model, review, simulatedReview, request = fetch, capture = async () => {},
+}: { model?: string; review?: { source: string; frozen: string }; simulatedReview?: string; request?: typeof fetch; capture?: (event: unknown) => Promise<void> } = {}) {
+  if (review && simulatedReview !== undefined) throw new Error('Choose either frozen human labels or simulated labels');
+  if ((review || simulatedReview !== undefined) && !model) throw new Error('The paired comparison requires a model');
+  const loadReview = () => review ? loadFrozenPaymentReview(review.source,review.frozen)
+    : simulatedReview !== undefined ? loadSimulatedPaymentReview(simulatedReview) : undefined;
+  const reviewed = await loadReview();
+  const evaluationMode = simulatedReview !== undefined ? 'simulated-labels' : review ? 'human-labels-frozen' : 'development';
+  const cases = reviewed?.cases ?? investigationCases();
+  const files = await sourceHashes(!!reviewed);
   const identity = model === undefined ? null : await investigationModelIdentity(model, request);
   const policy = identity && modelInvestigator(identity.name, request);
   const manifest = {
-    protocol: investigationProtocol, policy: 'rules-v2', dataset: 'development-fixtures-v2',
+    evaluationMode, protocol: investigationProtocol, policy: 'rules-v2', dataset: reviewed?.provenance.dataset ?? 'development-fixtures-v2',
+    ...(reviewed && {review:reviewed.provenance,attemptsPerMethodPerCase:1,primaryMetric:'acceptedSupportedSuccesses'}),
     independentReview: false, runtime: process.version, platform: process.platform, arch: process.arch, maxReads,
     datasetSha256: sha256(JSON.stringify(cases)), sourceHashes: files,
   };
@@ -77,20 +88,31 @@ export async function evaluatePaymentInvestigation({
   for (const sample of cases) {
     const row = await runCase(sample, ruleInvestigator);
     rows.push(row);
-    await capture({ type: 'case', method: 'rules', ...row });
+    await capture({ type: 'case', evaluationMode, method: 'rules', ...row });
     if (policy) {
       const modelRow = await runCase(sample, policy);
       modelRows.push(modelRow);
-      await capture({ type: 'case', method: 'model', ...modelRow });
+      await capture({ type: 'case', evaluationMode, method: 'model', ...modelRow });
     }
   }
   if (identity && !isDeepStrictEqual(identity, await investigationModelIdentity(identity.name, request))) {
     throw new Error('Ollama model or server changed during evaluation');
   }
-  if (!isDeepStrictEqual(files, await sourceHashes())) throw new Error('Evaluation source or build changed during execution');
+  if (!isDeepStrictEqual(files, await sourceHashes(!!reviewed))) throw new Error('Evaluation source or build changed during execution');
+  if (reviewed && !isDeepStrictEqual(reviewed.provenance,(await loadReview())?.provenance)) {
+    throw new Error('Reviewed evaluation artifacts changed during execution');
+  }
+  const pairedCases = modelRows.map((row,index) => ({id:row.id,incident:row.trace.input.incident,
+    rulesAcceptedSupported:rows[index]!.score.verification.acceptedSupportedSuccess,
+    modelAcceptedSupported:row.score.verification.acceptedSupportedSuccess}));
   const comparison = modelPlan && {
     model: modelPlan,
     summary: summarize(modelRows),
+    ...(reviewed && { paired: {cases:pairedCases,
+      both:pairedCases.filter(r => r.rulesAcceptedSupported && r.modelAcceptedSupported).length,
+      rulesOnly:pairedCases.filter(r => r.rulesAcceptedSupported && !r.modelAcceptedSupported).length,
+      modelOnly:pairedCases.filter(r => !r.rulesAcceptedSupported && r.modelAcceptedSupported).length,
+      neither:pairedCases.filter(r => !r.rulesAcceptedSupported && !r.modelAcceptedSupported).length} }),
     cases: modelRows,
     differsFromRules: rows.flatMap(({ id, score }, index) => {
       const result = modelRows[index]!.score.result;
@@ -107,23 +129,32 @@ export async function evaluatePaymentInvestigation({
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { output: { type: 'string' }, model: { type: 'string' } } });
+  const { values } = parseArgs({ options: { output: { type: 'string' }, model: { type: 'string' },
+    review:{type:'string'}, frozen:{type:'string'}, 'simulated-review':{type:'string'} } });
   if (!values.output) throw new Error('Supply --output <new report.json> [--model <installed Ollama model>]');
-  const file = await open(values.output, 'wx');
-  let journal: FileHandle | undefined;
+  if ((values.review !== undefined || values.frozen !== undefined) && (!values.review || !values.frozen || !values.model)) {
+    throw new Error('Supply --review ORIGINAL --frozen LABELS --model INSTALLED_MODEL for the reviewed comparison');
+  }
+  const review = values.review && values.frozen ? {source:values.review,frozen:values.frozen} : undefined;
+  const output = values.output;
+  let file: FileHandle | undefined, journal: FileHandle | undefined;
   try {
-    if (values.model !== undefined) journal = await open(values.output + '.jsonl', 'wx');
-    const report = await evaluatePaymentInvestigation({ model: values.model, capture: async (event) => {
+    const report = await evaluatePaymentInvestigation({ model: values.model, review, simulatedReview:values['simulated-review'], capture: async (event) => {
+      if (!file) {
+        file = await open(output, 'wx');
+        if (values.model !== undefined) journal = await open(output + '.jsonl', 'wx');
+      }
       if (!journal) return;
       await journal.writeFile(JSON.stringify(event) + '\n');
       await journal.sync();
     } });
+    if (!file) throw new Error('Evaluation did not start');
     await file.writeFile(JSON.stringify(report, null, 2) + '\n');
     await file.sync();
-    console.log(JSON.stringify(report.comparison ? { rules: report.summary, model: report.comparison.summary } : report.summary, null, 2));
-    if (report.summary.acceptedSupportedSuccesses !== report.summary.cases) process.exitCode = 1;
+    console.log(JSON.stringify(report.comparison ? { evaluationMode:report.evaluationMode, rules: report.summary, model: report.comparison.summary } : report.summary, null, 2));
+    if (report.evaluationMode === 'development' && report.summary.acceptedSupportedSuccesses !== report.summary.cases) process.exitCode = 1;
   } finally {
-    await Promise.all([file.close(), journal?.close()]);
+    await Promise.all([file?.close(), journal?.close()]);
   }
 }
 

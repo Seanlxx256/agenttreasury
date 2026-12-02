@@ -141,7 +141,92 @@ npm run build
 node --test dist/test/payment-investigation-verification.test.js
 ```
 
+## Review, freeze and compare the 12-case packet
+
 The [reviewer packet](../benchmarks/payment-investigation-review-v1/README.md)
-provides 12 separately prepared synthetic cases with blank annotations.
-Independent labels and evaluation on those cases are pending. The finance
-investigation continues to use its guarded checklist and checkpoints.
+contains PI-01 through PI-12, two synthetic cases in each incident category.
+Prepare a self-contained HTML file and give it to a reviewer who did not develop
+the system. It includes the observations, outcome definitions and draft/resume
+controls. Keep the evaluator, prior results and model prompts out of the handoff.
+
+```sh
+npm run review:payment-investigation -- prepare --output payment-review.html
+```
+
+The reviewer returns `payment-review-completed.json`. Validate and freeze it
+before running the formal comparison. Keep the original returned
+file together with its frozen artifact. The freeze checks input identity,
+case coverage, evidence names, alternatives and reviewer declarations. It
+preserves the judgments, rationale and open questions, including disagreements
+with the rules. Reviewer identity, independence and blinding are self-declared.
+
+```sh
+npm run review:payment-investigation -- validate --review payment-review-completed.json
+npm run review:payment-investigation -- freeze --review payment-review-completed.json --output payment-labels-frozen.json
+npm run eval:payment-investigation -- --review payment-review-completed.json --frozen payment-labels-frozen.json --model qwen2.5:3b --output payment-comparison.json
+```
+
+The first planned comparison uses the installed local Qwen2.5 3B model, one
+attempt per method per case, the same offered tools, observations, executor,
+verification gate and read limit. Labels and reviewer text go only to the
+scorer. Input, review and frozen artifact digests bind the run to one version.
+The runner captures model identity, options and code hashes before inference
+and checks for drift before reporting. Use fresh output paths. The JSONL
+journal records attempts as they complete. Only a complete JSON report with
+both methods covers all 12 paired cases.
+
+| Measure | Interpretation |
+| --- | --- |
+| Primary: accepted and supported / 12 | The executor accepted the proposal and its outcome and exact cited source set match one reviewer-approved path. Every case remains in the denominator. |
+| Outcome and evidence | Report raw correct outcomes and exact supported proposals separately. Citation precision counts cited sources matching the best single acceptable path for the proposed outcome, divided by all citations in valid final proposals. No citations yields a null precision. A high precision can coexist with a missing required source. |
+| Reliability and cost | Report blocked recommendations, unfinished attempts, tool reads, model calls, input/output tokens, missing usage and local replay latency. |
+| Paired result | List the case IDs and counts where both methods succeeded, only rules succeeded, only the model succeeded, or neither succeeded on the primary measure. |
+
+This small packet supports case-by-case error analysis. It does not estimate
+production accuracy, operator time savings or dollar savings. Subsequent
+prompt or policy changes informed by these cases need a fresh holdout for
+another independent comparison.
+
+## Simulated-label rehearsal on PI-01 through PI-12
+
+The [simulated labels](evidence/payment-investigation-phase6-simulated-labels.json)
+were written by the coding assistant from the packet observations and project
+rubric before either method ran. They use one minimal source set per case and
+reflect the same payment semantics used by the rules. The original packet
+still contains 12 blank reviews. Keep these labels and results out of the
+reviewer handoff. The formal comparison awaits an unexposed human reviewer.
+
+Both methods investigated all 12 cases once. The model ran locally with
+Ollama 0.40.16. The [paired report](evidence/payment-investigation-phase6-simulated-qwen3b.json)
+contains the model digest, settings, label digest and scored traces. The
+[attempt journal](evidence/payment-investigation-phase6-simulated-qwen3b.json.jsonl)
+records both attempts on every case.
+
+| Simulated measure | Rules | Qwen2.5 3B Agent |
+| --- | ---: | ---: |
+| Correct proposed outcome | 12/12 | 2/12 |
+| Accepted with the simulated evidence set | 12/12 | 2/12 |
+| Matched / cited sources | 12/12 | 2/12 |
+| Proposals blocked by the verifier | 0 | 10 |
+| Evidence reads | 15 | 14 |
+| Local median case latency | 0.18 ms | 1.69 s |
+
+Both passed PI-04 (documented failure) and PI-11 (opposite signed balance
+deltas). Rules alone passed the other ten. The Agent proposed failed-payment
+review on 11 cases. Six of those had a missing, inaccessible, stale or
+wrong-purchase source as the reference reason for seeking more evidence. On
+PI-03 it stopped after the delivery read, before inspecting Gateway's pending
+record. On PI-05 it read a matching recipient pair but proposed a failed
+payment anyway. The verifier blocked all ten proposals that disagreed with
+the simulated labels. The model made 26 decision calls using 7,339 input and
+609 output tokens in total. Timings include local inference and in-memory
+source reads.
+
+```sh
+npm run eval:payment-investigation -- --simulated-review docs/evidence/payment-investigation-phase6-simulated-labels.json --model qwen2.5:3b --output /tmp/payment-simulation-new.json
+```
+
+Simulated comparisons require a review explicitly declared as a simulation.
+The report and journal carry `evaluationMode: simulated-labels`. The human
+label freeze rejects this file. Keep the evaluated prompt and rules fixed for
+the planned human-label comparison on the same cases.
