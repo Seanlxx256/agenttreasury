@@ -8,18 +8,18 @@ export interface MetricsStore {
 
 // Advisory dashboard data only. Never inject this into payment or policy execution.
 export class OperationsCache {
-  private pending?: Promise<Record<string, unknown>>;
+  private pending:Partial<Record<'full'|'aggregate',Promise<Record<string,unknown>>>>={};
   constructor(private store: MetricsStore, private namespace: string,
     private ttlMs = 5000, private now = Date.now) {}
 
-  read(load: () => Promise<Record<string, unknown>>): Promise<Record<string, unknown>> {
+  read(load: () => Promise<Record<string, unknown>>,scope:'full'|'aggregate'='full'): Promise<Record<string, unknown>> {
     // Coalesce refreshes within this API process, including during a Redis outage.
-    this.pending ??= this.readOnce(load).finally(() => { this.pending = undefined; });
-    return this.pending;
+    this.pending[scope] ??= this.readOnce(load,scope).finally(() => { delete this.pending[scope]; });
+    return this.pending[scope]!;
   }
 
-  private async readOnce(load: () => Promise<Record<string, unknown>>) {
-    const key = `agenttreasury:${this.namespace}:operations-metrics:v1`;
+  private async readOnce(load: () => Promise<Record<string, unknown>>,scope:'full'|'aggregate') {
+    const key = `agenttreasury:${this.namespace}:operations-metrics:${scope==='aggregate'?'aggregate-v1':'v1'}`;
     let unavailable = false;
     try {
       const raw = await this.store.get(key);
@@ -28,7 +28,7 @@ export class OperationsCache {
           const entry = JSON.parse(raw);
           const ageMs = this.now() - entry.createdAt;
           if (entry.version === 1 && Number.isFinite(entry.createdAt) && ageMs >= 0 && ageMs < this.ttlMs
-            && validMetrics(entry.data)) {
+            && validMetrics(entry.data,scope)) {
             return { ...entry.data, cache: { source: 'redis', ageMs, ttlMs: this.ttlMs } };
           }
         } catch { /* Invalid cache data is a miss; replace it with a database snapshot. */ }
@@ -51,15 +51,25 @@ export class OperationsCache {
   close() { this.store.close(); }
 }
 
-function validMetrics(value: unknown): value is Record<string, unknown> {
+function validMetrics(value: unknown,scope:'full'|'aggregate'): value is Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const row = value as Record<string, unknown>;
+  if(scope==='aggregate'){
+    const groups:Record<string,string[]>={cases:['open','investigating','resolved','oldestUnresolvedSeconds'],
+      recovery:['reserved','due','pausedForReview','oldestReservedSeconds'],scans:['failed','expiredLeases','reclaims'],
+      latestRecoveryEvidence:['unavailable','conflict']};
+    if(Object.keys(row).some(key=>!['observedAt','walletCount','workerCount',...Object.keys(groups)].includes(key)))return false;
+    if(![row.walletCount,row.workerCount].every(v=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0))return false;
+    for(const [key,fields] of Object.entries(groups)){
+      const group=row[key];if(!group||typeof group!=='object'||Object.keys(group).some(k=>!fields.includes(k)))return false;
+    }
+  }
   return typeof row.observedAt === 'string' && Number.isFinite(Date.parse(row.observedAt))
     && ['cases', 'recovery', 'scans', 'latestRecoveryEvidence'].every((key) => {
       const counters = row[key];
       return counters && typeof counters === 'object' && !Array.isArray(counters)
         && Object.values(counters).every((v) => v === null || (typeof v === 'number' && Number.isFinite(v)));
-    }) && Array.isArray(row.wallets) && Array.isArray(row.workers);
+    }) && (scope==='aggregate'||(Array.isArray(row.wallets)&&Array.isArray(row.workers)));
 }
 
 export function operationsCacheFromEnv(env: NodeJS.ProcessEnv = process.env): OperationsCache | undefined {

@@ -1,0 +1,662 @@
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    agents: {
+      rows: 2,
+      sha256: '9e9a5b7b921f29836a405c16c9ba295df13719bee0c9e4bfc3a202887e51bfe0'
+    },
+...
+      rows: 1,
++     sha256: 'ac82501635da0b8251dcb6192d8d1715ae0163865300a96379127910b1f51627'
+-     sha256: '49a22a26648ecf0368262f3a396826ba18460e9e9e3e2b1c7fb7707e34cef1cd'
+    },
+    gateway_investigation_checkpoints: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+...
+      rows: 1,
++     sha256: '97ce1e47333e344584627f2112342a9af262659e4af6a4b3926b05ba397287aa'
+-     sha256: '7020e99969095a1be2cd6cb682ab0c8f8dc2034cacb973e0c1b98c2523a1919b'
+    },
+    gateway_payment_journal: {
+      rows: 1,
++     sha256: '55117e1f3415be87b8a9cf2e4bb38016662115013e415638f119695d171154b9'
+-     sha256: '7c19409cf7cbbf72aecd1d5a4b694d6da7c35e40f4a6ce375c08c3aec62b090c'
+    },
+    gateway_payment_observations: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+...
+      rows: 1,
++     sha256: '531f871d3f6112803153b123b3b0dbd38e00b2aa3c01dacefd21522271c9495a'
+-     sha256: '0d48c3cfc06aab4af9bf5ab6942725cee332e9289211c5fc2caebaf685d0b216'
+    },
+    operator_advisory_attempt_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+...
+      rows: 2,
++     sha256: '5317591b15c696ce9cd90f2b2bdb2738573d42b100dbba43c72dd6df37571ab9'
+-     sha256: 'b42e8cbba711276e8f589325c5f60a62a58fbe2399e26d912d371ec34de0c79d'
+    },
+    operator_model_admissions: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+...
+      rows: 2,
++     sha256: 'd11842d9973db7c527bbeee59d8d8f05f6fbc1268b0a0b426683dcaaa566c16f'
+-     sha256: '3dd0cb514784351fe3b05e8fbd9d7a7e357cadfd45ca408ae37b9f9f17443cdf'
+    },
+    schema_migrations: {
+      rows: 61,
+      sha256: '509f5d0a3942daf7a5eeac20382410db984ea7f4d72eaddfc047fb89b5dc0db6'
+    },
+...
+      rows: 1,
++     sha256: '5a8c2690c6a5ce93ddf0ca074dd6da6adb194998076fc45ad7acd22dc9697aed'
+-     sha256: '53b570b2ae93cd3450d71015ec71d6865f585a42f99238f263ec487bb57c907d'
+    },
+    supplier_fee_case_events: {
+      rows: 1,
++     sha256: '60ce6f7bcb77e9b3042f56d8991dcafe1b1795c05f2e2083662fe1773f8c6139'
+-     sha256: '6ca588515d15c62d66e602748f9169f5b78e26095f8bda8885ec57321b2d3f12'
+    },
+    supplier_fee_cases: {
+      rows: 1,
++     sha256: '7b4c7d09b1ca625fabb26e1945091477d8a6832c280948a285c9b28d203303c0'
+-     sha256: 'b245cf1c1b704433ada45cd9e2086ad52228e53cb88b92ac3cccaa12ac3123e1'
+    },
+    supplier_party_replies: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+...
+      rows: 1,
++     sha256: 'f8797c0a38ba311ca7caba44bf1bfd42b708981e467216d9cd3f8a8f6e5728d4'
+-     sha256: '9bda9a8d2bfea1967196a4d4a025ef29e1d97afbcba8827623ff0beb9dd41584'
+    },
+    supplier_service_evidence: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_statement_decisions: {
+      rows: 1,
++     sha256: 'efaa166ac349da8103696fd738afa98d3d2e13acc71593c4a34d943509657834'
+-     sha256: 'c77f1a876bb8f42c2cd96577764cabcb6d35576bcbd2d0b2dffd7de1073c0849'
+    },
+    supplier_statement_reviews: {
+      rows: 1,
++     sha256: '9e594a3aea520d09ef726b3ab07aab55000ccc23dec907c450756b009b902c0d'
+-     sha256: 'c62354d9a83c48c3f80851aefeecca406ec12305f35e36baa72fef256fd7c94c'
+    },
+    supplier_statements: {
+      rows: 1,
++     sha256: 'e7dd8a5fa43803789bad6ac7ed8fd106ab3010a95824e591b6cd07c7cd10834c'
+-     sha256: '2f5eb653eafef026fa158df3d618c8cb753ec6ec4f412620fface4f0e8ccf909'
+    },
+    task_procurement_bindings: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+...
+      rows: 2,
++     sha256: '9fe680d43a1664632d2d1bf5f2b3a3de5b8b75349f609f2f726842f2ad6ee9bd'
+-     sha256: '07283c4980b2fade8d7fde4483b9d7112ecb0b0e0f6b2d22b45d93ebad58f258'
+    },
+    work_item_organizations: {
+      rows: 3,
+      sha256: 'de5daced5a225a8c1118b2a9355f1ed92c061d394428d5abccfd0a40b778eaf7'
+    }
+
+    at file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/scripts/enterprise-online-backup.mjs:139:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    agents: {
+      rows: 2,
+      sha256: '9e9a5b7b921f29836a405c16c9ba295df13719bee0c9e4bfc3a202887e51bfe0'
+    },
+    audit_history: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    daily_spend: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    finance_refund_jobs: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_blocks: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_cursors: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_discrepancies: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_evidence: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_heads: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_scans: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_case_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_case_packets: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_delivery_disputes: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_demo_deliveries: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_demo_purchases: {
+      rows: 1,
+      sha256: 'ac82501635da0b8251dcb6192d8d1715ae0163865300a96379127910b1f51627'
+    },
+    gateway_investigation_checkpoints: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_investigation_runs: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_investigation_work_item_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_investigation_work_items: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_merchants: {
+      rows: 1,
+      sha256: '97ce1e47333e344584627f2112342a9af262659e4af6a4b3926b05ba397287aa'
+    },
+    gateway_payment_journal: {
+      rows: 1,
+      sha256: '55117e1f3415be87b8a9cf2e4bb38016662115013e415638f119695d171154b9'
+    },
+    gateway_payment_observations: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_payment_refunds: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_reconciliation_cases: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_refund_authorizations: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_refund_requests: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_signatures: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_task_grants: {
+      rows: 2,
+      sha256: '15c8cc93da355641691a226a59d148c4f95b449e80ad93bfdf2c55392ba47798'
+    },
+    gateway_triage_reviews: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_worker_health: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    merchant_deliveries: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    operator_access_denials: {
+      rows: 1,
+      sha256: '531f871d3f6112803153b123b3b0dbd38e00b2aa3c01dacefd21522271c9495a'
+    },
+    operator_advisory_attempt_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    operator_advisory_runs: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    operator_credential_events: {
+      rows: 2,
+      sha256: '5317591b15c696ce9cd90f2b2bdb2738573d42b100dbba43c72dd6df37571ab9'
+    },
+    operator_model_admissions: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    outbox: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    payment_intents: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    payment_journal: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    payment_refunds: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    procurement_discovery_pages: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    reconciliation_runs: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    refund_authorizations: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    refund_requests: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    research_tasks: {
+      rows: 2,
+      sha256: 'd11842d9973db7c527bbeee59d8d8f05f6fbc1268b0a0b426683dcaaa566c16f'
+    },
+    schema_migrations: {
+      rows: 61,
+      sha256: '509f5d0a3942daf7a5eeac20382410db984ea7f4d72eaddfc047fb89b5dc0db6'
+    },
+    services: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    simulated_distribution_reviews: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_billing_terms: {
+      rows: 1,
+      sha256: '5a8c2690c6a5ce93ddf0ca074dd6da6adb194998076fc45ad7acd22dc9697aed'
+    },
+    supplier_fee_case_events: {
+      rows: 1,
+      sha256: '60ce6f7bcb77e9b3042f56d8991dcafe1b1795c05f2e2083662fe1773f8c6139'
+    },
+    supplier_fee_cases: {
+      rows: 1,
+      sha256: '7b4c7d09b1ca625fabb26e1945091477d8a6832c280948a285c9b28d203303c0'
+    },
+    supplier_party_replies: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_procurement_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_procurement_requests: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_review_captures: {
+      rows: 1,
+      sha256: 'f8797c0a38ba311ca7caba44bf1bfd42b708981e467216d9cd3f8a8f6e5728d4'
+    },
+    supplier_service_evidence: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_statement_decisions: {
+      rows: 1,
+      sha256: 'efaa166ac349da8103696fd738afa98d3d2e13acc71593c4a34d943509657834'
+    },
+    supplier_statement_reviews: {
+      rows: 1,
+      sha256: '9e594a3aea520d09ef726b3ab07aab55000ccc23dec907c450756b009b902c0d'
+    },
+    supplier_statements: {
+      rows: 1,
+      sha256: 'e7dd8a5fa43803789bad6ac7ed8fd106ab3010a95824e591b6cd07c7cd10834c'
+    },
+    task_procurement_bindings: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    task_procurement_history: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    task_services: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    wallet_funding: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    work_item_operators: {
+      rows: 2,
+      sha256: '9fe680d43a1664632d2d1bf5f2b3a3de5b8b75349f609f2f726842f2ad6ee9bd'
+    },
+    work_item_organizations: {
+      rows: 3,
+      sha256: 'de5daced5a225a8c1118b2a9355f1ed92c061d394428d5abccfd0a40b778eaf7'
+    }
+  },
+  expected: {
+    agents: {
+      rows: 2,
+      sha256: '9e9a5b7b921f29836a405c16c9ba295df13719bee0c9e4bfc3a202887e51bfe0'
+    },
+    audit_history: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    daily_spend: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    finance_refund_jobs: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_blocks: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_cursors: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_discrepancies: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_evidence: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_heads: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_balance_scans: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_case_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_case_packets: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_delivery_disputes: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_demo_deliveries: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_demo_purchases: {
+      rows: 1,
+      sha256: '49a22a26648ecf0368262f3a396826ba18460e9e9e3e2b1c7fb7707e34cef1cd'
+    },
+    gateway_investigation_checkpoints: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_investigation_runs: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_investigation_work_item_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_investigation_work_items: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_merchants: {
+      rows: 1,
+      sha256: '7020e99969095a1be2cd6cb682ab0c8f8dc2034cacb973e0c1b98c2523a1919b'
+    },
+    gateway_payment_journal: {
+      rows: 1,
+      sha256: '7c19409cf7cbbf72aecd1d5a4b694d6da7c35e40f4a6ce375c08c3aec62b090c'
+    },
+    gateway_payment_observations: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_payment_refunds: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_reconciliation_cases: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_refund_authorizations: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_refund_requests: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_signatures: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_task_grants: {
+      rows: 2,
+      sha256: '15c8cc93da355641691a226a59d148c4f95b449e80ad93bfdf2c55392ba47798'
+    },
+    gateway_triage_reviews: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    gateway_worker_health: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    merchant_deliveries: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    operator_access_denials: {
+      rows: 1,
+      sha256: '0d48c3cfc06aab4af9bf5ab6942725cee332e9289211c5fc2caebaf685d0b216'
+    },
+    operator_advisory_attempt_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    operator_advisory_runs: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    operator_credential_events: {
+      rows: 2,
+      sha256: 'b42e8cbba711276e8f589325c5f60a62a58fbe2399e26d912d371ec34de0c79d'
+    },
+    operator_model_admissions: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    outbox: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    payment_intents: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    payment_journal: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    payment_refunds: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    procurement_discovery_pages: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    reconciliation_runs: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    refund_authorizations: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    refund_requests: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    research_tasks: {
+      rows: 2,
+      sha256: '3dd0cb514784351fe3b05e8fbd9d7a7e357cadfd45ca408ae37b9f9f17443cdf'
+    },
+    schema_migrations: {
+      rows: 61,
+      sha256: '509f5d0a3942daf7a5eeac20382410db984ea7f4d72eaddfc047fb89b5dc0db6'
+    },
+    services: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    simulated_distribution_reviews: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_billing_terms: {
+      rows: 1,
+      sha256: '53b570b2ae93cd3450d71015ec71d6865f585a42f99238f263ec487bb57c907d'
+    },
+    supplier_fee_case_events: {
+      rows: 1,
+      sha256: '6ca588515d15c62d66e602748f9169f5b78e26095f8bda8885ec57321b2d3f12'
+    },
+    supplier_fee_cases: {
+      rows: 1,
+      sha256: 'b245cf1c1b704433ada45cd9e2086ad52228e53cb88b92ac3cccaa12ac3123e1'
+    },
+    supplier_party_replies: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_procurement_events: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_procurement_requests: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_review_captures: {
+      rows: 1,
+      sha256: '9bda9a8d2bfea1967196a4d4a025ef29e1d97afbcba8827623ff0beb9dd41584'
+    },
+    supplier_service_evidence: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    supplier_statement_decisions: {
+      rows: 1,
+      sha256: 'c77f1a876bb8f42c2cd96577764cabcb6d35576bcbd2d0b2dffd7de1073c0849'
+    },
+    supplier_statement_reviews: {
+      rows: 1,
+      sha256: 'c62354d9a83c48c3f80851aefeecca406ec12305f35e36baa72fef256fd7c94c'
+    },
+    supplier_statements: {
+      rows: 1,
+      sha256: '2f5eb653eafef026fa158df3d618c8cb753ec6ec4f412620fface4f0e8ccf909'
+    },
+    task_procurement_bindings: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    task_procurement_history: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    task_services: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    wallet_funding: {
+      rows: 0,
+      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'
+    },
+    work_item_operators: {
+      rows: 2,
+      sha256: '07283c4980b2fade8d7fde4483b9d7112ecb0b0e0f6b2d22b45d93ebad58f258'
+    },
+    work_item_organizations: {
+      rows: 3,
+      sha256: 'de5daced5a225a8c1118b2a9355f1ed92c061d394428d5abccfd0a40b778eaf7'
+    }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.2.1

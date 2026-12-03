@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {test} from 'node:test';
+import {setTimeout as delay} from 'node:timers/promises';
+import {buildApp} from '../src/app.js';
+import {manageWorkItemOperator} from '../src/work-item-operator-cli.js';
+import {operatorTestDatabase} from './operator-test-database.js';
+
+test('a service credential actually expires, renews with a different token, and cannot acquire staff powers',async t=>{
+  const db=await operatorTestDatabase(),{pool}=db,app=buildApp(pool,false,undefined,randomUUID(),false,randomUUID());
+  t.after(async()=>{await app.close();await db.close();});await app.ready();
+  const admin=(...args:string[])=>manageWorkItemOperator(pool,args);
+  await admin('create-org','service-a');await admin('create-org','service-b');
+  const lead=(await admin('create','service-lead','finance','read,assign','service-a'))!;
+  const other=(await admin('create','foreign-lead','finance','read,assign','service-b'))!;
+  const expires=new Date(Date.now()+1600).toISOString(),id='meter-importer',grants='read,collect-evidence';
+  await assert.rejects(admin('create-service',id,'service-a','read,accept',expires),/Service grants/);
+  const token=(await admin('create-service',id,'service-a',grants,expires))!;
+  const get=(credential:string,path:string)=>app.inject({url:path,headers:{authorization:'Bearer '+credential}});
+  const sess=await get(token,'/finance/session');assert.equal(sess.statusCode,200);
+  assert.equal(sess.json().identityKind,'service');assert.equal(sess.json().expiresAt,expires);
+  assert.equal((await get(token,'/finance/operations/triage/credential-events')).statusCode,403);
+  await assert.rejects(pool.query("UPDATE work_item_operators SET permissions='{read,accept}' WHERE operator_id=$1",[id]),{code:'23514'});
+  await delay(Math.max(0,Date.parse(expires)-Date.now()+20));
+  assert.equal((await get(token,'/finance/session')).statusCode,401);await assert.rejects(admin('rotate',id),/No eligible/);
+  const renewed=(await admin('renew-service',id,new Date(Date.now()+60000).toISOString()))!;
+  assert.notEqual(renewed,token);assert.equal((await get(token,'/finance/session')).statusCode,401);
+  assert.equal((await get(renewed,'/finance/operations/triage/model-activity')).statusCode,200);
+  await admin('revoke',id);assert.equal((await get(renewed,'/finance/session')).statusCode,401);
+  await assert.rejects(admin('renew-service',id,new Date(Date.now()+60000).toISOString()),/No renewable/);
+  const audit=(await get(lead,'/finance/operations/triage/credential-events')).json();
+  const events=audit.items.filter((r:{operatorId:string})=>r.operatorId===id);
+  assert.deepEqual(events.map((r:{action:string})=>r.action),['revocation-changed','lifetime-changed','created']);
+  assert.ok(events[1].secretRotated&&events[1].previousGrants.expiresAt);
+  assert.ok(events[0].databasePrincipal);assert.ok(!JSON.stringify(audit).includes(token)&&!JSON.stringify(audit).includes('token_digest'));
+  const foreign=(await get(other,'/finance/operations/triage/credential-events')).json();assert.ok(!JSON.stringify(foreign).includes(id));
+  await assert.rejects(pool.query('DELETE FROM operator_credential_events WHERE operator_id=$1',[id]),{code:'23514'});
+});

@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "cases": 16,
+    "correct": 8,
+    "groundedQuotes": 16,
+    "correctEvidenceAvailability": 12,
+    "withheld": 16,
+    "unavailable": 0,
+    "p50Ms": 0.1124999999992724,
+    "p95Ms": 0.5553339999999025,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  "agent": {
+    "cases": 16,
+    "correct": 2,
+    "groundedQuotes": 16,
+    "correctEvidenceAvailability": 3,
+    "withheld": 16,
+    "unavailable": 0,
+    "p50Ms": 1039.8552499999969,
+    "p95Ms": 4163.679040999999,
+    "tokens": {
+      "input": 3384,
+      "output": 408
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "id": "1",
+  "reference": "north-fund-sim-01",
+  "sourceDigest": "2a24f30d76ed832b705803b3cf8fda1b40985be34cb8f19318958d1742e38d1a",
+  "recordedBy": "north-finance",
+  "recordedAt": "2026-12-02T22:23:26.801Z",
+  "input": {
+    "mode": "simulated",
+    "asset": "USDC",
+    "holders": [
+      {
+        "shares": "1",
+        "holderId": "holder-a",
+        "recipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceRef": "snapshot/a"
+      },
+      {
+        "shares": "1",
+        "holderId": "holder-b",
+        "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceRef": "snapshot/b"
+      },
+      {
+        "shares": "1",
+        "holderId": "holder-c",
+        "recipient": "0xcccccccccccccccccccccccccccccccccccccccc",
+        "sourceRef": "snapshot/c"
+      }
+    ],
+    "network": "arcTestnet",
+    "poolUnits": "1000000",
+    "reference": "north-fund-sim-01",
+    "transfers": [
+      {
+        "amount": "333334",
+        "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "holderId": "holder-a",
+        "logIndex": 0,
+        "recipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceRef": "synthetic/a"
+      },
+      {
+        "amount": "333334",
+        "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "holderId": "holder-a",
+        "logIndex": 0,
+        "recipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceRef": "synthetic/duplicate-a"
+      },
+      {
+        "amount": "300000",
+        "txHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+        "holderId": "holder-b",
+        "logIndex": 0,
+        "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceRef": "synthetic/b"
+      },
+      {
+        "amount": "30000",
+        "txHash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+        "holderId": "holder-b",
+        "logIndex": 0,
+        "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceRef": "synthetic/second-b"
+      },
+      {
+        "amount": "333333",
+        "txHash": "0x4444444444444444444444444444444444444444444444444444444444444444",
+        "holderId": "holder-c",
+        "logIndex": 0,
+        "recipient": "0xdddddddddddddddddddddddddddddddddddddddd",
+        "sourceRef": "synthetic/c"
+      },
+      {
+        "amount": "42",
+        "txHash": "0x5555555555555555555555555555555555555555555555555555555555555555",
+        "holderId": "unknown",
+        "logIndex": 0,
+        "recipient": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "sourceRef": "synthetic/unknown"
+      },
+      {
+        "amount": "3334",
+        "txHash": "0x6666666666666666666666666666666666666666666666666666666666666666",
+        "holderId": "holder-b",
+        "logIndex": 0,
+        "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceRef": "synthetic/disputed-b"
+      },
+      {
+        "amount": "3333",
+        "txHash": "0x6666666666666666666666666666666666666666666666666666666666666666",
+        "holderId": "holder-b",
+        "logIndex": 0,
+        "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceRef": "synthetic/disputed-a"
+      }
+    ],
+    "recordDate": "2026-01-31"
+  },
+  "report": {
+    "mode": "simulated",
+    "asset": "USDC",
+    "totals": {
+      "shares": "3",
+      "expected": "1000000",
+      "observed": "996709",
+      "poolUnits": "1000000",
+      "attributed": "663334",
+      "unattributed": "42",
+      "disputedLogKeys": 1,
+      "duplicateRecords": 1,
+      "holderExceptions": 2,
+      "recipientMismatch": "333333"
+    },
+    "holders": [
+      {
+        "shares": "1",
+        "status": "matched",
+        "logKeys": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111:0"
+        ],
+        "expected": "333334",
+        "holderId": "holder-a",
+        "observed": "333334",
+        "recipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceRef": "snapshot/a",
+        "difference": "0"
+      },
+      {
+        "shares": "1",
+        "status": "underpaid",
+        "logKeys": [
+          "0x2222222222222222222222222222222222222222222222222222222222222222:0",
+          "0x3333333333333333333333333333333333333333333333333333333333333333:0"
+        ],
+        "expected": "333333",
+        "holderId": "holder-b",
+        "observed": "330000",
+        "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceRef": "snapshot/b",
+        "difference": "-3333"
+      },
+      {
+        "shares": "1",
+        "status": "missing-evidence",
+        "logKeys": [],
+        "expected": "333333",
+        "holderId": "holder-c",
+        "observed": "0",
+        "recipient": "0xcccccccccccccccccccccccccccccccccccccccc",
+        "sourceRef": "snapshot/c",
+        "difference": "-333333"
+      }
+    ],
+    "network": "arcTestnet",
+    "version": "distribution-largest-remainder-v1",
+    "reference": "north-fund-sim-01",
+    "recordDate": "2026-01-31",
+    "observations": [
+      {
+        "key": "0x1111111111111111111111111111111111111111111111111111111111111111:0",
+        "record": {
+          "amount": "333334",
+          "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "holderId": "holder-a",
+          "logIndex": 0,
+          "recipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sourceRef": "synthetic/a"
+        },
+        "status": "attributed",
+        "holderId": "holder-a",
+        "sourceRefs": [
+          "synthetic/a",
+          "synthetic/duplicate-a"
+        ]
+      },
+      {
+        "key": "0x2222222222222222222222222222222222222222222222222222222222222222:0",
+        "record": {
+          "amount": "300000",
+          "txHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+          "holderId": "holder-b",
+          "logIndex": 0,
+          "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceRef": "synthetic/b"
+        },
+        "status": "attributed",
+        "holderId": "holder-b",
+        "sourceRefs": [
+          "synthetic/b"
+        ]
+      },
+      {
+        "key": "0x3333333333333333333333333333333333333333333333333333333333333333:0",
+        "record": {
+          "amount": "30000",
+          "txHash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+          "holderId": "holder-b",
+          "logIndex": 0,
+          "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sourceRef": "synthetic/second-b"
+        },
+        "status": "attributed",
+        "holderId": "holder-b",
+        "sourceRefs": [
+          "synthetic/second-b"
+        ]
+      },
+      {
+        "key": "0x4444444444444444444444444444444444444444444444444444444444444444:0",
+        "record": {
+          "amount": "333333",
+          "txHash": "0x4444444444444444444444444444444444444444444444444444444444444444",
+          "holderId": "holder-c",
+          "logIndex": 0,
+          "recipient": "0xdddddddddddddddddddddddddddddddddddddddd",
+          "sourceRef": "synthetic/c"
+        },
+        "status": "recipient-mismatch",
+        "holderId": "holder-c",
+        "sourceRefs": [
+          "synthetic/c"
+        ]
+      },
+      {
+        "key": "0x5555555555555555555555555555555555555555555555555555555555555555:0",
+        "record": {
+          "amount": "42",
+          "txHash": "0x5555555555555555555555555555555555555555555555555555555555555555",
+          "holderId": "unknown",
+          "logIndex": 0,
+          "recipient": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "sourceRef": "synthetic/unknown"
+        },
+        "status": "unattributed",
+        "sourceRefs": [
+          "synthetic/unknown"
+        ]
+      },
+      {
+        "key": "0x6666666666666666666666666666666666666666666666666666666666666666:0",
+        "status": "conflicting-log",
+        "records": [
+          {
+            "amount": "3334",
+            "txHash": "0x6666666666666666666666666666666666666666666666666666666666666666",
+            "holderId": "holder-b",
+            "logIndex": 0,
+            "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "sourceRef": "synthetic/disputed-b"
+          },
+          {
+            "amount": "3333",
+            "txHash": "0x6666666666666666666666666666666666666666666666666666666666666666",
+            "holderId": "holder-b",
+            "logIndex": 0,
+            "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "sourceRef": "synthetic/disputed-a"
+          }
+        ],
+        "sourceRefs": [
+          "synthetic/disputed-a",
+          "synthetic/disputed-b"
+        ]
+      }
+    ]
+  }
+}

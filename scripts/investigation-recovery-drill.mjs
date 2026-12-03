@@ -36,7 +36,8 @@ async function record(event, details = {}) {
 }
 async function manifest() {
   const files = ['package.json','package-lock.json','scripts/investigation-drill-api.mjs','scripts/investigation-recovery-drill.mjs',
-    'console/console.js','console/index.html','console/console.css'];
+    'console/index.html','console/console.css'];
+  for (const name of (await readdir(join(root,'console'))).filter(name=>name.endsWith('.js'))) files.push('console/'+name);
   for (const directory of ['src','dist/src','db']) {
     for (const name of (await readdir(join(root, directory))).sort()) {
       if (name.endsWith(directory === 'src' ? '.ts' : directory === 'db' ? '.sql' : '.js')) files.push(directory + '/' + name);
@@ -199,3 +200,4 @@ try {
   process.removeListener('SIGINT', interrupt); process.removeListener('SIGTERM', interrupt);
 }
 console.log(`Investigation recovery drill ${report.status}: ${output}`);
+if (report.failure) console.error(JSON.stringify({phase:report.failure.phase,code:report.failure.code,type:report.failure.type}));

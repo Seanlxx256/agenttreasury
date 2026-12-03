@@ -138,13 +138,16 @@ Prepare a separate shell with these environment variables:
 
 ```sh
 export OPS_DB_PASSWORD="$(openssl rand -hex 32)"
+export OPS_API_DB_PASSWORD="$(openssl rand -hex 32)"
+export OPS_GATEWAY_DB_PASSWORD="$(openssl rand -hex 32)"
+export OPS_BALANCE_DB_PASSWORD="$(openssl rand -hex 32)"
 export FINANCE_APPROVAL_TOKEN="$(openssl rand -hex 32)"
 export GATEWAY_OPERATIONS_TOKEN="$(openssl rand -hex 32)"
 docker compose -f compose.operations.yaml up --build -d
 curl --fail http://127.0.0.1:3000/health/ready
 ```
 
-Keep the same database password for subsequent starts of that volume. Use a
+Keep the four database credentials in the deployment secret store. The migration job provisions three non-owner logins for the API, settlement worker and balance scanner. Start the migration job and restart the affected workload together when rotating its runtime password. Use a
 secret manager or a local permission-restricted environment file outside Git
 for persistent configuration. To scan an existing **testnet** wallet:
 
@@ -153,10 +156,43 @@ export GATEWAY_SCAN_PAYER=0xYourTestnetPayerAddress
 docker compose -f compose.operations.yaml --profile balance-scan up --build -d
 ```
 
-This is a reproducible single-database test deployment. It is not HA or a
-hardened production deployment: the database owner is shared, role tokens are
-shared, and secret rotation, external monitoring, TLS termination and hosted
-backups remain deployment responsibilities.
+The API and workers use separate table and column grants. Only the migration job
+uses the database owner. Compose sets `OPS_SHARED_READ_SCOPE=aggregate`. Shared
+tokens can read the deployment counters at `/finance/operations/metrics`.
+Console access, purchase details and organization evidence require named identities.
+Named write enforcement defaults to enabled. Create
+individual operators with the required organization and permissions. Refund review
+requires a named finance user with the `approve-refund` permission. To enforce a
+restore checkpoint across the API, settlement and scanning workers, set
+`OPERATOR_RECOVERY_REQUIRED_PIN` to the trusted checkpoint digest before starting
+them. A wrong or missing database acknowledgement blocks those workloads.
+
+For a new isolated organization, provision two individual credentials through the
+migration container. The command creating a person prints that person's bearer
+token once. Give each token to its intended tester through your credential store.
+
+```sh
+docker compose -f compose.operations.yaml run --rm --no-deps migrate node dist/src/work-item-operator-cli.js create-org pilot-team
+docker compose -f compose.operations.yaml run --rm --no-deps migrate node dist/src/work-item-operator-cli.js create pilot-operator operations read,open,collect-evidence,follow-up pilot-team
+docker compose -f compose.operations.yaml run --rm --no-deps migrate node dist/src/work-item-operator-cli.js create pilot-finance finance read,open,accept,collect-evidence,follow-up,escalate,approve-refund pilot-team
+```
+
+For a local model, configure the approved model name and enable the sidecar.
+
+```sh
+export SUPPLIER_CONTRACT_MODEL=qwen2.5:7b
+docker compose -f compose.operations.yaml --profile local-model up --build -d
+docker compose -f compose.operations.yaml --profile local-model exec ollama ollama pull "$SUPPLIER_CONTRACT_MODEL"
+docker compose -f compose.operations.yaml --profile local-model exec ollama ollama list
+```
+
+Model enrollment downloads weights into the deployment's persistent model
+volume. Record the installed digest with the acceptance results. The API reaches
+the service over its own loopback interface. No model port is published on the
+host. An advisory request records an unavailable model as a failed attempt,
+which operators can inspect or follow with a separate rules investigation.
+A deployment owner still provides encrypted transport, external monitoring,
+credential custody, off-host backups and database availability.
 
 ## Backup and restart verification
 

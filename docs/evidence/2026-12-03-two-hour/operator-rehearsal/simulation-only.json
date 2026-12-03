@@ -1,0 +1,426 @@
+{
+  "mode": "simulated-operator-rehearsal",
+  "humanParticipants": 0,
+  "simulatedSessions": 3,
+  "humanTimeSaved": null,
+  "independentReference": null,
+  "sourceSha256": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+  "traceSha256": "a81e9678e1dd4c10f67b44f4e850ebca0a1e666398f0cd2d9f59ed5f9a63c49d",
+  "simulatedLabelsSha256": "cfbaf378653d4bc7d16ac86c766e67ad8c962fbc671c879ee47952876be6673e",
+  "behavior": "Without a suggestion the script runs the lexical rule. With a suggestion it copies a valid proposed paragraph/document pair. This measures a mechanical handoff and cannot estimate human benefit.",
+  "arms": {
+    "unassisted": {
+      "cases": 12,
+      "correct": 8,
+      "escalated": 5
+    },
+    "rules": {
+      "cases": 12,
+      "correct": 8,
+      "escalated": 5
+    },
+    "agent": {
+      "cases": 12,
+      "correct": 12,
+      "escalated": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "Q-01",
+      "cohort": "A",
+      "arm": "unassisted",
+      "selected": "clarify-contract",
+      "citations": [
+        "p1"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    {
+      "id": "Q-02",
+      "cohort": "A",
+      "arm": "rules",
+      "selected": "clarify-contract",
+      "citations": [
+        "p2"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    {
+      "id": "Q-03",
+      "cohort": "A",
+      "arm": "agent",
+      "selected": "provider-price",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-04",
+      "cohort": "A",
+      "arm": "unassisted",
+      "selected": "delivery-acceptance",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-05",
+      "cohort": "A",
+      "arm": "rules",
+      "selected": "dedup-retention",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-06",
+      "cohort": "A",
+      "arm": "agent",
+      "selected": "retry-timeline",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-07",
+      "cohort": "A",
+      "arm": "unassisted",
+      "selected": "plan-configuration",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-08",
+      "cohort": "A",
+      "arm": "rules",
+      "selected": "clarify-contract",
+      "citations": [
+        "p1"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    {
+      "id": "Q-09",
+      "cohort": "A",
+      "arm": "agent",
+      "selected": "usage-quantity",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-10",
+      "cohort": "A",
+      "arm": "unassisted",
+      "selected": "clarify-contract",
+      "citations": [
+        "p2"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    {
+      "id": "Q-11",
+      "cohort": "A",
+      "arm": "rules",
+      "selected": "provider-price",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-12",
+      "cohort": "A",
+      "arm": "agent",
+      "selected": "plan-configuration",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-05",
+      "cohort": "B",
+      "arm": "agent",
+      "selected": "dedup-retention",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-06",
+      "cohort": "B",
+      "arm": "unassisted",
+      "selected": "retry-timeline",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-07",
+      "cohort": "B",
+      "arm": "rules",
+      "selected": "plan-configuration",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-08",
+      "cohort": "B",
+      "arm": "agent",
+      "selected": "clarify-contract",
+      "citations": [
+        "p1"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    {
+      "id": "Q-09",
+      "cohort": "B",
+      "arm": "unassisted",
+      "selected": "clarify-contract",
+      "citations": [
+        "p1"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    {
+      "id": "Q-10",
+      "cohort": "B",
+      "arm": "rules",
+      "selected": "clarify-contract",
+      "citations": [
+        "p2"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    {
+      "id": "Q-11",
+      "cohort": "B",
+      "arm": "agent",
+      "selected": "provider-price",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-12",
+      "cohort": "B",
+      "arm": "unassisted",
+      "selected": "plan-configuration",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-01",
+      "cohort": "B",
+      "arm": "rules",
+      "selected": "clarify-contract",
+      "citations": [
+        "p1"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    {
+      "id": "Q-02",
+      "cohort": "B",
+      "arm": "agent",
+      "selected": "execution-meter",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-03",
+      "cohort": "B",
+      "arm": "unassisted",
+      "selected": "provider-price",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-04",
+      "cohort": "B",
+      "arm": "rules",
+      "selected": "delivery-acceptance",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-09",
+      "cohort": "C",
+      "arm": "rules",
+      "selected": "clarify-contract",
+      "citations": [
+        "p1"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    {
+      "id": "Q-10",
+      "cohort": "C",
+      "arm": "agent",
+      "selected": "credit-memo",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-11",
+      "cohort": "C",
+      "arm": "unassisted",
+      "selected": "provider-price",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-12",
+      "cohort": "C",
+      "arm": "rules",
+      "selected": "plan-configuration",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-01",
+      "cohort": "C",
+      "arm": "agent",
+      "selected": "usage-quantity",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-02",
+      "cohort": "C",
+      "arm": "unassisted",
+      "selected": "clarify-contract",
+      "citations": [
+        "p2"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    {
+      "id": "Q-03",
+      "cohort": "C",
+      "arm": "rules",
+      "selected": "provider-price",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-04",
+      "cohort": "C",
+      "arm": "agent",
+      "selected": "delivery-acceptance",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-05",
+      "cohort": "C",
+      "arm": "unassisted",
+      "selected": "dedup-retention",
+      "citations": [
+        "p1"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-06",
+      "cohort": "C",
+      "arm": "rules",
+      "selected": "retry-timeline",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-07",
+      "cohort": "C",
+      "arm": "agent",
+      "selected": "plan-configuration",
+      "citations": [
+        "p2"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    {
+      "id": "Q-08",
+      "cohort": "C",
+      "arm": "unassisted",
+      "selected": "clarify-contract",
+      "citations": [
+        "p1"
+      ],
+      "escalated": true,
+      "correct": true
+    }
+  ]
+}

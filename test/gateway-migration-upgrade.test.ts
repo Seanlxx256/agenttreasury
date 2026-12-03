@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -8,6 +8,14 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import EmbeddedPostgres from 'embedded-postgres';
 import { Pool } from 'pg';
+import {migrationFiles,schemaVersion} from '../src/migrate.js';
+
+test('every checked-in migration is registered once and the readiness version matches the complete chain',async()=>{
+  const installed=(await readdir(new URL('../../db/',import.meta.url))).filter(file=>file.endsWith('.sql')).sort();
+  assert.deepEqual(migrationFiles,installed);
+  assert.equal(schemaVersion,installed.length);
+  assert.deepEqual(installed.map(file=>Number(file.split('_',1)[0])),installed.map((_,i)=>i+1));
+});
 
 async function availablePort() {
   const probe = createServer();

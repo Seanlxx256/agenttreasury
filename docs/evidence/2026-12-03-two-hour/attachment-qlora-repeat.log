@@ -1,0 +1,40 @@
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading pretrained model
+Loading datasets
+Training
+╭─ [1mmlx_lm.lora[0m ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           [1m/private/tmp/agenttreasury-training.GGLnD1cm/model[0m                                                │
+│    type            [1mlora · 4 layers · rank 8[0m                                                                          │
+│    dataset         [1mdocs/evidence/2026-12-03-two-hour/attachment-training-corpus[0m                                      │
+│    optimizer       [1madam · lr 1.0e-04[0m                                                                                 │
+│    batch · iters   [1m2 · 180[0m                                                                                           │
+│    max seq         [1m384[0m                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.148% (0.733M/494.033M)
+  [1miter   train_loss     tok/s     tokens[0m
+     1    [1mval[0m [1m9.559[0m    1.14s
+    10    [1m1.777 ▼[0m    [1m   36[0m      0.1k
+    20    [1m0.984 ▼[0m    [1m   36[0m      0.2k
+    30    [1m0.406 ▼[0m    [1m   36[0m      0.2k
+    40    [1m0.181 ▼[0m    [1m   36[0m      0.3k
+    50    [1m0.147 ▼[0m    [1m   37[0m      0.4k
+    60    [1mval[0m [1m0.871[0m    1.14s
+    60    [1m0.091 ▼[0m    [1m   35[0m      0.5k
+  [1msave[0m  0000060_adapters.safetensors
+    70    [1m0.138 ▲[0m    [1m   36[0m      0.6k
+    80    [1m0.205 ▲[0m    [1m   36[0m      0.6k
+    90    [1m0.043 ▼[0m    [1m   38[0m      0.7k
+   100    [1m0.025 ▼[0m    [1m   36[0m      0.8k
+   110    [1m0.006 ▼[0m    [1m   36[0m      0.9k
+   120    [1mval[0m [1m0.285[0m    1.13s
+   120    [1m0.004 ▼[0m    [1m   36[0m      1.0k
+  [1msave[0m  0000120_adapters.safetensors
+   130    [1m0.000 ▼[0m    [1m   35[0m      1.0k
+   140    [1m0.001 ▲[0m    [1m   37[0m      1.1k
+   150    [1m0.000 ▼[0m    [1m   36[0m      1.2k
+   160    [1m0.000 ▲[0m    [1m   35[0m      1.3k
+   170    [1m0.000 ▼[0m    [1m   36[0m      1.4k
+   180    [1mval[0m [1m0.304[0m    1.12s
+   180    [1m0.000 ▼[0m    [1m   37[0m      1.4k
+  [1msave[0m  0000180_adapters.safetensors
+[1mtrain[0m ██████████████████████████████ [1m100%[0m · [1m  180[0m/180

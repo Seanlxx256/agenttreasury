@@ -1,0 +1,54 @@
+{
+  "official": {
+    "services": [
+      "api",
+      "balance-worker",
+      "gateway-worker",
+      "migrate",
+      "ollama",
+      "postgres",
+      "redis"
+    ],
+    "databaseUsers": {
+      "api": "at_pilot_api",
+      "migrate": "agenttreasury",
+      "balance-worker": "at_pilot_balance",
+      "gateway-worker": "at_pilot_gateway"
+    },
+    "modelImage": "ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592",
+    "modelNetwork": "service:api",
+    "exposedModelPorts": 0,
+    "sharedReadScope": "aggregate",
+    "apiBind": "127.0.0.1",
+    "namedWrites": "true"
+  },
+  "ci": {
+    "services": [
+      "api",
+      "balance-worker",
+      "gateway-worker",
+      "migrate",
+      "ollama",
+      "postgres",
+      "redis"
+    ],
+    "databaseUsers": {
+      "api": "at_pilot_api",
+      "migrate": "agenttreasury",
+      "balance-worker": "at_pilot_balance",
+      "gateway-worker": "at_pilot_gateway"
+    },
+    "modelImage": "agenttreasury:ci",
+    "modelNetwork": "service:api",
+    "exposedModelPorts": 0,
+    "sharedReadScope": "aggregate",
+    "apiBind": "127.0.0.1",
+    "namedWrites": "true"
+  },
+  "checkedAt": "2026-12-02T23:19:18.062520+00:00",
+  "composeBinarySha256": "718d09670f2017cdb7bfabccebdbf00b3f971a7e560afc13512b4334796e3cf0",
+  "composeVersion": "2.39.4",
+  "dockerClientOnPath": null,
+  "dockerContainersStarted": false,
+  "scope": "Both configurations expanded by the official Compose CLI. Separate native process drills exercise API, workers and model transport."
+}

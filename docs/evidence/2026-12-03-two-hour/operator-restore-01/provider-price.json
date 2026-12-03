@@ -1,0 +1,193 @@
+{
+  "stop": "finished",
+  "steps": [
+    {
+      "action": "select-contract-evidence",
+      "elapsedMs": 0
+    },
+    {
+      "action": "read-buyer-provider-price"
+    },
+    {
+      "action": "read-merchant-provider-price"
+    },
+    {
+      "action": "compare-party-replies"
+    }
+  ],
+  "version": "conditional-attachment-review-v2",
+  "reviewId": "5",
+  "requestId": "2dbd2e6e-32d4-4517-bc9b-0797996e379b",
+  "durationMs": 0.16508299999986775,
+  "modelInvoked": false,
+  "observations": [
+    {
+      "ref": "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/terms",
+      "data": {
+        "basis": "execution",
+        "origin": {
+          "base": {
+            "to": 50,
+            "from": 0
+          },
+          "bytes": 427,
+          "sha256": "157c5791101752d03cba1db9a17384321088d37dbe8e37cb3b197e5d516135b7",
+          "encoding": "utf-8",
+          "reference": "contracts/2025-04",
+          "qualifications": [
+            {
+              "id": "p1",
+              "to": 162,
+              "from": 51
+            },
+            {
+              "id": "p2",
+              "to": 237,
+              "from": 163
+            },
+            {
+              "id": "p3",
+              "to": 319,
+              "from": 238
+            },
+            {
+              "id": "p4",
+              "to": 427,
+              "from": 320
+            }
+          ]
+        },
+        "clauses": [
+          {
+            "id": "p1",
+            "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+          },
+          {
+            "id": "p2",
+            "text": "Calls: Use the final price and currency on the completed carrier resource."
+          },
+          {
+            "id": "p3",
+            "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+          },
+          {
+            "id": "p4",
+            "text": "Transcription: Annex R determines the transcript charge. A signed receipt is used for operational tracking.",
+            "requiredAttachment": "Annex R"
+          }
+        ],
+        "version": "april",
+        "attachments": [
+          {
+            "quote": "Use the final price and currency recorded on the completed carrier resource for this transcript.",
+            "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+            "clauseId": "p4",
+            "reference": "Annex R"
+          }
+        ]
+      },
+      "digest": "856978ed3d105eb60509d7e773b28424edbc919cf1780647afb3e1812d8d88d9"
+    },
+    {
+      "ref": "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/bill",
+      "data": {
+        "lines": [
+          "L2"
+        ],
+        "billed": "1000",
+        "statements": [
+          {
+            "id": "L2",
+            "text": "Calls — what did the carrier charge?"
+          }
+        ]
+      },
+      "digest": "a1ab3075ea5ae5d389bc40ac707d5e0785632666ec2ae226ceb00286fdcd0737"
+    },
+    {
+      "ref": "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/reply/buyer/6",
+      "data": {
+        "id": "6",
+        "kind": "provider-price",
+        "party": "buyer",
+        "coverage": "complete",
+        "document": {
+          "price": "0",
+          "state": "final",
+          "currency": "USD",
+          "postedAt": "2025-04-03T10:00:00.000Z",
+          "requestId": "2dbd2e6e-32d4-4517-bc9b-0797996e379b",
+          "resourceRef": "carrier-19"
+        },
+        "revision": 2,
+        "sourceRef": "buyer/owned-source-2",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T07:12:50.112452+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "700f42ba9ec2bf1fbb32b75ab8d0d5bd18c02b0d076a5f128fc9e91de42699d3"
+      },
+      "digest": "20419e9f94e06770571c5cca5b665cc2f72a59aaf034e2b2fec06d12000de623"
+    },
+    {
+      "ref": "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/reply/merchant/7",
+      "data": {
+        "id": "7",
+        "kind": "provider-price",
+        "party": "merchant",
+        "coverage": "complete",
+        "document": {
+          "price": "0",
+          "state": "final",
+          "currency": "USD",
+          "postedAt": "2025-04-03T10:00:00.000Z",
+          "requestId": "2dbd2e6e-32d4-4517-bc9b-0797996e379b",
+          "resourceRef": "carrier-19"
+        },
+        "revision": 2,
+        "sourceRef": "merchant/owned-source-2",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T07:12:50.114717+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "481a14287615e073bcc75e4443f3d5b0287dd28d4a17699c53961c830273f71c"
+      },
+      "digest": "7e1aec36dbe39cec10a381f6dc90f673c9342c240e17d2153eebbeeb08b6abda"
+    },
+    {
+      "ref": "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/compare-party-replies",
+      "data": {
+        "action": "review-supported-records",
+        "reason": "Both submissions report the final resource price as 0 USD. Verify its contractual treatment and any currency conversion separately.",
+        "sources": [
+          "6",
+          "7"
+        ],
+        "sourceTrust": "Imported party statements; agreement between submissions is contextual corroboration.",
+        "postedRefund": null,
+        "completeParties": [
+          "buyer",
+          "merchant"
+        ],
+        "differingFields": [],
+        "postedRefundReference": null
+      },
+      "digest": "8eb51a356c93e5047386f93999c2432840123e749f4525f987537348b69cd7f0"
+    }
+  ],
+  "amountDecision": "withheld",
+  "recommendation": {
+    "draft": "Request 2dbd2e6e-32d4-4517-bc9b-0797996e379b, agreement april, clause p2 (“Calls: Use the final price and currency on the completed carrier resource.”). Both submissions report the final resource price as 0 USD. Verify its contractual treatment and any currency conversion separately.",
+    "quote": "Calls: Use the final price and currency on the completed carrier resource.",
+    "outcome": "review-supported-records",
+    "clauseId": "p2",
+    "question": "provider-price",
+    "citations": [
+      "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/terms",
+      "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/bill",
+      "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/reply/buyer/6",
+      "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/reply/merchant/7",
+      "review:5/request:2dbd2e6e-32d4-4517-bc9b-0797996e379b/compare-party-replies"
+    ]
+  },
+  "requestedPlanner": "rules",
+  "investigationProfile": "extended"
+}

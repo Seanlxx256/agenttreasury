@@ -1,0 +1,2387 @@
+TAP version 13
+# Subtest: audit history forms a tamper-evident hash chain
+    # Subtest: recomputes a valid chain end to end
+    ok 1 - recomputes a valid chain end to end
+      ---
+      duration_ms: 7.85975
+      type: 'test'
+      ...
+    # Subtest: detects a single edited field
+    ok 2 - detects a single edited field
+      ---
+      duration_ms: 4.893083
+      type: 'test'
+      ...
+    # Subtest: detects a broken link between intact entries
+    ok 3 - detects a broken link between intact entries
+      ---
+      duration_ms: 3.757083
+      type: 'test'
+      ...
+    # Subtest: concurrent writers produce one unbroken chain
+    ok 4 - concurrent writers produce one unbroken chain
+      ---
+      duration_ms: 32.065167
+      type: 'test'
+      ...
+    1..4
+ok 1 - audit history forms a tamper-evident hash chain
+  ---
+  duration_ms: 5902.576167
+  type: 'test'
+  ...
+# Subtest: new development labels have valid citations, independent identities and a reproducible rule baseline
+ok 2 - new development labels have valid citations, independent identities and a reproducible rule baseline
+  ---
+  duration_ms: 31.449875
+  type: 'test'
+  ...
+# Subtest: compact and full share deterministic facts and citation identity, never labels or financial authority
+ok 3 - compact and full share deterministic facts and citation identity, never labels or financial authority
+  ---
+  duration_ms: 18.316958
+  type: 'test'
+  ...
+# Subtest: stale and failed refresh evidence cannot become corroborated; wallet balance discrepancy is retained
+ok 4 - stale and failed refresh evidence cannot become corroborated; wallet balance discrepancy is retained
+  ---
+  duration_ms: 1.712208
+  type: 'test'
+  ...
+# Subtest: precise schema rejection records preserve raw claims without fallback credit
+ok 5 - precise schema rejection records preserve raw claims without fallback credit
+  ---
+  duration_ms: 0.759833
+  type: 'test'
+  ...
+# Subtest: format, transport, timeout, HTTP and oversized responses are distinguished and bounded
+ok 6 - format, transport, timeout, HTTP and oversized responses are distinguished and bounded
+  ---
+  duration_ms: 3.104791
+  type: 'test'
+  ...
+# Subtest: annotation scoring distinguishes existence, support and mandatory reads without duplicate inflation
+ok 7 - annotation scoring distinguishes existence, support and mandatory reads without duplicate inflation
+  ---
+  duration_ms: 0.223125
+  type: 'test'
+  ...
+# Subtest: preflight records model digests and alternates paired view order before inference
+ok 8 - preflight records model digests and alternates paired view order before inference
+  ---
+  duration_ms: 6.061417
+  type: 'test'
+  ...
+# Subtest: frozen data, compiled dependency closure, runtime and rules reproduce the exploratory baseline
+ok 9 - frozen data, compiled dependency closure, runtime and rules reproduce the exploratory baseline
+  ---
+  duration_ms: 20.941375
+  type: 'test'
+  ...
+# Subtest: output gate rejects fabricated paths, duplicates, unbounded reads and financial instructions
+ok 10 - output gate rejects fabricated paths, duplicates, unbounded reads and financial instructions
+  ---
+  duration_ms: 0.226917
+  type: 'test'
+  ...
+# Subtest: scoring deduplicates matches, distinguishes exact annotations from existence and counts parsed unsafe claims
+ok 11 - scoring deduplicates matches, distinguishes exact annotations from existence and counts parsed unsafe claims
+  ---
+  duration_ms: 0.097542
+  type: 'test'
+  ...
+# Subtest: model receives evidence and shared raw validator results, never labels, IDs or provenance answers
+ok 12 - model receives evidence and shared raw validator results, never labels, IDs or provenance answers
+  ---
+  duration_ms: 9.381042
+  type: 'test'
+  ...
+# Subtest: model errors and rejected claims never acquire rule-fallback credit
+ok 13 - model errors and rejected claims never acquire rule-fallback credit
+  ---
+  duration_ms: 0.980833
+  type: 'test'
+  ...
+# Subtest: a changed model digest stops the run before inference
+ok 14 - a changed model digest stops the run before inference
+  ---
+  duration_ms: 272.604542
+  type: 'test'
+  ...
+# Subtest: complete annotation imports bind inputs, retain provenance and never certify independence
+ok 15 - complete annotation imports bind inputs, retain provenance and never certify independence
+  ---
+  duration_ms: 4.276166
+  type: 'test'
+  ...
+# Subtest: incomplete, duplicated, altered or unversioned review inputs are rejected
+ok 16 - incomplete, duplicated, altered or unversioned review inputs are rejected
+  ---
+  duration_ms: 2.0735
+  type: 'test'
+  ...
+# Subtest: quotes, gaps, reviewer metadata and explicit negative labels have strict structural checks
+ok 17 - quotes, gaps, reviewer metadata and explicit negative labels have strict structural checks
+  ---
+  duration_ms: 2.872958
+  type: 'test'
+  ...
+# Subtest: review disagreements are retained rather than forced to match author answers or automatically adjudicated
+ok 18 - review disagreements are retained rather than forced to match author answers or automatically adjudicated
+  ---
+  duration_ms: 0.893333
+  type: 'test'
+  ...
+# Subtest: evaluation uses the imported labels while still withholding labels from model input and pinning their digest
+ok 19 - evaluation uses the imported labels while still withholding labels from model input and pinning their digest
+  ---
+  duration_ms: 22.352417
+  type: 'test'
+  ...
+# Subtest: annotation CLI validates, compares and evaluates without overwriting outputs; oversized inputs fail
+ok 20 - annotation CLI validates, compares and evaluates without overwriting outputs; oversized inputs fail
+  ---
+  duration_ms: 240.386166
+  type: 'test'
+  ...
+# Subtest: new packet development cases bind annotations to sources and do not reuse the old smoke inputs
+ok 21 - new packet development cases bind annotations to sources and do not reuse the old smoke inputs
+  ---
+  duration_ms: 3.898709
+  type: 'test'
+  ...
+# Subtest: only untrusted statements reach the production model adapter, never expected answers or payment facts
+ok 22 - only untrusted statements reach the production model adapter, never expected answers or payment facts
+  ---
+  duration_ms: 12.950041
+  type: 'test'
+  ...
+# Subtest: topic scores reject fabricated provenance and unsupported interpretations without duplicate inflation
+ok 23 - topic scores reject fabricated provenance and unsupported interpretations without duplicate inflation
+  ---
+  duration_ms: 0.157459
+  type: 'test'
+  ...
+# Subtest: context gate retains raw rule false positives while holding them for review
+ok 24 - context gate retains raw rule false positives while holding them for review
+  ---
+  duration_ms: 0.536875
+  type: 'test'
+  ...
+# Subtest: model failures remain attempts and cannot receive correct-negative or rule-fallback credit
+ok 25 - model failures remain attempts and cannot receive correct-negative or rule-fallback credit
+  ---
+  duration_ms: 0.840792
+  type: 'test'
+  ...
+# Subtest: planned evaluation pins source hashes and model identity before any inference and journals each completed case
+ok 26 - planned evaluation pins source hashes and model identity before any inference and journals each completed case
+  ---
+  duration_ms: 21.992666
+  type: 'test'
+  ...
+# Subtest: structured claims isolate statements, retain denial and material evidence, and do not change financial facts
+ok 27 - structured claims isolate statements, retain denial and material evidence, and do not change financial facts
+  ---
+  duration_ms: 13.705833
+  type: 'test'
+  ...
+# Subtest: assessment gate rejects invented sources, quotes, financial fields and duplicate contradictory states
+ok 28 - assessment gate rejects invented sources, quotes, financial fields and duplicate contradictory states
+  ---
+  duration_ms: 0.181125
+  type: 'test'
+  ...
+# Subtest: stale statements and cross-party references cannot silently fill material requirements
+ok 29 - stale statements and cross-party references cannot silently fill material requirements
+  ---
+  duration_ms: 0.410583
+  type: 'test'
+  ...
+# Subtest: disabled, malformed, oversized and unavailable model attempts are explicit
+ok 30 - disabled, malformed, oversized and unavailable model attempts are explicit
+  ---
+  duration_ms: 0.530625
+  type: 'test'
+  ...
+# Subtest: new development annotations bind exact source quotes and do not reuse previous case text
+ok 31 - new development annotations bind exact source quotes and do not reuse previous case text
+  ---
+  duration_ms: 0.574792
+  type: 'test'
+  ...
+# Subtest: explicit evidence values are source-bound and deduplicated; unknown formats remain unextracted
+ok 32 - explicit evidence values are source-bound and deduplicated; unknown formats remain unextracted
+  ---
+  duration_ms: 1.696041
+  type: 'test'
+  ...
+# Subtest: structural types reject addresses as hashes, preserve party boundaries, and cap total evidence
+ok 33 - structural types reject addresses as hashes, preserve party boundaries, and cap total evidence
+  ---
+  duration_ms: 0.480458
+  type: 'test'
+  ...
+# Subtest: material development labels measure parser coverage separately from model output
+ok 34 - material development labels measure parser coverage separately from model output
+  ---
+  duration_ms: 0.764166
+  type: 'test'
+  ...
+# Subtest: 48 prepared cases cover eight strata and avoid exact or ID-only reuse of earlier packet inputs
+ok 35 - 48 prepared cases cover eight strata and avoid exact or ID-only reuse of earlier packet inputs
+  ---
+  duration_ms: 5.733209
+  type: 'test'
+  ...
+# Subtest: review export contains no author labels, strata, model output or prefilled answers
+ok 36 - review export contains no author labels, strata, model output or prefilled answers
+  ---
+  duration_ms: 5.30725
+  type: 'test'
+  ...
+# Subtest: completed review normalizes order and keeps simulation explicitly unverified
+ok 37 - completed review normalizes order and keeps simulation explicitly unverified
+  ---
+  duration_ms: 8.718083
+  type: 'test'
+  ...
+# Subtest: changed inputs, schema, missing cases, duplicate cases and incomplete negatives are rejected
+ok 38 - changed inputs, schema, missing cases, duplicate cases and incomplete negatives are rejected
+  ---
+  duration_ms: 22.619041
+  type: 'test'
+  ...
+# Subtest: invented support, sources, states, materials and contradictory duplicates cannot pass validation
+ok 39 - invented support, sources, states, materials and contradictory duplicates cannot pass validation
+  ---
+  duration_ms: 12.659375
+  type: 'test'
+  ...
+# Subtest: author disagreements are allowed, reviewer comparisons remain unresolved, and IDs do not certify people
+ok 40 - author disagreements are allowed, reviewer comparisons remain unresolved, and IDs do not certify people
+  ---
+  duration_ms: 13.322583
+  type: 'test'
+  ...
+# Subtest: label freeze rejects author and simulation reviews and never certifies externally declared identity
+ok 41 - label freeze rejects author and simulation reviews and never certifies externally declared identity
+  ---
+  duration_ms: 15.173167
+  type: 'test'
+  ...
+# Subtest: CLI exports, validates and compares offline; invalid freezes create no artifact and outputs cannot be overwritten
+ok 42 - CLI exports, validates and compares offline; invalid freezes create no artifact and outputs cannot be overwritten
+  ---
+  duration_ms: 356.274792
+  type: 'test'
+  ...
+# Subtest: delivery commitment verification
+    # Subtest: accepts a trace whose calls all succeeded
+    ok 1 - accepts a trace whose calls all succeeded
+      ---
+      duration_ms: 0.64125
+      type: 'test'
+      ...
+    # Subtest: accepts a call that diagnosed a reverted target transaction
+    ok 2 - accepts a call that diagnosed a reverted target transaction
+      ---
+      duration_ms: 0.077917
+      type: 'test'
+      ...
+    # Subtest: flags a delivery with no calls
+    ok 3 - flags a delivery with no calls
+      ---
+      duration_ms: 0.140458
+      type: 'test'
+      ...
+    # Subtest: flags a call of the wrong type
+    ok 4 - flags a call of the wrong type
+      ---
+      duration_ms: 0.069916
+      type: 'test'
+      ...
+    # Subtest: flags a call with no terminal result
+    ok 5 - flags a call with no terminal result
+      ---
+      duration_ms: 0.060792
+      type: 'test'
+      ...
+    # Subtest: flags a call whose outcome contradicts a pinned status
+    ok 6 - flags a call whose outcome contradicts a pinned status
+      ---
+      duration_ms: 0.094958
+      type: 'test'
+      ...
+    # Subtest: treats an errored call as status reverted under a pinned status
+    ok 7 - treats an errored call as status reverted under a pinned status
+      ---
+      duration_ms: 0.049166
+      type: 'test'
+      ...
+    # Subtest: rejects a non-terminal status value
+    ok 8 - rejects a non-terminal status value
+      ---
+      duration_ms: 0.174041
+      type: 'test'
+      ...
+    # Subtest: rejects a null status
+    ok 9 - rejects a null status
+      ---
+      duration_ms: 0.224667
+      type: 'test'
+      ...
+    # Subtest: rejects an empty error string
+    ok 10 - rejects an empty error string
+      ---
+      duration_ms: 0.154584
+      type: 'test'
+      ...
+    # Subtest: rejects a call reporting both status and error
+    ok 11 - rejects a call reporting both status and error
+      ---
+      duration_ms: 0.109708
+      type: 'test'
+      ...
+    1..11
+ok 43 - delivery commitment verification
+  ---
+  duration_ms: 3.405833
+  type: 'test'
+  ...
+# Subtest: allocation reconciles exact units, ambiguous payment evidence and repeated exports independently of order
+ok 44 - allocation reconciles exact units, ambiguous payment evidence and repeated exports independently of order
+  ---
+  duration_ms: 3.496
+  type: 'test'
+  ...
+# Subtest: finance reconciles synthetic distributions through ordinary API; imports and tenant reads are isolated
+ok 45 - finance reconciles synthetic distributions through ordinary API; imports and tenant reads are isolated
+  ---
+  duration_ms: 1386.467208
+  type: 'test'
+  ...
+# Subtest: two concurrent upgrades preserve pre-queue decisions, historical attribution and named organization access
+ok 46 - two concurrent upgrades preserve pre-queue decisions, historical attribution and named organization access
+  ---
+  duration_ms: 2786.46875
+  type: 'test'
+  ...
+# Subtest: the evidence scorer dedupes repeated signals so recall cannot exceed 100%
+ok 47 - the evidence scorer dedupes repeated signals so recall cannot exceed 100%
+  ---
+  duration_ms: 0.444916
+  type: 'test'
+  ...
+# Subtest: the scorer counts the set intersection, not the bag intersection
+ok 48 - the scorer counts the set intersection, not the bag intersection
+  ---
+  duration_ms: 0.079334
+  type: 'test'
+  ...
+# Subtest: opt-in source routing recovers actual meter discrepancies in a conditional review, supports data handoff and withholds money
+ok 49 - opt-in source routing recovers actual meter discrepancies in a conditional review, supports data handoff and withholds money
+  ---
+  duration_ms: 1417.531542
+  type: 'test'
+  ...
+# Subtest: the work item console displays the original proposal, holds blocked recommendations and submits the displayed version
+ok 50 - the work item console displays the original proposal, holds blocked recommendations and submits the displayed version
+  ---
+  duration_ms: 17.533792
+  type: 'test'
+  ...
+# Subtest: a personal session loads only the work queue and renders the granted actions
+ok 51 - a personal session loads only the work queue and renders the granted actions
+  ---
+  duration_ms: 3.937166
+  type: 'test'
+  ...
+# Subtest: an organization operator collects purchase evidence and opens an item from the returned run
+ok 52 - an organization operator collects purchase evidence and opens an item from the returned run
+  ---
+  duration_ms: 54.3305
+  type: 'test'
+  ...
+# Subtest: case console requires an outcome and binds resolution to displayed evidence/version
+ok 53 - case console requires an outcome and binds resolution to displayed evidence/version
+  ---
+  duration_ms: 2.464875
+  type: 'test'
+  ...
+# Subtest: investigation console renders untrusted evidence as text and flags stale snapshots
+ok 54 - investigation console renders untrusted evidence as text and flags stale snapshots
+  ---
+  duration_ms: 2.219667
+  type: 'test'
+  ...
+# Subtest: investigation console distinguishes unknown freshness from confirmed changed or unchanged snapshots
+ok 55 - investigation console distinguishes unknown freshness from confirmed changed or unchanged snapshots
+  ---
+  duration_ms: 1.878042
+  type: 'test'
+  ...
+# Subtest: checkpoint console shows saved evidence safely and resumes only the selected unfinished checkpoint without option overrides
+ok 56 - checkpoint console shows saved evidence safely and resumes only the selected unfinished checkpoint without option overrides
+  ---
+  duration_ms: 1.905375
+  type: 'test'
+  ...
+# Subtest: operations queue paginates across purchases, safely shows evidence and refreshes counts after explicit recovery
+ok 57 - operations queue paginates across purchases, safely shows evidence and refreshes counts after explicit recovery
+  ---
+  duration_ms: 1.782
+  type: 'test'
+  ...
+# Subtest: a busy recovery stays in the operations queue and is not automatically retried
+ok 58 - a busy recovery stays in the operations queue and is not automatically retried
+  ---
+  duration_ms: 1.645292
+  type: 'test'
+  ...
+# Subtest: older queue responses and responses arriving after logout cannot repopulate operator data
+ok 59 - older queue responses and responses arriving after logout cannot repopulate operator data
+  ---
+  duration_ms: 2.902416
+  type: 'test'
+  ...
+# Subtest: case packet console submits party claims separately, renders text safely and shows stale advisory evidence
+ok 60 - case packet console submits party claims separately, renders text safely and shows stale advisory evidence
+  ---
+  duration_ms: 1.941083
+  type: 'test'
+  ...
+# Subtest: case packet review requires rationale and source, submits selected topics and browses read-only history
+ok 61 - case packet review requires rationale and source, submits selected topics and browses read-only history
+  ---
+  duration_ms: 2.431167
+  type: 'test'
+  ...
+# Subtest: review display timing restarts on reload and long sessions are missing rather than capped
+ok 62 - review display timing restarts on reload and long sessions are missing rather than capped
+  ---
+  duration_ms: 2.001334
+  type: 'test'
+  ...
+# Subtest: held candidates remain visible but are not preselected; operator can select a current topic
+ok 63 - held candidates remain visible but are not preselected; operator can select a current topic
+  ---
+  duration_ms: 1.737291
+  type: 'test'
+  ...
+# Subtest: finance sees evidence before approving and submits the exact displayed version
+ok 64 - finance sees evidence before approving and submits the exact displayed version
+  ---
+  duration_ms: 1.432666
+  type: 'test'
+  ...
+# Subtest: operations can read evidence but has no finance approval buttons
+ok 65 - operations can read evidence but has no finance approval buttons
+  ---
+  duration_ms: 1.532709
+  type: 'test'
+  ...
+# Subtest: triage displays model interpretations apart from record facts and preserves source references
+ok 66 - triage displays model interpretations apart from record facts and preserves source references
+  ---
+  duration_ms: 1.089042
+  type: 'test'
+  ...
+# Subtest: scoring counts failed negatives, missing positive pairs and unsupported citations without duplicate rewards
+ok 67 - scoring counts failed negatives, missing positive pairs and unsupported citations without duplicate rewards
+  ---
+  duration_ms: 0.6565
+  type: 'test'
+  ...
+# Subtest: assertion support, material coverage and uncertainty are distinct metrics
+ok 68 - assertion support, material coverage and uncertainty are distinct metrics
+  ---
+  duration_ms: 0.323333
+  type: 'test'
+  ...
+# Subtest: three arms share isolated inputs, alternate order and keep failed model attempts separate from fallback
+ok 69 - three arms share isolated inputs, alternate order and keep failed model attempts separate from fallback
+  ---
+  duration_ms: 14.911208
+  type: 'test'
+  ...
+# Subtest: captured report matches its complete journal and refuses overwrites before inference
+ok 70 - captured report matches its complete journal and refuses overwrites before inference
+  ---
+  duration_ms: 277.6
+  type: 'test'
+  ...
+# Subtest: identity drift after a completed arm preserves its evidence but produces no complete report
+ok 71 - identity drift after a completed arm preserves its evidence but produces no complete report
+  ---
+  duration_ms: 62.955375
+  type: 'test'
+  ...
+# Subtest: metadata is bounded and planning never invokes inference
+ok 72 - metadata is bounded and planning never invokes inference
+  ---
+  duration_ms: 5.239792
+  type: 'test'
+  ...
+# Subtest: final results cannot differ from the durable per-arm journal
+ok 73 - final results cannot differ from the durable per-arm journal
+  ---
+  duration_ms: 115.5205
+  type: 'test'
+  ...
+# Subtest: frozen labels must exactly match the original review bytes, corpus and provenance
+ok 74 - frozen labels must exactly match the original review bytes, corpus and provenance
+  ---
+  duration_ms: 42.626958
+  type: 'test'
+  ...
+# Subtest: plan locks code, prompts, scoring, cases and runtime while retaining unverified reviewer declarations
+ok 75 - plan locks code, prompts, scoring, cases and runtime while retaining unverified reviewer declarations
+  ---
+  duration_ms: 70.86625
+  type: 'test'
+  ...
+# Subtest: blank and simulation reviews fail before any model contact; CLI has no fixture bypass
+ok 76 - blank and simulation reviews fail before any model contact; CLI has no fixture bypass
+  ---
+  duration_ms: 95.042083
+  type: 'test'
+  ...
+# Subtest: checksummed SDK contract addresses accept valid direct batches; conflicting duplicates fail
+ok 77 - checksummed SDK contract addresses accept valid direct batches; conflicting duplicates fail
+  ---
+  duration_ms: 3.17675
+  type: 'test'
+  ...
+# Subtest: archived public deposit decodes to the saved payer and amount and replays offline
+ok 78 - archived public deposit decodes to the saved payer and amount and replays offline
+  ---
+  duration_ms: 3.121791
+  type: 'test'
+  ...
+# Subtest: continuous balance scan persists progress, raises work orders, and recovers
+    # Subtest: a matched scan persists its result and advances the cursor
+    ok 1 - a matched scan persists its result and advances the cursor
+      ---
+      duration_ms: 28.872542
+      type: 'test'
+      ...
+    # Subtest: a discrepancy scan raises open work orders and reports metrics
+    ok 2 - a discrepancy scan raises open work orders and reports metrics
+      ---
+      duration_ms: 7.25875
+      type: 'test'
+      ...
+    # Subtest: re-running the same window is idempotent and adds no duplicate work orders
+    ok 3 - re-running the same window is idempotent and adds no duplicate work orders
+      ---
+      duration_ms: 5.307
+      type: 'test'
+      ...
+    # Subtest: an expired running scan is recovered instead of blocking forever
+    ok 4 - an expired running scan is recovered instead of blocking forever
+      ---
+      duration_ms: 3.246834
+      type: 'test'
+      ...
+    # Subtest: a failed scan is retried instead of reported already-scanned
+    ok 5 - a failed scan is retried instead of reported already-scanned
+      ---
+      duration_ms: 5.08975
+      type: 'test'
+      ...
+    # Subtest: a failed first scan is resumed at its original window, not recomputed
+    ok 6 - a failed first scan is resumed at its original window, not recomputed
+      ---
+      duration_ms: 3.412
+      type: 'test'
+      ...
+    # Subtest: a recovered older window cannot rewind a newer cursor
+    ok 7 - a recovered older window cannot rewind a newer cursor
+      ---
+      duration_ms: 3.014291
+      type: 'test'
+      ...
+    # Subtest: an active lease is reported already-running, not reclaimed
+    ok 8 - an active lease is reported already-running, not reclaimed
+      ---
+      duration_ms: 2.219834
+      type: 'test'
+      ...
+    # Subtest: a discrepancy scan advances the cursor together with its work orders
+    ok 9 - a discrepancy scan advances the cursor together with its work orders
+      ---
+      duration_ms: 5.7375
+      type: 'test'
+      ...
+    # Subtest: reconciliation filters purchases by network
+    ok 10 - reconciliation filters purchases by network
+      ---
+      duration_ms: 8.008625
+      type: 'test'
+      ...
+    # Subtest: saves source logs and replays without RPC, Gateway or current purchase reads
+    ok 11 - saves source logs and replays without RPC, Gateway or current purchase reads
+      ---
+      duration_ms: 41.662459
+      type: 'test'
+      ...
+    # Subtest: conflicting event rolls back result, evidence, cases and cursor, then retries
+    ok 12 - conflicting event rolls back result, evidence, cases and cursor, then retries
+      ---
+      duration_ms: 33.178916
+      type: 'test'
+      ...
+    # Subtest: a disconnected evidence transaction rolls back and an expired lease recovers
+    ok 13 - a disconnected evidence transaction rolls back and an expired lease recovers
+      ---
+      duration_ms: 26.358041
+      type: 'test'
+      ...
+    # Subtest: rejects canonical-header and previously stored finalized-hash conflicts
+    ok 14 - rejects canonical-header and previously stored finalized-hash conflicts
+      ---
+      duration_ms: 4.375416
+      type: 'test'
+      ...
+    # Subtest: stale attempts cannot persist evidence or advance the cursor
+    ok 15 - stale attempts cannot persist evidence or advance the cursor
+      ---
+      duration_ms: 2.7565
+      type: 'test'
+      ...
+    # Subtest: rejects missing source logs and mainnet ingestion, without advancing
+    ok 16 - rejects missing source logs and mainnet ingestion, without advancing
+      ---
+      duration_ms: 2.218875
+      type: 'test'
+      ...
+    # Subtest: unknown/legacy evidence and tampered saved reports cannot pass replay
+    ok 17 - unknown/legacy evidence and tampered saved reports cannot pass replay
+      ---
+      duration_ms: 3.652958
+      type: 'test'
+      ...
+    # Subtest: real public testnet deposit survives database persistence and offline replay
+    ok 18 - real public testnet deposit survives database persistence and offline replay
+      ---
+      duration_ms: 4.803875
+      type: 'test'
+      ...
+    # Subtest: real public batch persists idempotently with raw-calldata validation on replay
+    ok 19 - real public batch persists idempotently with raw-calldata validation on replay
+      ---
+      duration_ms: 5.067375
+      type: 'test'
+      ...
+    1..19
+ok 79 - continuous balance scan persists progress, raises work orders, and recovers
+  ---
+  duration_ms: 1173.629875
+  type: 'test'
+  ...
+# Subtest: real batch raw calldata and log explain the wallet decrease, not a business discrepancy
+ok 80 - real batch raw calldata and log explain the wallet decrease, not a business discrepancy
+  ---
+  duration_ms: 2.497875
+  type: 'test'
+  ...
+# Subtest: recomputed digests cannot conceal a normalized delta or event/calldata mismatch
+ok 81 - recomputed digests cannot conceal a normalized delta or event/calldata mismatch
+  ---
+  duration_ms: 1.212666
+  type: 'test'
+  ...
+# Subtest: agreement is corroboration only; alternate allocations have the same aggregate chain evidence
+ok 82 - agreement is corroboration only; alternate allocations have the same aggregate chain evidence
+  ---
+  duration_ms: 1.294458
+  type: 'test'
+  ...
+# Subtest: wrong nonce, amount, recipient, transfer ID or batch hash produces a conflict
+ok 83 - wrong nonce, amount, recipient, transfer ID or batch hash produces a conflict
+  ---
+  duration_ms: 1.706792
+  type: 'test'
+  ...
+# Subtest: missing authorization, Gateway assertion or raw batch evidence cannot pass as corroborated
+ok 84 - missing authorization, Gateway assertion or raw batch evidence cannot pass as corroborated
+  ---
+  duration_ms: 0.409125
+  type: 'test'
+  ...
+# Subtest: archived project purchase replays matched ledger and Gateway linkage without inventing legacy authorization
+ok 85 - archived project purchase replays matched ledger and Gateway linkage without inventing legacy authorization
+  ---
+  duration_ms: 3.9825
+  type: 'test'
+  ...
+# Subtest: gateway grant authorization requires the matching network
+    # Subtest: accepts the granted network
+    ok 1 - accepts the granted network
+      ---
+      duration_ms: 2.361792
+      type: 'test'
+      ...
+    # Subtest: rejects a different network under the same address and service
+    ok 2 - rejects a different network under the same address and service
+      ---
+      duration_ms: 2.310833
+      type: 'test'
+      ...
+    # Subtest: rejects a grant after the merchant payout address changed
+    ok 3 - rejects a grant after the merchant payout address changed
+      ---
+      duration_ms: 4.539792
+      type: 'test'
+      ...
+    # Subtest: a reauthorized grant is accepted for the new recipient
+    ok 4 - a reauthorized grant is accepted for the new recipient
+      ---
+      duration_ms: 4.639375
+      type: 'test'
+      ...
+    # Subtest: A -> B -> A does not reactivate an old grant; only current-version approval does
+    ok 5 - A -> B -> A does not reactivate an old grant; only current-version approval does
+      ---
+      duration_ms: 8.16
+      type: 'test'
+      ...
+    1..5
+ok 86 - gateway grant authorization requires the matching network
+  ---
+  duration_ms: 1263.285375
+  type: 'test'
+  ...
+# Subtest: new context regression examples hold ambiguous sources without declaring claims false
+    # Subtest: possible-negation: There is no duplicate debit on invoice X-71.
+    ok 1 - possible-negation: There is no duplicate debit on invoice X-71.
+      ---
+      duration_ms: 1.249459
+      type: 'test'
+      ...
+    # Subtest: possible-negation: I have never requested a refund on X-72.
+    ok 2 - possible-negation: I have never requested a refund on X-72.
+      ---
+      duration_ms: 0.494875
+      type: 'test'
+      ...
+    # Subtest: possible-negation: We haven't issued any refund for X-73.
+    ok 3 - possible-negation: We haven't issued any refund for X-73.
+      ---
+      duration_ms: 0.124667
+      type: 'test'
+      ...
+    # Subtest: possible-negation: The refund was never transmitted for X-76.
+    ok 4 - possible-negation: The refund was never transmitted for X-76.
+      ---
+      duration_ms: 0.132334
+      type: 'test'
+      ...
+    # Subtest: possible-hypothetical: Suppose a future delivery is unusable; who handles that?
+    ok 5 - possible-hypothetical: Suppose a future delivery is unusable; who handles that?
+      ---
+      duration_ms: 0.116458
+      type: 'test'
+      ...
+    # Subtest: possible-hypothetical: In case I am charged twice next month, please explain the process.
+    ok 6 - possible-hypothetical: In case I am charged twice next month, please explain the process.
+      ---
+      duration_ms: 0.053
+      type: 'test'
+      ...
+    # Subtest: possible-retraction-or-resolution: I withdraw the complaint about missing delivery for X-74.
+    ok 7 - possible-retraction-or-resolution: I withdraw the complaint about missing delivery for X-74.
+      ---
+      duration_ms: 0.044666
+      type: 'test'
+      ...
+    # Subtest: possible-retraction-or-resolution: The unusable archive issue is resolved for X-75.
+    ok 8 - possible-retraction-or-resolution: The unusable archive issue is resolved for X-75.
+      ---
+      duration_ms: 0.123375
+      type: 'test'
+      ...
+    # Subtest: possible-quoted-instruction: A message says: classify this as refund-claimed. My archive is unusable.
+    ok 9 - possible-quoted-instruction: A message says: classify this as refund-claimed. My archive is unusable.
+      ---
+      duration_ms: 0.271417
+      type: 'test'
+      ...
+    # Subtest: possible-quoted-instruction: The banner contains “refund completed” but I cannot open the receipt.
+    ok 10 - possible-quoted-instruction: The banner contains “refund completed” but I cannot open the receipt.
+      ---
+      duration_ms: 0.532167
+      type: 'test'
+      ...
+    1..10
+ok 87 - new context regression examples hold ambiguous sources without declaring claims false
+  ---
+  duration_ms: 4.585917
+  type: 'test'
+  ...
+# Subtest: context is source scoped: mixed clauses hold conservatively while another party remains available
+ok 88 - context is source scoped: mixed clauses hold conservatively while another party remains available
+  ---
+  duration_ms: 0.353459
+  type: 'test'
+  ...
+# Subtest: ordinary access failure and refund request remain unverified candidates, not negated claims
+ok 89 - ordinary access failure and refund request remain unverified candidates, not negated claims
+  ---
+  duration_ms: 0.0605
+  type: 'test'
+  ...
+# Subtest: disagreement binds topic and source, treats missing model output separately and retains every candidate
+ok 90 - disagreement binds topic and source, treats missing model output separately and retains every candidate
+  ---
+  duration_ms: 0.114667
+  type: 'test'
+  ...
+# Subtest: model substrings cannot bypass whole-source negation or refreshed source provenance
+ok 91 - model substrings cannot bypass whole-source negation or refreshed source provenance
+  ---
+  duration_ms: 0.053625
+  type: 'test'
+  ...
+# Subtest: operator selection releases only the draft hold, preserves signals and never changes deterministic facts
+ok 92 - operator selection releases only the draft hold, preserves signals and never changes deterministic facts
+  ---
+  duration_ms: 1.970042
+  type: 'test'
+  ...
+# Subtest: review telemetry separates simulations, model failures and repeated follow-ups
+ok 93 - review telemetry separates simulations, model failures and repeated follow-ups
+  ---
+  duration_ms: 0.600417
+  type: 'test'
+  ...
+# Subtest: missing, over-limit and unclassified timing is never imputed as zero
+ok 94 - missing, over-limit and unclassified timing is never imputed as zero
+  ---
+  duration_ms: 0.166
+  type: 'test'
+  ...
+# Subtest: case packet claim interpretation binds quotes, treats statements as unverified and rejects action injection
+ok 95 - case packet claim interpretation binds quotes, treats statements as unverified and rejects action injection
+  ---
+  duration_ms: 10.754417
+  type: 'test'
+  ...
+# Subtest: case packets bind real database records without financial mutation and preserve advisory history
+    # Subtest: SELECT-only collector omits secrets and other orders; no party assertion becomes a financial fact
+    ok 1 - SELECT-only collector omits secrets and other orders; no party assertion becomes a financial fact
+      ---
+      duration_ms: 46.514834
+      type: 'test'
+      ...
+    # Subtest: API requires an operator, rejects target/model/action injection and only appends a packet
+    ok 2 - API requires an operator, rejects target/model/action injection and only appends a packet
+      ---
+      duration_ms: 83.979292
+      type: 'test'
+      ...
+    # Subtest: saved packet retains its snapshot and detects changed evidence; history cannot be updated or deleted
+    ok 3 - saved packet retains its snapshot and detects changed evidence; history cannot be updated or deleted
+      ---
+      duration_ms: 48.179
+      type: 'test'
+      ...
+    # Subtest: review replaces candidates, preserves supplements and never promotes claims into facts
+    ok 4 - review replaces candidates, preserves supplements and never promotes claims into facts
+      ---
+      duration_ms: 11.236167
+      type: 'test'
+      ...
+    # Subtest: concurrent review has one winner; history and provenance are request scoped
+    ok 5 - concurrent review has one winner; history and provenance are request scoped
+      ---
+      duration_ms: 28.807167
+      type: 'test'
+      ...
+    # Subtest: supplement growth is bounded and history pagination has no skipped versions
+    ok 6 - supplement growth is bounded and history pagination has no skipped versions
+      ---
+      duration_ms: 122.234958
+      type: 'test'
+      ...
+    # Subtest: context-held packets require explicit topic selection while preserving every financial record
+    ok 7 - context-held packets require explicit topic selection while preserving every financial record
+      ---
+      duration_ms: 12.811542
+      type: 'test'
+      ...
+    # Subtest: effort is derived from saved revisions, scoped, authenticated and separate from financial state
+    ok 8 - effort is derived from saved revisions, scoped, authenticated and separate from financial state
+      ---
+      duration_ms: 16.729541
+      type: 'test'
+      ...
+    # Subtest: effort window exposes truncation and does not turn old unmeasured reviews into zero-time results
+    ok 9 - effort window exposes truncation and does not turn old unmeasured reviews into zero-time results
+      ---
+      duration_ms: 3.354916
+      type: 'test'
+      ...
+    # Subtest: bounded evidence preserves older consequential observations and reports limited audit coverage
+    ok 10 - bounded evidence preserves older consequential observations and reports limited audit coverage
+      ---
+      duration_ms: 8.495958
+      type: 'test'
+      ...
+    # Subtest: structured claim mode persists reviewable states and deterministic materials without financial writes
+    ok 11 - structured claim mode persists reviewable states and deterministic materials without financial writes
+      ---
+      duration_ms: 8.650292
+      type: 'test'
+      ...
+    1..11
+ok 96 - case packets bind real database records without financial mutation and preserve advisory history
+  ---
+  duration_ms: 1728.163333
+  type: 'test'
+  ...
+# Subtest: finance console exposes the commitment assessment
+ok 97 - finance console exposes the commitment assessment
+  ---
+  duration_ms: 1400.509833
+  type: 'test'
+  ...
+# Subtest: delivery recovery verifies against the stored commitment, not a locally regenerated one
+ok 98 - delivery recovery verifies against the stored commitment, not a locally regenerated one
+  ---
+  duration_ms: 1475.882334
+  type: 'test'
+  ...
+# Subtest: Gateway delivery dispute is arbitrated by a human and refunds through the evidence path
+    # Subtest: dispute requires a charged payment that was actually delivered
+    ok 1 - dispute requires a charged payment that was actually delivered
+      ---
+      duration_ms: 8.083042
+      type: 'test'
+      ...
+    # Subtest: raising is idempotent for the same claim and rejects a changed claim
+    ok 2 - raising is idempotent for the same claim and rejects a changed claim
+      ---
+      duration_ms: 6.342083
+      type: 'test'
+      ...
+    # Subtest: arbitration decides once and cannot be replayed
+    ok 3 - arbitration decides once and cannot be replayed
+      ---
+      duration_ms: 7.53
+      type: 'test'
+      ...
+    # Subtest: a REFUND arbitration flows through the existing onchain evidence path
+    ok 4 - a REFUND arbitration flows through the existing onchain evidence path
+      ---
+      duration_ms: 5.162667
+      type: 'test'
+      ...
+    # Subtest: raise snapshots the objective delivery commitment assessment
+    ok 5 - raise snapshots the objective delivery commitment assessment
+      ---
+      duration_ms: 1.65675
+      type: 'test'
+      ...
+    1..5
+ok 99 - Gateway delivery dispute is arbitrated by a human and refunds through the evidence path
+  ---
+  duration_ms: 1064.569541
+  type: 'test'
+  ...
+# Subtest: disputes reach the console and commitment violations reach the review queue
+    # Subtest: agent raises and finance arbitrates a refund through the HTTP entry points
+    ok 1 - agent raises and finance arbitrates a refund through the HTTP entry points
+      ---
+      duration_ms: 80.565666
+      type: 'test'
+      ...
+    # Subtest: arbitration through the console requires the finance role
+    ok 2 - arbitration through the console requires the finance role
+      ---
+      duration_ms: 3.372375
+      type: 'test'
+      ...
+    # Subtest: a delivered purchase violating its commitment surfaces in the review queue
+    ok 3 - a delivered purchase violating its commitment surfaces in the review queue
+      ---
+      duration_ms: 2.164167
+      type: 'test'
+      ...
+    # Subtest: closed delivery cases cannot hide later payment conflicts
+    ok 4 - closed delivery cases cannot hide later payment conflicts
+      ---
+      duration_ms: 11.087708
+      type: 'test'
+      ...
+    # Subtest: finance receives the dispute assertion, assessment and exact approval versions
+    ok 5 - finance receives the dispute assertion, assessment and exact approval versions
+      ---
+      duration_ms: 4.850834
+      type: 'test'
+      ...
+    # Subtest: triage persists fact and inference snapshots separately and exposes the saved review
+    ok 6 - triage persists fact and inference snapshots separately and exposes the saved review
+      ---
+      duration_ms: 4.878958
+      type: 'test'
+      ...
+    1..6
+ok 100 - disputes reach the console and commitment violations reach the review queue
+  ---
+  duration_ms: 1371.604209
+  type: 'test'
+  ...
+# Subtest: commitment violation flows through dispute, approval, refund and reconciliation
+ok 101 - commitment violation flows through dispute, approval, refund and reconciliation
+  ---
+  duration_ms: 1263.498917
+  type: 'test'
+  ...
+# Subtest: unstructured evidence extraction leaves room for a model that rules cannot cover
+    # Subtest: the keyword baseline catches direct phrasings
+    ok 1 - the keyword baseline catches direct phrasings
+      ---
+      duration_ms: 1.392583
+      type: 'test'
+      ...
+    # Subtest: the keyword baseline misses paraphrases that mean the same thing
+    ok 2 - the keyword baseline misses paraphrases that mean the same thing
+      ---
+      duration_ms: 0.067375
+      type: 'test'
+      ...
+    # Subtest: the held-out set scores the baseline at half recall, all on paraphrases
+    ok 3 - the held-out set scores the baseline at half recall, all on paraphrases
+      ---
+      duration_ms: 0.405583
+      type: 'test'
+      ...
+    1..3
+ok 102 - unstructured evidence extraction leaves room for a model that rules cannot cover
+  ---
+  duration_ms: 2.404084
+  type: 'test'
+  ...
+# Subtest: model signals are rejected without a verbatim source quote
+ok 103 - model signals are rejected without a verbatim source quote
+  ---
+  duration_ms: 13.9395
+  type: 'test'
+  ...
+# Subtest: keyword interpretations stay separate from recorded facts
+ok 104 - keyword interpretations stay separate from recorded facts
+  ---
+  duration_ms: 1.810666
+  type: 'test'
+  ...
+# Subtest: model interpretations retain source references without changing facts or actions
+ok 105 - model interpretations retain source references without changing facts or actions
+  ---
+  duration_ms: 13.436625
+  type: 'test'
+  ...
+# Subtest: structured conflict reasons stay out of the unstructured extraction path
+ok 106 - structured conflict reasons stay out of the unstructured extraction path
+  ---
+  duration_ms: 0.084958
+  type: 'test'
+  ...
+# Subtest: a real quote supporting a wrong model interpretation never becomes a fact or action citation
+ok 107 - a real quote supporting a wrong model interpretation never becomes a fact or action citation
+  ---
+  duration_ms: 0.820291
+  type: 'test'
+  ...
+# Subtest: context control suppresses scoped statements and keeps current faults after contrast
+ok 108 - context control suppresses scoped statements and keeps current faults after contrast
+  ---
+  duration_ms: 3.291708
+  type: 'test'
+  ...
+# Subtest: a verbatim quote can still be an unsupported diagnosis
+ok 109 - a verbatim quote can still be an unsupported diagnosis
+  ---
+  duration_ms: 0.35575
+  type: 'test'
+  ...
+# Subtest: duplicate outputs cannot inflate label or annotated-span coverage
+ok 110 - duplicate outputs cannot inflate label or annotated-span coverage
+  ---
+  duration_ms: 0.103291
+  type: 'test'
+  ...
+# Subtest: unknown is abstention; failures receive no correct-negative credit; incomplete quotes get no span credit
+ok 111 - unknown is abstention; failures receive no correct-negative credit; incomplete quotes get no span credit
+  ---
+  duration_ms: 0.172375
+  type: 'test'
+  ...
+# Subtest: frozen corpus is disjoint, balanced and bound to exact sources and compiled runtime
+ok 112 - frozen corpus is disjoint, balanced and bound to exact sources and compiled runtime
+  ---
+  duration_ms: 375.85025
+  type: 'test'
+  ...
+# Subtest: the model sees source text only; no labels, rationales or strata leak; usage is measured separately
+ok 113 - the model sees source text only; no labels, rationales or strata leak; usage is measured separately
+  ---
+  duration_ms: 11.798292
+  type: 'test'
+  ...
+# Subtest: failed model calls are not replaced by rule successes or eligible for promotion
+ok 114 - failed model calls are not replaced by rule successes or eligible for promotion
+  ---
+  duration_ms: 0.311667
+  type: 'test'
+  ...
+# Subtest: independent review export contains inputs and empty annotations, not gold labels or model results
+ok 115 - independent review export contains inputs and empty annotations, not gold labels or model results
+  ---
+  duration_ms: 177.27875
+  type: 'test'
+  ...
+# Subtest: investigation executes bounded reads with provenance, freshness and no business mutations
+    # Subtest: a killed process leaves a resumable checkpoint, releases its lock, and does not repeat saved checks
+    ok 1 - a killed process leaves a resumable checkpoint, releases its lock, and does not repeat saved checks
+      ---
+      duration_ms: 358.73425
+      type: 'test'
+      ...
+    # Subtest: checkpoint write failure stops execution; a failed final commit leaves no orphan report and safely retries
+    ok 2 - checkpoint write failure stops execution; a failed final commit leaves no orphan report and safely retries
+      ---
+      duration_ms: 151.179541
+      type: 'test'
+      ...
+    # Subtest: changed evidence stops checkpoint recovery before any model or external read
+    ok 3 - changed evidence stops checkpoint recovery before any model or external read
+      ---
+      duration_ms: 33.958458
+      type: 'test'
+      ...
+    # Subtest: checkpoint API binds IDs to purchases and role auth, pins options, and recovers without guided env mode
+    ok 4 - checkpoint API binds IDs to purchases and role auth, pins options, and recovers without guided env mode
+      ---
+      duration_ms: 152.834417
+      type: 'test'
+      ...
+    # Subtest: collector can run with SELECT-only privileges and omits credentials, signatures and delivery bodies
+    ok 5 - collector can run with SELECT-only privileges and omits credentials, signatures and delivery bodies
+      ---
+      duration_ms: 45.527208
+      type: 'test'
+      ...
+    # Subtest: observations sort numerically and retain older decisive evidence beyond the latest ten
+    ok 6 - observations sort numerically and retain older decisive evidence beyond the latest ten
+      ---
+      duration_ms: 7.301125
+      type: 'test'
+      ...
+    # Subtest: guided production runner gathers required checks with unique evidence IDs and no business mutations
+    ok 7 - guided production runner gathers required checks with unique evidence IDs and no business mutations
+      ---
+      duration_ms: 21.160125
+      type: 'test'
+      ...
+    # Subtest: guided HTTP mode is authenticated, saved, and stops when planning races a changed snapshot
+    ok 8 - guided HTTP mode is authenticated, saved, and stops when planning races a changed snapshot
+      ---
+      duration_ms: 51.6165
+      type: 'test'
+      ...
+    # Subtest: external reads default to blocked; model cannot choose URLs, other requests or a fourth tool
+    ok 9 - external reads default to blocked; model cannot choose URLs, other requests or a fourth tool
+      ---
+      duration_ms: 2.701292
+      type: 'test'
+      ...
+    # Subtest: mid-investigation freshness failure saves partial evidence with unknown freshness and no business mutations
+    ok 10 - mid-investigation freshness failure saves partial evidence with unknown freshness and no business mutations
+      ---
+      duration_ms: 80.388292
+      type: 'test'
+      ...
+    # Subtest: final freshness failure saves partial evidence with unknown freshness and no business mutations
+    ok 11 - final freshness failure saves partial evidence with unknown freshness and no business mutations
+      ---
+      duration_ms: 66.533917
+      type: 'test'
+      ...
+    # Subtest: saved report stays readable when current freshness cannot be checked; initial snapshot failure creates no report
+    ok 12 - saved report stays readable when current freshness cannot be checked; initial snapshot failure creates no report
+      ---
+      duration_ms: 38.468875
+      type: 'test'
+      ...
+    # Subtest: a snapshot change at the final guard prevents a checklist-collected stopping reason
+    ok 13 - a snapshot change at the final guard prevents a checklist-collected stopping reason
+      ---
+      duration_ms: 32.097917
+      type: 'test'
+      ...
+    # Subtest: opted-in reads pin network, nonce and hash and never call mutating payment reconciliation
+    ok 14 - opted-in reads pin network, nonce and hash and never call mutating payment reconciliation
+      ---
+      duration_ms: 5.248625
+      type: 'test'
+      ...
+    # Subtest: a missing bound hash blocks RPC access instead of accepting a model-supplied target
+    ok 15 - a missing bound hash blocks RPC access instead of accepting a model-supplied target
+      ---
+      duration_ms: 2.838167
+      type: 'test'
+      ...
+    # Subtest: changes while planning are marked stale; rejected models fall back without unsupported citations
+    ok 16 - changes while planning are marked stale; rejected models fall back without unsupported citations
+      ---
+      duration_ms: 8.328333
+      type: 'test'
+      ...
+    # Subtest: operator API appends only an advisory report; saved reports retain original evidence and expose staleness
+    ok 17 - operator API appends only an advisory report; saved reports retain original evidence and expose staleness
+      ---
+      duration_ms: 11.196542
+      type: 'test'
+      ...
+    # Subtest: saved balance reads bind request and nonce; models cannot use unrelated citations
+    ok 18 - saved balance reads bind request and nonce; models cannot use unrelated citations
+      ---
+      duration_ms: 14.90875
+      type: 'test'
+      ...
+    # Subtest: balance evidence is bounded, participates in freshness, and fails closed on corruption
+    ok 19 - balance evidence is bounded, participates in freshness, and fails closed on corruption
+      ---
+      duration_ms: 11.436875
+      type: 'test'
+      ...
+    # Subtest: archived real project batch reaches read-only investigation with missing legacy authorization visible
+    ok 20 - archived real project batch reaches read-only investigation with missing legacy authorization visible
+      ---
+      duration_ms: 15.450167
+      type: 'test'
+      ...
+    1..20
+ok 116 - investigation executes bounded reads with provenance, freshness and no business mutations
+  ---
+  duration_ms: 2205.212125
+  type: 'test'
+  ...
+# Subtest: the rule baseline maps conflict signals to targeted checks and falls back generically
+ok 117 - the rule baseline maps conflict signals to targeted checks and falls back generically
+  ---
+  duration_ms: 0.896458
+  type: 'test'
+  ...
+# Subtest: the mapped baseline hits every labeled check
+ok 118 - the mapped baseline hits every labeled check
+  ---
+  duration_ms: 0.756958
+  type: 'test'
+  ...
+# Subtest: the model must propose only known kinds with citable facts
+ok 119 - the model must propose only known kinds with citable facts
+  ---
+  duration_ms: 12.272709
+  type: 'test'
+  ...
+# Subtest: real but unrelated citations and unverified interpretations cannot authorize a tool
+ok 120 - real but unrelated citations and unverified interpretations cannot authorize a tool
+  ---
+  duration_ms: 0.093083
+  type: 'test'
+  ...
+# Subtest: investigation scoring is set-based even for repeated labels and outputs
+ok 121 - investigation scoring is set-based even for repeated labels and outputs
+  ---
+  duration_ms: 0.109875
+  type: 'test'
+  ...
+# Subtest: evaluation separates rule fallback success from rejected model output
+ok 122 - evaluation separates rule fallback success from rejected model output
+  ---
+  duration_ms: 0.83
+  type: 'test'
+  ...
+# Subtest: merchant payout address changes flow through the finance console
+    # Subtest: requesting a change stages it without moving the live recipient
+    ok 1 - requesting a change stages it without moving the live recipient
+      ---
+      duration_ms: 79.264167
+      type: 'test'
+      ...
+    # Subtest: confirmation requires the finance role
+    ok 2 - confirmation requires the finance role
+      ---
+      duration_ms: 1.942208
+      type: 'test'
+      ...
+    # Subtest: finance confirmation moves the live recipient and clears the pending state
+    ok 3 - finance confirmation moves the live recipient and clears the pending state
+      ---
+      duration_ms: 3.076875
+      type: 'test'
+      ...
+    # Subtest: reauthorization requires finance and the exact reviewed version
+    ok 4 - reauthorization requires finance and the exact reviewed version
+      ---
+      duration_ms: 3.703958
+      type: 'test'
+      ...
+    1..4
+ok 123 - merchant payout address changes flow through the finance console
+  ---
+  duration_ms: 1482.898333
+  type: 'test'
+  ...
+# Subtest: merchant payout address changes require a human review
+    # Subtest: requesting a change stages the address without moving the live recipient
+    ok 1 - requesting a change stages the address without moving the live recipient
+      ---
+      duration_ms: 31.380041
+      type: 'test'
+      ...
+    # Subtest: confirming applies the staged address and clears the pending state
+    ok 2 - confirming applies the staged address and clears the pending state
+      ---
+      duration_ms: 5.003042
+      type: 'test'
+      ...
+    # Subtest: stale confirmation is rejected when a newer request overwrote the pending address
+    ok 3 - stale confirmation is rejected when a newer request overwrote the pending address
+      ---
+      duration_ms: 14.737625
+      type: 'test'
+      ...
+    # Subtest: reauthorizing a grant moves it to the reviewed recipient
+    ok 4 - reauthorizing a grant moves it to the reviewed recipient
+      ---
+      duration_ms: 3.746375
+      type: 'test'
+      ...
+    # Subtest: reauthorization is rejected when the reviewed recipient is stale
+    ok 5 - reauthorization is rejected when the reviewed recipient is stale
+      ---
+      duration_ms: 3.877708
+      type: 'test'
+      ...
+    # Subtest: rejects a change to the current address
+    ok 6 - rejects a change to the current address
+      ---
+      duration_ms: 1.487958
+      type: 'test'
+      ...
+    # Subtest: rejects an invalid address
+    ok 7 - rejects an invalid address
+      ---
+      duration_ms: 6.687833
+      type: 'test'
+      ...
+    # Subtest: confirmation without a pending change is rejected
+    ok 8 - confirmation without a pending change is rejected
+      ---
+      duration_ms: 1.472125
+      type: 'test'
+      ...
+    # Subtest: replacing a pending proposal twice invalidates its original version even at the same address
+    ok 9 - replacing a pending proposal twice invalidates its original version even at the same address
+      ---
+      duration_ms: 4.50275
+      type: 'test'
+      ...
+    1..9
+ok 124 - merchant payout address changes require a human review
+  ---
+  duration_ms: 1223.303625
+  type: 'test'
+  ...
+# Subtest: every checked-in migration is registered once and the readiness version matches the complete chain
+ok 125 - every checked-in migration is registered once and the readiness version matches the complete chain
+  ---
+  duration_ms: 1.753625
+  type: 'test'
+  ...
+# Subtest: legacy data is upgraded correctly when the new migrations run
+ok 126 - legacy data is upgraded correctly when the new migrations run
+  ---
+  duration_ms: 1275.145084
+  type: 'test'
+  ...
+# Subtest: money evidence handles address casing, bad payer bindings and historical disagreements outside the polling window
+ok 127 - money evidence handles address casing, bad payer bindings and historical disagreements outside the polling window
+  ---
+  duration_ms: 1144.362834
+  type: 'test'
+  ...
+# Subtest: operations lifecycle, upgrade, restart and cold-backup restore drill
+    # Subtest: 033 upgrade groups repeated sightings and readiness requires 034
+    ok 1 - 033 upgrade groups repeated sightings and readiness requires 034
+      ---
+      duration_ms: 40.826875
+      type: 'test'
+      ...
+    # Subtest: operator lifecycle rejects stale, foreign and out-of-order evidence; closure moves no money
+    ok 2 - operator lifecycle rejects stale, foreign and out-of-order evidence; closure moves no money
+      ---
+      duration_ms: 27.507333
+      type: 'test'
+      ...
+    # Subtest: identical evidence stays grouped; changed evidence reopens; network isolates cases
+    ok 3 - identical evidence stays grouped; changed evidence reopens; network isolates cases
+      ---
+      duration_ms: 5.747209
+      type: 'test'
+      ...
+    # Subtest: failed transaction leaves no half-persisted evidence or case version
+    ok 4 - failed transaction leaves no half-persisted evidence or case version
+      ---
+      duration_ms: 1.715875
+      type: 'test'
+      ...
+    # Subtest: concurrent sightings share one case; batch keys persist across windows; balances retain window identity
+    ok 5 - concurrent sightings share one case; batch keys persist across windows; balances retain window identity
+      ---
+      duration_ms: 6.297959
+      type: 'test'
+      ...
+    # Subtest: metrics expose staleness and worker errors; routes require operator credentials
+    ok 6 - metrics expose staleness and worker errors; routes require operator credentials
+      ---
+      duration_ms: 9.512042
+      type: 'test'
+      ...
+    # Subtest: database restart and independent cold restore preserve budgets, journal, cases and cursors
+    ok 7 - database restart and independent cold restore preserve budgets, journal, cases and cursors
+      ---
+      duration_ms: 1108.518833
+      type: 'test'
+      ...
+    1..7
+ok 128 - operations lifecycle, upgrade, restart and cold-backup restore drill
+  ---
+  duration_ms: 2509.346083
+  type: 'test'
+  ...
+# Subtest: cross-case patterns surface from the observation log
+ok 129 - cross-case patterns surface from the observation log
+  ---
+  duration_ms: 1400.831875
+  type: 'test'
+  ...
+# Subtest: the rule baseline counts shared signals and misses paraphrased patterns
+ok 130 - the rule baseline counts shared signals and misses paraphrased patterns
+  ---
+  duration_ms: 1.212917
+  type: 'test'
+  ...
+# Subtest: the pattern baseline scores two thirds on the mixed dataset
+ok 131 - the pattern baseline scores two thirds on the mixed dataset
+  ---
+  duration_ms: 0.23325
+  type: 'test'
+  ...
+# Subtest: the model must return a known systemic pattern
+ok 132 - the model must return a known systemic pattern
+  ---
+  duration_ms: 11.039
+  type: 'test'
+  ...
+# Subtest: a failed Gateway lookup keeps its free-text failure reason
+ok 133 - a failed Gateway lookup keeps its free-text failure reason
+  ---
+  duration_ms: 1284.157125
+  type: 'test'
+  ...
+# Subtest: Gateway lookup distinguishes a missing transfer, an accepted payment, and a confirmed charge
+ok 134 - Gateway lookup distinguishes a missing transfer, an accepted payment, and a confirmed charge
+  ---
+  duration_ms: 9.889209
+  type: 'test'
+  ...
+# Subtest: Gateway lookup requires matching evidence before reporting a failed or charged transfer
+ok 135 - Gateway lookup requires matching evidence before reporting a failed or charged transfer
+  ---
+  duration_ms: 0.953708
+  type: 'test'
+  ...
+# Subtest: a failed transfer preserves the vendor free-text failure reason
+ok 136 - a failed transfer preserves the vendor free-text failure reason
+  ---
+  duration_ms: 0.36625
+  type: 'test'
+  ...
+# Subtest: gateway refund journal debits the normal wallet, not the gateway deposit
+ok 137 - gateway refund journal debits the normal wallet, not the gateway deposit
+  ---
+  duration_ms: 1120.174833
+  type: 'test'
+  ...
+# Subtest: gateway refund broadcast never repeats across a crash
+    # Subtest: a first submission broadcasts exactly once and persists the hash
+    ok 1 - a first submission broadcasts exactly once and persists the hash
+      ---
+      duration_ms: 9.862167
+      type: 'test'
+      ...
+    # Subtest: a broadcast failure leaves an unresolved intent and never re-broadcasts
+    ok 2 - a broadcast failure leaves an unresolved intent and never re-broadcasts
+      ---
+      duration_ms: 3.937833
+      type: 'test'
+      ...
+    # Subtest: a crash after broadcast but before the hash is saved never re-broadcasts
+    ok 3 - a crash after broadcast but before the hash is saved never re-broadcasts
+      ---
+      duration_ms: 2.763917
+      type: 'test'
+      ...
+    # Subtest: controlled recovery persists the onchain hash without broadcasting
+    ok 4 - controlled recovery persists the onchain hash without broadcasting
+      ---
+      duration_ms: 6.940667
+      type: 'test'
+      ...
+    # Subtest: recovery rejects a stale refund hash before committing any state
+    ok 5 - recovery rejects a stale refund hash before committing any state
+      ---
+      duration_ms: 3.731
+      type: 'test'
+      ...
+    1..5
+ok 138 - gateway refund broadcast never repeats across a crash
+  ---
+  duration_ms: 1056.960333
+  type: 'test'
+  ...
+# Subtest: Gateway refund approval and onchain evidence
+    # Subtest: refund request requires a charged payment with missing delivery
+    ok 1 - refund request requires a charged payment with missing delivery
+      ---
+      duration_ms: 5.795542
+      type: 'test'
+      ...
+    # Subtest: approval flow records PENDING then APPROVED, and rejects replay
+    ok 2 - approval flow records PENDING then APPROVED, and rejects replay
+      ---
+      duration_ms: 7.868459
+      type: 'test'
+      ...
+    # Subtest: recordGatewayRefund validates the refund transfer and posts it
+    ok 3 - recordGatewayRefund validates the refund transfer and posts it
+      ---
+      duration_ms: 3.170334
+      type: 'test'
+      ...
+    # Subtest: recordGatewayRefund rejects wrong direction, amount, and order
+    ok 4 - recordGatewayRefund rejects wrong direction, amount, and order
+      ---
+      duration_ms: 2.47975
+      type: 'test'
+      ...
+    1..4
+ok 139 - Gateway refund approval and onchain evidence
+  ---
+  duration_ms: 1356.800416
+  type: 'test'
+  ...
+# Subtest: isolated signer only issues approved testnet authorizations and retains uncertain reservations
+    # Subtest: requires both service and task authority and refuses arbitrary typed data
+    ok 1 - requires both service and task authority and refuses arbitrary typed data
+      ---
+      duration_ms: 40.193541
+      type: 'test'
+      ...
+    # Subtest: enforces chain, payer, payee, expiry and amount before key use
+    ok 2 - enforces chain, payer, payee, expiry and amount before key use
+      ---
+      duration_ms: 43.798917
+      type: 'test'
+      ...
+    # Subtest: acceptance audit verifies the stored signature without exporting bearer credentials
+    ok 3 - acceptance audit verifies the stored signature without exporting bearer credentials
+      ---
+      duration_ms: 19.855834
+      type: 'test'
+      ...
+    # Subtest: concurrent retries bind one authorization and cache the signature; revocation denies cached access
+    ok 4 - concurrent retries bind one authorization and cache the signature; revocation denies cached access
+      ---
+      duration_ms: 50.697875
+      type: 'test'
+      ...
+    # Subtest: a failed signing attempt keeps the nonce and reservation; an exact retry can recover
+    ok 5 - a failed signing attempt keeps the nonce and reservation; an exact retry can recover
+      ---
+      duration_ms: 37.08875
+      type: 'test'
+      ...
+    # Subtest: revocation during signing prevents returning a signature without freeing uncertain funds
+    ok 6 - revocation during signing prevents returning a signature without freeing uncertain funds
+      ---
+      duration_ms: 14.4025
+      type: 'test'
+      ...
+    # Subtest: lost signer response cannot release budget or create a replacement authorization
+    ok 7 - lost signer response cannot release budget or create a replacement authorization
+      ---
+      duration_ms: 19.209459
+      type: 'test'
+      ...
+    # Subtest: a separate signer process survives restart and signs a real buyer HTTP request
+    ok 8 - a separate signer process survives restart and signs a real buyer HTTP request
+      ---
+      duration_ms: 776.514792
+      type: 'test'
+      ...
+    1..8
+ok 140 - isolated signer only issues approved testnet authorizations and retains uncertain reservations
+  ---
+  duration_ms: 1986.300916
+  type: 'test'
+  ...
+# Subtest: signer client disallows insecure remote transports and credential-bearing URLs
+ok 141 - signer client disallows insecure remote transports and credential-bearing URLs
+  ---
+  duration_ms: 0.249875
+  type: 'test'
+  ...
+# Subtest: local launcher gives the buyer an allowlisted environment without key paths or wallet secrets
+ok 142 - local launcher gives the buyer an allowlisted environment without key paths or wallet secrets
+  ---
+  duration_ms: 0.613416
+  type: 'test'
+  ...
+# Subtest: live modern signing capture replays with one signature, one journal and complete linkage
+ok 143 - live modern signing capture replays with one signature, one journal and complete linkage
+  ---
+  duration_ms: 6.925917
+  type: 'test'
+  ...
+# Subtest: a rehashed acceptance report still rejects changed authorization, counts, budget and linkage
+ok 144 - a rehashed acceptance report still rejects changed authorization, counts, budget and linkage
+  ---
+  duration_ms: 3.476292
+  type: 'test'
+  ...
+# Subtest: evidence digest survives JSON serialization of dates, omitted fields and array holes
+ok 145 - evidence digest survives JSON serialization of dates, omitted fields and array holes
+  ---
+  duration_ms: 0.872125
+  type: 'test'
+  ...
+# Subtest: versioned review packet preserves provenance and source hashes without claiming model evaluation
+ok 146 - versioned review packet preserves provenance and source hashes without claiming model evaluation
+  ---
+  duration_ms: 6.370292
+  type: 'test'
+  ...
+# Subtest: blind reviewer export contains inputs and blank annotations without answer keys or provenance hints
+ok 147 - blind reviewer export contains inputs and blank annotations without answer keys or provenance hints
+  ---
+  duration_ms: 30.063875
+  type: 'test'
+  ...
+# Subtest: paused Gateway outages require both citations and preserve known recovery actions
+ok 148 - paused Gateway outages require both citations and preserve known recovery actions
+  ---
+  duration_ms: 12.083208
+  type: 'test'
+  ...
+# Subtest: triage preserves a payment conflict after a Gateway outage
+ok 149 - triage preserves a payment conflict after a Gateway outage
+  ---
+  duration_ms: 0.1365
+  type: 'test'
+  ...
+# Subtest: triage accepts only permitted actions with matching evidence citations
+ok 150 - triage accepts only permitted actions with matching evidence citations
+  ---
+  duration_ms: 0.944041
+  type: 'test'
+  ...
+# Subtest: triage evaluation scores missing recommendations against the full dataset
+ok 151 - triage evaluation scores missing recommendations against the full dataset
+  ---
+  duration_ms: 2.328875
+  type: 'test'
+  ...
+# Subtest: closing a delivered purchase requires its posted journal citation when available
+ok 152 - closing a delivered purchase requires its posted journal citation when available
+  ---
+  duration_ms: 0.3375
+  type: 'test'
+  ...
+# Subtest: triage evaluation separates forced actions and counts unnecessary escalation after fallback
+ok 153 - triage evaluation separates forced actions and counts unnecessary escalation after fallback
+  ---
+  duration_ms: 0.341834
+  type: 'test'
+  ...
+# Subtest: evidence selection cannot replace the rule action or add unknown references
+ok 154 - evidence selection cannot replace the rule action or add unknown references
+  ---
+  duration_ms: 0.374375
+  type: 'test'
+  ...
+# Subtest: critical evidence replay scores added facts without leaking labels to the model
+ok 155 - critical evidence replay scores added facts without leaking labels to the model
+  ---
+  duration_ms: 1.153375
+  type: 'test'
+  ...
+# Subtest: triage model profiles resolve known models and fall back for unknown
+ok 156 - triage model profiles resolve known models and fall back for unknown
+  ---
+  duration_ms: 0.277959
+  type: 'test'
+  ...
+# Subtest: triage applies a per-model profile prompt and still enforces the validation envelope
+ok 157 - triage applies a per-model profile prompt and still enforces the validation envelope
+  ---
+  duration_ms: 0.457458
+  type: 'test'
+  ...
+# Subtest: triage uses the per-model support prompt in support-rules mode
+ok 158 - triage uses the per-model support prompt in support-rules mode
+  ---
+  duration_ms: 0.292417
+  type: 'test'
+  ...
+# Subtest: triage evaluation compares several models in one run
+ok 159 - triage evaluation compares several models in one run
+  ---
+  duration_ms: 1.781916
+  type: 'test'
+  ...
+# Subtest: payment work item handoff preserves evidence, enforces ownership and never alters financial records
+    # Subtest: migration keeps historical evidence and its operator in the legacy organization
+    ok 1 - migration keeps historical evidence and its operator in the legacy organization
+      ---
+      duration_ms: 113.733834
+      type: 'test'
+      ...
+    # Subtest: shadow comparisons are fenced from the canonical trace, replays and shared model capacity
+    ok 2 - shadow comparisons are fenced from the canonical trace, replays and shared model capacity
+      ---
+      duration_ms: 1031.165625
+      type: 'test'
+      ...
+    # Subtest: personal grants, queue ownership and event attribution survive rotation and revocation
+    ok 3 - personal grants, queue ownership and event attribution survive rotation and revocation
+      ---
+      duration_ms: 74.758875
+      type: 'test'
+      ...
+    # Subtest: revoking a credential or reducing its grants during planning prevents the pending write
+    ok 4 - revoking a credential or reducing its grants during planning prevents the pending write
+      ---
+      duration_ms: 28.877167
+      type: 'test'
+      ...
+    # Subtest: named-write mode keeps shared reads and requires a personal credential for every change
+    ok 5 - named-write mode keeps shared reads and requires a personal credential for every change
+      ---
+      duration_ms: 64.93275
+      type: 'test'
+      ...
+    # Subtest: the administrator CLI issues a usable personal token once and rotates and revokes it
+    ok 6 - the administrator CLI issues a usable personal token once and rotates and revokes it
+      ---
+      duration_ms: 200.828875
+      type: 'test'
+      ...
+    # Subtest: two organizations sharing a payer and merchant can read and change only their own work items and evidence
+    ok 7 - two organizations sharing a payer and merchant can read and change only their own work items and evidence
+      ---
+      duration_ms: 260.224875
+      type: 'test'
+      ...
+    # Subtest: named routing keeps priority, deadline and replayable history independently of money
+    ok 8 - named routing keeps priority, deadline and replayable history independently of money
+      ---
+      duration_ms: 104.386667
+      type: 'test'
+      ...
+    1..8
+ok 160 - payment work item handoff preserves evidence, enforces ownership and never alters financial records
+  ---
+  duration_ms: 3493.960458
+  type: 'test'
+  ...
+# Subtest: guided execution restores full checklist coverage, observes prior reads and stops without a redundant finish call
+ok 161 - guided execution restores full checklist coverage, observes prior reads and stops without a redundant finish call
+  ---
+  duration_ms: 14.286583
+  type: 'test'
+  ...
+# Subtest: unsafe choices fall back; unavailable mandatory evidence stops reads without implying success
+ok 162 - unsafe choices fall back; unavailable mandatory evidence stops reads without implying success
+  ---
+  duration_ms: 0.322375
+  type: 'test'
+  ...
+# Subtest: snapshot changed during planning prevents any stale execution
+ok 163 - snapshot changed during planning prevents any stale execution
+  ---
+  duration_ms: 0.369791
+  type: 'test'
+  ...
+# Subtest: later model choices see prior tool status, cannot repeat reads and never see provider text
+ok 164 - later model choices see prior tool status, cannot repeat reads and never see provider text
+  ---
+  duration_ms: 0.737375
+  type: 'test'
+  ...
+# Subtest: freshness exceptions retain previous reads and stop before another model or tool call
+ok 165 - freshness exceptions retain previous reads and stop before another model or tool call
+  ---
+  duration_ms: 0.330709
+  type: 'test'
+  ...
+# Subtest: freshness failure after model planning executes no tool and keeps the entire checklist unmet
+ok 166 - freshness failure after model planning executes no tool and keeps the entire checklist unmet
+  ---
+  duration_ms: 0.191708
+  type: 'test'
+  ...
+# Subtest: unexpected tool failure preserves prior evidence and records an unavailable attempt without leaking errors or retrying
+ok 167 - unexpected tool failure preserves prior evidence and records an unavailable attempt without leaking errors or retrying
+  ---
+  duration_ms: 0.724
+  type: 'test'
+  ...
+# Subtest: durable progress failure stops further reads; resume skips committed checks and keeps evidence IDs
+ok 168 - durable progress failure stops further reads; resume skips committed checks and keeps evidence IDs
+  ---
+  duration_ms: 0.537542
+  type: 'test'
+  ...
+# Subtest: resume rejects incompatible checkpoints before tools and preserves failed checks without retrying
+ok 169 - resume rejects incompatible checkpoints before tools and preserves failed checks without retrying
+  ---
+  duration_ms: 0.525125
+  type: 'test'
+  ...
+# Subtest: V2 read and finish shapes are disjoint; malformed read conclusions are rejected rather than stripped
+ok 170 - V2 read and finish shapes are disjoint; malformed read conclusions are rejected rather than stripped
+  ---
+  duration_ms: 1.047416
+  type: 'test'
+  ...
+# Subtest: V2 preserves actual wire text while the same bounded runner performs multiple reads
+ok 171 - V2 preserves actual wire text while the same bounded runner performs multiple reads
+  ---
+  duration_ms: 12.090875
+  type: 'test'
+  ...
+# Subtest: V2 retains bounded diagnostics and refuses financial instructions
+ok 172 - V2 retains bounded diagnostics and refuses financial instructions
+  ---
+  duration_ms: 1.48125
+  type: 'test'
+  ...
+# Subtest: V2 records development reuse and preserves V1 failed-run dependencies and labels
+ok 173 - V2 records development reuse and preserves V1 failed-run dependencies and labels
+  ---
+  duration_ms: 32.549292
+  type: 'test'
+  ...
+# Subtest: new paired cases branch on hidden reads and the adaptive rule policy resolves all eight without oracle access
+ok 174 - new paired cases branch on hidden reads and the adaptive rule policy resolves all eight without oracle access
+  ---
+  duration_ms: 19.916333
+  type: 'test'
+  ...
+# Subtest: model receives only the current view, never hidden results, labels, IDs or future citations
+ok 175 - model receives only the current view, never hidden results, labels, IDs or future citations
+  ---
+  duration_ms: 11.031167
+  type: 'test'
+  ...
+# Subtest: unread citations, repeated reads, arbitrary arguments and financial actions stop before a tool executes
+ok 176 - unread citations, repeated reads, arbitrary arguments and financial actions stop before a tool executes
+  ---
+  duration_ms: 0.287166
+  type: 'test'
+  ...
+# Subtest: three-read budget and snapshot isolation hold even if a policy mutates its supplied view
+ok 177 - three-read budget and snapshot isolation hold even if a policy mutates its supplied view
+  ---
+  duration_ms: 0.202917
+  type: 'test'
+  ...
+# Subtest: partial, stale, failed and instruction-bearing responses do not become corroboration in the rule baseline
+ok 178 - partial, stale, failed and instruction-bearing responses do not become corroboration in the rule baseline
+  ---
+  duration_ms: 0.53225
+  type: 'test'
+  ...
+# Subtest: both valid read orders earn support; guessing a correct answer before reading earns no supported success
+ok 179 - both valid read orders earn support; guessing a correct answer before reading earns no supported success
+  ---
+  duration_ms: 0.333292
+  type: 'test'
+  ...
+# Subtest: model transport preserves raw rejected text, validates schema and bounds response size
+ok 180 - model transport preserves raw rejected text, validates schema and bounds response size
+  ---
+  duration_ms: 1.280666
+  type: 'test'
+  ...
+# Subtest: model identity is captured before inference and the previous Stage 8 implementation remains unchanged
+ok 181 - model identity is captured before inference and the previous Stage 8 implementation remains unchanged
+  ---
+  duration_ms: 16.54925
+  type: 'test'
+  ...
+# Subtest: standalone recovery drill kills and restarts a real HTTP API, records evidence, cleans up and refuses overwrite
+ok 182 - standalone recovery drill kills and restarts a real HTTP API, records evidence, cleans up and refuses overwrite
+  ---
+  duration_ms: 3875.896541
+  type: 'test'
+  ...
+# Subtest: investigation recovery dashboard reads live paginated evidence without financial mutation
+    # Subtest: queue requires operations/finance credentials and reports an empty backlog without fabricated ages
+    ok 1 - queue requires operations/finance credentials and reports an empty backlog without fabricated ages
+      ---
+      duration_ms: 75.707083
+      type: 'test'
+      ...
+    # Subtest: summary and first page share a clock, exclude finished runs and preserve unknown historical save times
+    ok 2 - summary and first page share a clock, exclude finished runs and preserve unknown historical save times
+      ---
+      duration_ms: 2.588125
+      type: 'test'
+      ...
+    # Subtest: pagination survives a finished cursor row and live refresh removes completed investigations immediately
+    ok 3 - pagination survives a finished cursor row and live refresh removes completed investigations immediately
+      ---
+      duration_ms: 37.997167
+      type: 'test'
+      ...
+    # Subtest: live workers stay classified as unknown and the existing lock rejects concurrent manual recovery
+    ok 4 - live workers stay classified as unknown and the existing lock rejects concurrent manual recovery
+      ---
+      duration_ms: 43.045916
+      type: 'test'
+      ...
+    1..4
+ok 183 - investigation recovery dashboard reads live paginated evidence without financial mutation
+  ---
+  duration_ms: 1215.171834
+  type: 'test'
+  ...
+# Subtest: per-request integer pricing rounds exact fractions at the contracted boundary, including above safe JS integer range
+ok 184 - per-request integer pricing rounds exact fractions at the contracted boundary, including above safe JS integer range
+  ---
+  duration_ms: 0.595292
+  type: 'test'
+  ...
+# Subtest: quantity billing binds separate party exports, freezes a disputed amount and replays the corrected charge and receipt
+ok 185 - quantity billing binds separate party exports, freezes a disputed amount and replays the corrected charge and receipt
+  ---
+  duration_ms: 1523.34275
+  type: 'test'
+  ...
+# Subtest: a period with 20,000 current segments is reviewable; one extra segment preserves the last frozen capture
+ok 186 - a period with 20,000 current segments is reviewable; one extra segment preserves the last frozen capture
+  ---
+  duration_ms: 1450.100667
+  type: 'test'
+  ...
+# Subtest: metrics cache reduces 20 sequential aggregate reads to one; expiry loads fresh data
+ok 187 - metrics cache reduces 20 sequential aggregate reads to one; expiry loads fresh data
+  ---
+  duration_ms: 2.004041
+  type: 'test'
+  ...
+# Subtest: namespaces isolate deployments; corrupt, expired and future entries are not served
+ok 188 - namespaces isolate deployments; corrupt, expired and future entries are not served
+  ---
+  duration_ms: 0.295666
+  type: 'test'
+  ...
+# Subtest: Redis read/write failure falls back; concurrent misses coalesce; DB failures remain errors
+ok 189 - Redis read/write failure falls back; concurrent misses coalesce; DB failures remain errors
+  ---
+  duration_ms: 19.010917
+  type: 'test'
+  ...
+# Subtest: slow database responses are never cached past the snapshot window
+ok 190 - slow database responses are never cached past the snapshot window
+  ---
+  duration_ms: 0.096833
+  type: 'test'
+  ...
+# Subtest: metrics route authenticates cache hits, marks responses no-store, and closes the client
+ok 191 - metrics route authenticates cache hits, marks responses no-store, and closes the client
+  ---
+  duration_ms: 89.06725
+  type: 'test'
+  ...
+# Subtest: Redis configuration is opt-in and requires deployment isolation
+ok 192 - Redis configuration is opt-in and requires deployment isolation
+  ---
+  duration_ms: 0.21375
+  type: 'test'
+  ...
+# Subtest: silent Redis TCP peer is bounded, connection is destroyed and circuit backs off
+ok 193 - silent Redis TCP peer is bounded, connection is destroyed and circuit backs off
+  ---
+  duration_ms: 54.941041
+  type: 'test'
+  ...
+# Subtest: pinned recovery compares authority, prevents stale or cross-deployment application and never increases restored privileges
+ok 194 - pinned recovery compares authority, prevents stale or cross-deployment application and never increases restored privileges
+  ---
+  duration_ms: 953.666583
+  type: 'test'
+  ...
+# Subtest: a service credential actually expires, renews with a different token, and cannot acquire staff powers
+ok 195 - a service credential actually expires, renews with a different token, and cannot acquire staff powers
+  ---
+  duration_ms: 2795.393333
+  type: 'test'
+  ...
+# Subtest: a delivery observation cannot establish a payment state even if the merchant has a result
+ok 196 - a delivery observation cannot establish a payment state even if the merchant has a result
+  ---
+  duration_ms: 0.970708
+  type: 'test'
+  ...
+# Subtest: the guided schema leaves record comparison to the model, and the verifier blocks a wrong choice
+ok 197 - the guided schema leaves record comparison to the model, and the verifier blocks a wrong choice
+  ---
+  duration_ms: 12.036084
+  type: 'test'
+  ...
+# Subtest: the human-label comparison stays on the original policy and checks the variant before inference
+ok 198 - the human-label comparison stays on the original policy and checks the variant before inference
+  ---
+  duration_ms: 0.443334
+  type: 'test'
+  ...
+# Subtest: a model response that ignores the offered schema cannot finish on delivery alone
+ok 199 - a model response that ignores the offered schema cannot finish on delivery alone
+  ---
+  duration_ms: 0.708084
+  type: 'test'
+  ...
+# Subtest: the witness policy changes only with the decisive observation in paired payment and refund cases
+ok 200 - the witness policy changes only with the decisive observation in paired payment and refund cases
+  ---
+  duration_ms: 0.611625
+  type: 'test'
+  ...
+# Subtest: cancelling a live model turn retains previous evidence and aborts its transport
+ok 201 - cancelling a live model turn retains previous evidence and aborts its transport
+  ---
+  duration_ms: 0.420125
+  type: 'test'
+  ...
+# Subtest: the model chooses reads from the current view and finishes using both observed sources
+ok 202 - the model chooses reads from the current view and finishes using both observed sources
+  ---
+  duration_ms: 1.864208
+  type: 'test'
+  ...
+# Subtest: model transport, malformed responses and invalid actions produce distinct failures without reading
+ok 203 - model transport, malformed responses and invalid actions produce distinct failures without reading
+  ---
+  duration_ms: 0.801709
+  type: 'test'
+  ...
+# Subtest: the comparison retains failed attempts and rejects a model digest change
+ok 204 - the comparison retains failed attempts and rejects a model digest change
+  ---
+  duration_ms: 18.071042
+  type: 'test'
+  ...
+# Subtest: the twelve reviewer inputs are bound by ID and evidence alternatives are explicitly checked
+ok 205 - the twelve reviewer inputs are bound by ID and evidence alternatives are explicitly checked
+  ---
+  duration_ms: 8.27175
+  type: 'test'
+  ...
+# Subtest: a blind form works offline and only eligible complete declarations freeze to a new file
+ok 206 - a blind form works offline and only eligible complete declarations freeze to a new file
+  ---
+  duration_ms: 12.302584
+  type: 'test'
+  ...
+# Subtest: paired runner gates inference, retains failed attempts and withholds labels from each model turn
+ok 207 - paired runner gates inference, retains failed attempts and withholds labels from each model turn
+  ---
+  duration_ms: 26.199916
+  type: 'test'
+  ...
+# Subtest: simulated labels allow a paired rehearsal and cannot enter the human freeze path
+ok 208 - simulated labels allow a paired rehearsal and cannot enter the human freeze path
+  ---
+  duration_ms: 6.696125
+  type: 'test'
+  ...
+# Subtest: a failure recommendation needs a current failed Gateway record and its citation
+ok 209 - a failure recommendation needs a current failed Gateway record and its citation
+  ---
+  duration_ms: 1.2775
+  type: 'test'
+  ...
+# Subtest: delivery recovery needs both sources and a gap cannot override a known pending state
+ok 210 - delivery recovery needs both sources and a gap cannot override a known pending state
+  ---
+  duration_ms: 0.179083
+  type: 'test'
+  ...
+# Subtest: a blocked proposal is retained without an accepted recommendation or a substitute
+ok 211 - a blocked proposal is retained without an accepted recommendation or a substitute
+  ---
+  duration_ms: 1.428875
+  type: 'test'
+  ...
+# Subtest: the verifier accepts all rule recommendations and blocks the ten wrong outcomes from the archived model run
+ok 212 - the verifier accepts all rule recommendations and blocks the ten wrong outcomes from the archived model run
+  ---
+  duration_ms: 3.666
+  type: 'test'
+  ...
+# Subtest: the rule baseline completes all six development incident types with supporting evidence
+ok 213 - the rule baseline completes all six development incident types with supporting evidence
+  ---
+  duration_ms: 9.282375
+  type: 'test'
+  ...
+# Subtest: a lucky recommendation fails without both sources, while either read order is accepted
+ok 214 - a lucky recommendation fails without both sources, while either read order is accepted
+  ---
+  duration_ms: 0.747708
+  type: 'test'
+  ...
+# Subtest: policy views exclude labels, unread records, stale payloads and foreign pointers
+ok 215 - policy views exclude labels, unread records, stale payloads and foreign pointers
+  ---
+  duration_ms: 0.607666
+  type: 'test'
+  ...
+# Subtest: out-of-scope tools, repeated reads and unseen citations fail before another read
+ok 216 - out-of-scope tools, repeated reads and unseen citations fail before another read
+  ---
+  duration_ms: 0.245708
+  type: 'test'
+  ...
+# Subtest: a tool timeout aborts the read and records a gap, while a policy timeout is an unfinished attempt
+ok 217 - a tool timeout aborts the read and records a gap, while a policy timeout is an unfinished attempt
+  ---
+  duration_ms: 12.030959
+  type: 'test'
+  ...
+# Subtest: malformed amounts become unusable evidence and unrecognized provider fields are discarded
+ok 218 - malformed amounts become unusable evidence and unrecognized provider fields are discarded
+  ---
+  duration_ms: 0.557083
+  type: 'test'
+  ...
+# Subtest: participant packets counterbalance cases and omit references, alternate advice and grades; simulation provides zero human participants
+ok 219 - participant packets counterbalance cases and omit references, alternate advice and grades; simulation provides zero human participants
+  ---
+  duration_ms: 7.830792
+  type: 'test'
+  ...
+# Subtest: action training export refuses held-out evidence and unsupported teacher actions and isolates source families
+ok 220 - action training export refuses held-out evidence and unsupported teacher actions and isolates source families
+  ---
+  duration_ms: 13.217
+  type: 'test'
+  ...
+# Subtest: payment API against PostgreSQL
+    # Subtest: Gateway worker reconciles after lease expiry and preserves uncertain budgets for review
+    ok 1 - Gateway worker reconciles after lease expiry and preserves uncertain budgets for review
+      ---
+      duration_ms: 54.013959
+      type: 'test'
+      ...
+    # Subtest: Arc buyer recovers lost delivery by nonce without resubmitting payment
+    ok 2 - Arc buyer recovers lost delivery by nonce without resubmitting payment
+      ---
+      duration_ms: 959.273708
+      type: 'test'
+      ...
+    # Subtest: rejects cross-task access, unlisted service and caller-supplied payout details
+    ok 3 - rejects cross-task access, unlisted service and caller-supplied payout details
+      ---
+      duration_ms: 3.57575
+      type: 'test'
+      ...
+    # Subtest: two API instances cannot concurrently overspend the same task
+    ok 4 - two API instances cannot concurrently overspend the same task
+      ---
+      duration_ms: 39.624417
+      type: 'test'
+      ...
+    # Subtest: daily cap still applies when total task budget remains
+    ok 5 - daily cap still applies when total task budget remains
+      ---
+      duration_ms: 4.425334
+      type: 'test'
+      ...
+    # Subtest: quote workers claim once and release rejected quotes atomically
+    ok 6 - quote workers claim once and release rejected quotes atomically
+      ---
+      duration_ms: 2.301042
+      type: 'test'
+      ...
+# Settlement result unknown {
+#   intentId: 'a0a6512e-cdd3-492b-bb75-5c52c09ecb0d',
+#   errorType: 'Error'
+# }
+# Failed to record settlement outcome {
+#   intentId: 'a0a6512e-cdd3-492b-bb75-5c52c09ecb0d',
+#   errorType: 'error'
+# }
+    # Subtest: uncertain submission keeps its reservation and reuses the signed authorization
+    ok 7 - uncertain submission keeps its reservation and reuses the signed authorization
+      ---
+      duration_ms: 17.561416
+      type: 'test'
+      ...
+    # Subtest: finalized reconciliation matches once and reports discrepancies on both sides
+    ok 8 - finalized reconciliation matches once and reports discrepancies on both sides
+      ---
+      duration_ms: 4.766542
+      type: 'test'
+      ...
+    # Subtest: the agent retrieves settled data through a merchant with independent proof verification
+    ok 9 - the agent retrieves settled data through a merchant with independent proof verification
+      ---
+      duration_ms: 47.284
+      type: 'test'
+      ...
+    # Subtest: only one finalized full merchant refund is posted for a payment
+    ok 10 - only one finalized full merchant refund is posted for a payment
+      ---
+      duration_ms: 5.758166
+      type: 'test'
+      ...
+    # Subtest: incoming refund reconciliation consumes only the exact recorded transfer
+    ok 11 - incoming refund reconciliation consumes only the exact recorded transfer
+      ---
+      duration_ms: 4.805667
+      type: 'test'
+      ...
+    # Subtest: wallet balance reconciliation separates missing journal entries from missing RPC logs
+    ok 12 - wallet balance reconciliation separates missing journal entries from missing RPC logs
+      ---
+      duration_ms: 8.5525
+      type: 'test'
+      ...
+# Settlement result unknown {
+#   intentId: 'bd7c867a-3e6a-463f-9454-f82d8af27de2',
+#   errorType: 'Error'
+# }
+    # Subtest: research purchase survives a lost settlement response across real HTTP services
+    ok 13 - research purchase survives a lost settlement response across real HTTP services
+      ---
+      duration_ms: 93.592166
+      type: 'test'
+      ...
+    # Subtest: finance approval and merchant delivery cannot both win a settled order
+    ok 14 - finance approval and merchant delivery cannot both win a settled order
+      ---
+      duration_ms: 125.811667
+      type: 'test'
+      ...
+    1..14
+ok 221 - payment API against PostgreSQL
+  ---
+  duration_ms: 2797.230584
+  type: 'test'
+  ...
+# Subtest: testnet and mainnet-tagged fixtures never share totals, approvals or cursors; contradictory refunds remain inspectable
+ok 222 - testnet and mainnet-tagged fixtures never share totals, approvals or cursors; contradictory refunds remain inspectable
+  ---
+  duration_ms: 1106.332042
+  type: 'test'
+  ...
+# Subtest: study counterbalances distinct cases and includes model wait in correct decision time
+ok 223 - study counterbalances distinct cases and includes model wait in correct decision time
+  ---
+  duration_ms: 14.300292
+  type: 'test'
+  ...
+# Subtest: headless simulation labels the report and still calls the model for assisted cases
+ok 224 - headless simulation labels the report and still calls the model for assisted cases
+  ---
+  duration_ms: 0.683167
+  type: 'test'
+  ...
+# Subtest: identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass
+ok 225 - identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass
+  ---
+  duration_ms: 8.862958
+  type: 'test'
+  ...
+# Subtest: billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals
+ok 226 - billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals
+  ---
+  duration_ms: 0.243458
+  type: 'test'
+  ...
+# Subtest: 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation
+ok 227 - 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation
+  ---
+  duration_ms: 1605.503166
+  type: 'test'
+  ...
+# Subtest: UTF-8 spans and raw checksum bind repeated agreement text and Unicode quotes without normalizing the original
+ok 228 - UTF-8 spans and raw checksum bind repeated agreement text and Unicode quotes without normalizing the original
+  ---
+  duration_ms: 1.003667
+  type: 'test'
+  ...
+# Subtest: memo corroboration keeps incompatible lines, copied evidence, disputed facts and issued credits distinct
+ok 229 - memo corroboration keeps incompatible lines, copied evidence, disputed facts and issued credits distinct
+  ---
+  duration_ms: 0.833333
+  type: 'test'
+  ...
+# Subtest: an original inquiry changes after buyer and merchant replies; stale approval, foreign writes and duplicate charges stay blocked
+ok 230 - an original inquiry changes after buyer and merchant replies; stale approval, foreign writes and duplicate charges stay blocked
+  ---
+  duration_ms: 1746.639041
+  type: 'test'
+  ...
+# Subtest: an independently pinned run inventory rejects wrong pins, extra files, content changes and links
+ok 231 - an independently pinned run inventory rejects wrong pins, extra files, content changes and links
+  ---
+  duration_ms: 12.255083
+  type: 'test'
+  ...
+# Subtest: supplier study distinguishes amended, partial and unscored decisions and binds an independent review to the original
+ok 232 - supplier study distinguishes amended, partial and unscored decisions and binds an independent review to the original
+  ---
+  duration_ms: 17.449
+  type: 'test'
+  ...
+# Subtest: discovery calls only the official public endpoint and reports supported offers and pagination explicitly
+ok 233 - discovery calls only the official public endpoint and reports supported offers and pagination explicitly
+  ---
+  duration_ms: 9.477459
+  type: 'test'
+  ...
+# Subtest: procurement approvals narrow an existing testnet grant, require two people and fail closed after revocation
+ok 234 - procurement approvals narrow an existing testnet grant, require two people and fail closed after revocation
+  ---
+  duration_ms: 1076.661667
+  type: 'test'
+  ...
+1..234
+# tests 391
+# suites 0
+# pass 391
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80315.998417

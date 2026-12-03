@@ -1,0 +1,11 @@
+✔ named refund reviewers approve only their organization and rail, separately from investigation and broadcasting (2494.22975ms)
+✔ isolated runtime accounts, shared write denial, and recovery admission for both workers (6104.734833ms)
+✔ a named finance operator corrects an invoice without changing its receipt or the payment journal (3491.88975ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6775.738708

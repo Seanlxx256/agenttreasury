@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "archiveCapturedAt": "2026-11-16T18:39:56.376Z",
+  "scope": "Archived testnet payment, fictional two-line invoice, isolated buyer finance review; zero operators recruited.",
+  "recordedPaymentUnits": "1000",
+  "claimedInvoiceUnits": "2000",
+  "verifiedContractMinimum": "1000",
+  "verifiedContractTotal": null,
+  "outcome": "ask-delivery",
+  "caseId": "1",
+  "checks": {
+    "distinctSourceTypes": true,
+    "originalTransferReferenced": true,
+    "unsupportedFeeWithheld": true,
+    "otherOrganizationDenied": true,
+    "ledgerAndBudgetUnchanged": true,
+    "newSignatures": 0,
+    "newPayments": 0
+  },
+  "before": {
+    "request": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812",
+    "payments": [
+      {
+        "amount": "1000",
+        "transfer_id": "66f6f97e-538e-4597-8ebe-2a0c1f181a22",
+        "batch_hash": "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57"
+      }
+    ],
+    "refundRequests": 0,
+    "signingRows": 0,
+    "budget": {
+      "spent": "1000",
+      "reserved": "0"
+    }
+  },
+  "after": {
+    "request": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812",
+    "payments": [
+      {
+        "amount": "1000",
+        "transfer_id": "66f6f97e-538e-4597-8ebe-2a0c1f181a22",
+        "batch_hash": "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57"
+      }
+    ],
+    "refundRequests": 0,
+    "signingRows": 0,
+    "budget": {
+      "spent": "1000",
+      "reserved": "0"
+    }
+  },
+  "activity": [
+    {
+      "path": "/finance/operations/supplier-billing/merchants/1099b07e-9883-454f-9723-ec5066960120/terms",
+      "status": 201,
+      "responseDigest": "df0eea88e35a1cd1ec0cd2ed24bf56e07ac884d4d631834b0a589fa687f69853"
+    },
+    {
+      "path": "/finance/operations/supplier-billing/merchants/1099b07e-9883-454f-9723-ec5066960120/statements",
+      "status": 201,
+      "responseDigest": "c3b8f39d151e59f550e3baf6b26bb31fdc59a25a2f36808a68fbe3bbfe15666a"
+    },
+    {
+      "path": "/finance/operations/supplier-billing/statements/1/reviews/1/items/e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/investigations",
+      "status": 201,
+      "responseDigest": "70e2bbce95084bff52da625ea4586625e65fd9d0cb891eb34747dc19a25da473"
+    },
+    {
+      "path": "/finance/operations/supplier-billing/statements/1/reviews/1/items/e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/decisions",
+      "status": 201,
+      "responseDigest": "5bef29dc73502de77d8131317dd53758eb64a4e1f40fac56a685152a69195ff2"
+    },
+    {
+      "path": "/finance/operations/supplier-billing/cases/1",
+      "status": 200,
+      "responseDigest": "442a91ea7730d1bb3b0cbff65ddae4c42200304f7ca0cd0b1058509a14dc1654"
+    },
+    {
+      "path": "/finance/operations/supplier-billing/cases/1",
+      "status": 404,
+      "responseDigest": "f1d5181b7c295961fce9fe72836eeb7985fb6383651277326492fd80d7d52a41"
+    }
+  ]
+}

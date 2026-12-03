@@ -1,0 +1,386 @@
+[
+  {
+    "id": "PT-01",
+    "agreement": "dispatch",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Dispatch: A new charge requires a distinct dispatch job to start on a worker."
+      },
+      {
+        "id": "p2",
+        "text": "Scheduling: The annual reservation is billed to the capacity owner."
+      }
+    ],
+    "dispute": "Dispatch — A retry entry exists but the buyer disputes that another job ran."
+  },
+  {
+    "id": "PT-02",
+    "agreement": "media",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Storage: Archived material is deleted after ninety days."
+      },
+      {
+        "id": "p2",
+        "text": "Media: A second download fee falls due when the customer acknowledges receipt of the second asset."
+      }
+    ],
+    "dispute": "Media — The two copies have the same filename. Was the second one accepted?"
+  },
+  {
+    "id": "PT-03",
+    "agreement": "dispatch",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Dispatch: An additional call after an outage is chargeable only outside the eight-minute allowance."
+      },
+      {
+        "id": "p2",
+        "text": "Scheduling: The annual reservation is billed to the capacity owner."
+      }
+    ],
+    "dispute": "Dispatch — The provider insists that our replay was too late."
+  },
+  {
+    "id": "PT-04",
+    "agreement": "media",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Storage: Archived material is deleted after ninety days."
+      },
+      {
+        "id": "p2",
+        "text": "Media: The purchase discount is applied on issuance of a formal adjustment document."
+      }
+    ],
+    "dispute": "Media — The vendor promised a discount and still charged the entire invoice."
+  },
+  {
+    "id": "PT-05",
+    "agreement": "dispatch",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Scheduling: The annual reservation is billed to the capacity owner."
+      },
+      {
+        "id": "p2",
+        "text": "Dispatch: Additional dispatches follow the negotiated side letter. The billing office holds that letter."
+      }
+    ],
+    "dispute": "Dispatch — We have a duplicate charge but no copy of the side letter."
+  },
+  {
+    "id": "PT-06",
+    "agreement": "media",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Media: For each repeat export a second encoding process must actually have started. A receipt for the original is immaterial."
+      },
+      {
+        "id": "p2",
+        "text": "Storage: Archived material is deleted after ninety days."
+      }
+    ],
+    "dispute": "Media — We agree a download worked once and contest the second encoding fee."
+  },
+  {
+    "id": "PT-07",
+    "agreement": "dispatch",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Scheduling: The annual reservation is billed to the capacity owner."
+      },
+      {
+        "id": "p2",
+        "text": "Dispatch: The consignee must sign for each additional manifest before a repeat charge falls due."
+      }
+    ],
+    "dispute": "Dispatch — The endpoint returned a second manifest, but did the consignee sign for it?"
+  },
+  {
+    "id": "PT-08",
+    "agreement": "media",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Media: The amount is reduced once the supplier issues a credit note. Discussions alone do not establish a reduction."
+      },
+      {
+        "id": "p2",
+        "text": "Storage: Archived material is deleted after ninety days."
+      }
+    ],
+    "dispute": "Media — The supplier sent an acknowledgement of our discount request. Is the credit already issued?"
+  },
+  {
+    "id": "PT-09",
+    "agreement": "telemetry",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Telemetry: Charges accrue for every thousand bytes sent across the outbound interface."
+      },
+      {
+        "id": "p2",
+        "text": "Support: A priority inbox is included in each account."
+      }
+    ],
+    "dispute": "Telemetry — We agree one stream ran but contest the reported volume."
+  },
+  {
+    "id": "PT-10",
+    "agreement": "connector",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Console: Login attempts are retained for audit."
+      },
+      {
+        "id": "p2",
+        "text": "Connector: The applicable fee depends on which connector binding was active in the account at execution."
+      }
+    ],
+    "dispute": "Connector — The invoice lists the enterprise connector even though we had requested a downgrade."
+  },
+  {
+    "id": "PT-11",
+    "agreement": "telemetry",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Telemetry: Bill through the final monetary charge published on the upstream usage record in its reported currency."
+      },
+      {
+        "id": "p2",
+        "text": "Support: A priority inbox is included in each account."
+      }
+    ],
+    "dispute": "Telemetry — The resource first showed an empty price and later an amount. Which figure matters?"
+  },
+  {
+    "id": "PT-12",
+    "agreement": "connector",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Console: Login attempts are retained for audit."
+      },
+      {
+        "id": "p2",
+        "text": "Connector: Replay is a new operation only after the provider has discarded the original operation key."
+      }
+    ],
+    "dispute": "Connector — Two worker logs exist. The buyer says both calls reused a still-valid key."
+  },
+  {
+    "id": "PT-13",
+    "agreement": "telemetry",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Support: A priority inbox is included in each account."
+      },
+      {
+        "id": "p2",
+        "text": "Telemetry: Only processed tokens enter the bill. Submitted tokens discarded before processing do not enter it."
+      }
+    ],
+    "dispute": "Telemetry — The buyer agrees the job completed but disputes discarded input appearing on the invoice."
+  },
+  {
+    "id": "PT-14",
+    "agreement": "connector",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Connector: The upstream resource determines the invoice currency and final price after completion."
+      },
+      {
+        "id": "p2",
+        "text": "Console: Login attempts are retained for audit."
+      }
+    ],
+    "dispute": "Connector — The preliminary estimate differs from the supplier claim."
+  },
+  {
+    "id": "PT-15",
+    "agreement": "telemetry",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Support: A priority inbox is included in each account."
+      },
+      {
+        "id": "p2",
+        "text": "Telemetry: Eligibility follows the storage class in force for this account when the record was retrieved."
+      }
+    ],
+    "dispute": "Telemetry — The buyer moved to the archive tier at month end and disputes this charge."
+  },
+  {
+    "id": "PT-16",
+    "agreement": "connector",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Connector: The retry interval is irrelevant. The second entry is billable if the server evicted the original booking identifier before the replay."
+      },
+      {
+        "id": "p2",
+        "text": "Console: Login attempts are retained for audit."
+      }
+    ],
+    "dispute": "Connector — Can a second request be charged when the booking survived?"
+  },
+  {
+    "id": "PT-17",
+    "agreement": "telemetry",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Telemetry: A repeat export is earned only on downstream acceptance of the second delivery."
+      },
+      {
+        "id": "p2",
+        "text": "Support: A priority inbox is included in each account."
+      }
+    ],
+    "dispute": "Telemetry — Two files were transmitted but only one has recipient confirmation."
+  },
+  {
+    "id": "PT-18",
+    "agreement": "connector",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Console: Login attempts are retained for audit."
+      },
+      {
+        "id": "p2",
+        "text": "Connector: The supplier agrees to reimburse an overcharge once it has issued a credit memo against the affected invoice line."
+      }
+    ],
+    "dispute": "Connector — We see an email promising a credit but no adjustment yet."
+  },
+  {
+    "id": "PT-19",
+    "agreement": "dispatch",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Dispatch: The replacement manifest follows an exception described in an attachment omitted from this order."
+      },
+      {
+        "id": "p2",
+        "text": "Scheduling: The annual reservation is billed to the capacity owner."
+      }
+    ],
+    "dispute": "Dispatch — The buyer and merchant dispute the exception; neither can supply the attachment."
+  },
+  {
+    "id": "PT-20",
+    "agreement": "media",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Storage: Archived material is deleted after ninety days."
+      },
+      {
+        "id": "p2",
+        "text": "Media: An interrupted export earns an extra charge only after the restart grace period expires."
+      }
+    ],
+    "dispute": "Media — The merchant says our second attempt was outside the allowance."
+  },
+  {
+    "id": "PT-21",
+    "agreement": "telemetry",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Support: A priority inbox is included in each account."
+      },
+      {
+        "id": "p2",
+        "text": "Telemetry: Two usage records incur two fixed fees only if they represent two completed indexing runs. Duration is irrelevant."
+      }
+    ],
+    "dispute": "Telemetry — The service shows two usage entries but the buyer disputes the second run."
+  },
+  {
+    "id": "PT-22",
+    "agreement": "connector",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Connector: A new installation charges per code point transformed and returned."
+      },
+      {
+        "id": "p2",
+        "text": "Console: Login attempts are retained for audit."
+      }
+    ],
+    "dispute": "Connector — The company paid for one request and disputes the billed length."
+  },
+  {
+    "id": "PT-23",
+    "agreement": "dispatch",
+    "profile": "core",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Scheduling: The annual reservation is billed to the capacity owner."
+      },
+      {
+        "id": "p2",
+        "text": "Dispatch: A second processing fee requires proof that the dispatch engine performed a separate job."
+      }
+    ],
+    "dispute": "Dispatch — The supplier claims a return code proves processing took place."
+  },
+  {
+    "id": "PT-24",
+    "agreement": "connector",
+    "profile": "extended",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Connector: Use the service appendix named in the agreement for connector surcharges. No copy of that appendix is present."
+      },
+      {
+        "id": "p2",
+        "text": "Console: Login attempts are retained for audit."
+      }
+    ],
+    "dispute": "Connector — We need to investigate an unexplained connector surcharge."
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "utc": "2026-12-02T20:19:46.433Z",
+      "step": "consistent-snapshot-exported"
+    },
+    {
+      "utc": "2026-12-02T20:19:46.501Z",
+      "step": "application-write-committed-while-dump-running",
+      "marker": "after",
+      "dumpLockWaitObserved": true
+    },
+    {
+      "utc": "2026-12-02T20:19:46.576Z",
+      "step": "dump-complete",
+      "bytes": 236749,
+      "sha256": "896eddcef0377fffd147e02cb32c9f734b07747fe17663c783c54e05bf9461f9",
+      "dumpMs": 121
+    },
+    {
+      "utc": "2026-12-02T20:19:46.734Z",
+      "step": "damaged-archive-refused-before-restore"
+    },
+    {
+      "utc": "2026-12-02T20:19:47.333Z",
+      "step": "schema-collision-rolled-back-atomically"
+    }
+  ],
+  "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    agents: {\n      rows: 2,\n      sha256: '9e9a5b7b921f29836a405c16c9ba295df13719bee0c9e4bfc3a202887e51bfe0'\n    },\n...\n      rows: 1,\n+     sha256: 'ac82501635da0b8251dcb6192d8d1715ae0163865300a96379127910b1f51627'\n-     sha256: '49a22a26648ecf0368262f3a396826ba18460e9e9e3e2b1c7fb7707e34cef1cd'\n    },\n    gateway_investigation_checkpoints: {\n      rows: 0,\n      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'\n    },\n...\n      rows: 1,\n+     sha256: '97ce1e47333e344584627f2112342a9af262659e4af6a4b3926b05ba397287aa'\n-     sha256: '7020e99969095a1be2cd6cb682ab0c8f8dc2034cacb973e0c1b98c2523a1919b'\n    },\n    gateway_payment_journal: {\n      rows: 1,\n+     sha256: '55117e1f3415be87b8a9cf2e4bb38016662115013e415638f119695d171154b9'\n-     sha256: '7c19409cf7cbbf72aecd1d5a4b694d6da7c35e40f4a6ce375c08c3aec62b090c'\n    },\n    gateway_payment_observations: {\n      rows: 0,\n      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'\n    },\n...\n      rows: 1,\n+     sha256: '531f871d3f6112803153b123b3b0dbd38e00b2aa3c01dacefd21522271c9495a'\n-     sha256: '0d48c3cfc06aab4af9bf5ab6942725cee332e9289211c5fc2caebaf685d0b216'\n    },\n    operator_advisory_attempt_events: {\n      rows: 0,\n      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'\n    },\n...\n      rows: 2,\n+     sha256: '5317591b15c696ce9cd90f2b2bdb2738573d42b100dbba43c72dd6df37571ab9'\n-     sha256: 'b42e8cbba711276e8f589325c5f60a62a58fbe2399e26d912d371ec34de0c79d'\n    },\n    operator_model_admissions: {\n      rows: 0,\n      sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'\n    },\n...\n      rows: 2,\n+     sha256: 'd11842d9973db7c527bbeee59d8d8f05f6fbc1268b0a0b426683dcaaa566c16f'\n-     sha256: '3dd0cb514784351fe3b05e8fbd9d7a7e357cadfd45ca408ae37b9f9f17443cdf'\n    },\n    schema_migrations: {\n      rows: 61,\n      sha256: '509f5d0a3942daf7a5eeac20"
+}

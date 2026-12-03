@@ -1,0 +1,12 @@
+{"utc": "2026-12-02T23:51:30.448818+00:00", "phase": "waiting-for-owned-endurance", "release": "/private/tmp/agenttreasury-two-hour-clean.wDTaLqpk/production-delivery"}
+{"utc": "2026-12-03T00:11:16.822283+00:00", "phase": "owned-loopback-released"}
+{"utc": "2026-12-03T00:11:16.823412+00:00", "phase": "start", "run": "shipping-invalid-transport"}
+{"utc": "2026-12-03T00:11:19.633950+00:00", "phase": "end", "run": "shipping-invalid-transport", "code": 0}
+{"utc": "2026-12-03T00:11:19.634042+00:00", "phase": "start", "run": "shipping-three-process"}
+{"utc": "2026-12-03T00:11:29.553395+00:00", "phase": "end", "run": "shipping-three-process", "code": 0}
+{"utc": "2026-12-03T00:11:29.553501+00:00", "phase": "start", "run": "shipping-real-model-outage"}
+{"utc": "2026-12-03T00:11:57.456823+00:00", "phase": "end", "run": "shipping-real-model-outage", "code": 0}
+{"utc": "2026-12-03T00:13:09.312866+00:00", "phase": "resuming-after-port-probe", "previousError": "AssertionError at the immediate non-reusable bind after the successful real-model outage test. Browser had not started."}
+{"utc": "2026-12-03T00:13:10.118036+00:00", "phase": "start", "run": "shipping-browser-restore"}
+{"utc": "2026-12-03T00:13:41.728767+00:00", "phase": "end", "run": "shipping-browser-restore", "code": 0}
+{"utc": "2026-12-03T00:13:41.878240+00:00", "phase": "complete", "ownedPortReleased": true}

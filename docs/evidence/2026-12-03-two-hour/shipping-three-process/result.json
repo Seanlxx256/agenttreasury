@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "platform": "darwin",
+  "node": "v22.23.5",
+  "mode": "native production-layout processes and loopback fixtures",
+  "schema": 76,
+  "roles": {
+    "api": "at_pilot_api",
+    "gateway": "at_pilot_gateway",
+    "balance": "at_pilot_balance"
+  },
+  "connectedAtLastSample": [
+    "at_pilot_api",
+    "at_pilot_balance",
+    "at_pilot_gateway"
+  ],
+  "secondsRequested": 6,
+  "secondsObserved": 6,
+  "rounds": 17,
+  "restarts": 1,
+  "workerHealth": [
+    {
+      "worker": "balance-scanner",
+      "consecutive_failures": 0,
+      "failure_count": "0"
+    },
+    {
+      "worker": "gateway-reconciliation",
+      "consecutive_failures": 0,
+      "failure_count": "0"
+    }
+  ],
+  "rpcMethods": {
+    "eth_chainId": 1,
+    "eth_getBlockByNumber": 6,
+    "eth_call": 2,
+    "eth_getLogs": 4
+  },
+  "model": "protocol fixture, no weights",
+  "humanParticipants": 0,
+  "realFunds": false
+}

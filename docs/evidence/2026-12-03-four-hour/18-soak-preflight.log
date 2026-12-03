@@ -1,0 +1,18 @@
+SYNCHRONOUS TERMINATION NOTICE: When explicitly exiting the process via process.exit or via a parent process, asynchronous tasks in your exitHooks will not run. Either remove these tasks, use gracefulExit() instead of process.exit(), or ensure your parent process sends a SIGINT to the process running this code.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Unexpected HTTP 401 for /finance/operations/supplier-billing/merchants/00011e21-19a6-40e8-8520-b1c9b7d64c92/terms UNAUTHORIZED
+    at call (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/scripts/soak-supplier-billing.mjs:40:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/scripts/soak-supplier-billing.mjs:46:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v25.2.1

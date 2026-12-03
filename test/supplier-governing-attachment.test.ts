@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {bindAttachment} from '../src/billing-attachments.js';
+import {attachmentPolicyVersion,investigateConditionalFee} from '../src/conditional-fee-investigation.js';
+import {investigateContractFixture} from '../src/evaluate-contract-questions.js';
+
+test('a declared fee attachment blocks a premature document choice and preserves conflicting interpretations for review',async()=>{
+  const source={id:'p1',text:'Carrier: Apply the charge condition in Fee Letter B.',requiredAttachment:'Fee Letter B'};
+  const choice=async()=>({selection:{clauseId:'p1',question:'credit-memo'}});
+  const {terms,item}=await investigateContractFixture({clauses:[source],note:'Carrier fee',existingExport:false},choice);
+  terms.investigationProfile='extended';
+  const signal=AbortSignal.timeout(1000);
+  const missing=await investigateConditionalFee('1',terms,item,choice,signal);
+  assert.equal(missing.version,attachmentPolicyVersion);assert.equal(missing.recommendation?.question,'clarify-contract');
+  assert.equal(missing.observations.at(-1)?.ref.endsWith('contract-attachment/p1'),true);
+  const quote='Obtain the final price and currency from the completed carrier resource.';
+  const input={reference:source.requiredAttachment,text:'Supplier terms\n'+quote,quote};
+  const document=bindAttachment(source,input);
+  terms.attachments={p1:{reference:input.reference,quote,document,approvedBy:'finance-a',approvedAt:'2025-04-02T00:00:00.000Z'}};
+  const conflict=await investigateConditionalFee('2',terms,item,choice,signal);
+  assert.equal(conflict.recommendation?.outcome,'review-competing-interpretations');
+  assert.deepEqual(conflict.recommendation?.competingSources,{proposed:'credit-memo',textMatch:'provider-price'});
+  assert.equal(conflict.amountDecision,'withheld');
+  assert.ok(conflict.recommendation?.citations.every(ref=>conflict.observations.some(o=>o.ref===ref)));
+  const agreement=await investigateConditionalFee('2',terms,item,async()=>({selection:{clauseId:'p1',question:'provider-price'}}),signal);
+  assert.equal(agreement.recommendation?.question,'provider-price');assert.equal(agreement.amountDecision,'withheld');
+  const historical=await investigateConditionalFee('2',terms,item,choice,signal,false);
+  assert.equal(historical.recommendation?.question,'credit-memo');
+  assert.throws(()=>bindAttachment(source,{...input,reference:'Letter C'}),/ATTACHMENT_REFERENCE_MISMATCH/);
+});

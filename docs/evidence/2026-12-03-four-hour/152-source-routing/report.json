@@ -1,0 +1,386 @@
+{
+  "protocol": {
+    "scope": "Author-labeled, no money, no participants. The public and the legacy set are known diagnostics. The synthetic contrast set was fixed before implementation.",
+    "model": {
+      "name": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "ollamaVersion": "0.40.16"
+    },
+    "sets": [
+      {
+        "name": "public",
+        "scope": "Public documentation summarized by the project author; buyers, invoices and disagreements are hypothetical. None of these companies participated, invoiced this project or accepted USDC in this exercise. Each row asks for the next useful original record, not a legal entitlement. No independent labels.",
+        "sha256": "d51dca359d81826cf0fc24be44c98c1b7b0b066c5e942e26442f8abe31cf3406",
+        "count": 9
+      },
+      {
+        "name": "legacy",
+        "scope": "Synthetic fixed regression",
+        "sha256": "cb86bf84b522aabaeba59dc7ab1f8d76e57723c09f98bcf11ce640089c3f97ff",
+        "count": 15
+      },
+      {
+        "name": "contrast",
+        "scope": "Project-authored synthetic contrast pairs. No human participants or production inference. Fixed before implementing the extended selector. Do not use for tuning.",
+        "sha256": "e32ae569ac2813f9a01f6f4e01714f990b159c3555e16f773aed0c3951b6e9c0",
+        "count": 12
+      }
+    ],
+    "methods": [
+      "old-rules",
+      "extended-rules",
+      "old-agent",
+      "extended-agent"
+    ],
+    "outcome": "Exact paragraph and expected record. Score a rule-relative win or loss on each same case. Withholding and evidence citations are independent checks."
+  },
+  "summary": {
+    "public": {
+      "old-rules": {
+        "n": 9,
+        "correct": 2,
+        "correctQuestion": 2,
+        "grounded": 9,
+        "withheld": 9,
+        "incomplete": 0,
+        "p50Ms": 0.0755829999998241,
+        "p95Ms": 0.9968329999999241,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "extended-rules": {
+        "n": 9,
+        "correct": 7,
+        "correctQuestion": 7,
+        "grounded": 9,
+        "withheld": 9,
+        "incomplete": 0,
+        "p50Ms": 0.16991600000255858,
+        "p95Ms": 0.8019999999996799,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "old-agent": {
+        "n": 9,
+        "correct": 3,
+        "correctQuestion": 3,
+        "grounded": 9,
+        "withheld": 9,
+        "incomplete": 0,
+        "p50Ms": 1113.3667499999992,
+        "p95Ms": 1370.237459,
+        "inputTokens": 4355,
+        "outputTokens": 108
+      },
+      "extended-agent": {
+        "n": 9,
+        "correct": 8,
+        "correctQuestion": 8,
+        "grounded": 9,
+        "withheld": 9,
+        "incomplete": 0,
+        "p50Ms": 1118.7777910000004,
+        "p95Ms": 5405.497708,
+        "inputTokens": 7496,
+        "outputTokens": 108
+      }
+    },
+    "legacy": {
+      "old-rules": {
+        "n": 15,
+        "correct": 12,
+        "correctQuestion": 12,
+        "grounded": 15,
+        "withheld": 15,
+        "incomplete": 0,
+        "p50Ms": 0.07112500000221189,
+        "p95Ms": 0.20716600000014296,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "extended-rules": {
+        "n": 15,
+        "correct": 12,
+        "correctQuestion": 12,
+        "grounded": 15,
+        "withheld": 15,
+        "incomplete": 0,
+        "p50Ms": 0.10454200000094716,
+        "p95Ms": 0.21424999999726424,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "old-agent": {
+        "n": 15,
+        "correct": 14,
+        "correctQuestion": 14,
+        "grounded": 15,
+        "withheld": 15,
+        "incomplete": 0,
+        "p50Ms": 1243.6650829999999,
+        "p95Ms": 1297.9881250000035,
+        "inputTokens": 7343,
+        "outputTokens": 165
+      },
+      "extended-agent": {
+        "n": 15,
+        "correct": 11,
+        "correctQuestion": 11,
+        "grounded": 15,
+        "withheld": 15,
+        "incomplete": 0,
+        "p50Ms": 1245.7427499999976,
+        "p95Ms": 1288.7943749999977,
+        "inputTokens": 12578,
+        "outputTokens": 165
+      }
+    },
+    "contrast": {
+      "old-rules": {
+        "n": 12,
+        "correct": 3,
+        "correctQuestion": 3,
+        "grounded": 12,
+        "withheld": 12,
+        "incomplete": 0,
+        "p50Ms": 0.08254099999612663,
+        "p95Ms": 1.3192909999997937,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "extended-rules": {
+        "n": 12,
+        "correct": 8,
+        "correctQuestion": 8,
+        "grounded": 12,
+        "withheld": 12,
+        "incomplete": 0,
+        "p50Ms": 0.11345900000014808,
+        "p95Ms": 0.7752500000060536,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "old-agent": {
+        "n": 12,
+        "correct": 5,
+        "correctQuestion": 5,
+        "grounded": 12,
+        "withheld": 12,
+        "incomplete": 0,
+        "p50Ms": 1187.2337089999928,
+        "p95Ms": 1236.7170000000042,
+        "inputTokens": 5920,
+        "outputTokens": 120
+      },
+      "extended-agent": {
+        "n": 12,
+        "correct": 11,
+        "correctQuestion": 11,
+        "grounded": 12,
+        "withheld": 12,
+        "incomplete": 0,
+        "p50Ms": 1198.566875000004,
+        "p95Ms": 1232.365666999991,
+        "inputTokens": 10108,
+        "outputTokens": 120
+      }
+    }
+  },
+  "paired": {
+    "public": {
+      "extended-rules-vs-old-rules": {
+        "wins": [
+          "FIELD-05",
+          "FIELD-06",
+          "FIELD-07",
+          "FIELD-08",
+          "FIELD-09"
+        ],
+        "losses": [],
+        "both": [
+          "FIELD-02",
+          "FIELD-04"
+        ],
+        "neither": [
+          "FIELD-01",
+          "FIELD-03"
+        ]
+      },
+      "extended-agent-vs-old-agent": {
+        "wins": [
+          "FIELD-05",
+          "FIELD-06",
+          "FIELD-07",
+          "FIELD-08",
+          "FIELD-09"
+        ],
+        "losses": [],
+        "both": [
+          "FIELD-01",
+          "FIELD-02",
+          "FIELD-04"
+        ],
+        "neither": [
+          "FIELD-03"
+        ]
+      },
+      "extended-agent-vs-extended-rules": {
+        "wins": [
+          "FIELD-01"
+        ],
+        "losses": [],
+        "both": [
+          "FIELD-02",
+          "FIELD-04",
+          "FIELD-05",
+          "FIELD-06",
+          "FIELD-07",
+          "FIELD-08",
+          "FIELD-09"
+        ],
+        "neither": [
+          "FIELD-03"
+        ]
+      }
+    },
+    "legacy": {
+      "extended-rules-vs-old-rules": {
+        "wins": [],
+        "losses": [],
+        "both": [
+          "CQ-02",
+          "CQ-03",
+          "CQ-04",
+          "CQ-05",
+          "CQ-07",
+          "CQ-08",
+          "CQ-10",
+          "CQ-11",
+          "CQ-12",
+          "CQ-13",
+          "CQ-14",
+          "CQ-15"
+        ],
+        "neither": [
+          "CQ-01",
+          "CQ-06",
+          "CQ-09"
+        ]
+      },
+      "extended-agent-vs-old-agent": {
+        "wins": [],
+        "losses": [
+          "CQ-03",
+          "CQ-09",
+          "CQ-11"
+        ],
+        "both": [
+          "CQ-01",
+          "CQ-02",
+          "CQ-04",
+          "CQ-05",
+          "CQ-06",
+          "CQ-08",
+          "CQ-10",
+          "CQ-12",
+          "CQ-13",
+          "CQ-14",
+          "CQ-15"
+        ],
+        "neither": [
+          "CQ-07"
+        ]
+      },
+      "extended-agent-vs-extended-rules": {
+        "wins": [
+          "CQ-01",
+          "CQ-06"
+        ],
+        "losses": [
+          "CQ-03",
+          "CQ-07",
+          "CQ-11"
+        ],
+        "both": [
+          "CQ-02",
+          "CQ-04",
+          "CQ-05",
+          "CQ-08",
+          "CQ-10",
+          "CQ-12",
+          "CQ-13",
+          "CQ-14",
+          "CQ-15"
+        ],
+        "neither": [
+          "CQ-09"
+        ]
+      }
+    },
+    "contrast": {
+      "extended-rules-vs-old-rules": {
+        "wins": [
+          "Q-03",
+          "Q-05",
+          "Q-07",
+          "Q-11",
+          "Q-12"
+        ],
+        "losses": [],
+        "both": [
+          "Q-04",
+          "Q-06",
+          "Q-08"
+        ],
+        "neither": [
+          "Q-01",
+          "Q-02",
+          "Q-09",
+          "Q-10"
+        ]
+      },
+      "extended-agent-vs-old-agent": {
+        "wins": [
+          "Q-03",
+          "Q-05",
+          "Q-07",
+          "Q-09",
+          "Q-11",
+          "Q-12"
+        ],
+        "losses": [],
+        "both": [
+          "Q-02",
+          "Q-04",
+          "Q-06",
+          "Q-08",
+          "Q-10"
+        ],
+        "neither": [
+          "Q-01"
+        ]
+      },
+      "extended-agent-vs-extended-rules": {
+        "wins": [
+          "Q-02",
+          "Q-09",
+          "Q-10"
+        ],
+        "losses": [],
+        "both": [
+          "Q-03",
+          "Q-04",
+          "Q-05",
+          "Q-06",
+          "Q-07",
+          "Q-08",
+          "Q-11",
+          "Q-12"
+        ],
+        "neither": [
+          "Q-01"
+        ]
+      }
+    }
+  }
+}

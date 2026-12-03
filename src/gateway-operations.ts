@@ -10,11 +10,13 @@ const params = { type: 'object', required: ['id'], properties: { id: uuid } };
 
 export function registerGatewayOperations(app: FastifyInstance, pool: Pool,
   authenticate: (request: FastifyRequest) => 'finance' | 'operations', cache?: OperationsCache) {
+  const aggregateOnly=process.env.OPS_SHARED_READ_SCOPE==='aggregate';
   app.get('/finance/operations/metrics', async (request, reply) => {
     reply.header('Cache-Control', 'no-store');
     authenticate(request);
-    if (cache) return cache.read(() => gatewayOperationsMetrics(pool));
-    return { ...await gatewayOperationsMetrics(pool), cache: { source: 'disabled', ageMs: 0, ttlMs: 0 } };
+    const load=()=>gatewayOperationsMetrics(pool,aggregateOnly);
+    if(cache)return cache.read(load,aggregateOnly?'aggregate':'full');
+    return {...await load(),cache:{source:'disabled',ageMs:0,ttlMs:0}};
   });
   app.get<{ Querystring: { after?: string } }>('/finance/operations/investigations', {
     schema: { querystring: { type: 'object', additionalProperties: false, properties: { after: uuid } } },

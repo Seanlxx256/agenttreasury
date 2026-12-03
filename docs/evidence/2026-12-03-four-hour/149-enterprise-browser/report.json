@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "data": "synthetic",
+  "humanParticipants": 0,
+  "model": "qwen2.5:7b",
+  "browser": true,
+  "checks": {
+    "browserFileImport": true,
+    "uniqueOriginalImport": true,
+    "caseHandoff": true,
+    "browserVerifiedOriginalClause": true,
+    "browserSourceAndInquiry": true,
+    "browserOwnedQueue": true,
+    "paginatedCashTies": true,
+    "browserTenantSwitch": true,
+    "simulatedDistribution": true,
+    "browserIndependentPartyConflict": true,
+    "browserDownloadedVerifiedHandoff": true,
+    "actualShadowCanonicalUnchanged": true,
+    "quantityReview": {
+      "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4",
+      "receiptSha256": "d2bd3fdf49c50940b1ffa45bd7f07d5a6b29f220e35d1f2751c13eff1e67b662",
+      "browserUploads": 3
+    },
+    "browserErrors": [],
+    "coldRestore": true
+  },
+  "timing": {
+    "coldRestoreMs": 1161
+  },
+  "totalMs": 15423,
+  "financial": {
+    "posted": "99000",
+    "billed": "101000",
+    "unit": "atomic-USDC",
+    "realFundsUsed": false
+  }
+}

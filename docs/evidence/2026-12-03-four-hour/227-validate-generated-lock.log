@@ -1,0 +1,7 @@
+node_modules/@redis/client ['peer']
+node_modules/pg ['peer']
+node_modules/typescript ['peer']
+node_modules/viem ['peer']
+node_modules/ws ['integrity', 'peer', 'resolved', 'version']
+node_modules/zod ['peer']
+before eb6cfc1d9cbb1664ef67a856aa1e0e93756e26958c867711f52657bed4851976 after ca14a246f7a6ade03bc56f14259344f66dc8a10f5e2b9f0ff8645637361fdffd

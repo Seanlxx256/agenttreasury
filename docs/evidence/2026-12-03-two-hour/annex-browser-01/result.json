@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "browser": {
+    "status": "passed",
+    "actor": "scripted finance operator in Chromium",
+    "effectiveLines": 98,
+    "billed": "98000",
+    "posted": "99000",
+    "ancestry": [
+      "1",
+      "2",
+      "3"
+    ],
+    "originalReceiptPreserved": true,
+    "disputeCarriedForward": true
+  },
+  "endurance": null,
+  "attachment": {
+    "fixture": "one finance-declared governing attachment",
+    "humanParticipants": 0,
+    "missing": "clarify-contract",
+    "supplied": "provider-price",
+    "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+    "priorReceiptVerified": true,
+    "afterReceiptVerified": true,
+    "financeIdentity": "north-pilot-finance",
+    "browser": true,
+    "model": {
+      "status": "completed",
+      "question": "credit-memo",
+      "amountDecision": "withheld"
+    }
+  },
+  "source": "synthetic buyer and vendor records",
+  "humanParticipants": 0,
+  "realFunds": false,
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "originalLines": 100,
+  "originalBilled": "100000",
+  "effectiveLines": 99,
+  "effectiveBilled": "99000",
+  "amountUnit": "atomic USDC",
+  "caseEvent": "statement-corrected",
+  "originalReceipt": {
+    "verified": true,
+    "receiptSha256": "df59911347f427482df4d505f068ac411d904624e7208909cd491516816d4477",
+    "externallyPinned": true,
+    "statement": "APR-TEST",
+    "requestId": "9a99ded1-0187-484c-bda1-a25fbb36ea29",
+    "originalAgreement": true,
+    "verifiedSourceRecords": 2,
+    "groundedObservations": 5,
+    "adviceStatus": "finished",
+    "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+  },
+  "countsAtSecondRevision": {
+    "payments": 99,
+    "refunds": 0,
+    "revisions": 2
+  }
+}

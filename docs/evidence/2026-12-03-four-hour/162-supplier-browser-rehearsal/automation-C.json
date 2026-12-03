@@ -1,0 +1,102 @@
+{
+  "protocol": "supplier-fee-operator-pilot-v1",
+  "packetDigest": "9e3f456a016a6b43b2d4f902e2e065d535dd42f43225e60f71e40fc73500381b",
+  "cohort": "C",
+  "participant": "automation-C",
+  "provenance": "automated-simulation",
+  "consent": true,
+  "completed": false,
+  "rows": [
+    {
+      "id": "Q-09",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 167,
+      "visibleMs": 167,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-10",
+      "choice": "usage-quantity",
+      "supports": [
+        "p2"
+      ],
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "wallMs": 200,
+      "visibleMs": 200,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-11",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 135,
+      "visibleMs": 135,
+      "changed": 1,
+      "escalated": true,
+      "skipped": false
+    },
+    {
+      "id": "Q-12",
+      "choice": null,
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 98,
+      "visibleMs": 98,
+      "changed": 1,
+      "escalated": false,
+      "skipped": true
+    },
+    {
+      "id": "Q-01",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 117,
+      "visibleMs": 117,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-02",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 102,
+      "visibleMs": 102,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    }
+  ]
+}

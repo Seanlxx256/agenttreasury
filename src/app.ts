@@ -1,3 +1,4 @@
+import { recoveryCheckpointPin, recoveryCheckpointMatches } from './recovery-admission.js';
 import { schemaVersion } from './migrate.js';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import Fastify from 'fastify';
@@ -25,6 +26,7 @@ export { tokenDigest } from './payments.js';
 export function buildApp(
   pool: Pool, logger = false, delivery?: { merchant: MerchantConfig; fetcher?: typeof fetch },
   financeToken?: string, localDemo = false, operationsToken?: string, operationsCache?: OperationsCache,
+  recoveryPin=process.env.OPERATOR_RECOVERY_REQUIRED_PIN,
 ) {
   if (financeToken && financeToken === operationsToken) {
     throw new Error('Finance and Gateway operations tokens must be distinct');
@@ -38,6 +40,18 @@ export function buildApp(
     bodyLimit: 8192,
     ajv: { customOptions: { removeAdditional: false, coerceTypes: false } },
   });
+  if(recoveryPin!==undefined){
+    recoveryCheckpointPin(recoveryPin);
+    app.addHook('onRequest',async(request,reply)=>{
+      if(request.routeOptions.url==='/health/live')return;
+      try {
+        if(await recoveryCheckpointMatches(pool,recoveryPin))return;
+      }catch(error){
+        request.log.warn({errorType:error instanceof Error?error.name:'unknown'},'Recovery checkpoint lookup unavailable');
+      }
+      return reply.header('Cache-Control','no-store').code(503).send({code:'IDENTITY_RECOVERY_REQUIRED'});
+    });
+  }
 
   async function authenticate(request: FastifyRequest) {
     const token = /^Bearer ([A-Za-z0-9_-]{43})$/i.exec(request.headers.authorization ?? '')?.[1];
@@ -136,14 +150,31 @@ export function buildApp(
     },
   }, async (request) => requestRefund(pool, request.params.id, await authenticate(request), request.body.reason));
 
+  const namedWrites = process.env.WORK_ITEM_REQUIRE_NAMED_WRITES === 'true';
+  const sharedReadScope=process.env.OPS_SHARED_READ_SCOPE ?? 'legacy';
+  if(!['aggregate','legacy'].includes(sharedReadScope))throw new Error('OPS_SHARED_READ_SCOPE must be aggregate or legacy');
+  const deniedSharedRoles=new WeakMap<FastifyRequest,string>();
+  app.addHook('onError',async(request,_reply,error)=>{
+    const role=deniedSharedRoles.get(request);
+    if(!role || !(error instanceof PaymentError))return;
+    try{
+      await pool.query(`INSERT INTO operator_access_denials(request_id,role,method,route,status,reason)
+        VALUES($1,$2,$3,$4,$5,$6)`,[request.id,role,request.method,request.routeOptions.url,error.statusCode,error.code]);
+    }catch{request.log.error({event:'operator_denial_audit_unavailable',requestId:request.id},'Could not persist the shared credential denial');}
+  });
   function authenticateConsole(request: FastifyRequest) {
     if (!financeToken && !operationsToken) throw new PaymentError(503, 'FINANCE_NOT_CONFIGURED');
     const token = /^Bearer (\S+)$/i.exec(request.headers.authorization ?? '')?.[1];
     if (!token) throw new PaymentError(401, 'UNAUTHORIZED');
     const digest = tokenDigest(token);
-    if (financeToken && timingSafeEqual(digest, tokenDigest(financeToken))) return 'finance';
-    if (operationsToken && timingSafeEqual(digest, tokenDigest(operationsToken))) return 'operations';
-    throw new PaymentError(401, 'UNAUTHORIZED');
+    const role = financeToken && timingSafeEqual(digest, tokenDigest(financeToken)) ? 'finance' :
+      operationsToken && timingSafeEqual(digest, tokenDigest(operationsToken)) ? 'operations' : undefined;
+    if (!role) throw new PaymentError(401, 'UNAUTHORIZED');
+    if (sharedReadScope==='aggregate' && (!['GET','HEAD'].includes(request.method) || request.routeOptions.url!=='/finance/operations/metrics')) {
+      deniedSharedRoles.set(request,role);throw new PaymentError(403,'NAMED_ORGANIZATION_IDENTITY_REQUIRED');
+    }
+    if (namedWrites && !['GET','HEAD'].includes(request.method)) throw new PaymentError(403, 'WORK_ITEM_PERMISSION_REQUIRED');
+    return role;
   }
 
   function authenticateFinance(request: FastifyRequest) {

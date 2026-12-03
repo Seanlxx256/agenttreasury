@@ -1,0 +1,9 @@
+{
+  "events": [
+    {
+      "utc": "2026-12-02T23:42:44.706Z",
+      "step": "consistent-snapshot-exported"
+    }
+  ],
+  "error": "spawn /private/tmp/agenttreasury-online-backup.dYa6XkKH/prefix/bin/pg_dump ENOENT"
+}

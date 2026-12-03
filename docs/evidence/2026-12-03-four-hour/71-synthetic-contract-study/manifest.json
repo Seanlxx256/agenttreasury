@@ -1,0 +1,23 @@
+{
+  "scope": "Synthetic engineering study only; no historical invoice, human label, PI case or earlier contract challenge is used.",
+  "seed": 41471,
+  "scoring": "one constrained token, 15 allowed options, joint governing clause and evidence question",
+  "base": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "splits": {
+    "train": {
+      "count": 120,
+      "families": 20,
+      "sha256": "280531d7d6c440de5b37111a136870f6d399e027f0147b91c9d4cce19125b27f"
+    },
+    "valid": {
+      "count": 20,
+      "families": 5,
+      "sha256": "a21ecf28c39d4aaaaef2e0fd24e4dc5c91ffdeea7e3143bc4a8fd3f6e34955d5"
+    },
+    "test": {
+      "count": 40,
+      "families": 10,
+      "sha256": "bf1edaabe2b115a995950ab9ed15d8a6dacccd320c1e5c75fa4c09bc9c9a8694"
+    }
+  }
+}

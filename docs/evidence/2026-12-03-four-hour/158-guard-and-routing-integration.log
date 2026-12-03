@@ -1,0 +1,12 @@
+✔ opt-in source routing recovers actual meter discrepancies in a conditional review, supports data handoff and withholds money (1345.487333ms)
+✔ every checked-in migration is registered once and the readiness version matches the complete chain (3.117459ms)
+✔ legacy data is upgraded correctly when the new migrations run (1177.859958ms)
+✔ pinned recovery compares authority, prevents stale or cross-deployment application and never increases restored privileges (1170.924042ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2049.239875

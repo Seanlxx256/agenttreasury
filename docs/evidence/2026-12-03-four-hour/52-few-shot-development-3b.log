@@ -1,0 +1,50 @@
+{
+  "rules": {
+    "cases": 16,
+    "correct": 8,
+    "rightQuestion": 8,
+    "rightClause": 16,
+    "groundedQuotes": 16,
+    "correctEvidenceAvailability": 12,
+    "withheld": 16,
+    "unavailable": 0,
+    "p50Ms": 0.11937500000021828,
+    "p95Ms": 0.5384169999999813,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  "lexical": {
+    "cases": 16,
+    "correct": 15,
+    "rightQuestion": 15,
+    "rightClause": 16,
+    "groundedQuotes": 16,
+    "correctEvidenceAvailability": 15,
+    "withheld": 16,
+    "unavailable": 0,
+    "p50Ms": 0.13304099999913888,
+    "p95Ms": 0.6311670000004597,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  "few-shot": {
+    "cases": 16,
+    "correct": 14,
+    "rightQuestion": 14,
+    "rightClause": 16,
+    "groundedQuotes": 16,
+    "correctEvidenceAvailability": 15,
+    "withheld": 16,
+    "unavailable": 0,
+    "p50Ms": 517.341375,
+    "p95Ms": 4322.5311249999995,
+    "tokens": {
+      "input": 7512,
+      "output": 192
+    }
+  }
+}

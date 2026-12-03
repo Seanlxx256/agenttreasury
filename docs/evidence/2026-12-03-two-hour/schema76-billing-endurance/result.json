@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "restoredReceipts": 0,
+  "browser": null,
+  "endurance": {
+    "startedAt": "2026-12-02T23:36:12.080Z",
+    "at": "2026-12-03T00:11:12.128Z",
+    "runtime": "v22.23.5",
+    "secondsRequested": 2100,
+    "secondsObserved": 2100,
+    "rounds": 105,
+    "mutations": 27,
+    "receipts": 27,
+    "activeRevision": 29,
+    "expectedLines": 98,
+    "passed": true,
+    "scope": "Repeated synthetic correction lineage with two organizations and an unchanged payment journal"
+  },
+  "attachment": {
+    "fixture": "one finance-declared governing attachment",
+    "humanParticipants": 0,
+    "missing": "clarify-contract",
+    "supplied": "provider-price",
+    "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+    "priorReceiptVerified": true,
+    "afterReceiptVerified": true,
+    "financeIdentity": "north-pilot-finance",
+    "browser": false,
+    "model": null
+  },
+  "source": "synthetic buyer and vendor records",
+  "humanParticipants": 0,
+  "realFunds": false,
+  "model": null,
+  "originalLines": 100,
+  "originalBilled": "100000",
+  "effectiveLines": 99,
+  "effectiveBilled": "99000",
+  "amountUnit": "atomic USDC",
+  "caseEvent": "statement-corrected",
+  "originalReceipt": {
+    "verified": true,
+    "receiptSha256": "e1f9470504218eb97579478932f1d1bff1aefaa147d9c2e01f23b135f3bacca2",
+    "externallyPinned": true,
+    "statement": "APR-TEST",
+    "requestId": "ae1597f1-c178-4da3-85a2-f8594e904fe8",
+    "originalAgreement": true,
+    "verifiedSourceRecords": 2,
+    "groundedObservations": 5,
+    "adviceStatus": "finished",
+    "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+  },
+  "countsAtSecondRevision": {
+    "payments": 99,
+    "refunds": 0,
+    "revisions": 2
+  }
+}

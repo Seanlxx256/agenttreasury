@@ -1,0 +1,254 @@
+{
+  "source": "circle-public",
+  "endpoint": "https://api.circle.com/v2/x402/discovery/resources",
+  "query": "research",
+  "capturedAt": "2026-12-02T18:48:15.214Z",
+  "page": {
+    "rawDigest": "d93dd3007fdae177a85bf794a829c9331a4655be707c378528067e1de5cb899d",
+    "offers": [
+      {
+        "hash": "87d586de8de1e29bc7934c558c8e91dd484e06fd7767ef1db1f42a05131d5c50",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/research",
+          "provider": "Orthogonal",
+          "description": "Tavily Research performs comprehensive research on a given topic by conducting multiple searches, analyzing sources, and generating a detailed research report",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "scheme": "exact",
+          "price": "500000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-16T17:24:34.211Z"
+        }
+      },
+      {
+        "hash": "41b464c48b3477d367ad7c6e8fe3ce13591f6eae1dfb155ce72c8a4bc48b1482",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/research",
+          "provider": "Orthogonal",
+          "description": "Tavily Research performs comprehensive research on a given topic by conducting multiple searches, analyzing sources, and generating a detailed research report",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:5042",
+          "asset": "0x3600000000000000000000000000000000000000",
+          "scheme": "exact",
+          "price": "500000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-16T17:24:34.211Z"
+        }
+      },
+      {
+        "hash": "79355eaaa62dd3442ef8603d1587c08fd85fd662d21ec57fc086f7608cff109a",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tinyfish-agent/v1/research-run/%7Bresearch_run_id%7D",
+          "provider": "Orthogonal",
+          "description": "Get detailed information about a specific research run including status, report content, and sources",
+          "category": "INFRASTRUCTURE",
+          "method": "GET",
+          "supportsGateway": true,
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "scheme": "exact",
+          "price": "2880000",
+          "payTo": "0x2b21ed3826ad286ee0e1af918f68a635f3ee38a9",
+          "lastUpdated": "2026-11-23T21:31:49.122Z"
+        }
+      },
+      {
+        "hash": "6f74af1b86777cd8bd6bab03952faecd5f254156730c848d8b5037a8607218e9",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tinyfish-agent/v1/research-run/%7Bresearch_run_id%7D",
+          "provider": "Orthogonal",
+          "description": "Get detailed information about a specific research run including status, report content, and sources",
+          "category": "INFRASTRUCTURE",
+          "method": "GET",
+          "supportsGateway": true,
+          "network": "eip155:5042",
+          "asset": "0x3600000000000000000000000000000000000000",
+          "scheme": "exact",
+          "price": "2880000",
+          "payTo": "0x2b21ed3826ad286ee0e1af918f68a635f3ee38a9",
+          "lastUpdated": "2026-11-23T21:31:49.122Z"
+        }
+      },
+      {
+        "hash": "8d1f65875415467924d4c391b03a100fcdd5b33ba398fcdc68fcce36e84aeee1",
+        "listing": {
+          "resource": "https://np.orthogonal.com/extruct-ai/v1/deep_research_tasks",
+          "provider": "Orthogonal",
+          "description": "Create an async Extruct AI Deep Research task that produces a cited report on a company, person, or team",
+          "category": "DATA_ENRICHMENT",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "scheme": "exact",
+          "price": "900000",
+          "payTo": "0xd022d01b740049c62516c187634521f74dd1ef88",
+          "lastUpdated": "2026-11-23T21:31:33.483Z"
+        }
+      },
+      {
+        "hash": "a4442f98c0ec765b06fb5fa584d288f8ad156682a8161fe5dbe438a65e428989",
+        "listing": {
+          "resource": "https://np.orthogonal.com/extruct-ai/v1/deep_research_tasks",
+          "provider": "Orthogonal",
+          "description": "Create an async Extruct AI Deep Research task that produces a cited report on a company, person, or team",
+          "category": "DATA_ENRICHMENT",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:5042",
+          "asset": "0x3600000000000000000000000000000000000000",
+          "scheme": "exact",
+          "price": "900000",
+          "payTo": "0xd022d01b740049c62516c187634521f74dd1ef88",
+          "lastUpdated": "2026-11-23T21:31:33.483Z"
+        }
+      },
+      {
+        "hash": "1e987235599be07026efc1b1f2ea5a0a9a7f47f01ed5b7197bb4b3f6f8b7054b",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/search",
+          "provider": "Orthogonal",
+          "description": "Execute a search query using Tavily Search",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "scheme": "exact",
+          "price": "10000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-23T21:23:59.853Z"
+        }
+      },
+      {
+        "hash": "b60c89ce98cfc1bfbda873fbc7b6c0a130ddb9c26743ecada188a9adca8724be",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/search",
+          "provider": "Orthogonal",
+          "description": "Execute a search query using Tavily Search",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:5042",
+          "asset": "0x3600000000000000000000000000000000000000",
+          "scheme": "exact",
+          "price": "10000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-23T21:23:59.853Z"
+        }
+      },
+      {
+        "hash": "ce81020ac4d6fabed22acebe96332757e5d1a1d77eb5da46b60045c51e8a59b9",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/crawl",
+          "provider": "Orthogonal",
+          "description": "Tavily Crawl is a graph-based website traversal tool that can explore hundreds of paths in parallel with built-in extraction and intelligent discovery",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "scheme": "exact",
+          "price": "150000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-23T21:24:10.745Z"
+        }
+      },
+      {
+        "hash": "445d45801adad1a0a87a3a50d058cdf8712a6c02e6d33aa0f621a3e88197fe23",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/crawl",
+          "provider": "Orthogonal",
+          "description": "Tavily Crawl is a graph-based website traversal tool that can explore hundreds of paths in parallel with built-in extraction and intelligent discovery",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:5042",
+          "asset": "0x3600000000000000000000000000000000000000",
+          "scheme": "exact",
+          "price": "150000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-23T21:24:10.745Z"
+        }
+      },
+      {
+        "hash": "5a765c17a86f1350340d09e49384b4afd46d5a60ccd9f5635a0dcc20a35c325e",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/extract",
+          "provider": "Orthogonal",
+          "description": "Extract web page content from one or more specified URLs using Tavily Extract",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "scheme": "exact",
+          "price": "1000000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-23T21:24:11.309Z"
+        }
+      },
+      {
+        "hash": "515c4f5aad49687b4ce1eaf74425ebb12e5f8236f615ff9708fd0543ebb0c619",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/extract",
+          "provider": "Orthogonal",
+          "description": "Extract web page content from one or more specified URLs using Tavily Extract",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:5042",
+          "asset": "0x3600000000000000000000000000000000000000",
+          "scheme": "exact",
+          "price": "1000000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-23T21:24:11.309Z"
+        }
+      },
+      {
+        "hash": "bda5a769a04b987755125c18b84a7a992f0a9504ec8b27ded7db32350dc1dd6d",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/map",
+          "provider": "Orthogonal",
+          "description": "Tavily Map traverses websites like a graph and can explore hundreds of paths in parallel with intelligent discovery to generate comprehensive site maps",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:8453",
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "scheme": "exact",
+          "price": "50000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-23T21:24:09.674Z"
+        }
+      },
+      {
+        "hash": "d5eb047755b529a1cc9bf3915ab0aa357786710f66898bdb789d0b8c8dba0cce",
+        "listing": {
+          "resource": "https://np.orthogonal.com/tavily/map",
+          "provider": "Orthogonal",
+          "description": "Tavily Map traverses websites like a graph and can explore hundreds of paths in parallel with intelligent discovery to generate comprehensive site maps",
+          "category": "WEB_SEARCH_RESEARCH",
+          "method": "POST",
+          "supportsGateway": true,
+          "network": "eip155:5042",
+          "asset": "0x3600000000000000000000000000000000000000",
+          "scheme": "exact",
+          "price": "50000",
+          "payTo": "0x7f1e8ada9f03b292865ddf4d9737319af6963a86",
+          "lastUpdated": "2026-11-23T21:24:09.674Z"
+        }
+      }
+    ],
+    "skipped": 6,
+    "offset": 0,
+    "limit": 10,
+    "total": 1487,
+    "nextOffset": 10
+  }
+}

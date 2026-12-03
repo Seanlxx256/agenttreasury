@@ -1,0 +1,7 @@
+
+> agenttreasury@0.1.0 build
+> tsc -p tsconfig.json
+
+src/gateway-work-item-evidence.ts(56,37): error TS2339: Property 'linkage' does not exist on type '{ verification: "verified"; source: { kind: "rpc" | "fixture"; chainId: number; endpointFingerprint?: string | undefined; } | null; window: { openingBlock: string; openingHash: `0x${string}`; from: string; to: string; closingHash: `0x${string}`; }; ... 8 more ...; digest: string; } | { ...; }'.
+  Property 'linkage' does not exist on type '{ verification: "failed"; reason: string; scanId: string; capturedAt: string; digest: string; }'.
+src/gateway-work-item-evidence.ts(56,51): error TS7006: Parameter 'link' implicitly has an 'any' type.

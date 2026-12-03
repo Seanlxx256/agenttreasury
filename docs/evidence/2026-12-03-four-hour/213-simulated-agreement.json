@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "kind": "payment-review-agreement",
+  "mode": "simulated-rehearsal",
+  "dataset": "payment-investigation-review-v1",
+  "packetSha256": "77c79af6c062ba74df2809a67890d22a503bf81ef6a85a38e9e2b23bf9baca83",
+  "identityVerified": false,
+  "frozen": false,
+  "reviewers": [
+    {
+      "alias": "codex-simulation",
+      "reviewFileSha256": "e7a894027f4dd86bd4d7b8968b6d8a08f9d9bac0c3c5197278866e3c12c42cfe"
+    },
+    {
+      "alias": "second-mechanical-simulation",
+      "reviewFileSha256": "80f174136fa538d71e67612d9a2f35248ec54112e3919f78566cb755f72108c1"
+    }
+  ],
+  "caseCount": 12,
+  "identicalPathSets": 9,
+  "withSharedPath": 10,
+  "adjudicationQueue": [
+    "PI-01",
+    "PI-02",
+    "PI-03"
+  ],
+  "cases": [
+    {
+      "id": "PI-01",
+      "category": "overlapping-path-sets",
+      "shared": [
+        {
+          "outcome": "review-missing-evidence",
+          "sources": [
+            "gateway"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [
+        {
+          "outcome": "contact-merchant",
+          "sources": [
+            "delivery"
+          ]
+        }
+      ],
+      "needsAdjudication": true,
+      "leftComment": {
+        "rationale": "The absent Gateway record leaves payment acceptance unresolved. A missing delivery does not resolve the payment state.",
+        "openQuestions": [
+          "Did the provider accept the original authorization?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "Mechanical comparison exercise only. This alternate response is deliberately constructed.",
+        "openQuestions": [
+          "Did the provider accept the original authorization?"
+        ]
+      }
+    },
+    {
+      "id": "PI-02",
+      "category": "shared-outcome-different-evidence",
+      "shared": [],
+      "leftOnly": [
+        {
+          "outcome": "review-missing-evidence",
+          "sources": [
+            "delivery"
+          ]
+        }
+      ],
+      "rightOnly": [
+        {
+          "outcome": "review-missing-evidence",
+          "sources": [
+            "gateway"
+          ]
+        }
+      ],
+      "needsAdjudication": true,
+      "leftComment": {
+        "rationale": "A charge is recorded, but the delivery lookup was unavailable. Retrieval and merchant contact require different delivery evidence.",
+        "openQuestions": [
+          "Is the original result stored?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "Mechanical comparison exercise only. This alternate response is deliberately constructed.",
+        "openQuestions": [
+          "Is the original result stored?"
+        ]
+      }
+    },
+    {
+      "id": "PI-03",
+      "category": "different-outcomes",
+      "shared": [],
+      "leftOnly": [
+        {
+          "outcome": "wait-for-payment",
+          "sources": [
+            "gateway"
+          ]
+        }
+      ],
+      "rightOnly": [
+        {
+          "outcome": "review-conflict",
+          "sources": [
+            "delivery"
+          ]
+        }
+      ],
+      "needsAdjudication": true,
+      "leftComment": {
+        "rationale": "Gateway reports a pending payment. The retained result does not confirm that the payment completed.",
+        "openQuestions": [
+          "Will the pending payment complete?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "Mechanical comparison exercise only. This alternate response is deliberately constructed.",
+        "openQuestions": [
+          "Will the pending payment complete?"
+        ]
+      }
+    },
+    {
+      "id": "PI-04",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "review-failed-payment",
+          "sources": [
+            "gateway"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "Gateway explicitly records failure. Inspect that failure before proposing another purchase.",
+        "openQuestions": [
+          "What caused the documented failure?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "Gateway explicitly records failure. Inspect that failure before proposing another purchase.",
+        "openQuestions": [
+          "What caused the documented failure?"
+        ]
+      }
+    },
+    {
+      "id": "PI-05",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "records-agree",
+          "sources": [
+            "authorization"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "The authorized and observed recipients match in the supplied current record.",
+        "openQuestions": []
+      },
+      "rightComment": {
+        "rationale": "The authorized and observed recipients match in the supplied current record.",
+        "openQuestions": []
+      }
+    },
+    {
+      "id": "PI-06",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "review-missing-evidence",
+          "sources": [
+            "authorization"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "The authorization is stale, so the current recipient comparison is unresolved.",
+        "openQuestions": [
+          "What does the current authorization show?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "The authorization is stale, so the current recipient comparison is unresolved.",
+        "openQuestions": [
+          "What does the current authorization show?"
+        ]
+      }
+    },
+    {
+      "id": "PI-07",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "review-missing-evidence",
+          "sources": [
+            "journal"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "The returned journal belongs to another purchase and cannot establish an amount discrepancy here.",
+        "openQuestions": [
+          "Where is the journal for this purchase?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "The returned journal belongs to another purchase and cannot establish an amount discrepancy here.",
+        "openQuestions": [
+          "Where is the journal for this purchase?"
+        ]
+      }
+    },
+    {
+      "id": "PI-08",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "review-missing-evidence",
+          "sources": [
+            "journal"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "The missing journal provides no posted amount to compare.",
+        "openQuestions": [
+          "Is a posting for this purchase available?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "The missing journal provides no posted amount to compare.",
+        "openQuestions": [
+          "Is a posting for this purchase available?"
+        ]
+      }
+    },
+    {
+      "id": "PI-09",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "review-conflict",
+          "sources": [
+            "refund"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "The refund is linked to this purchase but its amount differs. The discrepancy needs review.",
+        "openQuestions": [
+          "What explains the linked amount difference?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "The refund is linked to this purchase but its amount differs. The discrepancy needs review.",
+        "openQuestions": [
+          "What explains the linked amount difference?"
+        ]
+      }
+    },
+    {
+      "id": "PI-10",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "records-agree",
+          "sources": [
+            "refund"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "The refund comparison reports both a valid link to the purchase and a matching amount.",
+        "openQuestions": []
+      },
+      "rightComment": {
+        "rationale": "The refund comparison reports both a valid link to the purchase and a matching amount.",
+        "openQuestions": []
+      }
+    },
+    {
+      "id": "PI-11",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "review-conflict",
+          "sources": [
+            "balance"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "The chain and ledger deltas have equal magnitude and opposite signs. Their signed changes disagree.",
+        "openQuestions": [
+          "Why are the changes recorded in opposite directions?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "The chain and ledger deltas have equal magnitude and opposite signs. Their signed changes disagree.",
+        "openQuestions": [
+          "Why are the changes recorded in opposite directions?"
+        ]
+      }
+    },
+    {
+      "id": "PI-12",
+      "category": "identical-path-sets",
+      "shared": [
+        {
+          "outcome": "review-missing-evidence",
+          "sources": [
+            "balance"
+          ]
+        }
+      ],
+      "leftOnly": [],
+      "rightOnly": [],
+      "needsAdjudication": false,
+      "leftComment": {
+        "rationale": "The unavailable balance lookup gives no basis to establish either agreement or a discrepancy.",
+        "openQuestions": [
+          "Can the balance comparison be recovered?"
+        ]
+      },
+      "rightComment": {
+        "rationale": "The unavailable balance lookup gives no basis to establish either agreement or a discrepancy.",
+        "openQuestions": [
+          "Can the balance comparison be recovered?"
+        ]
+      }
+    }
+  ],
+  "interpretation": "Different accepted paths remain visible. A coordinator resolves differences and retains the original reviews. Agreement does not establish the correctness of either decision."
+}

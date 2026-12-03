@@ -1,0 +1,10 @@
+✔ allocation reconciles exact units, ambiguous payment evidence and repeated exports independently of order (4.062375ms)
+✔ finance reconciles synthetic distributions through ordinary API; imports and tenant reads are isolated (1043.115917ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1626.833792

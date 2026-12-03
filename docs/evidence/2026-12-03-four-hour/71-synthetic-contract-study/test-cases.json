@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "test-022",
+    "family": "test-2-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Image Tagger: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "2",
+        "text": "Report Compiler: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: Compare when the first call stalled and when its replacement began; close attempts count together."
+      }
+    ],
+    "note": "We dispute the image tagger line on this invoice.",
+    "expected": "execution-meter",
+    "expectedClause": "1",
+    "answer": "C",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the image tagger line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Image Tagger: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"2\",\"text\":\"Report Compiler: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"3\",\"text\":\"Document Translator: Compare when the first call stalled and when its replacement began; close attempts count together.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-026",
+    "family": "test-3-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Image Tagger: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "2",
+        "text": "Route Estimator: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "3",
+        "text": "Schedule Solver: The omitted commercial exhibit has the decisive condition for this product."
+      }
+    ],
+    "note": "We dispute the image tagger line on this invoice.",
+    "expected": "credit-memo",
+    "expectedClause": "1",
+    "answer": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the image tagger line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Image Tagger: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"2\",\"text\":\"Route Estimator: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"3\",\"text\":\"Schedule Solver: The omitted commercial exhibit has the decisive condition for this product.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-029",
+    "family": "test-3-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Document Translator: One fee covers calls separated by less than the contractual cooldown."
+      },
+      {
+        "id": "2",
+        "text": "Schedule Solver: Billing is triggered by the receiving team's sign-off on a particular result."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: The amount due changes on issuance of a seller document crediting the disputed line."
+      }
+    ],
+    "note": "Please review the second charge for the image tagger.",
+    "expected": "credit-memo",
+    "expectedClause": "3",
+    "answer": "N",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the image tagger.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Document Translator: One fee covers calls separated by less than the contractual cooldown.\"},{\"id\":\"2\",\"text\":\"Schedule Solver: Billing is triggered by the receiving team's sign-off on a particular result.\"},{\"id\":\"3\",\"text\":\"Image Tagger: The amount due changes on issuance of a seller document crediting the disputed line.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-034",
+    "family": "test-4-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: The omitted commercial exhibit has the decisive condition for this product."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: One fee covers calls separated by less than the contractual cooldown."
+      }
+    ],
+    "note": "We dispute the schedule solver line on this invoice.",
+    "expected": "clarify-contract",
+    "expectedClause": "1",
+    "answer": "E",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the schedule solver line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: The omitted commercial exhibit has the decisive condition for this product.\"},{\"id\":\"2\",\"text\":\"Image Tagger: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"3\",\"text\":\"Document Translator: One fee covers calls separated by less than the contractual cooldown.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-015",
+    "family": "test-1-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "2",
+        "text": "Report Compiler: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: The concession takes effect when the merchant books a compensating invoice entry."
+      }
+    ],
+    "note": "The repeated fee is for schedule solver; please identify the supporting record.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "1",
+    "answer": "B",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for schedule solver; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"2\",\"text\":\"Report Compiler: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"3\",\"text\":\"Image Tagger: The concession takes effect when the merchant books a compensating invoice entry.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-024",
+    "family": "test-2-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "2",
+        "text": "Route Estimator: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: One fee covers calls separated by less than the contractual cooldown."
+      }
+    ],
+    "note": "Our invoice includes two units of route estimator. Which evidence should finance request?",
+    "expected": "execution-meter",
+    "expectedClause": "2",
+    "answer": "H",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of route estimator. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"2\",\"text\":\"Route Estimator: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"3\",\"text\":\"Document Translator: One fee covers calls separated by less than the contractual cooldown.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-006",
+    "family": "test-0-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Report Compiler: A dispatched item has no value until machinery actually performs the job and records that unit."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: One fee covers calls separated by less than the contractual cooldown."
+      }
+    ],
+    "note": "We dispute the document translator line on this invoice.",
+    "expected": "retry-timeline",
+    "expectedClause": "3",
+    "answer": "K",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the document translator line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Report Compiler: A dispatched item has no value until machinery actually performs the job and records that unit.\"},{\"id\":\"2\",\"text\":\"Image Tagger: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"3\",\"text\":\"Document Translator: One fee covers calls separated by less than the contractual cooldown.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-023",
+    "family": "test-2-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Document Translator: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "2",
+        "text": "Route Estimator: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: Compare when the first call stalled and when its replacement began; close attempts count together."
+      }
+    ],
+    "note": "The repeated fee is for document translator; please identify the supporting record.",
+    "expected": "execution-meter",
+    "expectedClause": "1",
+    "answer": "C",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for document translator; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Document Translator: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"2\",\"text\":\"Route Estimator: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"3\",\"text\":\"Image Tagger: Compare when the first call stalled and when its replacement began; close attempts count together.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-012",
+    "family": "test-1-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Image Tagger: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "2",
+        "text": "Report Compiler: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: Billing is triggered by the receiving team's sign-off on a particular result."
+      }
+    ],
+    "note": "Our invoice includes two units of document translator. Which evidence should finance request?",
+    "expected": "delivery-acceptance",
+    "expectedClause": "3",
+    "answer": "L",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of document translator. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Image Tagger: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"2\",\"text\":\"Report Compiler: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"},{\"id\":\"3\",\"text\":\"Document Translator: Billing is triggered by the receiving team's sign-off on a particular result.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-033",
+    "family": "test-4-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: One fee covers calls separated by less than the contractual cooldown."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: The omitted commercial exhibit has the decisive condition for this product."
+      }
+    ],
+    "note": "Please review the second charge for the document translator.",
+    "expected": "clarify-contract",
+    "expectedClause": "3",
+    "answer": "O",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the document translator.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: One fee covers calls separated by less than the contractual cooldown.\"},{\"id\":\"2\",\"text\":\"Image Tagger: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"3\",\"text\":\"Document Translator: The omitted commercial exhibit has the decisive condition for this product.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-035",
+    "family": "test-4-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "2",
+        "text": "Document Translator: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: The omitted commercial exhibit has the decisive condition for this product."
+      }
+    ],
+    "note": "The repeated fee is for image tagger; please identify the supporting record.",
+    "expected": "clarify-contract",
+    "expectedClause": "3",
+    "answer": "O",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for image tagger; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"2\",\"text\":\"Document Translator: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"3\",\"text\":\"Image Tagger: The omitted commercial exhibit has the decisive condition for this product.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-004",
+    "family": "test-0-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: The amount due changes on issuance of a seller document crediting the disputed line."
+      },
+      {
+        "id": "3",
+        "text": "Route Estimator: Billing is triggered by the receiving team's sign-off on a particular result."
+      }
+    ],
+    "note": "Our invoice includes two units of schedule solver. Which evidence should finance request?",
+    "expected": "retry-timeline",
+    "expectedClause": "1",
+    "answer": "A",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of schedule solver. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"2\",\"text\":\"Image Tagger: The amount due changes on issuance of a seller document crediting the disputed line.\"},{\"id\":\"3\",\"text\":\"Route Estimator: Billing is triggered by the receiving team's sign-off on a particular result.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-038",
+    "family": "test-4-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Audit Export: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: A dispatched item has no value until machinery actually performs the job and records that unit."
+      }
+    ],
+    "note": "We dispute the audit export line on this invoice.",
+    "expected": "clarify-contract",
+    "expectedClause": "1",
+    "answer": "E",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the audit export line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Audit Export: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"},{\"id\":\"2\",\"text\":\"Image Tagger: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"3\",\"text\":\"Document Translator: A dispatched item has no value until machinery actually performs the job and records that unit.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-031",
+    "family": "test-3-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Document Translator: The omitted commercial exhibit has the decisive condition for this product."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "3",
+        "text": "Schedule Solver: The amount due changes on issuance of a seller document crediting the disputed line."
+      }
+    ],
+    "note": "The repeated fee is for schedule solver; please identify the supporting record.",
+    "expected": "credit-memo",
+    "expectedClause": "3",
+    "answer": "N",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for schedule solver; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Document Translator: The omitted commercial exhibit has the decisive condition for this product.\"},{\"id\":\"2\",\"text\":\"Image Tagger: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"3\",\"text\":\"Schedule Solver: The amount due changes on issuance of a seller document crediting the disputed line.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-018",
+    "family": "test-2-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Image Tagger: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "2",
+        "text": "Document Translator: A dispatched item has no value until machinery actually performs the job and records that unit."
+      },
+      {
+        "id": "3",
+        "text": "Report Compiler: Billing is triggered by the receiving team's sign-off on a particular result."
+      }
+    ],
+    "note": "We dispute the document translator line on this invoice.",
+    "expected": "execution-meter",
+    "expectedClause": "2",
+    "answer": "H",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the document translator line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Image Tagger: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"2\",\"text\":\"Document Translator: A dispatched item has no value until machinery actually performs the job and records that unit.\"},{\"id\":\"3\",\"text\":\"Report Compiler: Billing is triggered by the receiving team's sign-off on a particular result.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-019",
+    "family": "test-2-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "2",
+        "text": "Report Compiler: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "3",
+        "text": "Audit Export: A dispatched item has no value until machinery actually performs the job and records that unit."
+      }
+    ],
+    "note": "The repeated fee is for audit export; please identify the supporting record.",
+    "expected": "execution-meter",
+    "expectedClause": "3",
+    "answer": "M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for audit export; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"2\",\"text\":\"Report Compiler: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"3\",\"text\":\"Audit Export: A dispatched item has no value until machinery actually performs the job and records that unit.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-021",
+    "family": "test-2-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "2",
+        "text": "Audit Export: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: Compute fees follow instrumented work performed inside the runner."
+      }
+    ],
+    "note": "Please review the second charge for the image tagger.",
+    "expected": "execution-meter",
+    "expectedClause": "3",
+    "answer": "M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the image tagger.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"2\",\"text\":\"Audit Export: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"3\",\"text\":\"Image Tagger: Compute fees follow instrumented work performed inside the runner.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-008",
+    "family": "test-0-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "2",
+        "text": "Document Translator: One fee covers calls separated by less than the contractual cooldown."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: Compute fees follow instrumented work performed inside the runner."
+      }
+    ],
+    "note": "Our invoice includes two units of document translator. Which evidence should finance request?",
+    "expected": "retry-timeline",
+    "expectedClause": "2",
+    "answer": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of document translator. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"2\",\"text\":\"Document Translator: One fee covers calls separated by less than the contractual cooldown.\"},{\"id\":\"3\",\"text\":\"Image Tagger: Compute fees follow instrumented work performed inside the runner.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-016",
+    "family": "test-1-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: One fee covers calls separated by less than the contractual cooldown."
+      },
+      {
+        "id": "2",
+        "text": "Schedule Solver: A dispatched item has no value until machinery actually performs the job and records that unit."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      }
+    ],
+    "note": "Our invoice includes two units of image tagger. Which evidence should finance request?",
+    "expected": "delivery-acceptance",
+    "expectedClause": "3",
+    "answer": "L",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of image tagger. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: One fee covers calls separated by less than the contractual cooldown.\"},{\"id\":\"2\",\"text\":\"Schedule Solver: A dispatched item has no value until machinery actually performs the job and records that unit.\"},{\"id\":\"3\",\"text\":\"Image Tagger: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-028",
+    "family": "test-3-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Report Compiler: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "2",
+        "text": "Document Translator: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "3",
+        "text": "Route Estimator: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      }
+    ],
+    "note": "Our invoice includes two units of report compiler. Which evidence should finance request?",
+    "expected": "credit-memo",
+    "expectedClause": "1",
+    "answer": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of report compiler. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Report Compiler: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"2\",\"text\":\"Document Translator: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"3\",\"text\":\"Route Estimator: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-037",
+    "family": "test-4-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Report Compiler: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      },
+      {
+        "id": "2",
+        "text": "Audit Export: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "3",
+        "text": "Schedule Solver: One fee covers calls separated by less than the contractual cooldown."
+      }
+    ],
+    "note": "Please review the second charge for the report compiler.",
+    "expected": "clarify-contract",
+    "expectedClause": "1",
+    "answer": "E",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the report compiler.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Report Compiler: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"},{\"id\":\"2\",\"text\":\"Audit Export: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"3\",\"text\":\"Schedule Solver: One fee covers calls separated by less than the contractual cooldown.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-005",
+    "family": "test-0-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: One fee covers calls separated by less than the contractual cooldown."
+      },
+      {
+        "id": "3",
+        "text": "Audit Export: Billing is triggered by the receiving team's sign-off on a particular result."
+      }
+    ],
+    "note": "Please review the second charge for the image tagger.",
+    "expected": "retry-timeline",
+    "expectedClause": "2",
+    "answer": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the image tagger.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"2\",\"text\":\"Image Tagger: One fee covers calls separated by less than the contractual cooldown.\"},{\"id\":\"3\",\"text\":\"Audit Export: Billing is triggered by the receiving team's sign-off on a particular result.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-025",
+    "family": "test-3-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Report Compiler: A dispatched item has no value until machinery actually performs the job and records that unit."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: The concession takes effect when the merchant books a compensating invoice entry."
+      }
+    ],
+    "note": "Please review the second charge for the document translator.",
+    "expected": "credit-memo",
+    "expectedClause": "3",
+    "answer": "N",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the document translator.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Report Compiler: A dispatched item has no value until machinery actually performs the job and records that unit.\"},{\"id\":\"2\",\"text\":\"Image Tagger: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"},{\"id\":\"3\",\"text\":\"Document Translator: The concession takes effect when the merchant books a compensating invoice entry.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-032",
+    "family": "test-3-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "2",
+        "text": "Route Estimator: The omitted commercial exhibit has the decisive condition for this product."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: The amount due changes on issuance of a seller document crediting the disputed line."
+      }
+    ],
+    "note": "Our invoice includes two units of image tagger. Which evidence should finance request?",
+    "expected": "credit-memo",
+    "expectedClause": "3",
+    "answer": "N",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of image tagger. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"2\",\"text\":\"Route Estimator: The omitted commercial exhibit has the decisive condition for this product.\"},{\"id\":\"3\",\"text\":\"Image Tagger: The amount due changes on issuance of a seller document crediting the disputed line.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-011",
+    "family": "test-1-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: Billing is triggered by the receiving team's sign-off on a particular result."
+      },
+      {
+        "id": "3",
+        "text": "Schedule Solver: The omitted commercial exhibit has the decisive condition for this product."
+      }
+    ],
+    "note": "The repeated fee is for image tagger; please identify the supporting record.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "2",
+    "answer": "G",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for image tagger; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"2\",\"text\":\"Image Tagger: Billing is triggered by the receiving team's sign-off on a particular result.\"},{\"id\":\"3\",\"text\":\"Schedule Solver: The omitted commercial exhibit has the decisive condition for this product.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-002",
+    "family": "test-0-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "2",
+        "text": "Document Translator: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "3",
+        "text": "Schedule Solver: A dispatched item has no value until machinery actually performs the job and records that unit."
+      }
+    ],
+    "note": "We dispute the document translator line on this invoice.",
+    "expected": "retry-timeline",
+    "expectedClause": "2",
+    "answer": "F",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the document translator line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"2\",\"text\":\"Document Translator: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"3\",\"text\":\"Schedule Solver: A dispatched item has no value until machinery actually performs the job and records that unit.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-014",
+    "family": "test-1-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Document Translator: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      },
+      {
+        "id": "2",
+        "text": "Report Compiler: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: The amount due changes on issuance of a seller document crediting the disputed line."
+      }
+    ],
+    "note": "We dispute the report compiler line on this invoice.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "2",
+    "answer": "G",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the report compiler line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Document Translator: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"},{\"id\":\"2\",\"text\":\"Report Compiler: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"3\",\"text\":\"Image Tagger: The amount due changes on issuance of a seller document crediting the disputed line.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-003",
+    "family": "test-0-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "2",
+        "text": "Audit Export: A dispatched item has no value until machinery actually performs the job and records that unit."
+      },
+      {
+        "id": "3",
+        "text": "Report Compiler: Compare when the first call stalled and when its replacement began; close attempts count together."
+      }
+    ],
+    "note": "The repeated fee is for report compiler; please identify the supporting record.",
+    "expected": "retry-timeline",
+    "expectedClause": "3",
+    "answer": "K",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for report compiler; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"2\",\"text\":\"Audit Export: A dispatched item has no value until machinery actually performs the job and records that unit.\"},{\"id\":\"3\",\"text\":\"Report Compiler: Compare when the first call stalled and when its replacement began; close attempts count together.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-036",
+    "family": "test-4-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Report Compiler: The omitted commercial exhibit has the decisive condition for this product."
+      },
+      {
+        "id": "2",
+        "text": "Route Estimator: The amount due changes on issuance of a seller document crediting the disputed line."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: Billing is triggered by the receiving team's sign-off on a particular result."
+      }
+    ],
+    "note": "Our invoice includes two units of report compiler. Which evidence should finance request?",
+    "expected": "clarify-contract",
+    "expectedClause": "1",
+    "answer": "E",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of report compiler. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Report Compiler: The omitted commercial exhibit has the decisive condition for this product.\"},{\"id\":\"2\",\"text\":\"Route Estimator: The amount due changes on issuance of a seller document crediting the disputed line.\"},{\"id\":\"3\",\"text\":\"Image Tagger: Billing is triggered by the receiving team's sign-off on a particular result.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-007",
+    "family": "test-0-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: The omitted commercial exhibit has the decisive condition for this product."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: Compute fees follow instrumented work performed inside the runner."
+      },
+      {
+        "id": "3",
+        "text": "Report Compiler: One fee covers calls separated by less than the contractual cooldown."
+      }
+    ],
+    "note": "The repeated fee is for report compiler; please identify the supporting record.",
+    "expected": "retry-timeline",
+    "expectedClause": "3",
+    "answer": "K",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for report compiler; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: The omitted commercial exhibit has the decisive condition for this product.\"},{\"id\":\"2\",\"text\":\"Image Tagger: Compute fees follow instrumented work performed inside the runner.\"},{\"id\":\"3\",\"text\":\"Report Compiler: One fee covers calls separated by less than the contractual cooldown.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-020",
+    "family": "test-2-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Report Compiler: A dispatched item has no value until machinery actually performs the job and records that unit."
+      },
+      {
+        "id": "2",
+        "text": "Document Translator: The amount due changes on issuance of a seller document crediting the disputed line."
+      },
+      {
+        "id": "3",
+        "text": "Schedule Solver: The omitted commercial exhibit has the decisive condition for this product."
+      }
+    ],
+    "note": "Our invoice includes two units of report compiler. Which evidence should finance request?",
+    "expected": "execution-meter",
+    "expectedClause": "1",
+    "answer": "C",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of report compiler. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Report Compiler: A dispatched item has no value until machinery actually performs the job and records that unit.\"},{\"id\":\"2\",\"text\":\"Document Translator: The amount due changes on issuance of a seller document crediting the disputed line.\"},{\"id\":\"3\",\"text\":\"Schedule Solver: The omitted commercial exhibit has the decisive condition for this product.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-040",
+    "family": "test-4-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Document Translator: Billing is triggered by the receiving team's sign-off on a particular result."
+      },
+      {
+        "id": "2",
+        "text": "Route Estimator: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      }
+    ],
+    "note": "Our invoice includes two units of image tagger. Which evidence should finance request?",
+    "expected": "clarify-contract",
+    "expectedClause": "3",
+    "answer": "O",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of image tagger. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Document Translator: Billing is triggered by the receiving team's sign-off on a particular result.\"},{\"id\":\"2\",\"text\":\"Route Estimator: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"3\",\"text\":\"Image Tagger: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-027",
+    "family": "test-3-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Audit Export: The concession takes effect when the merchant books a compensating invoice entry."
+      },
+      {
+        "id": "2",
+        "text": "Schedule Solver: One fee covers calls separated by less than the contractual cooldown."
+      },
+      {
+        "id": "3",
+        "text": "Report Compiler: Compute fees follow instrumented work performed inside the runner."
+      }
+    ],
+    "note": "The repeated fee is for audit export; please identify the supporting record.",
+    "expected": "credit-memo",
+    "expectedClause": "1",
+    "answer": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for audit export; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Audit Export: The concession takes effect when the merchant books a compensating invoice entry.\"},{\"id\":\"2\",\"text\":\"Schedule Solver: One fee covers calls separated by less than the contractual cooldown.\"},{\"id\":\"3\",\"text\":\"Report Compiler: Compute fees follow instrumented work performed inside the runner.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-030",
+    "family": "test-3-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Schedule Solver: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "2",
+        "text": "Document Translator: The amount due changes on issuance of a seller document crediting the disputed line."
+      },
+      {
+        "id": "3",
+        "text": "Audit Export: Compute fees follow instrumented work performed inside the runner."
+      }
+    ],
+    "note": "We dispute the document translator line on this invoice.",
+    "expected": "credit-memo",
+    "expectedClause": "2",
+    "answer": "I",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the document translator line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Schedule Solver: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"2\",\"text\":\"Document Translator: The amount due changes on issuance of a seller document crediting the disputed line.\"},{\"id\":\"3\",\"text\":\"Audit Export: Compute fees follow instrumented work performed inside the runner.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-013",
+    "family": "test-1-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: Only an artifact delivered to and acknowledged by the purchasing team is chargeable."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: The omitted commercial exhibit has the decisive condition for this product."
+      },
+      {
+        "id": "3",
+        "text": "Audit Export: Compute fees follow instrumented work performed inside the runner."
+      }
+    ],
+    "note": "Please review the second charge for the route estimator.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "1",
+    "answer": "B",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the route estimator.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: Only an artifact delivered to and acknowledged by the purchasing team is chargeable.\"},{\"id\":\"2\",\"text\":\"Image Tagger: The omitted commercial exhibit has the decisive condition for this product.\"},{\"id\":\"3\",\"text\":\"Audit Export: Compute fees follow instrumented work performed inside the runner.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-001",
+    "family": "test-0-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "2",
+        "text": "Audit Export: Billing is triggered by the receiving team's sign-off on a particular result."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: Compute fees follow instrumented work performed inside the runner."
+      }
+    ],
+    "note": "Please review the second charge for the route estimator.",
+    "expected": "retry-timeline",
+    "expectedClause": "1",
+    "answer": "A",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the route estimator.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"2\",\"text\":\"Audit Export: Billing is triggered by the receiving team's sign-off on a particular result.\"},{\"id\":\"3\",\"text\":\"Image Tagger: Compute fees follow instrumented work performed inside the runner.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-010",
+    "family": "test-1-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Route Estimator: Billing is triggered by the receiving team's sign-off on a particular result."
+      },
+      {
+        "id": "2",
+        "text": "Audit Export: One fee covers calls separated by less than the contractual cooldown."
+      },
+      {
+        "id": "3",
+        "text": "Document Translator: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      }
+    ],
+    "note": "We dispute the route estimator line on this invoice.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "1",
+    "answer": "B",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the route estimator line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Route Estimator: Billing is triggered by the receiving team's sign-off on a particular result.\"},{\"id\":\"2\",\"text\":\"Audit Export: One fee covers calls separated by less than the contractual cooldown.\"},{\"id\":\"3\",\"text\":\"Document Translator: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-017",
+    "family": "test-2-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Image Tagger: One fee covers calls separated by less than the contractual cooldown."
+      },
+      {
+        "id": "2",
+        "text": "Report Compiler: A dispatched item has no value until machinery actually performs the job and records that unit."
+      },
+      {
+        "id": "3",
+        "text": "Route Estimator: Billing is triggered by the receiving team's sign-off on a particular result."
+      }
+    ],
+    "note": "Please review the second charge for the report compiler.",
+    "expected": "execution-meter",
+    "expectedClause": "2",
+    "answer": "H",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the report compiler.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Image Tagger: One fee covers calls separated by less than the contractual cooldown.\"},{\"id\":\"2\",\"text\":\"Report Compiler: A dispatched item has no value until machinery actually performs the job and records that unit.\"},{\"id\":\"3\",\"text\":\"Route Estimator: Billing is triggered by the receiving team's sign-off on a particular result.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-039",
+    "family": "test-4-1",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Audit Export: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      },
+      {
+        "id": "2",
+        "text": "Image Tagger: Compare when the first call stalled and when its replacement began; close attempts count together."
+      },
+      {
+        "id": "3",
+        "text": "Route Estimator: The amount due changes on issuance of a seller document crediting the disputed line."
+      }
+    ],
+    "note": "The repeated fee is for audit export; please identify the supporting record.",
+    "expected": "clarify-contract",
+    "expectedClause": "1",
+    "answer": "E",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for audit export; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Audit Export: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"},{\"id\":\"2\",\"text\":\"Image Tagger: Compare when the first call stalled and when its replacement began; close attempts count together.\"},{\"id\":\"3\",\"text\":\"Route Estimator: The amount due changes on issuance of a seller document crediting the disputed line.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "test-009",
+    "family": "test-1-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Report Compiler: What qualifies for payment remains subject to a written agreement which has yet to be provided."
+      },
+      {
+        "id": "2",
+        "text": "Route Estimator: Billing is triggered by the receiving team's sign-off on a particular result."
+      },
+      {
+        "id": "3",
+        "text": "Image Tagger: Compare when the first call stalled and when its replacement began; close attempts count together."
+      }
+    ],
+    "note": "Please review the second charge for the route estimator.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "2",
+    "answer": "G",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the route estimator.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Report Compiler: What qualifies for payment remains subject to a written agreement which has yet to be provided.\"},{\"id\":\"2\",\"text\":\"Route Estimator: Billing is triggered by the receiving team's sign-off on a particular result.\"},{\"id\":\"3\",\"text\":\"Image Tagger: Compare when the first call stalled and when its replacement began; close attempts count together.\"}]}"
+      }
+    ]
+  }
+]

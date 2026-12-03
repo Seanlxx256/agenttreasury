@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "receiptSha256": "81bcddb61d46c62861c293a45b43a71ef79fac1a7907a1c41d001ac70e606db2",
+  "externallyPinned": true,
+  "statement": "feb-retries",
+  "requestId": "3a76c2a1-c1a4-4206-86ea-c59dc99c78a8",
+  "originalAgreement": true,
+  "verifiedSourceRecords": 2,
+  "groundedObservations": 5,
+  "adviceStatus": "finished",
+  "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+}

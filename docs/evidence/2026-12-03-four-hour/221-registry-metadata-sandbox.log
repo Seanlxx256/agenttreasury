@@ -1,0 +1,18 @@
+node:internal/deps/undici/undici:15456
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:15456:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/docs/evidence/2026-12-03-four-hour/check-installed-advisories.mjs:16:9 {
+  [cause]: Error: getaddrinfo ENOTFOUND registry.npmjs.org
+      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26) {
+    errno: -3008,
+    code: 'ENOTFOUND',
+    syscall: 'getaddrinfo',
+    hostname: 'registry.npmjs.org'
+  }
+}
+
+Node.js v22.23.5

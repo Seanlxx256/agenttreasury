@@ -1,0 +1,47 @@
+{
+  "organizationId": "north",
+  "network": "arcTestnet",
+  "from": "2025-01-01",
+  "until": "2025-02-01",
+  "timezone": "UTC",
+  "unit": "atomic-USDC",
+  "refundNetworkConflicts": {
+    "count": 0,
+    "latest": []
+  },
+  "totals": {
+    "posted": "99000",
+    "refunded": "0",
+    "netPosted": "99000",
+    "stillReserved": "0",
+    "orders": 99,
+    "verifiedDeliveries": 99,
+    "unresolvedBillGroups": 4
+  },
+  "groups": [
+    {
+      "agentId": "70c4821f-3067-497e-8934-888e9ca363f8",
+      "taskId": "37100925-0d3c-40df-a476-4f65b126903d",
+      "merchantId": "318d4930-f4c3-42e0-a0f6-af06c0f0a3ef",
+      "orders": 99,
+      "verifiedDeliveries": 99,
+      "stillReserved": "0",
+      "posted": "99000",
+      "refunded": "0",
+      "netPosted": "99000"
+    }
+  ],
+  "bills": [
+    {
+      "id": "1",
+      "reference": "January-service-usage",
+      "merchantId": "318d4930-f4c3-42e0-a0f6-af06c0f0a3ef",
+      "reviewId": "1",
+      "periodStart": "2025-01-01T00:00:00.000Z",
+      "periodEnd": "2025-02-01T00:00:00.000Z",
+      "windowCoverage": "contained",
+      "billed": "101000",
+      "unresolvedGroups": 4
+    }
+  ]
+}

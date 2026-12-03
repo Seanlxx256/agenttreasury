@@ -172,6 +172,7 @@ function showGatewayPurchase(purchase, path, session) {
     } finally { checkpoints.disabled = false; }
   }));
   actions.append(check, review, investigate, savedInvestigation, checkpoints, externalLabel);
+  if (purchase.id) actions.append(purchaseTrailPanel(purchase.id, () => generation === session));
   const approvalEvidence = element('section');
   approvalEvidence.append(element('h3', 'Approval evidence'), metadata([
     ['Dispute status', purchase.disputeStatus], ['Dispute reason', purchase.disputeReason],
@@ -633,7 +634,10 @@ function clearSession() {
   workItemLoad++; workItemSelection++; workItemPage = null;
   for (const id of ['operations-metrics', 'reconciliation-cases', 'reconciliation-case-detail',
     'investigation-queue-metrics', 'investigation-queue', 'investigation-queue-detail',
-    'payment-work-items', 'payment-work-item-detail', 'work-item-intake']) byId(id).replaceChildren();
+    'payment-work-items', 'payment-work-item-detail', 'work-item-intake',
+    'supplier-statements','supplier-intake','supplier-detail','supplier-cases','company-spend-detail','procurement-controls','procurement-detail','distribution-controls','distribution-detail','triage-controls','triage-cases']) byId(id).replaceChildren();
+  byId('spend-window').reset();
+  byId('supplier-more').hidden = true;
   byId('investigations-more').hidden = true;
   byId('payment-work-items-more').hidden = true;
   byId('cases-more').hidden = true;
@@ -776,7 +780,7 @@ function showInvestigation(container, report, canOpenWorkItem = true) {
     container.replaceChildren(element('h3','Purchase evidence'), metadata([
       ['Purchase',report.requestId], ['Saved run',report.runId], ['Captured',timestamp(report.capturedAt)],
       ['Local snapshot', report.staleNow === false ? 'Unchanged' : report.staleNow === true ? 'Changed' : 'Unknown'],
-    ]), evidenceBlock('Gateway, delivery and journal checks',report.checks));
+    ]), evidenceBlock('Purchase evidence checks',report.checks), evidenceBlock('Field comparisons',report.comparisons ?? []));
     if (canOpenWorkItem && canWorkItem('open') && report.staleAtCompletion === false && report.staleNow === false) {
       container.append(openWorkItemForm(report));
     }
@@ -802,8 +806,53 @@ function showInvestigation(container, report, canOpenWorkItem = true) {
 }
 
 const workItemPath = '/operations/payment-work-items';
+function purchaseTrailPanel(id, current) {
+  const root = element('section'), button = element('button','View related work items and refund history'), output = element('div');
+  button.type = 'button';
+  let before = null;
+  button.addEventListener('click', () => showErrors(async () => {
+    button.disabled = true;
+    try {
+      const trail = await financeApi(workItemPath+'/purchases/'+encodeURIComponent(id)+'/trail'+
+        (before ? '?before='+encodeURIComponent(before) : ''));
+      if (!current() || !root.isConnected) return;
+      if (!before) output.replaceChildren(evidenceBlock('Dispute, refund approval and posted refund',{
+        dispute:trail.dispute,approval:trail.refundRequest,broadcast:trail.broadcast,posted:trail.postedRefund,
+      }));
+      if (!before && operatorId && role==='finance' && canWorkItem('approve-refund')) {
+        const dispute=trail.dispute?.status==='OPEN', pending=trail.refundRequest?.status==='PENDING';
+        for (const item of [
+          ...(pending?[{title:'Review refund request',suffix:'',options:{APPROVED:'Approve requested refund',DENIED:'Deny requested refund'}}]:[]),
+          ...(dispute?[{title:'Review delivery dispute',suffix:'/dispute',options:{REFUND:'Approve disputed refund',DISMISS:'Dismiss dispute'}}]:[])
+        ]) {
+          const form=element('form'),decision=workItemSelect(item.title,{'':'Choose a decision',...item.options});
+          decision.required=true;
+          const submit=element('button','Record finance decision');submit.type='submit';
+          form.append(element('h4',item.title),decision,submit);output.append(form);
+          onSubmit(form,async()=>{
+            if(!current()||!decision.value)return;
+            await financeApi('/operations/refund-reviews/gateway/'+encodeURIComponent(id)+item.suffix,{
+              method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({decision:decision.value})});
+            if(current()&&root.isConnected){before=null;button.click();}
+          });
+        }
+      }
+      for (const item of trail.items) {
+        const link = element('button','Work item #'+item.id+' · '+item.incident+' · '+item.status);
+        link.type = 'button';
+        link.addEventListener('click', () => showErrors(() => openWorkItemDetail(item.id)));
+        output.append(link);
+      }
+      before = trail.next;
+      button.textContent = before ? 'More related work items' : 'Refresh related work items and refund history';
+    } finally { if (root.isConnected) button.disabled = false; }
+  }));
+  root.append(button,output);
+  return root;
+}
 const workItemIncidents = {
   'payment-timeout': 'Payment timeout', 'missing-delivery': 'Missing delivery', 'amount-mismatch': 'Amount mismatch',
+  'recipient-mismatch':'Recipient mismatch', 'refund-disputed':'Refund dispute',
 };
 let workItemLoad = 0, workItemSelection = 0, workItemPage = null;
 
@@ -851,8 +900,9 @@ function openWorkItemForm(report) {
       control.required = true; control.pattern = pattern; label.append(control); root.append(label);
     }
   }
-  const incident = workItemSelect('Payment incident type', workItemIncidents);
-  const planner = workItemSelect('Work item planner', { rules: 'Rules', model: 'Experimental model (if configured)' });
+  const incident = workItemSelect('Payment incident type', !operatorId && role === 'finance'
+    ? {...workItemIncidents,'balance-discrepancy':'Wallet batch discrepancy (platform finance)'} : workItemIncidents);
+  const planner = workItemSelect('Work item planner', { rules: 'Rules', model: 'Model investigation', resilient: 'Model with rule fallback on service outage' });
   const button = element('button', 'Open payment work item');
   root.append(incident, planner, button);
   root.addEventListener('submit', (event) => {
@@ -866,7 +916,7 @@ function openWorkItemForm(report) {
         const run = encodeURIComponent(report?.runId ?? runId.value);
         const result = await financeApi('/gateway-purchases/' + purchase + '/investigation/' + run + '/work-items', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ incident: incident.value, planner: planner.value }),
+          body: JSON.stringify({ incident: incident.value, planner: planner.value==='resilient'?'model':planner.value, ...(planner.value==='resilient'?{fallbackToRules:true}:{}) }),
         });
         if (session === generation && button.isConnected) await Promise.all([loadWorkItems(), openWorkItemDetail(result.id)]);
       } finally { if (button.isConnected) button.disabled = false; }
@@ -916,11 +966,35 @@ async function openWorkItemDetail(id) {
     evidenceBlock('Recommendation verification', verification ?? item.trace.stop),
     evidenceBlock('Collected evidence', item.trace.events.filter((event) => event.type === 'read').map((event) => event.evidence)),
     evidenceBlock('Recent work item history', item.events), view);
+  if (item.modelFailure) root.append(evidenceBlock('Attempted model and outage evidence',item.modelFailure));
   if (!operatorId) {
     root.append(purchase);
     purchase.addEventListener('click', () => showErrors(() => lookupGatewayPurchase(item.requestId)));
   }
   root.append(evidence);
+  root.append(caseRoutingPanel('payment',item,isCurrent,()=>openWorkItemDetail(id)));
+  root.append(purchaseTrailPanel(item.requestId, isCurrent));
+  const shadow = element('details'), comparisons = element('div');
+  const history = element('button','View shadow comparisons');
+  shadow.append(element('summary','Compare investigation methods'),history,comparisons);
+  history.addEventListener('click',()=>showErrors(async()=>{
+    const page=await financeApi(workItemPath+'/'+id+'/shadows');
+    if(isCurrent())comparisons.replaceChildren(evidenceBlock('Saved shadow comparisons',page.items));
+  }));
+  if(canWorkItem('open')){
+    const run=element('button','Run shadow comparison');
+    let attempt;
+    run.addEventListener('click',()=>showErrors(async()=>{
+      run.disabled=true;
+      try {
+        attempt ??= crypto.randomUUID();
+        const result=await financeApi(workItemPath+'/'+id+'/shadows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attempt})});
+        if(isCurrent())comparisons.replaceChildren(evidenceBlock('Rules and Agent on the same evidence',result.run));
+      } finally {run.disabled=false;}
+    }));
+    shadow.append(run);
+  }
+  root.append(shadow);
   view.addEventListener('click', () => showErrors(async () => {
     const report = await financeApi(workItemPath + '/' + id + '/investigation');
     if (isCurrent()) showInvestigation(evidence, report, false);

@@ -1,0 +1,14 @@
+{
+  "phase": "ready",
+  "status": "completed",
+  "stop": "finished",
+  "runId": "1",
+  "modelInvoked": true,
+  "question": "dedup-retention",
+  "duplicatePreserved": true,
+  "money": {
+    "payments": 0,
+    "refunds": 0,
+    "feeDecisions": 0
+  }
+}

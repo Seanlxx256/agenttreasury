@@ -1,0 +1,13 @@
+✔ identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass (10.47625ms)
+✔ billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals (0.208667ms)
+✔ 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation (1417.7865ms)
+✔ discovery calls only the official public endpoint and reports supported offers and pagination explicitly (19.851125ms)
+✔ procurement approvals narrow an existing testnet grant, require two people and fail closed after revocation (1318.553292ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2025.710333

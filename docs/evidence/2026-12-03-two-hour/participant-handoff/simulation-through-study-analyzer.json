@@ -1,0 +1,876 @@
+{
+  "protocol": "supplier-fee-operator-pilot-v1",
+  "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+  "reference": null,
+  "groups": [
+    {
+      "provenance": "human-self-declared",
+      "participants": 0,
+      "completed": 0,
+      "arms": {
+        "unassisted": {
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        },
+        "rules": {
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        },
+        "agent": {
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        }
+      }
+    },
+    {
+      "provenance": "automated-simulation",
+      "participants": 3,
+      "completed": 3,
+      "arms": {
+        "unassisted": {
+          "n": 12,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 5,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": 0,
+          "medianWallMs": 0
+        },
+        "rules": {
+          "n": 12,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 5,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": 0,
+          "medianWallMs": 0
+        },
+        "agent": {
+          "n": 12,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 1,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": 0,
+          "medianWallMs": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "Q-01",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 1,
+      "visibleMs": 1,
+      "arm": "unassisted",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-02",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-03",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "provider-price",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-04",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "delivery-acceptance",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-05",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "dedup-retention",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-06",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "retry-timeline",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-07",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "plan-configuration",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-08",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-09",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "usage-quantity",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-10",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-11",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "provider-price",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-12",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "plan-configuration",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-05",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "dedup-retention",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-06",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "retry-timeline",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-07",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "plan-configuration",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-08",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-09",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-10",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-11",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "provider-price",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-12",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "plan-configuration",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-01",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-02",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "execution-meter",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-03",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "provider-price",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-04",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "delivery-acceptance",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-09",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-10",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "credit-memo",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-11",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "provider-price",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-12",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "plan-configuration",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-01",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "usage-quantity",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-02",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-03",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "provider-price",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-04",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "delivery-acceptance",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-05",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "dedup-retention",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-06",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "retry-timeline",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "rules",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-07",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "plan-configuration",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "agent",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-08",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0,
+      "arm": "unassisted",
+      "participant": "simulation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    }
+  ],
+  "interpretation": "Descriptive, recorded browser task time. Treatments are counterbalanced. Independent labels and recruited participants are separate requirements for an efficacy claim."
+}

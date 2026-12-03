@@ -1,0 +1,71 @@
+{
+  "preview": {
+    "mode": "preview",
+    "checkpointSha256": "f6a20283da7cdf8d4bd5d00855533fa95768104a20d99a509a60585cfcd59dbd",
+    "capturedAt": "2026-12-02T21:08:06.644Z",
+    "notBefore": "2026-12-02T21:08:06.641Z",
+    "deployment": "31a1a064-d55a-4413-aa2c-1685bd22f65f",
+    "repeated": false,
+    "unchanged": 2,
+    "alreadyDisabled": 0,
+    "referenceOnly": [
+      "pitr-after"
+    ],
+    "disable": [
+      {
+        "id": "pitr-export",
+        "organization": "pitr-north",
+        "reason": "credential-rotated"
+      },
+      {
+        "id": "pitr-north-person",
+        "organization": "pitr-north",
+        "reason": "revoked-at-source"
+      }
+    ],
+    "scope": "Named work-item identities only. No credential is restored, issued, granted or reactivated. Shared legacy access and infrastructure secrets require separate cutover controls."
+  },
+  "results": [
+    {
+      "mode": "applied",
+      "checkpointSha256": "f6a20283da7cdf8d4bd5d00855533fa95768104a20d99a509a60585cfcd59dbd",
+      "capturedAt": "2026-12-02T21:08:06.644Z",
+      "notBefore": "2026-12-02T21:08:06.641Z",
+      "deployment": "31a1a064-d55a-4413-aa2c-1685bd22f65f",
+      "repeated": false,
+      "unchanged": 2,
+      "alreadyDisabled": 0,
+      "referenceOnly": [
+        "pitr-after"
+      ],
+      "disable": [
+        {
+          "id": "pitr-export",
+          "organization": "pitr-north",
+          "reason": "credential-rotated"
+        },
+        {
+          "id": "pitr-north-person",
+          "organization": "pitr-north",
+          "reason": "revoked-at-source"
+        }
+      ],
+      "scope": "Named work-item identities only. No credential is restored, issued, granted or reactivated. Shared legacy access and infrastructure secrets require separate cutover controls."
+    },
+    {
+      "mode": "applied",
+      "checkpointSha256": "f6a20283da7cdf8d4bd5d00855533fa95768104a20d99a509a60585cfcd59dbd",
+      "capturedAt": "2026-12-02T21:08:06.644Z",
+      "notBefore": "2026-12-02T21:08:06.641Z",
+      "deployment": "31a1a064-d55a-4413-aa2c-1685bd22f65f",
+      "repeated": true,
+      "unchanged": 2,
+      "alreadyDisabled": 2,
+      "referenceOnly": [
+        "pitr-after"
+      ],
+      "disable": [],
+      "scope": "Named work-item identities only. No credential is restored, issued, granted or reactivated. Shared legacy access and infrastructure secrets require separate cutover controls."
+    }
+  ]
+}

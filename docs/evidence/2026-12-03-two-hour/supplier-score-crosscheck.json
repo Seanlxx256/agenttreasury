@@ -1,0 +1,172 @@
+{
+  "labelSource": "project-authored simulation",
+  "humanParticipants": 0,
+  "humanMinutesSaved": null,
+  "cohorts": {
+    "transfer-7b": {
+      "rawTraces": 48,
+      "methods": {
+        "rules": {
+          "correct": 15,
+          "grounded": 24,
+          "steps": 48,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cases": 24,
+          "medianLocalMs": 0.31,
+          "p95LocalMs": 0.78
+        },
+        "agent": {
+          "correct": 20,
+          "grounded": 24,
+          "steps": 48,
+          "inputTokens": 16341,
+          "outputTokens": 264,
+          "cases": 24,
+          "medianLocalMs": 1317.25,
+          "p95LocalMs": 5667.18
+        }
+      },
+      "pairedByCase": {
+        "agent": {
+          "bothCorrect": [
+            "PT-02",
+            "PT-04",
+            "PT-08",
+            "PT-11",
+            "PT-12",
+            "PT-14",
+            "PT-15",
+            "PT-16",
+            "PT-18",
+            "PT-20",
+            "PT-22",
+            "PT-23"
+          ],
+          "onlyRules": [
+            "PT-05",
+            "PT-19",
+            "PT-24"
+          ],
+          "onlyModel": [
+            "PT-01",
+            "PT-03",
+            "PT-06",
+            "PT-07",
+            "PT-09",
+            "PT-10",
+            "PT-17",
+            "PT-21"
+          ],
+          "bothIncorrect": [
+            "PT-13"
+          ]
+        }
+      },
+      "rowsIndependentlyVerified": 48,
+      "labelSha256": "edfd51c4e9eb37fc1b08c230e61d0f478c85674a32e7fcf0b3c38afefbf40059",
+      "traceSha256": "83cc1f65478ed5ca845413073381f84afd53899600ae5ee4e445fab4ec7c6025"
+    },
+    "attachment-contrast-7b": {
+      "rawTraces": 60,
+      "methods": {
+        "rules": {
+          "correct": 14,
+          "grounded": 20,
+          "steps": 40,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cases": 20,
+          "medianLocalMs": 0.25,
+          "p95LocalMs": 1.41
+        },
+        "agent": {
+          "correct": 13,
+          "grounded": 20,
+          "steps": 40,
+          "inputTokens": 13444,
+          "outputTokens": 220,
+          "cases": 20,
+          "medianLocalMs": 1268.15,
+          "p95LocalMs": 5351.71
+        },
+        "challenger": {
+          "correct": 13,
+          "grounded": 20,
+          "steps": 40,
+          "inputTokens": 15484,
+          "outputTokens": 220,
+          "cases": 20,
+          "medianLocalMs": 1262.53,
+          "p95LocalMs": 3845.88
+        }
+      },
+      "pairedByCase": {
+        "agent": {
+          "bothCorrect": [
+            "AT-02",
+            "AT-04",
+            "AT-06",
+            "AT-07",
+            "AT-08",
+            "AT-09",
+            "AT-10",
+            "AT-12",
+            "AT-14",
+            "AT-16",
+            "AT-17",
+            "AT-18"
+          ],
+          "onlyRules": [
+            "AT-01",
+            "AT-11"
+          ],
+          "onlyModel": [
+            "AT-20"
+          ],
+          "bothIncorrect": [
+            "AT-03",
+            "AT-05",
+            "AT-13",
+            "AT-15",
+            "AT-19"
+          ]
+        },
+        "challenger": {
+          "bothCorrect": [
+            "AT-02",
+            "AT-04",
+            "AT-06",
+            "AT-08",
+            "AT-10",
+            "AT-12",
+            "AT-14",
+            "AT-16",
+            "AT-17",
+            "AT-18"
+          ],
+          "onlyRules": [
+            "AT-01",
+            "AT-07",
+            "AT-09",
+            "AT-11"
+          ],
+          "onlyModel": [
+            "AT-03",
+            "AT-15",
+            "AT-20"
+          ],
+          "bothIncorrect": [
+            "AT-05",
+            "AT-13",
+            "AT-19"
+          ]
+        }
+      },
+      "rowsIndependentlyVerified": 60,
+      "labelSha256": "f494ac337e81209622db07471a10fd5a45adb4c2c283657aef086422806c4a51",
+      "traceSha256": "5497db6665847a57ffb52f8ffac7b0840c961ab684ba7289a8d374443eb5659f"
+    }
+  },
+  "scope": "A grounded quote proves which clause was cited. Only the separately frozen label assigns credit for the selected next document. Latencies are on this one machine. Token totals are usage counters, not a monetary price."
+}

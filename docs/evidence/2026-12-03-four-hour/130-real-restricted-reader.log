@@ -1,0 +1,24 @@
+✔ two concurrent upgrades preserve pre-queue decisions, historical attribution and named organization access (1851.149625ms)
+✔ UTF-8 spans and raw checksum bind repeated agreement text and Unicode quotes without normalizing the original (1.391375ms)
+✔ memo corroboration keeps incompatible lines, copied evidence, disputed facts and issued credits distinct (1.141ms)
+✖ an original inquiry changes after buyer and merchant replies; stale approval, foreign writes and duplicate charges stay blocked (1403.388708ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2436.618125
+
+✖ failing tests:
+
+test at dist/test/supplier-party-replies.test.js:46:1
+✖ an original inquiry changes after buyer and merchant replies; stale approval, foreign writes and duplicate charges stay blocked (1403.388708ms)
+  Error: LINKED_SUBJECT_MISMATCH
+      at check (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/verify-supplier-handoff.js:12:11)
+      at verifySupplierHandoff (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/verify-supplier-handoff.js:21:5)
+      at TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/supplier-party-replies.test.js:126:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

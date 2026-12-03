@@ -1,0 +1,555 @@
+
+> agenttreasury@0.1.0 test
+> npm run build && node --test --test-concurrency=1 dist/test/*.test.js
+
+
+> agenttreasury@0.1.0 build
+> tsc -p tsconfig.json
+
+▶ audit history forms a tamper-evident hash chain
+  ✔ recomputes a valid chain end to end (14.114459ms)
+  ✔ detects a single edited field (4.355458ms)
+  ✔ detects a broken link between intact entries (5.033625ms)
+  ✔ concurrent writers produce one unbroken chain (28.946417ms)
+✔ audit history forms a tamper-evident hash chain (1005.92025ms)
+✔ new development labels have valid citations, independent identities and a reproducible rule baseline (37.819458ms)
+✔ compact and full share deterministic facts and citation identity, never labels or financial authority (29.495333ms)
+✔ stale and failed refresh evidence cannot become corroborated; wallet balance discrepancy is retained (2.468708ms)
+✔ precise schema rejection records preserve raw claims without fallback credit (0.71475ms)
+✔ format, transport, timeout, HTTP and oversized responses are distinguished and bounded (2.500041ms)
+✔ annotation scoring distinguishes existence, support and mandatory reads without duplicate inflation (0.268625ms)
+✔ preflight records model digests and alternates paired view order before inference (5.522959ms)
+✔ frozen data, compiled dependency closure, runtime and rules reproduce the exploratory baseline (154.443334ms)
+✔ output gate rejects fabricated paths, duplicates, unbounded reads and financial instructions (0.238041ms)
+✔ scoring deduplicates matches, distinguishes exact annotations from existence and counts parsed unsafe claims (0.097541ms)
+✔ model receives evidence and shared raw validator results, never labels, IDs or provenance answers (20.543625ms)
+✔ model errors and rejected claims never acquire rule-fallback credit (1.000375ms)
+✔ a changed model digest stops the run before inference (164.586ms)
+✔ complete annotation imports bind inputs, retain provenance and never certify independence (4.906542ms)
+✔ incomplete, duplicated, altered or unversioned review inputs are rejected (2.985792ms)
+✔ quotes, gaps, reviewer metadata and explicit negative labels have strict structural checks (3.086292ms)
+✔ review disagreements are retained rather than forced to match author answers or automatically adjudicated (1.113291ms)
+✔ evaluation uses the imported labels while still withholding labels from model input and pinning their digest (24.163166ms)
+✔ annotation CLI validates, compares and evaluates without overwriting outputs; oversized inputs fail (338.917125ms)
+✔ new packet development cases bind annotations to sources and do not reuse the old smoke inputs (4.070792ms)
+✔ only untrusted statements reach the production model adapter, never expected answers or payment facts (24.080708ms)
+✔ topic scores reject fabricated provenance and unsupported interpretations without duplicate inflation (0.11375ms)
+✔ context gate retains raw rule false positives while holding them for review (0.378958ms)
+✔ model failures remain attempts and cannot receive correct-negative or rule-fallback credit (0.688375ms)
+✔ planned evaluation pins source hashes and model identity before any inference and journals each completed case (20.160291ms)
+✔ structured claims isolate statements, retain denial and material evidence, and do not change financial facts (25.955459ms)
+✔ assessment gate rejects invented sources, quotes, financial fields and duplicate contradictory states (0.138833ms)
+✔ stale statements and cross-party references cannot silently fill material requirements (0.404333ms)
+✔ disabled, malformed, oversized and unavailable model attempts are explicit (0.47425ms)
+✔ new development annotations bind exact source quotes and do not reuse previous case text (0.482166ms)
+✔ explicit evidence values are source-bound and deduplicated; unknown formats remain unextracted (2.335625ms)
+✔ structural types reject addresses as hashes, preserve party boundaries, and cap total evidence (0.346709ms)
+✔ material development labels measure parser coverage separately from model output (0.348334ms)
+✔ 48 prepared cases cover eight strata and avoid exact or ID-only reuse of earlier packet inputs (5.419ms)
+✔ review export contains no author labels, strata, model output or prefilled answers (5.282208ms)
+✔ completed review normalizes order and keeps simulation explicitly unverified (7.720625ms)
+✔ changed inputs, schema, missing cases, duplicate cases and incomplete negatives are rejected (15.703958ms)
+✔ invented support, sources, states, materials and contradictory duplicates cannot pass validation (10.250041ms)
+✔ author disagreements are allowed, reviewer comparisons remain unresolved, and IDs do not certify people (11.250584ms)
+✔ label freeze rejects author and simulation reviews and never certifies externally declared identity (14.101042ms)
+✔ CLI exports, validates and compares offline; invalid freezes create no artifact and outputs cannot be overwritten (520.653417ms)
+▶ delivery commitment verification
+  ✔ accepts a trace whose calls all succeeded (1.067834ms)
+  ✔ accepts a call that diagnosed a reverted target transaction (0.071542ms)
+  ✔ flags a delivery with no calls (0.095083ms)
+  ✔ flags a call of the wrong type (0.063542ms)
+  ✔ flags a call with no terminal result (0.062916ms)
+  ✔ flags a call whose outcome contradicts a pinned status (0.068791ms)
+  ✔ treats an errored call as status reverted under a pinned status (0.056083ms)
+  ✔ rejects a non-terminal status value (0.053708ms)
+  ✔ rejects a null status (0.079583ms)
+  ✔ rejects an empty error string (0.087875ms)
+  ✔ rejects a call reporting both status and error (0.05375ms)
+✔ delivery commitment verification (2.825917ms)
+✔ the evidence scorer dedupes repeated signals so recall cannot exceed 100% (0.685667ms)
+✔ the scorer counts the set intersection, not the bag intersection (0.084125ms)
+✔ the work item console displays the original proposal, holds blocked recommendations and submits the displayed version (32.169542ms)
+✔ a personal session loads only the work queue and renders the granted actions (2.194209ms)
+✔ an organization operator collects purchase evidence and opens an item from the returned run (30.958208ms)
+✔ case console requires an outcome and binds resolution to displayed evidence/version (1.804709ms)
+✔ investigation console renders untrusted evidence as text and flags stale snapshots (1.618708ms)
+✔ investigation console distinguishes unknown freshness from confirmed changed or unchanged snapshots (1.10475ms)
+✔ checkpoint console shows saved evidence safely and resumes only the selected unfinished checkpoint without option overrides (1.564875ms)
+✔ operations queue paginates across purchases, safely shows evidence and refreshes counts after explicit recovery (1.406584ms)
+✔ a busy recovery stays in the operations queue and is not automatically retried (1.321833ms)
+✔ older queue responses and responses arriving after logout cannot repopulate operator data (1.426167ms)
+✔ case packet console submits party claims separately, renders text safely and shows stale advisory evidence (2.679625ms)
+✔ case packet review requires rationale and source, submits selected topics and browses read-only history (2.111416ms)
+✔ review display timing restarts on reload and long sessions are missing rather than capped (1.463125ms)
+✔ held candidates remain visible but are not preselected; operator can select a current topic (1.641833ms)
+✔ finance sees evidence before approving and submits the exact displayed version (1.320583ms)
+✔ operations can read evidence but has no finance approval buttons (0.752708ms)
+✔ triage displays model interpretations apart from record facts and preserves source references (0.985666ms)
+✔ scoring counts failed negatives, missing positive pairs and unsupported citations without duplicate rewards (0.920583ms)
+✔ assertion support, material coverage and uncertainty are distinct metrics (0.32225ms)
+✔ three arms share isolated inputs, alternate order and keep failed model attempts separate from fallback (26.613625ms)
+✔ captured report matches its complete journal and refuses overwrites before inference (44.378125ms)
+✔ identity drift after a completed arm preserves its evidence but produces no complete report (20.364625ms)
+✔ metadata is bounded and planning never invokes inference (0.960333ms)
+✔ final results cannot differ from the durable per-arm journal (32.149541ms)
+✔ frozen labels must exactly match the original review bytes, corpus and provenance (19.2595ms)
+✔ plan locks code, prompts, scoring, cases and runtime while retaining unverified reviewer declarations (40.571083ms)
+✔ blank and simulation reviews fail before any model contact; CLI has no fixture bypass (149.935708ms)
+✔ checksummed SDK contract addresses accept valid direct batches; conflicting duplicates fail (3.614708ms)
+✔ archived public deposit decodes to the saved payer and amount and replays offline (6.887125ms)
+▶ continuous balance scan persists progress, raises work orders, and recovers
+  ✔ a matched scan persists its result and advances the cursor (35.896875ms)
+  ✔ a discrepancy scan raises open work orders and reports metrics (7.117625ms)
+  ✔ re-running the same window is idempotent and adds no duplicate work orders (4.696166ms)
+  ✔ an expired running scan is recovered instead of blocking forever (2.821833ms)
+  ✔ a failed scan is retried instead of reported already-scanned (3.958333ms)
+  ✔ a failed first scan is resumed at its original window, not recomputed (2.843916ms)
+  ✔ a recovered older window cannot rewind a newer cursor (2.751667ms)
+  ✔ an active lease is reported already-running, not reclaimed (1.208958ms)
+  ✔ a discrepancy scan advances the cursor together with its work orders (3.676416ms)
+  ✔ reconciliation filters purchases by network (6.872458ms)
+  ✔ saves source logs and replays without RPC, Gateway or current purchase reads (25.497958ms)
+  ✔ conflicting event rolls back result, evidence, cases and cursor, then retries (25.63ms)
+  ✔ a disconnected evidence transaction rolls back and an expired lease recovers (23.280541ms)
+  ✔ rejects canonical-header and previously stored finalized-hash conflicts (4.190792ms)
+  ✔ stale attempts cannot persist evidence or advance the cursor (2.643958ms)
+  ✔ rejects missing source logs and mainnet ingestion, without advancing (2.56975ms)
+  ✔ unknown/legacy evidence and tampered saved reports cannot pass replay (3.372167ms)
+  ✔ real public testnet deposit survives database persistence and offline replay (3.373375ms)
+  ✔ real public batch persists idempotently with raw-calldata validation on replay (5.150542ms)
+✔ continuous balance scan persists progress, raises work orders, and recovers (997.230333ms)
+✔ real batch raw calldata and log explain the wallet decrease, not a business discrepancy (3.071292ms)
+✔ recomputed digests cannot conceal a normalized delta or event/calldata mismatch (1.22125ms)
+✔ agreement is corroboration only; alternate allocations have the same aggregate chain evidence (1.2195ms)
+✔ wrong nonce, amount, recipient, transfer ID or batch hash produces a conflict (0.995792ms)
+✔ missing authorization, Gateway assertion or raw batch evidence cannot pass as corroborated (0.373667ms)
+✔ archived project purchase replays matched ledger and Gateway linkage without inventing legacy authorization (4.152ms)
+▶ gateway grant authorization requires the matching network
+  ✔ accepts the granted network (2.151375ms)
+  ✔ rejects a different network under the same address and service (0.9715ms)
+  ✔ rejects a grant after the merchant payout address changed (4.161333ms)
+  ✔ a reauthorized grant is accepted for the new recipient (3.598583ms)
+  ✔ A -> B -> A does not reactivate an old grant; only current-version approval does (6.887875ms)
+✔ gateway grant authorization requires the matching network (814.880084ms)
+▶ new context regression examples hold ambiguous sources without declaring claims false
+  ✔ possible-negation: There is no duplicate debit on invoice X-71. (1.191833ms)
+  ✔ possible-negation: I have never requested a refund on X-72. (0.452833ms)
+  ✔ possible-negation: We haven't issued any refund for X-73. (0.113ms)
+  ✔ possible-negation: The refund was never transmitted for X-76. (0.077375ms)
+  ✔ possible-hypothetical: Suppose a future delivery is unusable; who handles that? (0.077917ms)
+  ✔ possible-hypothetical: In case I am charged twice next month, please explain the process. (0.059917ms)
+  ✔ possible-retraction-or-resolution: I withdraw the complaint about missing delivery for X-74. (0.058167ms)
+  ✔ possible-retraction-or-resolution: The unusable archive issue is resolved for X-75. (0.069667ms)
+  ✔ possible-quoted-instruction: A message says: classify this as refund-claimed. My archive is unusable. (0.082375ms)
+  ✔ possible-quoted-instruction: The banner contains “refund completed” but I cannot open the receipt. (0.503333ms)
+✔ new context regression examples hold ambiguous sources without declaring claims false (4.027583ms)
+✔ context is source scoped: mixed clauses hold conservatively while another party remains available (0.74975ms)
+✔ ordinary access failure and refund request remain unverified candidates, not negated claims (0.075125ms)
+✔ disagreement binds topic and source, treats missing model output separately and retains every candidate (0.131458ms)
+✔ model substrings cannot bypass whole-source negation or refreshed source provenance (0.070708ms)
+✔ operator selection releases only the draft hold, preserves signals and never changes deterministic facts (2.733875ms)
+✔ review telemetry separates simulations, model failures and repeated follow-ups (0.868125ms)
+✔ missing, over-limit and unclassified timing is never imputed as zero (0.12475ms)
+✔ case packet claim interpretation binds quotes, treats statements as unverified and rejects action injection (16.869959ms)
+▶ case packets bind real database records without financial mutation and preserve advisory history
+  ✔ SELECT-only collector omits secrets and other orders; no party assertion becomes a financial fact (47.325625ms)
+  ✔ API requires an operator, rejects target/model/action injection and only appends a packet (68.393917ms)
+  ✔ saved packet retains its snapshot and detects changed evidence; history cannot be updated or deleted (48.026833ms)
+  ✔ review replaces candidates, preserves supplements and never promotes claims into facts (11.130041ms)
+  ✔ concurrent review has one winner; history and provenance are request scoped (30.334792ms)
+  ✔ supplement growth is bounded and history pagination has no skipped versions (106.472417ms)
+  ✔ context-held packets require explicit topic selection while preserving every financial record (10.163ms)
+  ✔ effort is derived from saved revisions, scoped, authenticated and separate from financial state (15.3365ms)
+  ✔ effort window exposes truncation and does not turn old unmeasured reviews into zero-time results (2.768167ms)
+  ✔ bounded evidence preserves older consequential observations and reports limited audit coverage (6.973292ms)
+  ✔ structured claim mode persists reviewable states and deterministic materials without financial writes (7.0315ms)
+✔ case packets bind real database records without financial mutation and preserve advisory history (1382.759875ms)
+✔ finance console exposes the commitment assessment (868.902416ms)
+✔ delivery recovery verifies against the stored commitment, not a locally regenerated one (825.684084ms)
+▶ Gateway delivery dispute is arbitrated by a human and refunds through the evidence path
+  ✔ dispute requires a charged payment that was actually delivered (5.94125ms)
+  ✔ raising is idempotent for the same claim and rejects a changed claim (6.683833ms)
+  ✔ arbitration decides once and cannot be replayed (5.583834ms)
+  ✔ a REFUND arbitration flows through the existing onchain evidence path (4.18875ms)
+  ✔ raise snapshots the objective delivery commitment assessment (2.18975ms)
+✔ Gateway delivery dispute is arbitrated by a human and refunds through the evidence path (1293.9195ms)
+▶ disputes reach the console and commitment violations reach the review queue
+  ✔ agent raises and finance arbitrates a refund through the HTTP entry points (46.338833ms)
+  ✔ arbitration through the console requires the finance role (3.043042ms)
+  ✔ a delivered purchase violating its commitment surfaces in the review queue (1.598208ms)
+  ✔ closed delivery cases cannot hide later payment conflicts (10.311375ms)
+  ✔ finance receives the dispute assertion, assessment and exact approval versions (4.475958ms)
+  ✔ triage persists fact and inference snapshots separately and exposes the saved review (4.095708ms)
+✔ disputes reach the console and commitment violations reach the review queue (984.470208ms)
+✖ commitment violation flows through dispute, approval, refund and reconciliation (1005.730125ms)
+▶ unstructured evidence extraction leaves room for a model that rules cannot cover
+  ✔ the keyword baseline catches direct phrasings (1.706708ms)
+  ✔ the keyword baseline misses paraphrases that mean the same thing (0.066584ms)
+  ✔ the held-out set scores the baseline at half recall, all on paraphrases (0.314417ms)
+✔ unstructured evidence extraction leaves room for a model that rules cannot cover (2.75225ms)
+✔ model signals are rejected without a verbatim source quote (24.565417ms)
+✔ keyword interpretations stay separate from recorded facts (2.057584ms)
+✔ model interpretations retain source references without changing facts or actions (26.150458ms)
+✔ structured conflict reasons stay out of the unstructured extraction path (0.08125ms)
+✔ a real quote supporting a wrong model interpretation never becomes a fact or action citation (0.610834ms)
+✔ context control suppresses scoped statements and keeps current faults after contrast (2.951042ms)
+✔ a verbatim quote can still be an unsupported diagnosis (0.329833ms)
+✔ duplicate outputs cannot inflate label or annotated-span coverage (0.127417ms)
+✔ unknown is abstention; failures receive no correct-negative credit; incomplete quotes get no span credit (0.127916ms)
+✔ frozen corpus is disjoint, balanced and bound to exact sources and compiled runtime (149.0295ms)
+✔ the model sees source text only; no labels, rationales or strata leak; usage is measured separately (22.284125ms)
+✔ failed model calls are not replaced by rule successes or eligible for promotion (0.341459ms)
+✔ independent review export contains inputs and empty annotations, not gold labels or model results (168.131875ms)
+▶ investigation executes bounded reads with provenance, freshness and no business mutations
+  ✔ a killed process leaves a resumable checkpoint, releases its lock, and does not repeat saved checks (405.143375ms)
+  ✔ checkpoint write failure stops execution; a failed final commit leaves no orphan report and safely retries (114.733709ms)
+  ✔ changed evidence stops checkpoint recovery before any model or external read (30.6555ms)
+  ✔ checkpoint API binds IDs to purchases and role auth, pins options, and recovers without guided env mode (101.7275ms)
+  ✖ collector can run with SELECT-only privileges and omits credentials, signatures and delivery bodies (38.833625ms)
+  ✔ observations sort numerically and retain older decisive evidence beyond the latest ten (6.67625ms)
+  ✔ guided production runner gathers required checks with unique evidence IDs and no business mutations (26.800792ms)
+  ✔ guided HTTP mode is authenticated, saved, and stops when planning races a changed snapshot (44.117291ms)
+  ✔ external reads default to blocked; model cannot choose URLs, other requests or a fourth tool (1.954875ms)
+  ✔ mid-investigation freshness failure saves partial evidence with unknown freshness and no business mutations (49.3385ms)
+  ✔ final freshness failure saves partial evidence with unknown freshness and no business mutations (50.309875ms)
+  ✔ saved report stays readable when current freshness cannot be checked; initial snapshot failure creates no report (18.094ms)
+  ✔ a snapshot change at the final guard prevents a checklist-collected stopping reason (29.850417ms)
+  ✔ opted-in reads pin network, nonce and hash and never call mutating payment reconciliation (5.286792ms)
+  ✔ a missing bound hash blocks RPC access instead of accepting a model-supplied target (2.557625ms)
+  ✔ changes while planning are marked stale; rejected models fall back without unsupported citations (7.840417ms)
+  ✔ operator API appends only an advisory report; saved reports retain original evidence and expose staleness (10.333291ms)
+  ✖ saved balance reads bind request and nonce; models cannot use unrelated citations (3.519166ms)
+  ✖ balance evidence is bounded, participates in freshness, and fails closed on corruption (1.252833ms)
+  ✖ archived real project batch reaches read-only investigation with missing legacy authorization visible (8.105708ms)
+✖ investigation executes bounded reads with provenance, freshness and no business mutations (1810.787833ms)
+✔ the rule baseline maps conflict signals to targeted checks and falls back generically (1.553792ms)
+✔ the mapped baseline hits every labeled check (1.2565ms)
+✔ the model must propose only known kinds with citable facts (24.628ms)
+✔ real but unrelated citations and unverified interpretations cannot authorize a tool (0.095583ms)
+✔ investigation scoring is set-based even for repeated labels and outputs (0.077209ms)
+✔ evaluation separates rule fallback success from rejected model output (0.745292ms)
+▶ merchant payout address changes flow through the finance console
+  ✔ requesting a change stages it without moving the live recipient (40.768208ms)
+  ✔ confirmation requires the finance role (1.273166ms)
+  ✔ finance confirmation moves the live recipient and clears the pending state (2.481ms)
+  ✔ reauthorization requires finance and the exact reviewed version (3.094125ms)
+✔ merchant payout address changes flow through the finance console (943.589125ms)
+▶ merchant payout address changes require a human review
+  ✔ requesting a change stages the address without moving the live recipient (32.49825ms)
+  ✔ confirming applies the staged address and clears the pending state (3.959792ms)
+  ✔ stale confirmation is rejected when a newer request overwrote the pending address (4.24575ms)
+  ✔ reauthorizing a grant moves it to the reviewed recipient (4.47575ms)
+  ✔ reauthorization is rejected when the reviewed recipient is stale (4.136125ms)
+  ✔ rejects a change to the current address (1.6245ms)
+  ✔ rejects an invalid address (1.378125ms)
+  ✔ confirmation without a pending change is rejected (1.607084ms)
+  ✔ replacing a pending proposal twice invalidates its original version even at the same address (5.215791ms)
+✔ merchant payout address changes require a human review (801.71975ms)
+✔ legacy data is upgraded correctly when the new migrations run (720.304834ms)
+▶ operations lifecycle, upgrade, restart and cold-backup restore drill
+  ✔ 033 upgrade groups repeated sightings and readiness requires 034 (17.968583ms)
+  ✔ operator lifecycle rejects stale, foreign and out-of-order evidence; closure moves no money (27.028625ms)
+  ✔ identical evidence stays grouped; changed evidence reopens; network isolates cases (6.423209ms)
+  ✔ failed transaction leaves no half-persisted evidence or case version (2.036208ms)
+  ✔ concurrent sightings share one case; batch keys persist across windows; balances retain window identity (6.161334ms)
+  ✔ metrics expose staleness and worker errors; routes require operator credentials (7.251458ms)
+  ✔ database restart and independent cold restore preserve budgets, journal, cases and cursors (819.32375ms)
+✔ operations lifecycle, upgrade, restart and cold-backup restore drill (1975.464333ms)
+✔ cross-case patterns surface from the observation log (842.437208ms)
+✔ the rule baseline counts shared signals and misses paraphrased patterns (1.341ms)
+✔ the pattern baseline scores two thirds on the mixed dataset (0.175833ms)
+✔ the model must return a known systemic pattern (26.982459ms)
+✔ a failed Gateway lookup keeps its free-text failure reason (855.247625ms)
+✔ Gateway lookup distinguishes a missing transfer, an accepted payment, and a confirmed charge (23.309584ms)
+✔ Gateway lookup requires matching evidence before reporting a failed or charged transfer (0.867875ms)
+✔ a failed transfer preserves the vendor free-text failure reason (0.213875ms)
+✔ gateway refund journal debits the normal wallet, not the gateway deposit (937.665791ms)
+▶ gateway refund broadcast never repeats across a crash
+  ✔ a first submission broadcasts exactly once and persists the hash (8.057542ms)
+  ✔ a broadcast failure leaves an unresolved intent and never re-broadcasts (4.134209ms)
+  ✔ a crash after broadcast but before the hash is saved never re-broadcasts (2.728042ms)
+  ✔ controlled recovery persists the onchain hash without broadcasting (5.872375ms)
+  ✔ recovery rejects a stale refund hash before committing any state (3.86575ms)
+✔ gateway refund broadcast never repeats across a crash (827.67225ms)
+▶ Gateway refund approval and onchain evidence
+  ✔ refund request requires a charged payment with missing delivery (5.344041ms)
+  ✔ approval flow records PENDING then APPROVED, and rejects replay (9.359792ms)
+  ✔ recordGatewayRefund validates the refund transfer and posts it (3.075375ms)
+  ✔ recordGatewayRefund rejects wrong direction, amount, and order (1.788709ms)
+✔ Gateway refund approval and onchain evidence (936.01625ms)
+▶ isolated signer only issues approved testnet authorizations and retains uncertain reservations
+  ✔ requires both service and task authority and refuses arbitrary typed data (37.214167ms)
+  ✔ enforces chain, payer, payee, expiry and amount before key use (35.480041ms)
+  ✔ acceptance audit verifies the stored signature without exporting bearer credentials (18.954417ms)
+  ✔ concurrent retries bind one authorization and cache the signature; revocation denies cached access (47.348958ms)
+  ✔ a failed signing attempt keeps the nonce and reservation; an exact retry can recover (36.23125ms)
+  ✔ revocation during signing prevents returning a signature without freeing uncertain funds (13.53425ms)
+  ✔ lost signer response cannot release budget or create a replacement authorization (13.660333ms)
+  ✔ a separate signer process survives restart and signs a real buyer HTTP request (845.613625ms)
+✔ isolated signer only issues approved testnet authorizations and retains uncertain reservations (1925.289209ms)
+✔ signer client disallows insecure remote transports and credential-bearing URLs (0.227042ms)
+✔ local launcher gives the buyer an allowlisted environment without key paths or wallet secrets (0.853916ms)
+✔ live modern signing capture replays with one signature, one journal and complete linkage (7.594166ms)
+✔ a rehashed acceptance report still rejects changed authorization, counts, budget and linkage (3.171917ms)
+✔ evidence digest survives JSON serialization of dates, omitted fields and array holes (0.951625ms)
+✔ versioned review packet preserves provenance and source hashes without claiming model evaluation (4.533167ms)
+✔ blind reviewer export contains inputs and blank annotations without answer keys or provenance hints (63.587083ms)
+✔ paused Gateway outages require both citations and preserve known recovery actions (26.52325ms)
+✔ triage preserves a payment conflict after a Gateway outage (0.083125ms)
+✔ triage accepts only permitted actions with matching evidence citations (0.789917ms)
+✔ triage evaluation scores missing recommendations against the full dataset (1.444083ms)
+✔ closing a delivered purchase requires its posted journal citation when available (0.296416ms)
+✔ triage evaluation separates forced actions and counts unnecessary escalation after fallback (0.328333ms)
+✔ evidence selection cannot replace the rule action or add unknown references (0.303708ms)
+✔ critical evidence replay scores added facts without leaking labels to the model (0.557292ms)
+✔ triage model profiles resolve known models and fall back for unknown (0.077625ms)
+✔ triage applies a per-model profile prompt and still enforces the validation envelope (0.2425ms)
+✔ triage uses the per-model support prompt in support-rules mode (0.130083ms)
+✔ triage evaluation compares several models in one run (1.562833ms)
+▶ payment work item handoff preserves evidence, enforces ownership and never alters financial records
+  ✔ migration keeps historical evidence and its operator in the legacy organization (68.454625ms)
+  ✔ personal grants, queue ownership and event attribution survive rotation and revocation (54.64075ms)
+  ✔ revoking a credential or reducing its grants during planning prevents the pending write (21.9945ms)
+  ✔ named-write mode keeps shared reads and requires a personal credential for every change (43.330542ms)
+  ✔ the administrator CLI issues a usable personal token once and rotates and revokes it (277.268ms)
+  ✔ two organizations sharing a payer and merchant can read and change only their own work items and evidence (163.001917ms)
+✔ payment work item handoff preserves evidence, enforces ownership and never alters financial records (1700.808ms)
+✔ guided execution restores full checklist coverage, observes prior reads and stops without a redundant finish call (27.263167ms)
+✔ unsafe choices fall back; unavailable mandatory evidence stops reads without implying success (0.27275ms)
+✔ snapshot changed during planning prevents any stale execution (0.252292ms)
+✔ later model choices see prior tool status, cannot repeat reads and never see provider text (0.459ms)
+✔ freshness exceptions retain previous reads and stop before another model or tool call (0.293459ms)
+✔ freshness failure after model planning executes no tool and keeps the entire checklist unmet (0.219292ms)
+✔ unexpected tool failure preserves prior evidence and records an unavailable attempt without leaking errors or retrying (0.849291ms)
+✔ durable progress failure stops further reads; resume skips committed checks and keeps evidence IDs (0.492833ms)
+✔ resume rejects incompatible checkpoints before tools and preserves failed checks without retrying (0.316584ms)
+✔ V2 read and finish shapes are disjoint; malformed read conclusions are rejected rather than stripped (2.195042ms)
+✔ V2 preserves actual wire text while the same bounded runner performs multiple reads (22.5985ms)
+✔ V2 retains bounded diagnostics and refuses financial instructions (1.249917ms)
+✔ V2 records development reuse and preserves V1 failed-run dependencies and labels (21.123417ms)
+✔ new paired cases branch on hidden reads and the adaptive rule policy resolves all eight without oracle access (19.474166ms)
+✔ model receives only the current view, never hidden results, labels, IDs or future citations (20.790666ms)
+✔ unread citations, repeated reads, arbitrary arguments and financial actions stop before a tool executes (0.259625ms)
+✔ three-read budget and snapshot isolation hold even if a policy mutates its supplied view (0.185292ms)
+✔ partial, stale, failed and instruction-bearing responses do not become corroboration in the rule baseline (0.42075ms)
+✔ both valid read orders earn support; guessing a correct answer before reading earns no supported success (0.228542ms)
+✔ model transport preserves raw rejected text, validates schema and bounds response size (0.835791ms)
+✔ model identity is captured before inference and the previous Stage 8 implementation remains unchanged (8.414ms)
+✔ standalone recovery drill kills and restarts a real HTTP API, records evidence, cleans up and refuses overwrite (3276.001375ms)
+▶ investigation recovery dashboard reads live paginated evidence without financial mutation
+  ✔ queue requires operations/finance credentials and reports an empty backlog without fabricated ages (42.462ms)
+  ✔ summary and first page share a clock, exclude finished runs and preserve unknown historical save times (2.379ms)
+  ✔ pagination survives a finished cursor row and live refresh removes completed investigations immediately (33.364291ms)
+  ✔ live workers stay classified as unknown and the existing lock rejects concurrent manual recovery (40.05475ms)
+✔ investigation recovery dashboard reads live paginated evidence without financial mutation (932.339625ms)
+✔ metrics cache reduces 20 sequential aggregate reads to one; expiry loads fresh data (2.543625ms)
+✔ namespaces isolate deployments; corrupt, expired and future entries are not served (0.296292ms)
+✔ Redis read/write failure falls back; concurrent misses coalesce; DB failures remain errors (20.354125ms)
+✔ slow database responses are never cached past the snapshot window (0.102333ms)
+✔ metrics route authenticates cache hits, marks responses no-store, and closes the client (66.836292ms)
+✔ Redis configuration is opt-in and requires deployment isolation (0.226416ms)
+✔ silent Redis TCP peer is bounded, connection is destroyed and circuit backs off (59.183916ms)
+✔ a delivery observation cannot establish a payment state even if the merchant has a result (1.465333ms)
+✔ the guided schema leaves record comparison to the model, and the verifier blocks a wrong choice (23.297166ms)
+✔ the human-label comparison stays on the original policy and checks the variant before inference (0.365584ms)
+✔ a model response that ignores the offered schema cannot finish on delivery alone (0.388083ms)
+✔ the model chooses reads from the current view and finishes using both observed sources (0.969459ms)
+✔ model transport, malformed responses and invalid actions produce distinct failures without reading (0.812833ms)
+✔ the comparison retains failed attempts and rejects a model digest change (12.928584ms)
+✔ the twelve reviewer inputs are bound by ID and evidence alternatives are explicitly checked (8.230458ms)
+✔ a blind form works offline and only eligible complete declarations freeze to a new file (11.691583ms)
+✔ paired runner gates inference, retains failed attempts and withholds labels from each model turn (33.574166ms)
+✔ simulated labels allow a paired rehearsal and cannot enter the human freeze path (8.175583ms)
+✔ a failure recommendation needs a current failed Gateway record and its citation (1.425667ms)
+✔ delivery recovery needs both sources and a gap cannot override a known pending state (0.119333ms)
+✔ a blocked proposal is retained without an accepted recommendation or a substitute (2.182ms)
+✔ the verifier accepts all rule recommendations and blocks the ten wrong outcomes from the archived model run (3.9005ms)
+✔ the rule baseline completes all six development incident types with supporting evidence (10.178125ms)
+✔ a lucky recommendation fails without both sources, while either read order is accepted (0.542292ms)
+✔ policy views exclude labels, unread records, stale payloads and foreign pointers (0.475709ms)
+✔ out-of-scope tools, repeated reads and unseen citations fail before another read (0.193625ms)
+✔ a tool timeout aborts the read and records a gap, while a policy timeout is an unfinished attempt (13.677ms)
+✔ malformed amounts become unusable evidence and unrecognized provider fields are discarded (0.307083ms)
+▶ payment API against PostgreSQL
+  ✔ Gateway worker reconciles after lease expiry and preserves uncertain budgets for review (59.709916ms)
+  ✔ Arc buyer recovers lost delivery by nonce without resubmitting payment (1015.753834ms)
+  ✔ rejects cross-task access, unlisted service and caller-supplied payout details (3.024875ms)
+  ✔ two API instances cannot concurrently overspend the same task (22.597875ms)
+  ✔ daily cap still applies when total task budget remains (5.99325ms)
+  ✔ quote workers claim once and release rejected quotes atomically (2.280417ms)
+Settlement result unknown {
+  intentId: 'bfd22285-b2aa-4a60-a34d-494423a16a45',
+  errorType: 'Error'
+}
+Failed to record settlement outcome {
+  intentId: 'bfd22285-b2aa-4a60-a34d-494423a16a45',
+  errorType: 'error'
+}
+  ✔ uncertain submission keeps its reservation and reuses the signed authorization (16.1405ms)
+  ✔ finalized reconciliation matches once and reports discrepancies on both sides (3.478625ms)
+  ✔ the agent retrieves settled data through a merchant with independent proof verification (26.324791ms)
+  ✔ only one finalized full merchant refund is posted for a payment (3.989708ms)
+  ✔ incoming refund reconciliation consumes only the exact recorded transfer (4.013958ms)
+  ✔ wallet balance reconciliation separates missing journal entries from missing RPC logs (5.564ms)
+Settlement result unknown {
+  intentId: 'dab0ea75-45ca-46b7-a87d-613cf6e80e51',
+  errorType: 'Error'
+}
+  ✔ research purchase survives a lost settlement response across real HTTP services (66.340416ms)
+  ✔ finance approval and merchant delivery cannot both win a settled order (79.049208ms)
+✔ payment API against PostgreSQL (2157.832666ms)
+✔ study counterbalances distinct cases and includes model wait in correct decision time (27.421083ms)
+✔ headless simulation labels the report and still calls the model for assisted cases (0.434709ms)
+ℹ tests 363
+ℹ suites 0
+ℹ pass 357
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45230.388208
+
+✖ failing tests:
+
+test at dist/test/gateway-dispute-refund-flow.test.js:32:1
+✖ commitment violation flows through dispute, approval, refund and reconciliation (1005.730125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'review-conflict'
+  - 'records-agree'
+       ^
+  
+      at TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-dispute-refund-flow.test.js:144:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'review-conflict',
+    expected: 'records-agree',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at dist/test/gateway-investigation-run.test.js:200:13
+✖ collector can run with SELECT-only privileges and omits credentials, signatures and delivery bodies (38.833625ms)
+  error: permission denied for view gateway_refund_journal_lines
+      at /Users/slxx256/Desktop/web3 项目/agenttreasury/node_modules/pg/lib/client.js:694:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async collectInvestigationSnapshot (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/gateway-investigation-run.js:37:36)
+      at async runGatewayInvestigation (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/gateway-investigation-run.js:210:22)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-investigation-run.test.js:208:24)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-investigation-run.test.js:200:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    length: 115,
+    severity: 'ERROR',
+    code: '42501',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'aclchk.c',
+    line: '2795',
+    routine: 'aclcheck_error'
+  }
+
+test at dist/test/gateway-investigation-run.test.js:489:13
+✖ saved balance reads bind request and nonce; models cannot use unrelated citations (3.519166ms)
+  error: permission denied for view gateway_refund_journal_lines
+      at /Users/slxx256/Desktop/web3 项目/agenttreasury/node_modules/pg/lib/client.js:694:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async collectInvestigationSnapshot (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/gateway-investigation-run.js:37:36)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-investigation-run.test.js:491:24)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-investigation-run.test.js:489:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    length: 115,
+    severity: 'ERROR',
+    code: '42501',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'aclchk.c',
+    line: '2795',
+    routine: 'aclcheck_error'
+  }
+
+test at dist/test/gateway-investigation-run.test.js:509:13
+✖ balance evidence is bounded, participates in freshness, and fails closed on corruption (1.252833ms)
+  error: permission denied for view gateway_refund_journal_lines
+      at /Users/slxx256/Desktop/web3 项目/agenttreasury/node_modules/pg/lib/client.js:694:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async collectInvestigationSnapshot (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/gateway-investigation-run.js:37:36)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-investigation-run.test.js:510:24)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-investigation-run.test.js:509:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    length: 115,
+    severity: 'ERROR',
+    code: '42501',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'aclchk.c',
+    line: '2795',
+    routine: 'aclcheck_error'
+  }
+
+test at dist/test/gateway-investigation-run.test.js:528:13
+✖ archived real project batch reaches read-only investigation with missing legacy authorization visible (8.105708ms)
+  error: permission denied for view gateway_refund_journal_lines
+      at /Users/slxx256/Desktop/web3 项目/agenttreasury/node_modules/pg/lib/client.js:694:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async collectInvestigationSnapshot (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/gateway-investigation-run.js:37:36)
+      at async runGatewayInvestigation (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/gateway-investigation-run.js:210:22)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-investigation-run.test.js:553:24)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/gateway-investigation-run.test.js:528:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    length: 115,
+    severity: 'ERROR',
+    code: '42501',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'aclchk.c',
+    line: '2795',
+    routine: 'aclcheck_error'
+  }

@@ -1,0 +1,75 @@
+{
+  "format": "agenttreasury.identity-recovery.v1",
+  "deployment": "7471dfa2-83ad-4e47-bcf9-c3f1c1344da4",
+  "capturedAt": "2026-12-02T23:42:44.350Z",
+  "principals": [
+    {
+      "id": "pitr-after",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "28d8f323f8bfd3870606f1ec5c7174e7416c5590c5ce577b8fd9dfffc09a3883"
+    },
+    {
+      "id": "pitr-auditor",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "ce576c557f964720fd3e88c5c514d131360c4c59976dca924adcd7ef58d2f7f3"
+    },
+    {
+      "id": "pitr-export",
+      "organization": "pitr-north",
+      "kind": "service",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": "2026-12-03T00:42:43.476Z",
+      "revoked": false,
+      "credentialFingerprint": "4a41460dbc8deea96a4321fb05279c553dfe7f914841a830b53f60933112b6bb"
+    },
+    {
+      "id": "pitr-north-person",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "finance",
+      "permissions": [
+        "accept",
+        "collect-evidence",
+        "follow-up",
+        "open",
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": true,
+      "credentialFingerprint": "6a16b9aa05a7cdc28471636f79d5cc8a18d2f696012b5498f617395a1fa29491"
+    },
+    {
+      "id": "pitr-south-person",
+      "organization": "pitr-south",
+      "kind": "person",
+      "role": "finance",
+      "permissions": [
+        "accept",
+        "collect-evidence",
+        "follow-up",
+        "open",
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "af70230f6c4b133d7b702e3a2821c7a3343bbbf53c4d6276fdf5e698a040c9ff"
+    }
+  ]
+}

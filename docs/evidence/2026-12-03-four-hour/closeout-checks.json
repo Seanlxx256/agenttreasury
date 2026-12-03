@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "release": {
+    "node": [
+      "v22.23.5",
+      "v25.2.1"
+    ],
+    "testsPerRuntime": {
+      "tests": 392,
+      "pass": 392,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "identicalFileHashes": 640,
+    "runtimeLockSha256": "ca14a246f7a6ade03bc56f14259344f66dc8a10f5e2b9f0ff8645637361fdffd",
+    "installedComponents": 85,
+    "publicAdvisoriesAtClose": 0
+  },
+  "endurance": [
+    {
+      "profile": "20-endurance-3h",
+      "started": "2026-12-02T18:38:25.931Z",
+      "finished": "2026-12-02T21:38:26.829Z",
+      "seconds": 10800.005,
+      "rounds": 717,
+      "requests": 4340,
+      "bootstrapRequests": 2,
+      "requestsInsideRounds": 4338,
+      "errors": 0,
+      "p95Ms": 59.45,
+      "observedDenied": 717,
+      "serviceRenewals": 0,
+      "serviceRestarts": 0,
+      "controlOutcomes": {},
+      "sampleFileSha256": "ce9673b1b4e34a0f818d5da9a797aff600922b5fc3925797992f80a37fdfdabf"
+    },
+    {
+      "profile": "97-enterprise-90m",
+      "started": "2026-12-02T20:02:50.810Z",
+      "finished": "2026-12-02T21:32:51.756Z",
+      "seconds": 5400.05,
+      "rounds": 448,
+      "requests": 4513,
+      "bootstrapRequests": 4,
+      "requestsInsideRounds": 4509,
+      "errors": 0,
+      "p95Ms": 54.8,
+      "observedDenied": 448,
+      "serviceRenewals": 3,
+      "serviceRestarts": 0,
+      "controlOutcomes": {},
+      "sampleFileSha256": "5174fc3ba495c1a232280b74eb4c18af8c62e9cc635bcd43c1dc2c970477a465"
+    },
+    {
+      "profile": "128-handoff-80m",
+      "started": "2026-12-02T20:35:54.020Z",
+      "finished": "2026-12-02T21:55:55.142Z",
+      "seconds": 4800.026,
+      "rounds": 367,
+      "requests": 5536,
+      "bootstrapRequests": 4,
+      "requestsInsideRounds": 5532,
+      "errors": 0,
+      "p95Ms": 53.1,
+      "observedDenied": 734,
+      "serviceRenewals": 3,
+      "serviceRestarts": 2,
+      "controlOutcomes": {},
+      "sampleFileSha256": "2c101a2016170aefcb282dca6d4d04e0d66fbc37b29243ad9bb7068b119f00c1"
+    },
+    {
+      "profile": "177-metered-37m",
+      "started": "2026-12-02T21:24:22.758Z",
+      "finished": "2026-12-02T22:01:23.845Z",
+      "seconds": 2220.008,
+      "rounds": 221,
+      "requests": 3418,
+      "bootstrapRequests": 7,
+      "requestsInsideRounds": 3411,
+      "errors": 0,
+      "p95Ms": 44.67,
+      "observedDenied": 442,
+      "serviceRenewals": 2,
+      "serviceRestarts": 2,
+      "controlOutcomes": {
+        "review-charge": 75,
+        "accept-match": 75,
+        "quantity-conflict": 71
+      },
+      "sampleFileSha256": "28d2cc0cdb06f72012cf61f5c04a20bfea0265f03a4823be415df14f127176a2"
+    },
+    {
+      "profile": "236-patched-metered-7m",
+      "started": "2026-12-02T21:54:05.282Z",
+      "finished": "2026-12-02T22:01:06.476Z",
+      "seconds": 420.007,
+      "rounds": 84,
+      "requests": 1305,
+      "bootstrapRequests": 7,
+      "requestsInsideRounds": 1298,
+      "errors": 0,
+      "p95Ms": 11.49,
+      "observedDenied": 168,
+      "serviceRenewals": 1,
+      "serviceRestarts": 2,
+      "controlOutcomes": {
+        "review-charge": 30,
+        "accept-match": 29,
+        "quantity-conflict": 25
+      },
+      "sampleFileSha256": "3899999d071523e29a9126379b7f58ad1cdabf133e640b4fc3c1117a53a77f01"
+    }
+  ],
+  "metadata": "Four independent synthetic profiles overlapped in wall time. Each carries its own captured build information. The 37-minute trial started before the ws patch. The fifth profile is the seven-minute patched release trial.",
+  "humanValidation": {
+    "independentPaymentReturns": 0,
+    "externalFeeReviewers": 0,
+    "realTimedParticipants": 0
+  },
+  "financialActions": {
+    "newPublicChainPayments": 0,
+    "mainnetUsed": false,
+    "refundsSubmitted": 0,
+    "messagesSentToSuppliers": 0
+  }
+}

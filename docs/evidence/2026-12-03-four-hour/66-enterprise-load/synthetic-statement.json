@@ -1,0 +1,609 @@
+{
+  "reference": "January-service-usage",
+  "version": "jan-delivery",
+  "start": "2025-01-01T00:00:00Z",
+  "end": "2025-02-01T00:00:00Z",
+  "lines": [
+    {
+      "lineId": "line-1",
+      "requestId": "e4c6bf9d-12ea-4a47-9981-9156088da431",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-2",
+      "requestId": "e70f068b-656f-4bf8-9a77-3f4c62936c10",
+      "units": 1,
+      "amount": "2000"
+    },
+    {
+      "lineId": "line-3",
+      "requestId": "347bf195-d40e-476f-8929-65a3d74875d4",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-4",
+      "requestId": "53fea144-c2b6-42a9-9a66-77f284444eef",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-5",
+      "requestId": "02430a1d-3f04-446e-9010-7d1c6d4a7478",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-6",
+      "requestId": "03ed50ee-f0f5-434f-934f-fba98bdf0ff9",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-7",
+      "requestId": "842eaa80-06ba-4c1c-af54-e542502d9d78",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-8",
+      "requestId": "7287fdef-5d18-4485-a251-1fc9c6f2da0b",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-9",
+      "requestId": "980c1367-8bd1-4d0f-b208-4bb8cca8de73",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-10",
+      "requestId": "933c7515-6a14-4f40-b5ce-6a2ff54e6da0",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-11",
+      "requestId": "b3e7e04b-b07e-4d58-be6f-c709170b1890",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-12",
+      "requestId": "89c4d478-808a-4ef5-9f14-0e4432c01bbb",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-13",
+      "requestId": "c620a8e9-1baa-4659-aa0e-21575bd65ee7",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-14",
+      "requestId": "d5abbfe3-bab1-409a-8692-e30a8c771dd1",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-15",
+      "requestId": "00ec48f7-c6bb-486c-a5ca-b8cd6081a0dd",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-16",
+      "requestId": "b15b6865-67c6-4800-aea0-bab824f659f6",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-17",
+      "requestId": "7a4cbc3e-eb87-436d-9623-2056fa59b8f1",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-18",
+      "requestId": "ec5af300-5aaf-4eae-9cd8-ccc8744b74de",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-19",
+      "requestId": "4841b7fc-cd69-43cd-bb68-9c4ffd0706e5",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-20",
+      "requestId": "008e866b-3f10-4645-8ae7-1fa3b6c99ee0",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-21",
+      "requestId": "f5dfdbd6-a3d9-4a6e-8375-70a753021b7f",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-22",
+      "requestId": "1ccd82bc-829e-4f0c-8924-3af0e3e355c0",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-23",
+      "requestId": "ecce763c-935d-4bfb-96e8-d14dd03ea0b6",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-24",
+      "requestId": "2e880f5e-4d4e-4b80-8b49-1e913202c68e",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-25",
+      "requestId": "92d70162-cdf1-4a8b-97e1-f78625cb4711",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-26",
+      "requestId": "239ae8c7-e156-41a0-bc7a-9fb531bfae85",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-27",
+      "requestId": "6203faa3-dbef-4cba-96db-3bc8181b2e53",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-28",
+      "requestId": "4fbe47a6-0400-4ee7-befa-57a86a104860",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-29",
+      "requestId": "dbf7b604-f76d-4b62-aefe-84b4438972c5",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-30",
+      "requestId": "57710232-3765-4805-b443-6d9ef7c9f9cf",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-31",
+      "requestId": "2a5bd044-6462-44eb-a883-4aa507c07b43",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-32",
+      "requestId": "458eaf19-c2e0-4809-ac06-f24eb10b6c3a",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-33",
+      "requestId": "8e93d314-9dbf-402b-90b5-7a27b084d64b",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-34",
+      "requestId": "10fa3b81-33f2-441e-b165-7697547478b1",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-35",
+      "requestId": "45eaa2be-3ffd-47ed-988e-559f9116a750",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-36",
+      "requestId": "8c25212e-73a8-40ad-94eb-8e3b3ae0b8cf",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-37",
+      "requestId": "eeb52b67-8f49-46a7-9168-17fce2084652",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-38",
+      "requestId": "169d0670-c345-4766-8a30-3af09e275556",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-39",
+      "requestId": "f38449e7-bbd0-4244-930e-99af229a0f1a",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-40",
+      "requestId": "6a2338b4-b2b3-4e0f-b96a-0c39eee35d74",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-41",
+      "requestId": "52ecb6e8-6943-4629-8ff9-6934643f1d8e",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-42",
+      "requestId": "a6630d42-2f92-4560-b332-310d83c1fac5",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-43",
+      "requestId": "ac463940-42e9-4c6d-9442-f6334210322e",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-44",
+      "requestId": "df98ba1f-4bf8-44aa-8269-24329c536587",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-45",
+      "requestId": "d109908f-9c13-4ca7-96c6-adf938ab7e59",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-46",
+      "requestId": "b0a9e97f-4580-40e5-a7d0-03473d3eb231",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-47",
+      "requestId": "256c418d-2339-4280-a7fd-13cfbded7061",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-48",
+      "requestId": "08c73347-ef38-47ce-9151-9760246fa178",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-49",
+      "requestId": "4e73652c-4380-4440-91f9-d2b8ce15578a",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-50",
+      "requestId": "781f4ba1-ec60-423c-afcd-0642b92ac5a0",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-51",
+      "requestId": "e29dcfaa-edf0-44a9-a7ba-b516de863337",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-52",
+      "requestId": "0c27a550-a54b-43cd-a4fd-18d2aa227633",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-53",
+      "requestId": "f99e79c4-a112-4eb3-8ac1-ed257793b70f",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-54",
+      "requestId": "cfc137df-d693-417b-8adc-0f343116ff5e",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-55",
+      "requestId": "4822a937-1adc-4a89-b68d-2aabca04acb5",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-56",
+      "requestId": "5f1d3b0a-a903-4be0-8d33-e0059d167d6f",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-57",
+      "requestId": "c18cabbb-7781-4238-aaae-c621740eb295",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-58",
+      "requestId": "eb4143b0-2497-4a39-8361-b797a2cc8351",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-59",
+      "requestId": "02b643de-c040-40cf-8ed2-78a5eef5e920",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-60",
+      "requestId": "cb667a55-80ae-47df-8c18-a24c1b36e88e",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-61",
+      "requestId": "fc02da24-2341-4333-90e0-00c8d5e5c8a7",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-62",
+      "requestId": "21963556-b71a-4f15-a289-bdd1054fbf73",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-63",
+      "requestId": "9ec56aa2-2b18-4aca-8020-26af6e615cb8",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-64",
+      "requestId": "58771e60-d3ad-44e6-9909-47f013755184",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-65",
+      "requestId": "870c53c4-21bb-499d-a817-4f441e16e238",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-66",
+      "requestId": "a9123179-8fd9-4c69-bad9-723667d43f9e",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-67",
+      "requestId": "33cc9572-c857-4d1b-9d77-3bb5d52dc984",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-68",
+      "requestId": "84b76a28-f474-4fa6-aa25-13e6c2fabb9e",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-69",
+      "requestId": "d0b3f782-77fa-4bb9-874a-0513d16fb253",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-70",
+      "requestId": "9287f0ea-d229-47cd-a566-0069a7dabb21",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-71",
+      "requestId": "832516f9-f1f1-459d-b0ac-42477c00ddbc",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-72",
+      "requestId": "9b5587da-cf55-419c-9127-29b673f63d68",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-73",
+      "requestId": "08ea4753-3ede-4a7c-a198-fa0d0573f8fb",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-74",
+      "requestId": "73d8efb2-2e6c-4d26-b06f-0c7ced5eb51b",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-75",
+      "requestId": "67503c7c-32c0-4b6c-94a2-595582040f04",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-76",
+      "requestId": "9a0af3c8-471c-4476-a3a2-adf489a14b22",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-77",
+      "requestId": "b9a4846f-7b96-4a74-9c09-f0d8381f744c",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-78",
+      "requestId": "39a5f55e-d133-43dd-b9cd-dd6c17974414",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-79",
+      "requestId": "51db4c38-99e2-46a2-985c-8eec1ca7843a",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-80",
+      "requestId": "46ace530-7780-49db-a24b-5285bb8577c9",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-81",
+      "requestId": "63ba1203-44c4-4d0a-afdc-690afc393c23",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-82",
+      "requestId": "7d08a417-63d7-4a9d-8601-4b2fa11648b8",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-83",
+      "requestId": "1326495e-a7bc-43ff-9e36-8cf536da216d",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-84",
+      "requestId": "632788d8-ce8d-4d22-b999-e37c1632f960",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-85",
+      "requestId": "397eb3c9-69b5-45f7-adae-64d3540b48ef",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-86",
+      "requestId": "ca2b9fdd-5b72-44c0-a644-e1cfa98773a9",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-87",
+      "requestId": "03d9d075-b6f1-4386-be24-1c5ca91324b7",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-88",
+      "requestId": "5142e6dd-36c7-4bbd-8a5f-9ac43e555b33",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-89",
+      "requestId": "dde6fc52-a5b7-4aa8-b011-7dff01036da8",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-90",
+      "requestId": "c99a6725-d7fc-440b-85bc-6b217c1c3eb6",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-91",
+      "requestId": "c8cb6670-d7ff-4082-86bd-561f36f4be2d",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-92",
+      "requestId": "41ca9b51-2353-4bb4-a64e-04fedb7d31a4",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-93",
+      "requestId": "7af81a40-9c9e-429d-bb3b-07756586d03b",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-94",
+      "requestId": "23145977-24c8-45bf-b042-0077f8e4cbd5",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-95",
+      "requestId": "7c94e20b-6753-4636-a027-4c353edf9d27",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-96",
+      "requestId": "f0bb3771-a822-4ddc-8307-64af9e69e333",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-97",
+      "requestId": "9fda0f7e-adce-4609-a523-dba21f612ac0",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-98",
+      "requestId": "3ff8870d-c729-4058-86ce-3396da17b49a",
+      "units": 1,
+      "amount": "1000"
+    },
+    {
+      "lineId": "line-retry",
+      "requestId": "e4c6bf9d-12ea-4a47-9981-9156088da431",
+      "units": 1,
+      "amount": "1000",
+      "note": "Vendor billed a second attempt for the same request."
+    },
+    {
+      "lineId": "line-unlinked",
+      "requestId": "d5e35db3-cbf5-4078-be04-ef234bd20be5",
+      "units": 1,
+      "amount": "1000"
+    }
+  ]
+}

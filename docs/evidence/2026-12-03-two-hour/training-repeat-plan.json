@@ -1,0 +1,17 @@
+{
+  "registeredAt": "2026-12-02T23:37:39.588100+00:00",
+  "purpose": "Independent process repeat with the identical training inputs, seed, optimization settings and preselected step 180. No hyperparameter selection or deployment.",
+  "seed": 51217,
+  "steps": 180,
+  "training": "b371f7826150f4483c68965b0901e8d6d2d90f6170cf0847f95de0315c30be95",
+  "validation": "2851c60dd2d0da687851c09ca98c27a6221d339edbd1f2b0e56fbd9dcf7224fe",
+  "initialConfig": "43bc50b324af6a217e775fb72a3f94bc9408382c381b7de68e59c8ccc578bfc2",
+  "initialWeights": "3d2cdd5ece3acc3a28542f466f06d85f4fb48fe0fba603b38e760bbcbb4bf8d9",
+  "originalPredictions": "91d45c252bd0e43affcf517d24029a976bc38e2a5ae1729da53f9c8895bb9162",
+  "criteria": [
+    "Report whole-file weight digest equality separately from equality of every tensor name, shape, type and value.",
+    "Compare all 30 individual choices for every method and the count of false-ready recommendations. Latency differences are expected.",
+    "Record any mismatch and keep both results. No model promotion is possible."
+  ],
+  "independentHumanReview": false
+}

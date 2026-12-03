@@ -1,0 +1,22 @@
+{
+  "format": "attachment-triage-v1",
+  "frozenAt": "2026-12-02T23:14:27.468964+00:00",
+  "files": {
+    "training.json": "35fa940a9a29fe35c5586f268bd4f2b82248b5c6e12ca91de3d3e0a57fdc25e0",
+    "validation.json": "14dac68183dc80af44eabd0e59ced7f33aae32c38faff678829bc5b07be0d14c",
+    "transfer-inputs.json": "4059d90e602490e6cf59bc7b87fba0bd0fb0943dec17de503cce474550c19a64",
+    "simulated-labels.json": "729bed98b8a53b0106c1b91ab8b3e5476dfea55460d6f00b1ccfa479f5373bb8"
+  },
+  "trainingDistinctClauses": 36,
+  "trainingRows": 108,
+  "validationDistinctClauses": 9,
+  "validationRows": 18,
+  "testFamilies": 10,
+  "testCases": 30,
+  "source": "All fictional. Training and validation use separate wording families. Transfer has ten new products, each with all three dispositions. References were designed by the same project author.",
+  "task": "Given a single already-selected clause, decide whether governing text is absent (missing), sufficient written conditions exist to seek business evidence (ready), or contract applicability is disputed (review). No payment actions.",
+  "training": "Locally installed quantized Qwen2.5-0.5B-Instruct. Four LoRA blocks, seed 51217, 180 optimizer steps, fixed final adapter. Supervised outputs only. No test labels used for checkpoint selection.",
+  "baselines": "Predefined lexical rules, a unigram naive Bayes fit to the training text, and the same unadapted model on the same three allowable output tokens.",
+  "primary": "Accuracy out of 30, macro F1, unsafe ready recommendations when the target is missing or review, complete product triples, per-case predictions and inference latency.",
+  "gate": "A candidate warrants another simulated trial only if accuracy is at least the strongest baseline, macro F1 improves over the unadapted model, and it never labels an unresolved case ready. Further human testing is required before any deployment."
+}

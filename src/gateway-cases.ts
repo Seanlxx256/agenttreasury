@@ -65,7 +65,16 @@ export async function transitionGatewayCase(pool: Pool, id: string, input: {
   });
 }
 
-export async function gatewayOperationsMetrics(pool: Pool) {
+export async function gatewayOperationsMetrics(pool: Pool,aggregateOnly=false) {
+  const walletAndWorkerStats=aggregateOnly
+    ? '(SELECT count(*)::int FROM gateway_balance_heads) AS "walletCount", (SELECT count(*)::int FROM gateway_worker_health) AS "workerCount"'
+    : `(SELECT coalesce(jsonb_agg(jsonb_build_object('network',h.network,'payer',h.payer,
+      'finalizedBlock',h.finalized_block::text,'nextBlock',c.next_block::text,
+      'lagBlocks',CASE WHEN c.next_block IS NULL THEN NULL ELSE greatest(0,h.finalized_block-c.next_block+1)::text END,
+      'headAgeSeconds',extract(epoch FROM now()-h.observed_at))), '[]'::jsonb)
+      FROM gateway_balance_heads h LEFT JOIN gateway_balance_cursors c USING(network,payer)) AS wallets,
+    (SELECT coalesce(jsonb_agg(to_jsonb(w) || jsonb_build_object('heartbeatAgeSeconds',
+      extract(epoch FROM now()-w.heartbeat_at))), '[]'::jsonb) FROM gateway_worker_health w) AS workers`;
   // One statement gives all counters the same database snapshot.
   const { rows: [row] } = await pool.query(`SELECT now() AS "observedAt",
     (SELECT jsonb_build_object('open',count(*) FILTER(WHERE status='open'),
@@ -87,13 +96,7 @@ export async function gatewayOperationsMetrics(pool: Pool) {
     (SELECT jsonb_build_object('failed',count(*) FILTER(WHERE status='failed'),
       'expiredLeases',count(*) FILTER(WHERE status='running' AND lease_until<=now()),
       'reclaims',coalesce(sum(attempts),0)) FROM gateway_balance_scans) AS scans,
-    (SELECT coalesce(jsonb_agg(jsonb_build_object('network',h.network,'payer',h.payer,
-      'finalizedBlock',h.finalized_block::text,'nextBlock',c.next_block::text,
-      'lagBlocks',CASE WHEN c.next_block IS NULL THEN NULL ELSE greatest(0,h.finalized_block-c.next_block+1)::text END,
-      'headAgeSeconds',extract(epoch FROM now()-h.observed_at))), '[]'::jsonb)
-      FROM gateway_balance_heads h LEFT JOIN gateway_balance_cursors c USING(network,payer)) AS wallets,
-    (SELECT coalesce(jsonb_agg(to_jsonb(w) || jsonb_build_object('heartbeatAgeSeconds',
-      extract(epoch FROM now()-w.heartbeat_at))), '[]'::jsonb) FROM gateway_worker_health w) AS workers`);
+    ${walletAndWorkerStats}`);
   return row;
 }
 

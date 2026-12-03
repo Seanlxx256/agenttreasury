@@ -1,0 +1,16 @@
+▶ payment work item handoff preserves evidence, enforces ownership and never alters financial records
+  ✔ migration keeps historical evidence and its operator in the legacy organization (66.920792ms)
+  ✔ personal grants, queue ownership and event attribution survive rotation and revocation (53.440667ms)
+  ✔ revoking a credential or reducing its grants during planning prevents the pending write (21.513416ms)
+  ✔ named-write mode keeps shared reads and requires a personal credential for every change (39.607625ms)
+  ✔ the administrator CLI issues a usable personal token once and rotates and revokes it (283.697916ms)
+  ✔ two organizations sharing a payer and merchant can read and change only their own work items and evidence (161.547542ms)
+✔ payment work item handoff preserves evidence, enforces ownership and never alters financial records (1757.218709ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2347.443667

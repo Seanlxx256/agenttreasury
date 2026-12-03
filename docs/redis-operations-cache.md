@@ -110,3 +110,15 @@ To rerun a historical frozen model experiment, use its original checkout, lock a
 recorded runtime, or explicitly create a new evaluation protocol. Do not rewrite
 old manifests to bless the new dependency environment. The Stage 16 acceptance
 report remains historical; new test results do not overwrite it.
+
+
+## Organization-scoped pilot
+
+The Compose pilot sets `OPS_SHARED_READ_SCOPE=aggregate`. A shared operations
+credential reads deployment counts. Named operators use their organization's
+purchase and evidence routes. The aggregate metrics query counts wallets and
+workers without selecting their addresses or per-wallet cursors. Redis stores
+this response under `operations-metrics:aggregate-v1`. The legacy, detailed
+snapshot uses a separate key. A detailed value under the aggregate key is
+discarded and refreshed from PostgreSQL. Both modes retain the existing short
+TTL and database fallback.

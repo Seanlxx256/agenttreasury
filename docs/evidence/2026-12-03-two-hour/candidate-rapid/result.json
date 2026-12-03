@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "browser": null,
+  "endurance": {
+    "startedAt": "2026-12-02T23:02:49.333Z",
+    "at": "2026-12-02T23:02:54.373Z",
+    "runtime": "v25.2.1",
+    "secondsRequested": 5,
+    "secondsObserved": 5,
+    "rounds": 16,
+    "mutations": 4,
+    "receipts": 4,
+    "activeRevision": 6,
+    "expectedLines": 99,
+    "passed": true,
+    "scope": "Repeated synthetic correction lineage with two organizations and an unchanged payment journal"
+  },
+  "source": "synthetic buyer and vendor records",
+  "humanParticipants": 0,
+  "realFunds": false,
+  "model": null,
+  "originalLines": 100,
+  "originalBilled": "100000",
+  "effectiveLines": 99,
+  "effectiveBilled": "99000",
+  "amountUnit": "atomic USDC",
+  "caseEvent": "statement-corrected",
+  "originalReceipt": {
+    "verified": true,
+    "receiptSha256": "3035803867dbad7bfeebb6c0684f86ed42227ec5c54f6bc66e43306a5bda3777",
+    "externallyPinned": true,
+    "statement": "APR-TEST",
+    "requestId": "0e91c21a-2681-4632-8a73-8b6d25a4de8c",
+    "originalAgreement": true,
+    "verifiedSourceRecords": 2,
+    "groundedObservations": 5,
+    "adviceStatus": "finished",
+    "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+  },
+  "countsAtSecondRevision": {
+    "payments": 99,
+    "refunds": 0,
+    "revisions": 2
+  }
+}

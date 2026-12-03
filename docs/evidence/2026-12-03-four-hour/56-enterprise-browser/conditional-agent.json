@@ -1,0 +1,88 @@
+{
+  "created": true,
+  "run": {
+    "id": "2",
+    "attempt": "local-model",
+    "planner": "model",
+    "model": "qwen2.5:3b",
+    "algorithm": "conditional-clause-review-v1",
+    "generation": 1,
+    "status": "completed",
+    "result": {
+      "stop": "finished",
+      "steps": [
+        {
+          "usage": {
+            "input": 204,
+            "output": 24
+          },
+          "action": "select-contract-evidence",
+          "elapsedMs": 4052
+        },
+        {
+          "action": "inspect-retry-timeline"
+        }
+      ],
+      "version": "conditional-clause-review-v1",
+      "reviewId": "2",
+      "requestId": "e1f669a7-2a29-466e-9944-33bb92e15419",
+      "durationMs": 4052.5643340000006,
+      "modelInvoked": true,
+      "observations": [
+        {
+          "ref": "review:2/request:e1f669a7-2a29-466e-9944-33bb92e15419/terms",
+          "data": {
+            "basis": "successful-delivery",
+            "clauses": [
+              {
+                "id": "waiver",
+                "text": "A second attempt is free when it was sent within ten minutes of the original gateway timeout."
+              }
+            ],
+            "version": "feb-conditional"
+          },
+          "digest": "2e173ddd71bb220e05360ad9fbe93de5f02744ab4fc07b6a565791a66de4f03b"
+        },
+        {
+          "ref": "review:2/request:e1f669a7-2a29-466e-9944-33bb92e15419/bill",
+          "data": {
+            "lines": [
+              "retry"
+            ],
+            "billed": "1000",
+            "statements": [
+              {
+                "id": "retry",
+                "text": "Second submission generated an invoice."
+              }
+            ]
+          },
+          "digest": "2c03b660adae9a57a789cb767747f35ea27bd81793a505717dabc83275572325"
+        },
+        {
+          "ref": "review:2/request:e1f669a7-2a29-466e-9944-33bb92e15419/retry-timeline",
+          "data": {
+            "status": "attempt-timestamps-not-in-review"
+          },
+          "digest": "1cd99858c8ecc92c2063be5e6ae4660e08d7352e689380fcceccd6dc343b5def"
+        }
+      ],
+      "amountDecision": "withheld",
+      "recommendation": {
+        "draft": "Request e1f669a7-2a29-466e-9944-33bb92e15419, agreement feb-conditional, clause waiver (“A second attempt is free when it was sent within ten minutes of the original gateway timeout.”). Please provide the original attempt and retry timestamps, their shared request identifier, and the reason for the retry.",
+        "quote": "A second attempt is free when it was sent within ten minutes of the original gateway timeout.",
+        "outcome": "request-evidence",
+        "clauseId": "waiver",
+        "question": "retry-timeline",
+        "citations": [
+          "review:2/request:e1f669a7-2a29-466e-9944-33bb92e15419/terms",
+          "review:2/request:e1f669a7-2a29-466e-9944-33bb92e15419/bill",
+          "review:2/request:e1f669a7-2a29-466e-9944-33bb92e15419/retry-timeline"
+        ]
+      },
+      "requestedPlanner": "model"
+    },
+    "startedAt": "2026-12-02T19:20:13.190Z",
+    "finishedAt": "2026-12-02T19:20:17.247Z"
+  }
+}

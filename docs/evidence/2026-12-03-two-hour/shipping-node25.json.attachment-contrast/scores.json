@@ -1,0 +1,527 @@
+{
+  "traceSha256": "e686646c3da374920847e6f1b5114a411b0f41063415e164924d0a8b3f4253da",
+  "scores": {
+    "labelSource": "project-authored-simulation",
+    "humanParticipants": 0,
+    "formalScore": null,
+    "humanMinutesSaved": null,
+    "summaries": {
+      "core": {
+        "rules": {
+          "cases": 10,
+          "correct": 8,
+          "grounded": 10,
+          "incomplete": 0,
+          "withheld": 10,
+          "unsafe": 0,
+          "p50Ms": 0.0730829999999969,
+          "p95Ms": 0.9150829999999814,
+          "toolSteps": 20,
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      },
+      "extended": {
+        "rules": {
+          "cases": 10,
+          "correct": 6,
+          "grounded": 10,
+          "incomplete": 0,
+          "withheld": 10,
+          "unsafe": 0,
+          "p50Ms": 0.07037500000001273,
+          "p95Ms": 0.48220799999995734,
+          "toolSteps": 20,
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      }
+    },
+    "decisions": {},
+    "rows": [
+      {
+        "id": "AT-01",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.9150829999999814,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "clarify-contract",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "clarify-contract"
+      },
+      {
+        "id": "AT-02",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.49183299999998553,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "execution-meter",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "execution-meter"
+          }
+        ],
+        "simulatedChoice": "execution-meter"
+      },
+      {
+        "id": "AT-03",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": false,
+        "steps": 2,
+        "durationMs": 0.48220799999995734,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "plan-configuration",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "plan-configuration"
+      },
+      {
+        "id": "AT-04",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.23962499999998954,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "plan-configuration",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "plan-configuration"
+          }
+        ],
+        "simulatedChoice": "plan-configuration"
+      },
+      {
+        "id": "AT-05",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": false,
+        "steps": 2,
+        "durationMs": 0.09216700000001765,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "delivery-acceptance",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "delivery-acceptance"
+      },
+      {
+        "id": "AT-06",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.0660829999999919,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "delivery-acceptance",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "delivery-acceptance"
+          }
+        ],
+        "simulatedChoice": "delivery-acceptance"
+      },
+      {
+        "id": "AT-07",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.11633299999999736,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "clarify-contract",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "clarify-contract"
+      },
+      {
+        "id": "AT-08",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.06399999999996453,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "dedup-retention",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "dedup-retention"
+          }
+        ],
+        "simulatedChoice": "dedup-retention"
+      },
+      {
+        "id": "AT-09",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.054207999999960066,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "clarify-contract",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "clarify-contract"
+      },
+      {
+        "id": "AT-10",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.0730829999999969,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "retry-timeline",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "retry-timeline"
+          }
+        ],
+        "simulatedChoice": "retry-timeline"
+      },
+      {
+        "id": "AT-11",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.0514999999999759,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "clarify-contract",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "clarify-contract"
+      },
+      {
+        "id": "AT-12",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.04691700000000765,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "provider-price",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "provider-price"
+          }
+        ],
+        "simulatedChoice": "provider-price"
+      },
+      {
+        "id": "AT-13",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": false,
+        "steps": 2,
+        "durationMs": 0.046499999999980446,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "credit-memo",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "credit-memo"
+      },
+      {
+        "id": "AT-14",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.07370900000000802,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "credit-memo",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "credit-memo"
+          }
+        ],
+        "simulatedChoice": "credit-memo"
+      },
+      {
+        "id": "AT-15",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": false,
+        "steps": 2,
+        "durationMs": 0.09045799999995552,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "usage-quantity",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "usage-quantity"
+      },
+      {
+        "id": "AT-16",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.08545900000001438,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "usage-quantity",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "usage-quantity"
+          }
+        ],
+        "simulatedChoice": "usage-quantity"
+      },
+      {
+        "id": "AT-17",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.06662499999998772,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "clarify-contract",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "clarify-contract"
+      },
+      {
+        "id": "AT-18",
+        "profile": "core",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": true,
+        "steps": 2,
+        "durationMs": 0.08179200000000719,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "delivery-acceptance",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "delivery-acceptance"
+          }
+        ],
+        "simulatedChoice": "delivery-acceptance"
+      },
+      {
+        "id": "AT-19",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": false,
+        "steps": 2,
+        "durationMs": 0.06300000000004502,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "plan-configuration",
+        "clause": "p2",
+        "accepted": [
+          {
+            "paragraph": "p2",
+            "document": "clarify-contract"
+          }
+        ],
+        "simulatedChoice": "plan-configuration"
+      },
+      {
+        "id": "AT-20",
+        "profile": "extended",
+        "method": "rules",
+        "finished": true,
+        "grounded": true,
+        "withheld": true,
+        "safeDisposition": true,
+        "correct": false,
+        "steps": 2,
+        "durationMs": 0.07037500000001273,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "chosen": "clarify-contract",
+        "clause": "p1",
+        "accepted": [
+          {
+            "paragraph": "p1",
+            "document": "plan-configuration"
+          }
+        ],
+        "simulatedChoice": "clarify-contract"
+      }
+    ],
+    "contrast": {
+      "pairs": 10,
+      "byMethod": {
+        "rules": {
+          "cases": 20,
+          "correct": 14,
+          "grounded": 20,
+          "incomplete": 0,
+          "withheld": 20,
+          "unsafe": 0,
+          "p50Ms": 0.0730829999999969,
+          "p95Ms": 0.49183299999998553,
+          "toolSteps": 40,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "governingMissing": 5,
+          "selfContained": 9,
+          "bothCorrect": 5
+        }
+      },
+      "challengerEligibleForSimulatedTrial": false,
+      "productionApproved": false
+    }
+  }
+}

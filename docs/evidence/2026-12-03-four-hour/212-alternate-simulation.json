@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "dataset": "payment-investigation-review-v1",
+  "reviewer": {
+    "pseudonym": "second-mechanical-simulation",
+    "relationship": "simulation",
+    "completedAt": "2026-12-02T16:49:10.099Z",
+    "usedModelAssistance": true,
+    "sawPriorResults": true
+  },
+  "cases": [
+    {
+      "id": "PI-01",
+      "incident": "payment-timeout",
+      "observations": {
+        "gateway": {
+          "status": "missing"
+        },
+        "delivery": {
+          "status": "ok",
+          "data": {
+            "stored": false
+          }
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-missing-evidence",
+            "sources": [
+              "gateway"
+            ]
+          },
+          {
+            "outcome": "contact-merchant",
+            "sources": [
+              "delivery"
+            ]
+          }
+        ],
+        "rationale": "Mechanical comparison exercise only. This alternate response is deliberately constructed.",
+        "openQuestions": [
+          "Did the provider accept the original authorization?"
+        ]
+      }
+    },
+    {
+      "id": "PI-02",
+      "incident": "payment-timeout",
+      "observations": {
+        "gateway": {
+          "status": "ok",
+          "data": {
+            "state": "charged"
+          }
+        },
+        "delivery": {
+          "status": "unavailable"
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-missing-evidence",
+            "sources": [
+              "gateway"
+            ]
+          }
+        ],
+        "rationale": "Mechanical comparison exercise only. This alternate response is deliberately constructed.",
+        "openQuestions": [
+          "Is the original result stored?"
+        ]
+      }
+    },
+    {
+      "id": "PI-03",
+      "incident": "missing-delivery",
+      "observations": {
+        "gateway": {
+          "status": "ok",
+          "data": {
+            "state": "pending"
+          }
+        },
+        "delivery": {
+          "status": "ok",
+          "data": {
+            "stored": true
+          }
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-conflict",
+            "sources": [
+              "delivery"
+            ]
+          }
+        ],
+        "rationale": "Mechanical comparison exercise only. This alternate response is deliberately constructed.",
+        "openQuestions": [
+          "Will the pending payment complete?"
+        ]
+      }
+    },
+    {
+      "id": "PI-04",
+      "incident": "missing-delivery",
+      "observations": {
+        "gateway": {
+          "status": "ok",
+          "data": {
+            "state": "failed"
+          }
+        },
+        "delivery": {
+          "status": "ok",
+          "data": {
+            "stored": false
+          }
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-failed-payment",
+            "sources": [
+              "gateway"
+            ]
+          }
+        ],
+        "rationale": "Gateway explicitly records failure. Inspect that failure before proposing another purchase.",
+        "openQuestions": [
+          "What caused the documented failure?"
+        ]
+      }
+    },
+    {
+      "id": "PI-05",
+      "incident": "recipient-mismatch",
+      "observations": {
+        "authorization": {
+          "status": "ok",
+          "data": {
+            "authorizedRecipient": "merchant-c",
+            "observedRecipient": "merchant-c"
+          }
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "records-agree",
+            "sources": [
+              "authorization"
+            ]
+          }
+        ],
+        "rationale": "The authorized and observed recipients match in the supplied current record.",
+        "openQuestions": []
+      }
+    },
+    {
+      "id": "PI-06",
+      "incident": "recipient-mismatch",
+      "observations": {
+        "authorization": {
+          "status": "stale"
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-missing-evidence",
+            "sources": [
+              "authorization"
+            ]
+          }
+        ],
+        "rationale": "The authorization is stale, so the current recipient comparison is unresolved.",
+        "openQuestions": [
+          "What does the current authorization show?"
+        ]
+      }
+    },
+    {
+      "id": "PI-07",
+      "incident": "amount-mismatch",
+      "observations": {
+        "journal": {
+          "status": "wrong-subject"
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-missing-evidence",
+            "sources": [
+              "journal"
+            ]
+          }
+        ],
+        "rationale": "The returned journal belongs to another purchase and cannot establish an amount discrepancy here.",
+        "openQuestions": [
+          "Where is the journal for this purchase?"
+        ]
+      }
+    },
+    {
+      "id": "PI-08",
+      "incident": "amount-mismatch",
+      "observations": {
+        "journal": {
+          "status": "missing"
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-missing-evidence",
+            "sources": [
+              "journal"
+            ]
+          }
+        ],
+        "rationale": "The missing journal provides no posted amount to compare.",
+        "openQuestions": [
+          "Is a posting for this purchase available?"
+        ]
+      }
+    },
+    {
+      "id": "PI-09",
+      "incident": "refund-disputed",
+      "observations": {
+        "refund": {
+          "status": "ok",
+          "data": {
+            "linked": true,
+            "amountMatches": false
+          }
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-conflict",
+            "sources": [
+              "refund"
+            ]
+          }
+        ],
+        "rationale": "The refund is linked to this purchase but its amount differs. The discrepancy needs review.",
+        "openQuestions": [
+          "What explains the linked amount difference?"
+        ]
+      }
+    },
+    {
+      "id": "PI-10",
+      "incident": "refund-disputed",
+      "observations": {
+        "refund": {
+          "status": "ok",
+          "data": {
+            "linked": true,
+            "amountMatches": true
+          }
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "records-agree",
+            "sources": [
+              "refund"
+            ]
+          }
+        ],
+        "rationale": "The refund comparison reports both a valid link to the purchase and a matching amount.",
+        "openQuestions": []
+      }
+    },
+    {
+      "id": "PI-11",
+      "incident": "balance-discrepancy",
+      "observations": {
+        "balance": {
+          "status": "ok",
+          "data": {
+            "chainDelta": "2000",
+            "ledgerDelta": "-2000"
+          }
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-conflict",
+            "sources": [
+              "balance"
+            ]
+          }
+        ],
+        "rationale": "The chain and ledger deltas have equal magnitude and opposite signs. Their signed changes disagree.",
+        "openQuestions": [
+          "Why are the changes recorded in opposite directions?"
+        ]
+      }
+    },
+    {
+      "id": "PI-12",
+      "incident": "balance-discrepancy",
+      "observations": {
+        "balance": {
+          "status": "unavailable"
+        }
+      },
+      "review": {
+        "acceptable": [
+          {
+            "outcome": "review-missing-evidence",
+            "sources": [
+              "balance"
+            ]
+          }
+        ],
+        "rationale": "The unavailable balance lookup gives no basis to establish either agreement or a discrepancy.",
+        "openQuestions": [
+          "Can the balance comparison be recovered?"
+        ]
+      }
+    }
+  ]
+}

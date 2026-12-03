@@ -1,0 +1,279 @@
+{
+  "format": "supplier-fee-human-review-v1",
+  "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+  "reviewer": "automated-review",
+  "independentlyReviewed": false,
+  "sawPrototypeAnswers": true,
+  "instructions": "Review the evidence yourself. Supply one or more acceptable {paragraph, document} pairs and a short reason for every case. Do not consult the cohort forms, model traces or author labels.",
+  "documents": [
+    "retry-timeline",
+    "delivery-acceptance",
+    "execution-meter",
+    "credit-memo",
+    "clarify-contract",
+    "usage-quantity",
+    "plan-configuration",
+    "provider-price",
+    "dedup-retention"
+  ],
+  "cases": [
+    {
+      "id": "Q-01",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Rendering: Charge the renderer in increments of 250 milliseconds spent running."
+        },
+        {
+          "id": "p2",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "dispute": "Rendering — One render completed. Finance disputes the length of time charged.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        },
+        {
+          "paragraph": "p1",
+          "document": "delivery-acceptance"
+        }
+      ],
+      "reason": "Mechanical browser check, no reference label."
+    },
+    {
+      "id": "Q-02",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "p2",
+          "text": "Rendering: A run earns a flat charge once the job starts on a render worker."
+        }
+      ],
+      "dispute": "Rendering — The buyer accepts the duration but disputes that a second job ever ran.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-03",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "p2",
+          "text": "SMS dispatch: Finalize the fee when the carrier posts its currency and monetary charge on the message resource."
+        }
+      ],
+      "dispute": "SMS dispatch — Delivery was confirmed, but the amount in the carrier record is still empty.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-04",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "SMS dispatch: Only bill notifications with an acknowledgement issued by the receiving device."
+        },
+        {
+          "id": "p2",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "dispute": "SMS dispatch — The account has an agreed price but no proof that the device received the second notification.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-05",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Identity lookup: A repeat is a new unit only after the server has discarded the first operation key."
+        },
+        {
+          "id": "p2",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "dispute": "Identity lookup — Both timestamps are known. Was the earlier key actually retained?",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-06",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "p2",
+          "text": "Identity lookup: One fee covers a second lookup within eight minutes of the first timeout."
+        }
+      ],
+      "dispute": "Identity lookup — The operator disputes how long it took before the next attempt.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-07",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "p2",
+          "text": "Data export: The private endpoint uses a separate schedule when the account has the enterprise entitlement and a private connector."
+        }
+      ],
+      "dispute": "Data export — Finance needs proof of which configuration applied on the date of the request.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-08",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Data export: Exceptions to the regular charge will be decided by both parties at a later meeting."
+        },
+        {
+          "id": "p2",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "dispute": "Data export — Neither side has agreed which evidence can determine the surcharge.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-09",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Speech input: Count the incoming audio milliseconds used by the recognizer. Leave out the generated audio."
+        },
+        {
+          "id": "p2",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "dispute": "Speech input — Our statement and the supplier log count different quantities, although both list two successful jobs.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-10",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "p2",
+          "text": "Speech input: A courtesy credit applies only once the merchant issues an adjustment referencing the original fee."
+        }
+      ],
+      "dispute": "Speech input — We have a promise and want to know whether the adjustment has been issued.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-11",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "p2",
+          "text": "Network relay: Use the original posted charge on the operator resource, with its billing currency."
+        }
+      ],
+      "dispute": "Network relay — The route and the payment amount are known. What did the originating operator quote as its final charge?",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    },
+    {
+      "id": "Q-12",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "Storage restore: The rate depends on the storage class and retrieval tier active at the time of the request."
+        },
+        {
+          "id": "p2",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "dispute": "Storage restore — The job ran and its duration is known. We need an independent source for the tier.",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ],
+      "reason": "Practice-only selection for a mechanical browser exercise."
+    }
+  ],
+  "reviewMode": "practice",
+  "reviewStatus": "complete"
+}

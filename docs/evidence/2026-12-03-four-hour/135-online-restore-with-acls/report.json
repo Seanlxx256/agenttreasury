@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "mode": "local synthetic two-cluster logical backup",
+  "dumpMs": 120,
+  "restoreMs": 183,
+  "archiveBytes": 248219,
+  "archiveSha256": "18c15b60b3067e194234476548a4a93ff3b88802712f190ab83344f14e4be44b",
+  "tableCount": 67,
+  "populatedTables": 19,
+  "events": [
+    {
+      "utc": "2026-12-02T20:43:27.832Z",
+      "step": "consistent-snapshot-exported"
+    },
+    {
+      "utc": "2026-12-02T20:43:27.900Z",
+      "step": "application-write-committed-while-dump-running",
+      "marker": "after",
+      "dumpLockWaitObserved": true
+    },
+    {
+      "utc": "2026-12-02T20:43:27.975Z",
+      "step": "dump-complete",
+      "bytes": 248219,
+      "sha256": "18c15b60b3067e194234476548a4a93ff3b88802712f190ab83344f14e4be44b",
+      "dumpMs": 120
+    },
+    {
+      "utc": "2026-12-02T20:43:28.117Z",
+      "step": "damaged-archive-refused-before-restore"
+    },
+    {
+      "utc": "2026-12-02T20:43:28.220Z",
+      "step": "schema-collision-rolled-back-atomically"
+    },
+    {
+      "utc": "2026-12-02T20:43:28.418Z",
+      "step": "every-table-matched-exported-snapshot",
+      "restoreMs": 183
+    },
+    {
+      "utc": "2026-12-02T20:43:28.488Z",
+      "step": "database-acls-survived",
+      "publicExecute": false,
+      "restrictedRole": "logical_reader",
+      "directTableAccess": false,
+      "secretProvisionedSeparately": true
+    },
+    {
+      "utc": "2026-12-02T20:43:28.488Z",
+      "step": "restored-service-read-and-write-verified",
+      "foreignResponse": 404,
+      "postedUnits": "1000",
+      "newVersion": "post-recovery"
+    }
+  ],
+  "limits": [
+    "Database-local logical data, schema and app access only.",
+    "No replica, WAL point-in-time recovery, external object store, production data or production disaster recovery time.",
+    "Archive contains disposable credentials and is deleted locally. Only hashes and counts are published."
+  ]
+}

@@ -1,0 +1,1 @@
+Ended at the second planned amendment. The handoff attempt ID was reused across two document revisions. The API returned HTTP 409 HANDOFF_ATTEMPT_CONFLICT. The harness now issues one key per logical receipt and keeps retries of that receipt on that same key. Four completed observation samples remain in this directory.

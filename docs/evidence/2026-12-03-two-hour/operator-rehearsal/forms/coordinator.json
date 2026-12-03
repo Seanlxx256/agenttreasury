@@ -1,0 +1,953 @@
+{
+  "protocol": "supplier-fee-operator-pilot-v1",
+  "traceSha256": "a81e9678e1dd4c10f67b44f4e850ebca0a1e666398f0cd2d9f59ed5f9a63c49d",
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+  "assignments": {
+    "A": {
+      "Q-01": "unassisted",
+      "Q-02": "rules",
+      "Q-03": "agent",
+      "Q-04": "unassisted",
+      "Q-05": "rules",
+      "Q-06": "agent",
+      "Q-07": "unassisted",
+      "Q-08": "rules",
+      "Q-09": "agent",
+      "Q-10": "unassisted",
+      "Q-11": "rules",
+      "Q-12": "agent"
+    },
+    "B": {
+      "Q-05": "agent",
+      "Q-06": "unassisted",
+      "Q-07": "rules",
+      "Q-08": "agent",
+      "Q-09": "unassisted",
+      "Q-10": "rules",
+      "Q-11": "agent",
+      "Q-12": "unassisted",
+      "Q-01": "rules",
+      "Q-02": "agent",
+      "Q-03": "unassisted",
+      "Q-04": "rules"
+    },
+    "C": {
+      "Q-09": "rules",
+      "Q-10": "agent",
+      "Q-11": "unassisted",
+      "Q-12": "rules",
+      "Q-01": "agent",
+      "Q-02": "unassisted",
+      "Q-03": "rules",
+      "Q-04": "agent",
+      "Q-05": "unassisted",
+      "Q-06": "rules",
+      "Q-07": "agent",
+      "Q-08": "unassisted"
+    }
+  },
+  "packets": {
+    "A": {
+      "protocol": "supplier-fee-operator-pilot-v1",
+      "cohort": "A",
+      "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+      "cases": [
+        {
+          "id": "Q-01",
+          "incident": "Supplier fee",
+          "dispute": "Rendering — One render completed. Finance disputes the length of time charged.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Rendering: Charge the renderer in increments of 250 milliseconds spent running."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-02",
+          "incident": "Supplier fee",
+          "dispute": "Rendering — The buyer accepts the duration but disputes that a second job ever ran.",
+          "suggestion": {
+            "outcome": "clarify-contract",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Rendering: A run earns a flat charge once the job starts on a render worker."
+            }
+          }
+        },
+        {
+          "id": "Q-03",
+          "incident": "Supplier fee",
+          "dispute": "SMS dispatch — Delivery was confirmed, but the amount in the carrier record is still empty.",
+          "suggestion": {
+            "outcome": "provider-price",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "SMS dispatch: Finalize the fee when the carrier posts its currency and monetary charge on the message resource."
+            }
+          }
+        },
+        {
+          "id": "Q-04",
+          "incident": "Supplier fee",
+          "dispute": "SMS dispatch — The account has an agreed price but no proof that the device received the second notification.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "SMS dispatch: Only bill notifications with an acknowledgement issued by the receiving device."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-05",
+          "incident": "Supplier fee",
+          "dispute": "Identity lookup — Both timestamps are known. Was the earlier key actually retained?",
+          "suggestion": {
+            "outcome": "dedup-retention",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Identity lookup: A repeat is a new unit only after the server has discarded the first operation key."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-06",
+          "incident": "Supplier fee",
+          "dispute": "Identity lookup — The operator disputes how long it took before the next attempt.",
+          "suggestion": {
+            "outcome": "retry-timeline",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Identity lookup: One fee covers a second lookup within eight minutes of the first timeout."
+            }
+          }
+        },
+        {
+          "id": "Q-07",
+          "incident": "Supplier fee",
+          "dispute": "Data export — Finance needs proof of which configuration applied on the date of the request.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Data export: The private endpoint uses a separate schedule when the account has the enterprise entitlement and a private connector."
+            }
+          }
+        },
+        {
+          "id": "Q-08",
+          "incident": "Supplier fee",
+          "dispute": "Data export — Neither side has agreed which evidence can determine the surcharge.",
+          "suggestion": {
+            "outcome": "clarify-contract",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Data export: Exceptions to the regular charge will be decided by both parties at a later meeting."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-09",
+          "incident": "Supplier fee",
+          "dispute": "Speech input — Our statement and the supplier log count different quantities, although both list two successful jobs.",
+          "suggestion": {
+            "outcome": "usage-quantity",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Speech input: Count the incoming audio milliseconds used by the recognizer. Leave out the generated audio."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-10",
+          "incident": "Supplier fee",
+          "dispute": "Speech input — We have a promise and want to know whether the adjustment has been issued.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Speech input: A courtesy credit applies only once the merchant issues an adjustment referencing the original fee."
+            }
+          }
+        },
+        {
+          "id": "Q-11",
+          "incident": "Supplier fee",
+          "dispute": "Network relay — The route and the payment amount are known. What did the originating operator quote as its final charge?",
+          "suggestion": {
+            "outcome": "provider-price",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Network relay: Use the original posted charge on the operator resource, with its billing currency."
+            }
+          }
+        },
+        {
+          "id": "Q-12",
+          "incident": "Supplier fee",
+          "dispute": "Storage restore — The job ran and its duration is known. We need an independent source for the tier.",
+          "suggestion": {
+            "outcome": "plan-configuration",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Storage restore: The rate depends on the storage class and retrieval tier active at the time of the request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        "retry-timeline",
+        "delivery-acceptance",
+        "execution-meter",
+        "credit-memo",
+        "clarify-contract",
+        "usage-quantity",
+        "plan-configuration",
+        "provider-price",
+        "dedup-retention"
+      ],
+      "packetDigest": "8c56d7f0a33818c66b4cb3c5bfadee791da9d16cd26d364cd41af971a138ac41"
+    },
+    "B": {
+      "protocol": "supplier-fee-operator-pilot-v1",
+      "cohort": "B",
+      "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+      "cases": [
+        {
+          "id": "Q-05",
+          "incident": "Supplier fee",
+          "dispute": "Identity lookup — Both timestamps are known. Was the earlier key actually retained?",
+          "suggestion": {
+            "outcome": "dedup-retention",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Identity lookup: A repeat is a new unit only after the server has discarded the first operation key."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-06",
+          "incident": "Supplier fee",
+          "dispute": "Identity lookup — The operator disputes how long it took before the next attempt.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Identity lookup: One fee covers a second lookup within eight minutes of the first timeout."
+            }
+          }
+        },
+        {
+          "id": "Q-07",
+          "incident": "Supplier fee",
+          "dispute": "Data export — Finance needs proof of which configuration applied on the date of the request.",
+          "suggestion": {
+            "outcome": "plan-configuration",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Data export: The private endpoint uses a separate schedule when the account has the enterprise entitlement and a private connector."
+            }
+          }
+        },
+        {
+          "id": "Q-08",
+          "incident": "Supplier fee",
+          "dispute": "Data export — Neither side has agreed which evidence can determine the surcharge.",
+          "suggestion": {
+            "outcome": "clarify-contract",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Data export: Exceptions to the regular charge will be decided by both parties at a later meeting."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-09",
+          "incident": "Supplier fee",
+          "dispute": "Speech input — Our statement and the supplier log count different quantities, although both list two successful jobs.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Speech input: Count the incoming audio milliseconds used by the recognizer. Leave out the generated audio."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-10",
+          "incident": "Supplier fee",
+          "dispute": "Speech input — We have a promise and want to know whether the adjustment has been issued.",
+          "suggestion": {
+            "outcome": "clarify-contract",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Speech input: A courtesy credit applies only once the merchant issues an adjustment referencing the original fee."
+            }
+          }
+        },
+        {
+          "id": "Q-11",
+          "incident": "Supplier fee",
+          "dispute": "Network relay — The route and the payment amount are known. What did the originating operator quote as its final charge?",
+          "suggestion": {
+            "outcome": "provider-price",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Network relay: Use the original posted charge on the operator resource, with its billing currency."
+            }
+          }
+        },
+        {
+          "id": "Q-12",
+          "incident": "Supplier fee",
+          "dispute": "Storage restore — The job ran and its duration is known. We need an independent source for the tier.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Storage restore: The rate depends on the storage class and retrieval tier active at the time of the request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-01",
+          "incident": "Supplier fee",
+          "dispute": "Rendering — One render completed. Finance disputes the length of time charged.",
+          "suggestion": {
+            "outcome": "clarify-contract",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Rendering: Charge the renderer in increments of 250 milliseconds spent running."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-02",
+          "incident": "Supplier fee",
+          "dispute": "Rendering — The buyer accepts the duration but disputes that a second job ever ran.",
+          "suggestion": {
+            "outcome": "execution-meter",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Rendering: A run earns a flat charge once the job starts on a render worker."
+            }
+          }
+        },
+        {
+          "id": "Q-03",
+          "incident": "Supplier fee",
+          "dispute": "SMS dispatch — Delivery was confirmed, but the amount in the carrier record is still empty.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "SMS dispatch: Finalize the fee when the carrier posts its currency and monetary charge on the message resource."
+            }
+          }
+        },
+        {
+          "id": "Q-04",
+          "incident": "Supplier fee",
+          "dispute": "SMS dispatch — The account has an agreed price but no proof that the device received the second notification.",
+          "suggestion": {
+            "outcome": "delivery-acceptance",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "SMS dispatch: Only bill notifications with an acknowledgement issued by the receiving device."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        "retry-timeline",
+        "delivery-acceptance",
+        "execution-meter",
+        "credit-memo",
+        "clarify-contract",
+        "usage-quantity",
+        "plan-configuration",
+        "provider-price",
+        "dedup-retention"
+      ],
+      "packetDigest": "2a143b5ada4a1870494d2ac98b9f941e0170bf5ea1048631884f40994773bac2"
+    },
+    "C": {
+      "protocol": "supplier-fee-operator-pilot-v1",
+      "cohort": "C",
+      "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+      "cases": [
+        {
+          "id": "Q-09",
+          "incident": "Supplier fee",
+          "dispute": "Speech input — Our statement and the supplier log count different quantities, although both list two successful jobs.",
+          "suggestion": {
+            "outcome": "clarify-contract",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Speech input: Count the incoming audio milliseconds used by the recognizer. Leave out the generated audio."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-10",
+          "incident": "Supplier fee",
+          "dispute": "Speech input — We have a promise and want to know whether the adjustment has been issued.",
+          "suggestion": {
+            "outcome": "credit-memo",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Speech input: A courtesy credit applies only once the merchant issues an adjustment referencing the original fee."
+            }
+          }
+        },
+        {
+          "id": "Q-11",
+          "incident": "Supplier fee",
+          "dispute": "Network relay — The route and the payment amount are known. What did the originating operator quote as its final charge?",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Network relay: Use the original posted charge on the operator resource, with its billing currency."
+            }
+          }
+        },
+        {
+          "id": "Q-12",
+          "incident": "Supplier fee",
+          "dispute": "Storage restore — The job ran and its duration is known. We need an independent source for the tier.",
+          "suggestion": {
+            "outcome": "plan-configuration",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Storage restore: The rate depends on the storage class and retrieval tier active at the time of the request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-01",
+          "incident": "Supplier fee",
+          "dispute": "Rendering — One render completed. Finance disputes the length of time charged.",
+          "suggestion": {
+            "outcome": "usage-quantity",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Rendering: Charge the renderer in increments of 250 milliseconds spent running."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-02",
+          "incident": "Supplier fee",
+          "dispute": "Rendering — The buyer accepts the duration but disputes that a second job ever ran.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Rendering: A run earns a flat charge once the job starts on a render worker."
+            }
+          }
+        },
+        {
+          "id": "Q-03",
+          "incident": "Supplier fee",
+          "dispute": "SMS dispatch — Delivery was confirmed, but the amount in the carrier record is still empty.",
+          "suggestion": {
+            "outcome": "provider-price",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "SMS dispatch: Finalize the fee when the carrier posts its currency and monetary charge on the message resource."
+            }
+          }
+        },
+        {
+          "id": "Q-04",
+          "incident": "Supplier fee",
+          "dispute": "SMS dispatch — The account has an agreed price but no proof that the device received the second notification.",
+          "suggestion": {
+            "outcome": "delivery-acceptance",
+            "citations": [
+              "p1"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "SMS dispatch: Only bill notifications with an acknowledgement issued by the receiving device."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-05",
+          "incident": "Supplier fee",
+          "dispute": "Identity lookup — Both timestamps are known. Was the earlier key actually retained?",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Identity lookup: A repeat is a new unit only after the server has discarded the first operation key."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        },
+        {
+          "id": "Q-06",
+          "incident": "Supplier fee",
+          "dispute": "Identity lookup — The operator disputes how long it took before the next attempt.",
+          "suggestion": {
+            "outcome": "retry-timeline",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Identity lookup: One fee covers a second lookup within eight minutes of the first timeout."
+            }
+          }
+        },
+        {
+          "id": "Q-07",
+          "incident": "Supplier fee",
+          "dispute": "Data export — Finance needs proof of which configuration applied on the date of the request.",
+          "suggestion": {
+            "outcome": "plan-configuration",
+            "citations": [
+              "p2"
+            ]
+          },
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Account reports: A monthly statement is available upon request."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Data export: The private endpoint uses a separate schedule when the account has the enterprise entitlement and a private connector."
+            }
+          }
+        },
+        {
+          "id": "Q-08",
+          "incident": "Supplier fee",
+          "dispute": "Data export — Neither side has agreed which evidence can determine the surcharge.",
+          "suggestion": null,
+          "tools": [
+            "p1",
+            "p2"
+          ],
+          "observations": {
+            "p1": {
+              "paragraph": "p1",
+              "text": "Data export: Exceptions to the regular charge will be decided by both parties at a later meeting."
+            },
+            "p2": {
+              "paragraph": "p2",
+              "text": "Account reports: A monthly statement is available upon request."
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        "retry-timeline",
+        "delivery-acceptance",
+        "execution-meter",
+        "credit-memo",
+        "clarify-contract",
+        "usage-quantity",
+        "plan-configuration",
+        "provider-price",
+        "dedup-retention"
+      ],
+      "packetDigest": "9e3f456a016a6b43b2d4f902e2e065d535dd42f43225e60f71e40fc73500381b"
+    }
+  }
+}

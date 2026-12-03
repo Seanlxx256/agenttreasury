@@ -1,0 +1,12 @@
+{"at":"2026-12-02T23:18:53.366Z","event":"migration-and-role-provisioning-replayed"}
+{"at":"2026-12-02T23:18:53.916Z","event":"gate-blocked-api-and-two-workers","downstreamRpcCalls":0}
+{"at":"2026-12-02T23:18:54.783Z","event":"three-non-owner-processes-admitted"}
+{"at":"2026-12-02T23:24:56.231Z","event":"planned-api-restart","round":12}
+{"at":"2026-12-02T23:30:56.251Z","event":"planned-api-restart","round":24}
+{"at":"2026-12-02T23:36:56.314Z","event":"planned-api-restart","round":36}
+{"at":"2026-12-02T23:42:56.245Z","event":"planned-api-restart","round":48}
+{"at":"2026-12-02T23:48:56.246Z","event":"planned-api-restart","round":60}
+{"at":"2026-12-02T23:54:56.251Z","event":"planned-api-restart","round":72}
+{"at":"2026-12-03T00:00:56.282Z","event":"planned-api-restart","round":84}
+{"at":"2026-12-03T00:06:56.350Z","event":"planned-api-restart","round":96}
+{"at":"2026-12-03T00:11:15.220Z","event":"finished","rounds":105,"restarts":8}

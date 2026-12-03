@@ -15,6 +15,20 @@ class MemoryStore implements MetricsStore {
   close() { this.closed = true; }
 }
 
+test('aggregate-only cache entries use separate keys and reject wallet-level fields',async()=>{
+  const store=new MemoryStore(),now=1000,cache=new OperationsCache(store,'pilot',5000,()=>now);
+  const full={...snapshot(),wallets:[{payer:'test-wallet-address'}]};
+  const {wallets,workers,...counters}=snapshot();
+  const publicTotals={...counters,walletCount:1,workerCount:0};
+  await Promise.all([cache.read(async()=>full),cache.read(async()=>publicTotals,'aggregate')]);
+  const key='agenttreasury:pilot:operations-metrics:aggregate-v1';
+  assert.ok(!store.values.get(key)?.includes('test-wallet-address'));
+  assert.deepEqual((await cache.read(async()=>assert.fail(),'aggregate')).cache,{source:'redis',ttlMs:5000,ageMs:0});
+  store.values.set(key,JSON.stringify({version:1,createdAt:now,data:{...publicTotals,wallets:full.wallets}}));
+  const fresh=await cache.read(async()=>publicTotals,'aggregate');
+  assert.equal(fresh.wallets,undefined);assert.deepEqual(fresh.cache,{source:'database',ttlMs:5000,ageMs:0});
+});
+
 test('metrics cache reduces 20 sequential aggregate reads to one; expiry loads fresh data', async () => {
   const store = new MemoryStore(); let now = 1000; let queries = 0;
   const cache = new OperationsCache(store, 'test', 5000, () => now);

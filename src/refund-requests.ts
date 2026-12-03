@@ -1,3 +1,5 @@
+import { authorizeRefundReview } from './named-refund-review.js';
+import type { WorkItemActor } from './work-item-access.js';
 import type { Pool, PoolClient } from 'pg';
 import { recordAudit } from './audit.js';
 import { transaction } from './db.js';
@@ -75,8 +77,9 @@ export async function requestRefund(pool: Pool, intentId: string, agentId: strin
   });
 }
 
-export async function decideRefund(pool: Pool, intentId: string, decision: 'APPROVED' | 'DENIED') {
+export async function decideRefund(pool: Pool, intentId: string, decision: 'APPROVED' | 'DENIED', actor?: WorkItemActor) {
   return transaction(pool, async (client) => {
+    const reviewer=await authorizeRefundReview(client,actor,'base',intentId);
     await client.query('SELECT intent_id FROM payment_journal WHERE intent_id = $1 FOR UPDATE', [intentId]);
     const current = await readRequest(client, intentId);
     if (!current) throw new PaymentError(404, 'REFUND_REQUEST_NOT_FOUND');
@@ -92,11 +95,11 @@ export async function decideRefund(pool: Pool, intentId: string, decision: 'APPR
       if (state?.refunded) throw new PaymentError(409, 'PAYMENT_REFUNDED');
     }
     const { rows: [updated] } = await client.query<RefundRequest>(`
-      UPDATE refund_requests SET status = $2, decided_by = 'finance-operator', decided_at = now()
+      UPDATE refund_requests SET status = $2, decided_by = $3, decided_at = now()
       WHERE intent_id = $1 RETURNING ${requestColumns}
-    `, [intentId, decision]);
+    `, [intentId, decision, reviewer]);
     await recordAudit(client, {
-      actor: 'finance-operator', action: 'refund.decided', entity: `refund_request:${intentId}`,
+      actor: reviewer, action: 'refund.decided', entity: `refund_request:${intentId}`,
       stateBefore: current.status, stateAfter: decision,
     });
     return updated!;

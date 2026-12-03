@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-12-02T23:38:28.299856+00:00",
+  "binarySha256": "718d09670f2017cdb7bfabccebdbf00b3f971a7e560afc13512b4334796e3cf0",
+  "composeVersion": "2.39.4",
+  "dockerClientOnPath": null,
+  "containersStarted": false,
+  "configurations": {
+    "official": {
+      "services": [
+        "api",
+        "balance-worker",
+        "gateway-worker",
+        "migrate",
+        "ollama",
+        "postgres",
+        "redis"
+      ],
+      "databaseLogins": {
+        "api": "at_pilot_api",
+        "gateway-worker": "at_pilot_gateway",
+        "balance-worker": "at_pilot_balance",
+        "migrate": "agenttreasury"
+      },
+      "modelImage": "ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592",
+      "mode": null,
+      "modelNetwork": "service:api",
+      "modelHostPorts": 0,
+      "namedWrites": true,
+      "sharedReadScope": "aggregate",
+      "apiHostBind": "127.0.0.1"
+    },
+    "ci-healthy": {
+      "services": [
+        "api",
+        "balance-worker",
+        "gateway-worker",
+        "migrate",
+        "ollama",
+        "postgres",
+        "redis"
+      ],
+      "databaseLogins": {
+        "api": "at_pilot_api",
+        "gateway-worker": "at_pilot_gateway",
+        "balance-worker": "at_pilot_balance",
+        "migrate": "agenttreasury"
+      },
+      "modelImage": "agenttreasury:ci",
+      "mode": "ok",
+      "modelNetwork": "service:api",
+      "modelHostPorts": 0,
+      "namedWrites": true,
+      "sharedReadScope": "aggregate",
+      "apiHostBind": "127.0.0.1"
+    },
+    "ci-invalid": {
+      "services": [
+        "api",
+        "balance-worker",
+        "gateway-worker",
+        "migrate",
+        "ollama",
+        "postgres",
+        "redis"
+      ],
+      "databaseLogins": {
+        "api": "at_pilot_api",
+        "gateway-worker": "at_pilot_gateway",
+        "balance-worker": "at_pilot_balance",
+        "migrate": "agenttreasury"
+      },
+      "modelImage": "agenttreasury:ci",
+      "mode": "invalid",
+      "modelNetwork": "service:api",
+      "modelHostPorts": 0,
+      "namedWrites": true,
+      "sharedReadScope": "aggregate",
+      "apiHostBind": "127.0.0.1"
+    }
+  }
+}

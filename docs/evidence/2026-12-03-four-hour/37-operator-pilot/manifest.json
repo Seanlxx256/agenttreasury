@@ -1,0 +1,18 @@
+{
+  "protocol": "payment-operator-pilot-v1",
+  "mode": "simulated-labels",
+  "comparisonDigest": "d7ec270b1d5550073ddb2bb44da06cff504f6354bd94e1a48230d3c930994507",
+  "packets": [
+    {
+      "cohort": "A",
+      "digest": "4685967e524abf624c57f588394abc575727df2ee8cdc8d754b526ac27d604a4",
+      "count": 12
+    },
+    {
+      "cohort": "B",
+      "digest": "f90cc745df2344f55847b4e5bedfdbaa85da14f5025e8d65068e4b9cc5426186",
+      "count": 12
+    }
+  ],
+  "humanSessionsCollected": 0
+}

@@ -1,0 +1,340 @@
+{
+  "receipt": {
+    "id": "3",
+    "statementId": "1",
+    "reviewId": "2",
+    "requestId": "c11e1f79-0186-48cb-8622-f5fe4d12cf45",
+    "advisoryId": "6",
+    "operatorId": "north-pilot-finance",
+    "createdAt": "2026-12-02T23:12:50.013Z",
+    "evidenceSha256": "0eb9417df506a8782480e8deeb4a4b33eb7cb1a7028d103ddf5c612a55ca6f76"
+  },
+  "receiptSha256": "12fc6a3cfc7564711fa2f84482347446207cf1b3412f5f63e321f7b24de01bfc",
+  "content": {
+    "item": {
+      "units": "1",
+      "billed": "1000",
+      "status": "contract-review",
+      "invoice": [
+        {
+          "note": "Transcription — the buyer has a receipt and questions the price of a transcript.",
+          "units": 1,
+          "amount": "1000",
+          "lineId": "L4",
+          "requestId": "c11e1f79-0186-48cb-8622-f5fe4d12cf45"
+        }
+      ],
+      "expected": null,
+      "purchase": {
+        "paid": "1000",
+        "taskId": "d0acdc06-df26-4f04-bcb8-384bb864f281",
+        "dispute": null,
+        "evidence": [],
+        "refunded": null,
+        "batchHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "delivered": false,
+        "requestId": "c11e1f79-0186-48cb-8622-f5fe4d12cf45",
+        "commitment": null,
+        "refundHash": null,
+        "transferId": "c11e1f79-0186-48cb-8622-f5fe4d12cf45",
+        "authorizedAt": "2025-04-03T10:00:00.000Z",
+        "budgetStatus": "spent",
+        "sellerStored": false,
+        "authorizedAmount": "1000"
+      },
+      "netPosted": "1000",
+      "requestId": "c11e1f79-0186-48cb-8622-f5fe4d12cf45",
+      "rateExceptions": [],
+      "paymentEvidence": "journal-posted",
+      "verifiedMinimum": null,
+      "billedMinusGrossPosted": "0"
+    },
+    "terms": {
+      "basis": "execution",
+      "clause": "Use the following service-specific fee conditions.",
+      "origin": {
+        "base": {
+          "to": 50,
+          "from": 0
+        },
+        "bytes": 427,
+        "sha256": "157c5791101752d03cba1db9a17384321088d37dbe8e37cb3b197e5d516135b7",
+        "encoding": "utf-8",
+        "reference": "contracts/2025-04",
+        "qualifications": [
+          {
+            "id": "p1",
+            "to": 162,
+            "from": 51
+          },
+          {
+            "id": "p2",
+            "to": 237,
+            "from": 163
+          },
+          {
+            "id": "p3",
+            "to": 319,
+            "from": 238
+          },
+          {
+            "id": "p4",
+            "to": 427,
+            "from": 320
+          }
+        ]
+      },
+      "version": "april",
+      "unitPrice": "1000",
+      "attachments": {
+        "p4": {
+          "quote": "Use the final price and currency recorded on the completed carrier resource for this transcript.",
+          "document": {
+            "base": {
+              "to": 145,
+              "from": 49
+            },
+            "text": "Annex R, executed copy for this synthetic trial.\nUse the final price and currency recorded on the completed carrier resource for this transcript.",
+            "bytes": 145,
+            "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+            "encoding": "utf-8",
+            "reference": "Annex R",
+            "qualifications": []
+          },
+          "reference": "Annex R",
+          "approvedAt": "2026-12-02T23:12:49.016Z",
+          "approvedBy": "north-pilot-finance"
+        }
+      },
+      "effectiveFrom": "2025-04-01T00:00:00.000Z",
+      "qualifications": [
+        {
+          "id": "p1",
+          "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+        },
+        {
+          "id": "p2",
+          "text": "Calls: Use the final price and currency on the completed carrier resource."
+        },
+        {
+          "id": "p3",
+          "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+        },
+        {
+          "id": "p4",
+          "text": "Transcription: Annex R determines the transcript charge. A signed receipt is used for operational tracking.",
+          "requiredAttachment": "Annex R"
+        }
+      ],
+      "investigationProfile": "extended"
+    },
+    "format": "agenttreasury.supplier-review.v1",
+    "review": {
+      "id": "2",
+      "capturedAt": "2026-12-02T23:12:49.019Z",
+      "evidenceHash": "aa910733b7642064c7dc7da085a880d055997a6c1531012a5735f3729ce16f64"
+    },
+    "network": "arcTestnet",
+    "advisory": {
+      "id": "6",
+      "model": "qwen2.5:7b",
+      "result": {
+        "stop": "finished",
+        "steps": [
+          {
+            "usage": {
+              "input": 1011,
+              "output": 11
+            },
+            "action": "select-contract-evidence",
+            "elapsedMs": 729
+          },
+          {
+            "action": "read-contract-attachment",
+            "proposedQuestion": "credit-memo"
+          },
+          {
+            "action": "compare-attachment-source-choices"
+          }
+        ],
+        "version": "conditional-attachment-review-v2",
+        "reviewId": "2",
+        "requestId": "c11e1f79-0186-48cb-8622-f5fe4d12cf45",
+        "durationMs": 729.1222079999998,
+        "modelInvoked": true,
+        "observations": [
+          {
+            "ref": "review:2/request:c11e1f79-0186-48cb-8622-f5fe4d12cf45/terms",
+            "data": {
+              "basis": "execution",
+              "origin": {
+                "base": {
+                  "to": 50,
+                  "from": 0
+                },
+                "bytes": 427,
+                "sha256": "157c5791101752d03cba1db9a17384321088d37dbe8e37cb3b197e5d516135b7",
+                "encoding": "utf-8",
+                "reference": "contracts/2025-04",
+                "qualifications": [
+                  {
+                    "id": "p1",
+                    "to": 162,
+                    "from": 51
+                  },
+                  {
+                    "id": "p2",
+                    "to": 237,
+                    "from": 163
+                  },
+                  {
+                    "id": "p3",
+                    "to": 319,
+                    "from": 238
+                  },
+                  {
+                    "id": "p4",
+                    "to": 427,
+                    "from": 320
+                  }
+                ]
+              },
+              "clauses": [
+                {
+                  "id": "p1",
+                  "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+                },
+                {
+                  "id": "p2",
+                  "text": "Calls: Use the final price and currency on the completed carrier resource."
+                },
+                {
+                  "id": "p3",
+                  "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+                },
+                {
+                  "id": "p4",
+                  "text": "Transcription: Annex R determines the transcript charge. A signed receipt is used for operational tracking.",
+                  "requiredAttachment": "Annex R"
+                }
+              ],
+              "version": "april",
+              "attachments": [
+                {
+                  "quote": "Use the final price and currency recorded on the completed carrier resource for this transcript.",
+                  "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+                  "clauseId": "p4",
+                  "reference": "Annex R"
+                }
+              ]
+            },
+            "digest": "856978ed3d105eb60509d7e773b28424edbc919cf1780647afb3e1812d8d88d9"
+          },
+          {
+            "ref": "review:2/request:c11e1f79-0186-48cb-8622-f5fe4d12cf45/bill",
+            "data": {
+              "lines": [
+                "L4"
+              ],
+              "billed": "1000",
+              "statements": [
+                {
+                  "id": "L4",
+                  "text": "Transcription — the buyer has a receipt and questions the price of a transcript."
+                }
+              ]
+            },
+            "digest": "1253a0b69eeb13d986018826df6332b39f3e2d105a6b5ca0fdaca5755822b660"
+          },
+          {
+            "ref": "review:2/request:c11e1f79-0186-48cb-8622-f5fe4d12cf45/contract-attachment/p4",
+            "data": {
+              "quote": "Use the final price and currency recorded on the completed carrier resource for this transcript.",
+              "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+              "status": "approved",
+              "reference": "Annex R",
+              "approvedAt": "2026-12-02T23:12:49.016Z",
+              "approvedBy": "north-pilot-finance"
+            },
+            "digest": "b41272a3d963c802d511dbb61174e2eac3f527cd4322f9b3562bb4774ac46d75"
+          },
+          {
+            "ref": "review:2/request:c11e1f79-0186-48cb-8622-f5fe4d12cf45/attachment-source-disagreement",
+            "data": {
+              "proposed": "credit-memo",
+              "textMatch": "provider-price"
+            },
+            "digest": "f90762e32090565e1cb12cac8574b41f619981b9f4dcb5148532550a202bb299"
+          }
+        ],
+        "amountDecision": "withheld",
+        "recommendation": {
+          "draft": "Please review Annex R for agreement april. The proposed source is credit-memo. The approved text points to provider-price under the document-matching rule: “Use the final price and currency recorded on the completed carrier resource for this transcript.”. Finance should resolve the difference before requesting either record.",
+          "quote": "Transcription: Annex R determines the transcript charge. A signed receipt is used for operational tracking.",
+          "outcome": "review-competing-interpretations",
+          "clauseId": "p4",
+          "question": "clarify-contract",
+          "citations": [
+            "review:2/request:c11e1f79-0186-48cb-8622-f5fe4d12cf45/terms",
+            "review:2/request:c11e1f79-0186-48cb-8622-f5fe4d12cf45/bill",
+            "review:2/request:c11e1f79-0186-48cb-8622-f5fe4d12cf45/contract-attachment/p4",
+            "review:2/request:c11e1f79-0186-48cb-8622-f5fe4d12cf45/attachment-source-disagreement"
+          ],
+          "competingSources": {
+            "proposed": "credit-memo",
+            "textMatch": "provider-price"
+          }
+        },
+        "requestedPlanner": "model",
+        "investigationProfile": "extended"
+      },
+      "status": "completed",
+      "planner": "model",
+      "algorithm": "contract-evidence-source-routing-v3-model-attachment-v2"
+    },
+    "agreement": {
+      "base": {
+        "to": 50,
+        "from": 0
+      },
+      "text": "Use the following service-specific fee conditions.\nConnector: A repeated booking is separately billable only if the provider discarded the original operation key.\nCalls: Use the final price and currency on the completed carrier resource.\nStorage: Fees depend on the account plan and configuration effective at purchase.\nTranscription: Annex R determines the transcript charge. A signed receipt is used for operational tracking.",
+      "bytes": 427,
+      "sha256": "157c5791101752d03cba1db9a17384321088d37dbe8e37cb3b197e5d516135b7",
+      "encoding": "utf-8",
+      "reference": "contracts/2025-04",
+      "qualifications": [
+        {
+          "id": "p1",
+          "to": 162,
+          "from": 51
+        },
+        {
+          "id": "p2",
+          "to": 237,
+          "from": 163
+        },
+        {
+          "id": "p3",
+          "to": 319,
+          "from": 238
+        },
+        {
+          "id": "p4",
+          "to": 427,
+          "from": 320
+        }
+      ]
+    },
+    "requestId": "c11e1f79-0186-48cb-8622-f5fe4d12cf45",
+    "statement": {
+      "id": "1",
+      "version": "april",
+      "periodEnd": "2025-05-01T00:00:00.000Z",
+      "reference": "APR-TEST",
+      "merchantId": "69f0ed24-32ba-4803-9435-7dc7e43ae955",
+      "contentHash": "48a42e64d4eae0464af2686e07402d418ed7148248529268b0f502dfb6751514",
+      "periodStart": "2025-04-01T00:00:00.000Z"
+    },
+    "organizationId": "north-pilot"
+  }
+}

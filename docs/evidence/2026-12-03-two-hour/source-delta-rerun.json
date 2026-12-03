@@ -1,0 +1,12 @@
+{
+  "checkedUtc": "2026-12-03T00:06:48.726998+00:00",
+  "verified": true,
+  "currentPublicSources": 485,
+  "changed": 84,
+  "added": 46,
+  "deleted": 0,
+  "comparedAgainstDigest": "c5e26bf1d2fa31d3dde214d626af5f24406021ebb8cc1f7b4de958dbe56b9fcc",
+  "reappliedToAnotherFreshTree": true,
+  "patchSha256": "9c78a6ef7219da8f70365ab211035bfef0e82e51d83357a284f0bb02310f9ddf",
+  "metadataAndPatchByteIdentical": true
+}

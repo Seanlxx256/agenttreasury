@@ -29,18 +29,27 @@ export async function collectInvestigationSnapshot(pool: Pool, requestId: string
       jsonb_build_object('status',evidence->'status','reason',left(evidence->>'reason',2000),
         'id',evidence->'id','txHash',evidence->'txHash') AS evidence FROM (
         (SELECT * FROM gateway_payment_observations WHERE request_id=$1 ORDER BY id DESC LIMIT 10)
-        UNION (SELECT * FROM gateway_payment_observations WHERE request_id=$1 AND evidence->>'status' IN ('charged','failed','conflict')
-          ORDER BY id DESC LIMIT 1)) selected ORDER BY selected.id DESC`,[requestId]);
+        UNION (SELECT DISTINCT ON (evidence->>'status') * FROM gateway_payment_observations
+          WHERE request_id=$1 AND evidence->>'status' IN ('charged','failed','conflict')
+          ORDER BY evidence->>'status',id DESC)
+        UNION (SELECT charged.* FROM gateway_payment_observations charged CROSS JOIN
+          (SELECT evidence FROM gateway_payment_observations WHERE request_id=$1 AND evidence->>'status'='charged' ORDER BY id DESC LIMIT 1) latest
+          WHERE charged.request_id=$1 AND charged.evidence->>'status'='charged'
+            AND (charged.evidence->>'id',lower(charged.evidence->>'txHash')) IS DISTINCT FROM
+                (latest.evidence->>'id',lower(latest.evidence->>'txHash')) ORDER BY charged.id DESC LIMIT 1)) selected ORDER BY selected.id DESC`,[requestId]);
     const { rows:[journal] }=await client.query(`SELECT request_id AS "requestId",transfer_id AS "transferId",
       batch_hash AS "batchHash",amount::text,posted_at AS "postedAt" FROM gateway_payment_journal WHERE request_id=$1`,[requestId]);
     const { rows:journalLines }=await client.query(`SELECT number,account,side,amount::text
       FROM gateway_payment_journal_lines WHERE request_id=$1 ORDER BY number`,[requestId]);
     if (journal) journal.lines=journalLines;
     const { rows:[refund] }=await client.query(`SELECT q.status,q.requested_at AS "requestedAt",q.decided_at AS "decidedAt",
-      a.status AS "broadcastStatus",a.transaction_hash AS "submittedHash",r.transaction_hash AS "recordedHash"
+      a.status AS "broadcastStatus",a.transaction_hash AS "submittedHash",r.transaction_hash AS "recordedHash",
+      r.network AS "recordedNetwork",r.request_id AS "recordedRequestId",r.posted_at AS "recordedAt",
+      refund_journal.amount::text AS "postedAmount"
       FROM gateway_demo_purchases p LEFT JOIN gateway_refund_requests q ON q.request_id=p.request_id
       LEFT JOIN gateway_refund_authorizations a ON a.request_id=p.request_id
-      LEFT JOIN gateway_payment_refunds r ON r.request_id=p.request_id WHERE p.request_id=$1
+      LEFT JOIN gateway_payment_refunds r ON r.request_id=p.request_id
+      LEFT JOIN gateway_payment_journal refund_journal ON refund_journal.request_id=r.request_id WHERE p.request_id=$1
       AND (q.request_id IS NOT NULL OR a.request_id IS NOT NULL OR r.request_id IS NOT NULL)`,[requestId]);
     const { rows:[merchant] }=await client.query(`SELECT g.merchant_id AS id,g.recipient AS "grantRecipient",
       g.approved_recipient_version AS "grantVersion",m.recipient AS "currentRecipient",m.recipient_change_version AS "currentVersion"

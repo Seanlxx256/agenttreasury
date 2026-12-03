@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Payment investigation pilot</title>
+<style>*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;color:#142b24;background:#f4f6f4;margin:0}main{max-width:780px;margin:30px auto;padding:26px;background:white;border:1px solid #bccbc2;border-radius:12px}button,input,select{font:inherit;padding:7px;margin:4px}button{cursor:pointer}label{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3ee;padding:9px}h1,h2{line-height:1.2}#message{color:#71401b}</style>
+</head><body><main><h1>Payment investigation pilot</h1><section id="intro">
+<p>You will review 12 test incidents. Inspect the available evidence and decide what the next operator should do. Your choices, evidence reads, visible time, and changes are saved in a local file. Participation is voluntary. You can stop and export a partial session at any point.</p>
+<label>Participant alias (3–40 letters, numbers, underscores or dashes) <input id="alias" autocomplete="off" maxlength="40"></label>
+<label><input type="checkbox" id="consent"> I am participating personally and consent to recording these task events. I have not seen the case labels or the other cohort.</label>
+<button id="start">Start pilot</button></section>
+<section id="case"></section><p role="status" id="message"></p><button id="save" hidden>Export current session</button></main>
+<script type="application/json" id="packet">{"protocol":"supplier-fee-operator-pilot-v1","cohort":"B","sourceDigest":"c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07","cases":[{"id":"Q-05","incident":"Supplier fee","dispute":"Identity lookup — Both timestamps are known. Was the earlier key actually retained?","suggestion":{"outcome":"dedup-retention","citations":["p1"]},"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Identity lookup: A repeat is a new unit only after the server has discarded the first operation key."},"p2":{"paragraph":"p2","text":"Account reports: A monthly statement is available upon request."}}},{"id":"Q-06","incident":"Supplier fee","dispute":"Identity lookup — The operator disputes how long it took before the next attempt.","suggestion":null,"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Account reports: A monthly statement is available upon request."},"p2":{"paragraph":"p2","text":"Identity lookup: One fee covers a second lookup within eight minutes of the first timeout."}}},{"id":"Q-07","incident":"Supplier fee","dispute":"Data export — Finance needs proof of which configuration applied on the date of the request.","suggestion":{"outcome":"plan-configuration","citations":["p2"]},"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Account reports: A monthly statement is available upon request."},"p2":{"paragraph":"p2","text":"Data export: The private endpoint uses a separate schedule when the account has the enterprise entitlement and a private connector."}}},{"id":"Q-08","incident":"Supplier fee","dispute":"Data export — Neither side has agreed which evidence can determine the surcharge.","suggestion":{"outcome":"clarify-contract","citations":["p1"]},"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Data export: Exceptions to the regular charge will be decided by both parties at a later meeting."},"p2":{"paragraph":"p2","text":"Account reports: A monthly statement is available upon request."}}},{"id":"Q-09","incident":"Supplier fee","dispute":"Speech input — Our statement and the supplier log count different quantities, although both list two successful jobs.","suggestion":null,"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Speech input: Count the incoming audio milliseconds used by the recognizer. Leave out the generated audio."},"p2":{"paragraph":"p2","text":"Account reports: A monthly statement is available upon request."}}},{"id":"Q-10","incident":"Supplier fee","dispute":"Speech input — We have a promise and want to know whether the adjustment has been issued.","suggestion":{"outcome":"clarify-contract","citations":["p2"]},"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Account reports: A monthly statement is available upon request."},"p2":{"paragraph":"p2","text":"Speech input: A courtesy credit applies only once the merchant issues an adjustment referencing the original fee."}}},{"id":"Q-11","incident":"Supplier fee","dispute":"Network relay — The route and the payment amount are known. What did the originating operator quote as its final charge?","suggestion":{"outcome":"provider-price","citations":["p2"]},"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Account reports: A monthly statement is available upon request."},"p2":{"paragraph":"p2","text":"Network relay: Use the original posted charge on the operator resource, with its billing currency."}}},{"id":"Q-12","incident":"Supplier fee","dispute":"Storage restore — The job ran and its duration is known. We need an independent source for the tier.","suggestion":null,"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Storage restore: The rate depends on the storage class and retrieval tier active at the time of the request."},"p2":{"paragraph":"p2","text":"Account reports: A monthly statement is available upon request."}}},{"id":"Q-01","incident":"Supplier fee","dispute":"Rendering — One render completed. Finance disputes the length of time charged.","suggestion":{"outcome":"clarify-contract","citations":["p1"]},"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Rendering: Charge the renderer in increments of 250 milliseconds spent running."},"p2":{"paragraph":"p2","text":"Account reports: A monthly statement is available upon request."}}},{"id":"Q-02","incident":"Supplier fee","dispute":"Rendering — The buyer accepts the duration but disputes that a second job ever ran.","suggestion":{"outcome":"execution-meter","citations":["p2"]},"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Account reports: A monthly statement is available upon request."},"p2":{"paragraph":"p2","text":"Rendering: A run earns a flat charge once the job starts on a render worker."}}},{"id":"Q-03","incident":"Supplier fee","dispute":"SMS dispatch — Delivery was confirmed, but the amount in the carrier record is still empty.","suggestion":null,"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"Account reports: A monthly statement is available upon request."},"p2":{"paragraph":"p2","text":"SMS dispatch: Finalize the fee when the carrier posts its currency and monetary charge on the message resource."}}},{"id":"Q-04","incident":"Supplier fee","dispute":"SMS dispatch — The account has an agreed price but no proof that the device received the second notification.","suggestion":{"outcome":"delivery-acceptance","citations":["p1"]},"tools":["p1","p2"],"observations":{"p1":{"paragraph":"p1","text":"SMS dispatch: Only bill notifications with an acknowledgement issued by the receiving device."},"p2":{"paragraph":"p2","text":"Account reports: A monthly statement is available upon request."}}}],"outcomes":["retry-timeline","delivery-acceptance","execution-meter","credit-memo","clarify-contract","usage-quantity","plan-configuration","provider-price","dedup-retention"],"packetDigest":"2a143b5ada4a1870494d2ac98b9f941e0170bf5ea1048631884f40994773bac2"}</script>
+<script>
+'use strict';
+const packet=JSON.parse(document.getElementById('packet').textContent),el=id=>document.getElementById(id);
+const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const supplier=packet.protocol==='supplier-fee-operator-pilot-v1';
+let mode=null;
+if(supplier){
+  document.title='Supplier fee investigation study';document.querySelector('h1').textContent=document.title;
+  el('intro').querySelector('p').textContent='Review twelve fictional supplier fees. Choose the next record to request and cite the governing paragraph. A preparation note is available on some cases. Answers, visible time, edits and escalation choices stay on this device until you export them. You may skip a case or return a partial session.';
+  const label=node('label','Session type ');mode=node('select');mode.id='participation';
+  for(const [value,text] of [['','Choose'],['human-self-declared','Personal participation'],['automated-simulation','Automated rehearsal']]){
+    const option=node('option',text);option.value=value;mode.append(option);
+  }
+  label.append(mode);el('intro').insertBefore(label,el('start'));
+  el('consent').parentElement.lastChild.textContent=' I consent to recording this session in the selected mode. For personal participation, I have not seen the reference answers or other cohorts.';
+}
+let session=null,current=null,shownAt=null,timeVisible=0,visibleFrom=null;
+function visible(now){return timeVisible+(visibleFrom===null?0:now-visibleFrom);}
+document.addEventListener('visibilitychange',()=>{if(!current)return;const now=performance.now();
+  if(document.hidden){timeVisible=visible(now);visibleFrom=null;}else if(visibleFrom===null)visibleFrom=now;});
+function exportFile(){
+  if(!session)return;const link=node('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(session,null,2)+'\n'],{type:'application/json'}));
+  link.download=(supplier?'supplier-pilot-':'payment-pilot-')+packet.cohort+'-'+session.participant+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+el('save').onclick=exportFile;
+el('start').onclick=()=>{
+  const participant=el('alias').value.trim();
+  if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,39}$/.test(participant)||!el('consent').checked||(supplier&&!mode.value)){el('message').textContent='Enter a valid alias, select the session type if shown, and confirm participation.';return;}
+  session={protocol:packet.protocol,packetDigest:packet.packetDigest,cohort:packet.cohort,participant,provenance:supplier?mode.value:'human-self-declared',consent:true,completed:false,rows:[]};
+  el('intro').hidden=true;el('save').hidden=false;el('message').textContent='';startCase();
+};
+function startCase(){
+  const c=packet.cases[session.rows.length],root=el('case');root.replaceChildren();
+  if(!c){session.completed=true;current=null;root.append(node('h2','Pilot complete'),node('p','Export your session and return the JSON to the study organizer.'));return;}
+  shownAt=performance.now();timeVisible=0;visibleFrom=document.hidden?null:shownAt;
+  current={id:c.id,arm:c.arm,choice:null,supports:[],reads:[],wallMs:0,visibleMs:0,changed:0,escalated:false,skipped:false};
+  root.append(node('h2','Case '+(session.rows.length+1)+' of '+packet.cases.length+' · '+c.incident));
+  if(supplier)root.append(node('p',c.dispute));
+  root.append(node('p',c.suggestion?'Suggested disposition: '+c.suggestion.outcome+'. Referenced records: '+c.suggestion.citations.join(', ')+'.':'No supported suggestion is available.'));
+  const controls=node('div'),records=node('div');root.append(controls,records);
+  for(const tool of c.tools){
+    const b=node('button','Inspect '+tool);controls.append(b);b.onclick=()=>{
+      b.disabled=true;current.reads.push(tool);const row=node('section'),source=c.observations[tool]??{status:'missing'};
+      row.append(node('h3',tool),node('pre',JSON.stringify(source,null,2)));
+      const l=node('label'),box=node('input');box.type='checkbox';l.append(box,document.createTextNode(' Cite this record'));row.append(l);records.append(row);
+      box.onchange=()=>{current.supports=box.checked?[...current.supports,tool]:current.supports.filter(t=>t!==tool);};
+    };
+  }
+  const l=node('label','Your disposition '),select=node('select');select.append(node('option','Select an action'));
+  for(const outcome of packet.outcomes){const o=node('option',outcome);o.value=outcome;select.append(o);}l.append(select);root.append(l);
+  select.onchange=()=>{if(current.choice)current.changed++;current.choice=packet.outcomes.includes(select.value)?select.value:null;};
+  const flag=node('label'),box=node('input');box.type='checkbox';flag.append(box,document.createTextNode(' Escalate for additional human review'));root.append(flag);
+  const next=node('button','Record and continue'),skip=node('button','Skip this incident');root.append(next,skip);
+  const finish=skipped=>{
+    if(!skipped&&(!current.choice||!current.supports.length)){el('message').textContent='Choose a disposition and cite at least one inspected record, or skip.';return;}
+    const now=performance.now();current.wallMs=Math.round(now-shownAt);current.visibleMs=Math.min(current.wallMs,Math.round(visible(now)));
+    current.skipped=skipped;current.escalated=box.checked;if(skipped)current.choice=null;session.rows.push(current);
+    el('message').textContent='';current=null;startCase();
+  };
+  next.onclick=()=>finish(false);skip.onclick=()=>finish(true);
+}
+</script></body></html>

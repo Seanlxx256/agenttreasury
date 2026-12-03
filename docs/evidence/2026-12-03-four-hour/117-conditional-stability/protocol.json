@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-02T20:22:41.799Z",
+  "expectedCases": 15,
+  "sourceSha256": "cb86bf84b522aabaeba59dc7ab1f8d76e57723c09f98bcf11ce640089c3f97ff",
+  "forms": [
+    "original",
+    "reversed",
+    "renamed-and-reversed"
+  ],
+  "methods": [
+    "rules",
+    "lexical",
+    "few-shot"
+  ],
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "compiled": {
+    "evaluate-contract-questions": "19f2786b7dc18161f057eb3de404cb4c446c13fd5f88e4c44dd650a3b4f71ab1",
+    "contract-evidence-planners": "b43226596493a6e894c2700ad39cda8a20cc3d46735ef72f4df6ade2f32e9b9a",
+    "conditional-fee-investigation": "8b2b3aa87c4eb481a8bfecb4b2bafefcb35b8b3eaf3d4319c3d3bda7ffe4047c",
+    "local-structured-model": "96fb760a6ad427d6e5a90b5c6d2b4af5a6a2d8309835df49ed44f58c5d7966c4"
+  },
+  "comparison": "Paired on case ID; canonicalize observed clause IDs before comparing. Primary outcome is correct clause AND correct requested document. Invalid responses and timeouts count as failures. Report grounds and withholding separately. Same 15 author-designed cases per form, zero new independent samples."
+}

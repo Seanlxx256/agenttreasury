@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "scope": "Disposable, local PostgreSQL 18 physical backup and WAL archive; synthetic buyer and operator only",
+  "durationMs": 2676,
+  "restoredMs": 468,
+  "counts": {
+    "post_marker": 0,
+    "payments": 1,
+    "refunds": 0
+  },
+  "events": [
+    {
+      "utc": "2026-12-02T21:03:49.437Z",
+      "step": "physical-backup-verified",
+      "ms": 742,
+      "manifestSha256": "ca5415b88b1db9c3e10e4bce6533b992be3213346391c16ae15a936f90826023",
+      "verified": "backup successfully verified",
+      "files": 1333
+    },
+    {
+      "utc": "2026-12-02T21:03:49.461Z",
+      "step": "named-target-created",
+      "label": "fee_review_f339c85611e940afac2c1a11b7457d02",
+      "lsn": "0/306C990",
+      "receipt": "3ef9f50ed685437d956b510ceaf3ba4cc14226e32a1b4d212cc7744c32c366e7"
+    },
+    {
+      "utc": "2026-12-02T21:03:49.628Z",
+      "step": "target-wal-archived",
+      "file": "000000010000000000000003",
+      "bytes": 16777216,
+      "sha256": "81cbe31d1d3b2e9275653e9f64720f14c397a5e54a64d0d3bd7ea4439463f6f0"
+    },
+    {
+      "utc": "2026-12-02T21:03:50.154Z",
+      "step": "recovered-and-revocation-reapplied",
+      "restoredMs": 468,
+      "proof": "3ef9f50ed685437d956b510ceaf3ba4cc14226e32a1b4d212cc7744c32c366e7",
+      "recoveredFromWal": true,
+      "sourcePostTargetMarker": 1,
+      "restoredPostTargetMarker": 0,
+      "foreignStatus": 404,
+      "revokedStatus": 401
+    }
+  ],
+  "postgresRecoveryMessages": [
+    "2026-12-03 05:03:49.780 CST [3392] LOG:  database system is ready to accept read-only connections",
+    "2026-12-03 05:03:49.795 CST [3398] LOG:  recovery stopping at restore point \"fee_review_f339c85611e940afac2c1a11b7457d02\", time 2026-12-03 05:03:49.461028+08",
+    "2026-12-03 05:03:49.795 CST [3398] LOG:  redo done at 0/306C928 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.05 s\n2026-12-03 05:03:49.795 CST [3398] LOG:  last completed transaction was at log time 2026-12-03 05:03:49.460747+08",
+    "2026-12-03 05:03:49.905 CST [3398] LOG:  selected new timeline ID: 2",
+    "2026-12-03 05:03:50.071 CST [3398] LOG:  archive recovery complete",
+    "2026-12-03 05:03:50.076 CST [3392] LOG:  database system is ready to accept connections"
+  ],
+  "archiveFiles": 4,
+  "limitations": [
+    "Recovery time is for this small local fixture.",
+    "Production revocations after the restore target need a trusted independent identity or change log before reopening access.",
+    "The archive and physical cluster contain synthetic authentication data and are deleted after verification."
+  ]
+}

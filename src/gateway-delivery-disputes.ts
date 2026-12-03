@@ -1,3 +1,5 @@
+import { authorizeRefundReview } from './named-refund-review.js';
+import type { WorkItemActor } from './work-item-access.js';
 import { isDeepStrictEqual } from 'node:util';
 import type { Pool, PoolClient } from 'pg';
 import { recordAudit } from './audit.js';
@@ -102,19 +104,21 @@ export async function raiseGatewayDeliveryDispute(
 // REFUND_APPROVED and the onchain return is executed through the refund
 // broadcast entry point, then confirmed through recordGatewayRefund which
 // finishes the dispute. DISMISS closes the dispute without a refund.
-export async function decideGatewayDeliveryDispute(pool: Pool, requestId: string, decision: 'REFUND' | 'DISMISS') {
+export async function decideGatewayDeliveryDispute(pool: Pool, requestId: string, decision: 'REFUND' | 'DISMISS', actor?: WorkItemActor) {
   return transaction(pool, async (client) => {
+    const reviewer=await authorizeRefundReview(client,actor,'gateway',requestId);
     await client.query('SELECT request_id FROM gateway_payment_journal WHERE request_id = $1 FOR UPDATE', [requestId]);
     const current = await readDispute(client, requestId);
     if (!current) throw new PaymentError(404, 'DISPUTE_NOT_FOUND');
-    if (current.status !== 'OPEN') throw new PaymentError(409, 'DISPUTE_ALREADY_DECIDED');
     const status = decision === 'REFUND' ? 'REFUND_APPROVED' : 'DISMISSED';
+    if(actor && current.decidedBy===reviewer && (current.status===status || (decision==='REFUND'&&current.status==='REFUNDED')))return current;
+    if (current.status !== 'OPEN') throw new PaymentError(409, 'DISPUTE_ALREADY_DECIDED');
     const { rows: [updated] } = await client.query<GatewayDeliveryDispute>(`
-      UPDATE gateway_delivery_disputes SET status = $2, decided_by = 'finance-operator', decided_at = now()
+      UPDATE gateway_delivery_disputes SET status = $2, decided_by = $3, decided_at = now()
       WHERE request_id = $1 RETURNING ${disputeColumns}
-    `, [requestId, status]);
+    `, [requestId, status, reviewer]);
     await recordAudit(client, {
-      actor: 'finance-operator', action: 'gateway.dispute.decided', entity: `gateway_delivery_dispute:${requestId}`,
+      actor: reviewer, action: 'gateway.dispute.decided', entity: `gateway_delivery_dispute:${requestId}`,
       stateBefore: current.status, stateAfter: status,
     });
     return updated!;

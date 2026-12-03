@@ -1,3 +1,5 @@
+import { authorizeRefundReview } from './named-refund-review.js';
+import type { WorkItemActor } from './work-item-access.js';
 import type { Pool, PoolClient } from 'pg';
 import { recordAudit } from './audit.js';
 import { transaction } from './db.js';
@@ -66,8 +68,9 @@ export async function requestGatewayRefund(pool: Pool, requestId: string, agentI
   });
 }
 
-export async function decideGatewayRefund(pool: Pool, requestId: string, decision: 'APPROVED' | 'DENIED') {
+export async function decideGatewayRefund(pool: Pool, requestId: string, decision: 'APPROVED' | 'DENIED', actor?: WorkItemActor) {
   return transaction(pool, async (client) => {
+    const reviewer=await authorizeRefundReview(client,actor,'gateway',requestId);
     await client.query('SELECT request_id FROM gateway_payment_journal WHERE request_id = $1 FOR UPDATE', [requestId]);
     const current = await readRequest(client, requestId);
     if (!current) throw new PaymentError(404, 'REFUND_REQUEST_NOT_FOUND');
@@ -86,11 +89,11 @@ export async function decideGatewayRefund(pool: Pool, requestId: string, decisio
       if (state?.refunded) throw new PaymentError(409, 'PAYMENT_REFUNDED');
     }
     const { rows: [updated] } = await client.query<GatewayRefundRequest>(`
-      UPDATE gateway_refund_requests SET status = $2, decided_by = 'finance-operator', decided_at = now()
+      UPDATE gateway_refund_requests SET status = $2, decided_by = $3, decided_at = now()
       WHERE request_id = $1 RETURNING ${requestColumns}
-    `, [requestId, decision]);
+    `, [requestId, decision, reviewer]);
     await recordAudit(client, {
-      actor: 'finance-operator', action: 'gateway.refund.decided', entity: `gateway_refund_request:${requestId}`,
+      actor: reviewer, action: 'gateway.refund.decided', entity: `gateway_refund_request:${requestId}`,
       stateBefore: current.status, stateAfter: decision,
     });
     return updated!;

@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "source": "synthetic buyer and vendor records",
+  "humanParticipants": 0,
+  "realFunds": false,
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "originalLines": 100,
+  "originalBilled": "100000",
+  "effectiveLines": 99,
+  "effectiveBilled": "99000",
+  "amountUnit": "atomic USDC",
+  "caseEvent": "statement-corrected",
+  "originalReceipt": {
+    "verified": true,
+    "receiptSha256": "77ccef35a6271094b7f2d82a3b07f88c338b4a5c6714434aa1f829dfab3a31a4",
+    "externallyPinned": true,
+    "statement": "APR-TEST",
+    "requestId": "2d6f953d-0f2d-4a88-aed3-5b90fc2eb575",
+    "originalAgreement": true,
+    "verifiedSourceRecords": 2,
+    "groundedObservations": 5,
+    "adviceStatus": "finished",
+    "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+  },
+  "counts": {
+    "payments": 99,
+    "refunds": 0,
+    "revisions": 2
+  }
+}

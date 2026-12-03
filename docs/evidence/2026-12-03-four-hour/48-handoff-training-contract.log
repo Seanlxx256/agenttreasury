@@ -1,0 +1,38 @@
+✔ participant packets counterbalance cases and omit references, alternate advice and grades; simulation provides zero human participants (11.357709ms)
+✖ action training export refuses held-out evidence and unsupported teacher actions and isolates source families (18.652083ms)
+✔ identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass (9.77725ms)
+✔ billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals (0.189ms)
+✔ 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation (1199.5665ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1816.497708
+
+✖ failing tests:
+
+test at dist/test/payment-training-export.test.js:5:1
+✖ action training export refuses held-out evidence and unsupported teacher actions and isolates source families (18.652083ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /protected PI/. Input:
+  
+  'Error: Tool outside the teaching case'
+  
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/payment-training-export.test.js:19:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Tool outside the teaching case
+        at prepareTraining (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/payment-training-export.js:27:19)
+        at async waitForActual (node:assert:621:5)
+        at async strict.rejects (node:assert:744:25)
+        at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/payment-training-export.test.js:19:5)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3),
+    expected: /protected PI/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

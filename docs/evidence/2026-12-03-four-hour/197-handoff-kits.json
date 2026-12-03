@@ -1,0 +1,42 @@
+{
+  "preparedNotDistributed": true,
+  "contains": [
+    {
+      "name": "payment-independent-review.zip",
+      "role": "Independent payment reviewer",
+      "sha256": "7506d0ecb1053a69f4d4324d8aa598763fa2420756d28ba289a0fea9c8d547df",
+      "formSha256": "f0492170ac2927bc00ef1232c7c234b1e94f0e832b921127549e77b300cd0844",
+      "bytes": 5238
+    },
+    {
+      "name": "fee-independent-review.zip",
+      "role": "Independent contract reviewer",
+      "sha256": "e1484e4cccba9db667e50441f60c962cabc66c5932ee21ce1af8132abf93de0b",
+      "formSha256": "86118e8c08678f4c703bade3a4812d6990d1f915dbb03d9790460977c6afc477",
+      "bytes": 5262
+    },
+    {
+      "name": "fee-operator-A.zip",
+      "role": "One assigned operator",
+      "sha256": "6bf10077af4a3ad7e947510e52e8890891c21272cdab6728324e6f626ec970c1",
+      "formSha256": "e369e9a526d18c9e309f62dbd44d5ca37b3c68abae9f25f67be2b80492e63f76",
+      "bytes": 5263
+    },
+    {
+      "name": "fee-operator-B.zip",
+      "role": "One assigned operator",
+      "sha256": "835fd9e6ac5d56fe657d1da39e8bb492c0e85f39b28d636fb820614587a52344",
+      "formSha256": "06b00c047fd1915fcd0e8d4751b60a4764d7b9ec576f4ff6816a1c9b19996019",
+      "bytes": 5271
+    },
+    {
+      "name": "fee-operator-C.zip",
+      "role": "One assigned operator",
+      "sha256": "e1df98f1e341be84d986ce301061b15424a43bc3629c0f3d6f5bc532f522bf17",
+      "formSha256": "3040002fee9997326c37c92825cdea2e1a6708dc4b474f99f8f576f0b2c46d77",
+      "bytes": 5270
+    }
+  ],
+  "participants": 0,
+  "instructionsForCoordinator": "Send each reviewer only their own independent packet and each participant only one assigned cohort. Keep this directory, the coordinator JSON and source traces away from participants. The inclusion of an archive here does not record consent, recruitment or attendance."
+}

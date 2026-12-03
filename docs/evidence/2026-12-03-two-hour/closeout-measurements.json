@@ -1,0 +1,265 @@
+{
+  "passed": true,
+  "measuredAtUtc": "2026-12-03T00:15:09.025787+00:00",
+  "scheduledWindowShanghai": [
+    "2026-12-03T06:17:08+08:00",
+    "2026-12-03T08:17:08+08:00"
+  ],
+  "scope": "Local engineering, simulation, independent rebuilds and timed drills. Durations overlap. No public-network writes or human observations.",
+  "baseline": {
+    "passed": true,
+    "profile": "metered",
+    "serviceRenewals": 4,
+    "restarts": [
+      {
+        "round": 78,
+        "utc": "2026-12-02T22:57:37.606Z",
+        "restoredMs": 80,
+        "originalReceipt": "ae62b491e207373b3d1c270f4d3fe6a0f50b2407bcc7d7b84f64e55210696110"
+      },
+      {
+        "round": 155,
+        "utc": "2026-12-02T23:36:18.275Z",
+        "restoredMs": 86,
+        "originalReceipt": "ae62b491e207373b3d1c270f4d3fe6a0f50b2407bcc7d7b84f64e55210696110"
+      }
+    ],
+    "firstPacket": {
+      "id": "1",
+      "pin": "ae62b491e207373b3d1c270f4d3fe6a0f50b2407bcc7d7b84f64e55210696110"
+    },
+    "cutoverPin": "a95dbd122d40f9de41b3d4575af1cc435ff6cf59e890ab5f643e7d8bbfa52497",
+    "outcomes": {
+      "review-charge": 80,
+      "accept-match": 76,
+      "quantity-conflict": 75
+    },
+    "scope": "Synthetic, parallel HTTP calls with real PostgreSQL. No external network, model, signer or operator.",
+    "finished": "2026-12-03T00:14:44.303Z",
+    "durationSeconds": 6950.052316375,
+    "rounds": 231,
+    "requests": 3576,
+    "errors": [],
+    "counts": {
+      "payments": 1,
+      "refunds": 0,
+      "statements": 1,
+      "denials": 462,
+      "reviews": 48
+    },
+    "httpMs": {
+      "p50": 5.31,
+      "p95": 61.28,
+      "p99": 98.1,
+      "max": 731.39
+    },
+    "processRssBytes": {
+      "start": 191660032,
+      "end": 49135616,
+      "max": 191660032
+    }
+  },
+  "candidate": {
+    "startedAt": "2026-12-02T23:03:48.043Z",
+    "at": "2026-12-03T00:10:08.012Z",
+    "runtime": "v22.23.5",
+    "secondsRequested": 3980,
+    "secondsObserved": 3980,
+    "rounds": 133,
+    "mutations": 34,
+    "receipts": 34,
+    "activeRevision": 36,
+    "expectedLines": 99,
+    "passed": true,
+    "scope": "Repeated synthetic correction lineage with two organizations and an unchanged payment journal"
+  },
+  "native": {
+    "passed": true,
+    "platform": "darwin",
+    "node": "v22.23.5",
+    "mode": "native production-layout processes and loopback fixtures",
+    "schema": 75,
+    "roles": {
+      "api": "at_pilot_api",
+      "gateway": "at_pilot_gateway",
+      "balance": "at_pilot_balance"
+    },
+    "connectedAtLastSample": [
+      "at_pilot_gateway"
+    ],
+    "secondsRequested": 3140,
+    "secondsObserved": 3140,
+    "rounds": 105,
+    "restarts": 8,
+    "workerHealth": [
+      {
+        "worker": "balance-scanner",
+        "consecutive_failures": 0,
+        "failure_count": "0"
+      },
+      {
+        "worker": "gateway-reconciliation",
+        "consecutive_failures": 0,
+        "failure_count": "0"
+      }
+    ],
+    "rpcMethods": {
+      "eth_chainId": 105,
+      "eth_getBlockByNumber": 110,
+      "eth_call": 2,
+      "eth_getLogs": 4
+    },
+    "model": "protocol fixture, no weights",
+    "humanParticipants": 0,
+    "realFunds": false
+  },
+  "schema76": {
+    "startedAt": "2026-12-02T23:36:12.080Z",
+    "at": "2026-12-03T00:11:12.128Z",
+    "runtime": "v22.23.5",
+    "secondsRequested": 2100,
+    "secondsObserved": 2100,
+    "rounds": 105,
+    "mutations": 27,
+    "receipts": 27,
+    "activeRevision": 29,
+    "expectedLines": 98,
+    "passed": true,
+    "scope": "Repeated synthetic correction lineage with two organizations and an unchanged payment journal"
+  },
+  "buildScope": {
+    "baseline": "opening snapshot",
+    "candidate": "intermediate billing lineage",
+    "native": "schema 75, fixture model",
+    "schema76": "withdrawal repair build before post-closure re-bill change",
+    "withdrawals": "exact shipping build with re-bill change"
+  },
+  "withdrawals": {
+    "passed": true,
+    "start": "2026-12-02T23:50:29.833406+00:00",
+    "finish": "2026-12-03T00:05:32.595420+00:00",
+    "rounds": 16,
+    "freshDatabases": 16,
+    "distinctWithdrawnRequests": 32,
+    "reinstatements": 16,
+    "durationSeconds": 902.711,
+    "payments": 0,
+    "refunds": 0,
+    "humanParticipants": 0,
+    "scope": "Every round created a fresh 76-schema database and two tenant identities with new random request IDs. Concurrent acknowledgments and re-billing were exercised through the HTTP API."
+  },
+  "shipping": {
+    "tests": [
+      {
+        "tests": 398,
+        "pass": 398,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 398,
+        "pass": 398,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    ],
+    "runtimes": [
+      "v22.23.5",
+      "v25.2.1"
+    ],
+    "identicalHashedFiles": 693,
+    "redisTests": 3,
+    "productionLayoutSchema": 76,
+    "loopbackSequence": [
+      {
+        "utc": "2026-12-02T23:51:30.448818+00:00",
+        "phase": "waiting-for-owned-endurance",
+        "release": "/private/tmp/agenttreasury-two-hour-clean.wDTaLqpk/production-delivery"
+      },
+      {
+        "utc": "2026-12-03T00:11:16.822283+00:00",
+        "phase": "owned-loopback-released"
+      },
+      {
+        "utc": "2026-12-03T00:11:16.823412+00:00",
+        "phase": "start",
+        "run": "shipping-invalid-transport"
+      },
+      {
+        "utc": "2026-12-03T00:11:19.633950+00:00",
+        "phase": "end",
+        "run": "shipping-invalid-transport",
+        "code": 0
+      },
+      {
+        "utc": "2026-12-03T00:11:19.634042+00:00",
+        "phase": "start",
+        "run": "shipping-three-process"
+      },
+      {
+        "utc": "2026-12-03T00:11:29.553395+00:00",
+        "phase": "end",
+        "run": "shipping-three-process",
+        "code": 0
+      },
+      {
+        "utc": "2026-12-03T00:11:29.553501+00:00",
+        "phase": "start",
+        "run": "shipping-real-model-outage"
+      },
+      {
+        "utc": "2026-12-03T00:11:57.456823+00:00",
+        "phase": "end",
+        "run": "shipping-real-model-outage",
+        "code": 0
+      },
+      {
+        "utc": "2026-12-03T00:13:09.312866+00:00",
+        "phase": "resuming-after-port-probe",
+        "previousError": "AssertionError at the immediate non-reusable bind after the successful real-model outage test. Browser had not started."
+      },
+      {
+        "utc": "2026-12-03T00:13:10.118036+00:00",
+        "phase": "start",
+        "run": "shipping-browser-restore"
+      },
+      {
+        "utc": "2026-12-03T00:13:41.728767+00:00",
+        "phase": "end",
+        "run": "shipping-browser-restore",
+        "code": 0
+      },
+      {
+        "utc": "2026-12-03T00:13:41.878240+00:00",
+        "phase": "complete",
+        "ownedPortReleased": true
+      }
+    ],
+    "coldRestoreReceipts": 6,
+    "outageModel": {
+      "name": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "ollamaVersion": "0.40.16"
+    },
+    "hotRestoreTables": 71
+  },
+  "training": {
+    "identicalWeightFiles": true,
+    "identicalTensorCount": [
+      56,
+      56
+    ],
+    "repeatedChoices": {
+      "rules": 30,
+      "naive-bayes": 30,
+      "base": 30,
+      "adapter": 30
+    }
+  },
+  "humanParticipants": 0,
+  "formalHumanLabels": false,
+  "newOnchainPayments": 0,
+  "realFunds": false
+}

@@ -1,0 +1,326 @@
+{
+  "receipt": {
+    "id": "1",
+    "statementId": "2",
+    "reviewId": "4",
+    "requestId": "001c7cb6-dcf5-41f1-ae4b-b3513aa12679",
+    "advisoryId": "3",
+    "operatorId": "north-finance",
+    "createdAt": "2026-12-02T20:57:56.391Z",
+    "evidenceSha256": "ff1a68a6f50a73b15ffc05e3b477a1c6700c9d4c5ebef359806bf7cb8b59e1af"
+  },
+  "receiptSha256": "03544f60d12dc77794f6c9e78f5fdd94853ed272adf1f34252386c25d299de46",
+  "content": {
+    "item": {
+      "units": "1",
+      "billed": "1000",
+      "status": "contract-review",
+      "invoice": [
+        {
+          "note": "Second submission generated an invoice.",
+          "units": 1,
+          "amount": "1000",
+          "lineId": "retry",
+          "requestId": "001c7cb6-dcf5-41f1-ae4b-b3513aa12679"
+        }
+      ],
+      "expected": null,
+      "purchase": {
+        "paid": null,
+        "taskId": "9d9da850-1a55-4410-8082-a9ae9ed64a6e",
+        "dispute": null,
+        "evidence": [],
+        "refunded": null,
+        "batchHash": null,
+        "delivered": false,
+        "requestId": "001c7cb6-dcf5-41f1-ae4b-b3513aa12679",
+        "commitment": null,
+        "refundHash": null,
+        "transferId": null,
+        "authorizedAt": "2025-02-10T09:00:00.000Z",
+        "budgetStatus": "reserved",
+        "partyReplies": [
+          {
+            "id": "1",
+            "kind": "retry-timeline",
+            "party": "buyer",
+            "coverage": "complete",
+            "document": {
+              "trigger": "timeout",
+              "repeatAt": "2025-02-10T09:02:00.000Z",
+              "repeatRef": "attempt-002",
+              "originalAt": "2025-02-10T09:00:00.000Z",
+              "originalRef": "attempt-001"
+            },
+            "revision": 1,
+            "sourceRef": "buyer/independent-archive",
+            "observedAt": "2025-02-11T08:00:00+08:00",
+            "recordedAt": "2026-12-03T04:57:55.312809+08:00",
+            "recordedBy": "north-finance",
+            "sourceDigest": "fbbfa49f545a6b5b369e2ef01161b801298f993efc2c90d17c35822c78f4864a"
+          },
+          {
+            "id": "2",
+            "kind": "retry-timeline",
+            "party": "merchant",
+            "coverage": "complete",
+            "document": {
+              "trigger": "timeout",
+              "repeatAt": "2025-02-10T09:22:00.000Z",
+              "repeatRef": "attempt-002",
+              "originalAt": "2025-02-10T09:00:00.000Z",
+              "originalRef": "attempt-001"
+            },
+            "revision": 1,
+            "sourceRef": "merchant/independent-archive",
+            "observedAt": "2025-02-11T08:00:00+08:00",
+            "recordedAt": "2026-12-03T04:57:55.408503+08:00",
+            "recordedBy": "north-finance",
+            "sourceDigest": "8beb5bd35531636308207663dcdad48be26111ae0065cc30caba5ff15d1eb17b"
+          }
+        ],
+        "sellerStored": false,
+        "authorizedAmount": "1000"
+      },
+      "netPosted": "0",
+      "requestId": "001c7cb6-dcf5-41f1-ae4b-b3513aa12679",
+      "rateExceptions": [],
+      "paymentEvidence": "no-posted-journal",
+      "verifiedMinimum": null,
+      "billedMinusGrossPosted": "1000"
+    },
+    "terms": {
+      "basis": "successful-delivery",
+      "clause": "Charge each distinct successful delivery once.",
+      "origin": {
+        "base": {
+          "to": 69,
+          "from": 23
+        },
+        "bytes": 163,
+        "sha256": "cfbfa65694ddc04877f2866eeea4d19bcb5c0b860e7477713660cae8a0727073",
+        "encoding": "utf-8",
+        "reference": "archive/feb-retry",
+        "qualifications": [
+          {
+            "id": "waiver",
+            "to": 163,
+            "from": 70
+          }
+        ]
+      },
+      "version": "feb-conditional",
+      "unitPrice": "1000",
+      "effectiveFrom": "2025-02-01T00:00:00.000Z",
+      "qualifications": [
+        {
+          "id": "waiver",
+          "text": "A second attempt is free when it was sent within ten minutes of the original gateway timeout."
+        }
+      ]
+    },
+    "format": "agenttreasury.supplier-review.v1",
+    "review": {
+      "id": "4",
+      "capturedAt": "2026-12-02T20:57:55.410Z",
+      "evidenceHash": "a4a09a1c276fe5ef55572ccce8538d17e43bcc388db0c604d554fd768d16da8d"
+    },
+    "network": "arcTestnet",
+    "advisory": {
+      "id": "3",
+      "model": "qwen2.5:7b",
+      "result": {
+        "stop": "finished",
+        "steps": [
+          {
+            "usage": {
+              "input": 463,
+              "output": 11
+            },
+            "action": "select-contract-evidence",
+            "elapsedMs": 730
+          },
+          {
+            "action": "read-buyer-retry-timeline"
+          },
+          {
+            "action": "read-merchant-retry-timeline"
+          },
+          {
+            "action": "compare-party-replies"
+          }
+        ],
+        "version": "conditional-clause-review-v1",
+        "reviewId": "4",
+        "requestId": "001c7cb6-dcf5-41f1-ae4b-b3513aa12679",
+        "durationMs": 729.981667,
+        "modelInvoked": true,
+        "observations": [
+          {
+            "ref": "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/terms",
+            "data": {
+              "basis": "successful-delivery",
+              "origin": {
+                "base": {
+                  "to": 69,
+                  "from": 23
+                },
+                "bytes": 163,
+                "sha256": "cfbfa65694ddc04877f2866eeea4d19bcb5c0b860e7477713660cae8a0727073",
+                "encoding": "utf-8",
+                "reference": "archive/feb-retry",
+                "qualifications": [
+                  {
+                    "id": "waiver",
+                    "to": 163,
+                    "from": 70
+                  }
+                ]
+              },
+              "clauses": [
+                {
+                  "id": "waiver",
+                  "text": "A second attempt is free when it was sent within ten minutes of the original gateway timeout."
+                }
+              ],
+              "version": "feb-conditional"
+            },
+            "digest": "fc35f6527f6a9c0a8a6039f7245f70bb06a85f3b98a036feb9004ba561fc4bce"
+          },
+          {
+            "ref": "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/bill",
+            "data": {
+              "lines": [
+                "retry"
+              ],
+              "billed": "1000",
+              "statements": [
+                {
+                  "id": "retry",
+                  "text": "Second submission generated an invoice."
+                }
+              ]
+            },
+            "digest": "2c03b660adae9a57a789cb767747f35ea27bd81793a505717dabc83275572325"
+          },
+          {
+            "ref": "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/reply/buyer/1",
+            "data": {
+              "id": "1",
+              "kind": "retry-timeline",
+              "party": "buyer",
+              "coverage": "complete",
+              "document": {
+                "trigger": "timeout",
+                "repeatAt": "2025-02-10T09:02:00.000Z",
+                "repeatRef": "attempt-002",
+                "originalAt": "2025-02-10T09:00:00.000Z",
+                "originalRef": "attempt-001"
+              },
+              "revision": 1,
+              "sourceRef": "buyer/independent-archive",
+              "observedAt": "2025-02-11T08:00:00+08:00",
+              "recordedAt": "2026-12-03T04:57:55.312809+08:00",
+              "recordedBy": "north-finance",
+              "sourceDigest": "fbbfa49f545a6b5b369e2ef01161b801298f993efc2c90d17c35822c78f4864a"
+            },
+            "digest": "3ba0e13f08f7f4bf5a10bd89e41fd6065d7aacc04b3703d624406d305cbe9257"
+          },
+          {
+            "ref": "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/reply/merchant/2",
+            "data": {
+              "id": "2",
+              "kind": "retry-timeline",
+              "party": "merchant",
+              "coverage": "complete",
+              "document": {
+                "trigger": "timeout",
+                "repeatAt": "2025-02-10T09:22:00.000Z",
+                "repeatRef": "attempt-002",
+                "originalAt": "2025-02-10T09:00:00.000Z",
+                "originalRef": "attempt-001"
+              },
+              "revision": 1,
+              "sourceRef": "merchant/independent-archive",
+              "observedAt": "2025-02-11T08:00:00+08:00",
+              "recordedAt": "2026-12-03T04:57:55.408503+08:00",
+              "recordedBy": "north-finance",
+              "sourceDigest": "8beb5bd35531636308207663dcdad48be26111ae0065cc30caba5ff15d1eb17b"
+            },
+            "digest": "3990b2ec226713328c480dcad0a8ffc644dddfa2bd44e6af9fd0b7fd8aa9c08d"
+          },
+          {
+            "ref": "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/compare-party-replies",
+            "data": {
+              "action": "review-conflicting-sources",
+              "reason": "The two parties report different facts. Finance needs both original records and an explanation of the differences.",
+              "sources": [
+                "1",
+                "2"
+              ],
+              "sourceTrust": "Imported party statements; agreement between submissions is contextual corroboration.",
+              "postedRefund": null,
+              "completeParties": [
+                "buyer",
+                "merchant"
+              ],
+              "differingFields": [
+                "repeatAt"
+              ],
+              "postedRefundReference": null
+            },
+            "digest": "26803fb40df71955189f102e5aabc8fc4e7a94bc58821ccdd928593589f2aa2f"
+          }
+        ],
+        "amountDecision": "withheld",
+        "recommendation": {
+          "draft": "Request 001c7cb6-dcf5-41f1-ae4b-b3513aa12679, agreement feb-conditional, clause waiver (“A second attempt is free when it was sent within ten minutes of the original gateway timeout.”). The two parties report different facts. Finance needs both original records and an explanation of the differences. Fields to reconcile: repeatAt.",
+          "quote": "A second attempt is free when it was sent within ten minutes of the original gateway timeout.",
+          "outcome": "review-conflicting-sources",
+          "clauseId": "waiver",
+          "question": "retry-timeline",
+          "citations": [
+            "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/terms",
+            "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/bill",
+            "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/reply/buyer/1",
+            "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/reply/merchant/2",
+            "review:4/request:001c7cb6-dcf5-41f1-ae4b-b3513aa12679/compare-party-replies"
+          ]
+        },
+        "requestedPlanner": "model"
+      },
+      "status": "completed",
+      "planner": "model",
+      "algorithm": "contract-evidence-few-shot-v2"
+    },
+    "agreement": {
+      "base": {
+        "to": 69,
+        "from": 23
+      },
+      "text": "February fee schedule.\nCharge each distinct successful delivery once.\nA second attempt is free when it was sent within ten minutes of the original gateway timeout.",
+      "bytes": 163,
+      "sha256": "cfbfa65694ddc04877f2866eeea4d19bcb5c0b860e7477713660cae8a0727073",
+      "encoding": "utf-8",
+      "reference": "archive/feb-retry",
+      "qualifications": [
+        {
+          "id": "waiver",
+          "to": 163,
+          "from": 70
+        }
+      ]
+    },
+    "requestId": "001c7cb6-dcf5-41f1-ae4b-b3513aa12679",
+    "statement": {
+      "id": "2",
+      "version": "feb-conditional",
+      "periodEnd": "2025-03-01T00:00:00.000Z",
+      "reference": "feb-retries",
+      "merchantId": "bfcdd4d2-127b-4fe0-a282-8a332529de50",
+      "contentHash": "91c9645c278640deefa24600166533cf79e6296f03d751ae709975fbeb532155",
+      "periodStart": "2025-02-01T00:00:00.000Z"
+    },
+    "organizationId": "north"
+  }
+}

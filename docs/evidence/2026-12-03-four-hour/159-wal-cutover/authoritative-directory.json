@@ -1,0 +1,75 @@
+{
+  "format": "agenttreasury.identity-recovery.v1",
+  "deployment": "31a1a064-d55a-4413-aa2c-1685bd22f65f",
+  "capturedAt": "2026-12-02T21:08:06.644Z",
+  "principals": [
+    {
+      "id": "pitr-after",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "6d4a102f4de58a9e1118574c5bbe9edcded70b1fc3b4d63e06ea55783dac5510"
+    },
+    {
+      "id": "pitr-auditor",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "8821a8be8fe15a5ecfddbbdfe9da5bc5b408d0e7fba03bb4e3e8b0d3f8fbac04"
+    },
+    {
+      "id": "pitr-export",
+      "organization": "pitr-north",
+      "kind": "service",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": "2026-12-02T22:08:05.847Z",
+      "revoked": false,
+      "credentialFingerprint": "221a43c8dbfebfc88e0b32235ee5dfd7d7e05c1638ffc67679765b04b5595289"
+    },
+    {
+      "id": "pitr-north-person",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "finance",
+      "permissions": [
+        "accept",
+        "collect-evidence",
+        "follow-up",
+        "open",
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": true,
+      "credentialFingerprint": "310722ca4fce125f94bb066c58ed989090033368741641a7eaf110fab4beff52"
+    },
+    {
+      "id": "pitr-south-person",
+      "organization": "pitr-south",
+      "kind": "person",
+      "role": "finance",
+      "permissions": [
+        "accept",
+        "collect-evidence",
+        "follow-up",
+        "open",
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "91ff8a2586c2629f98feab1df90c41e810ced4275f9ffeb32356fd543ffe4038"
+    }
+  ]
+}

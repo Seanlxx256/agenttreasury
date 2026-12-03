@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "node": "v22.23.5",
+  "scope": "Production dependency layout and actual entry points on local macOS. No container daemon, Linux hosting, external service or signer.",
+  "installSummary": "added 85 packages in 3s",
+  "recordedStderrBytes": 0,
+  "financialPostings": 0,
+  "events": [
+    {
+      "utc": "2026-12-02T21:52:34.555Z",
+      "step": "packaged-migration-from-empty-database",
+      "version": 68
+    },
+    {
+      "utc": "2026-12-02T21:52:36.044Z",
+      "step": "pinned-off-until-current-directory",
+      "preReady": 503,
+      "preBusiness": 503,
+      "postReady": 200
+    },
+    {
+      "utc": "2026-12-02T21:52:36.338Z",
+      "step": "actual-shipped-api-and-cli",
+      "expectedAtomic": "3",
+      "billedAtomic": "4",
+      "foreignReadStatus": 404,
+      "verifiedSourceRecords": 2,
+      "receiptSha256": "1420e7dba1960376e899a71cb838d80000e3a539072e90c7eb89eec4e6333a3f"
+    }
+  ],
+  "cleanExit": {
+    "code": 0,
+    "signal": null
+  }
+}

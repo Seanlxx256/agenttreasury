@@ -1,3 +1,4 @@
+import { admitWorkerCycle, recoveryCheckpointPin } from './recovery-admission.js';
 import { randomUUID } from 'node:crypto';
 import { setTimeout } from 'node:timers/promises';
 import { Pool } from 'pg';
@@ -16,11 +17,12 @@ if (process.env.GATEWAY_NETWORK && process.env.GATEWAY_NETWORK !== 'arcTestnet')
 const interval = Number(process.env.GATEWAY_SCAN_INTERVAL_MS ?? 30_000);
 if (!Number.isSafeInteger(interval) || interval < 1000 || interval > 60_000) throw new Error('Invalid scan interval');
 const pool = new Pool({ connectionString: DATABASE_URL, connectionTimeoutMillis: 3000, statement_timeout: 5000 });
+const recoveryPin = recoveryCheckpointPin();
 const shutdown = new AbortController();
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => shutdown.abort());
 pool.on('error', () => console.error(JSON.stringify({ event: 'database_connection_error', worker: 'balance-scanner' })));
 try {
-  while (!shutdown.signal.aborted) {
+  while (await admitWorkerCycle(pool, recoveryPin, shutdown.signal)) {
     const runId = randomUUID();
     const start = Date.now();
     try {

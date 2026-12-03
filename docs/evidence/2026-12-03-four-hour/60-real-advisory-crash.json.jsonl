@@ -1,0 +1,12 @@
+{"type":"child-durably-admitted","utc":"2026-12-02T19:23:17.254Z"}
+{"type":"owned-child-terminated","utc":"2026-12-02T19:23:17.276Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:23:17.286Z","poll":1,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:23:27.333Z","poll":11,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:23:37.382Z","poll":21,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:23:47.426Z","poll":31,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:23:57.468Z","poll":41,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:24:07.507Z","poll":51,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:24:17.549Z","poll":61,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:24:27.586Z","poll":71,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"waiting-on-original-lease","utc":"2026-12-02T19:24:37.632Z","poll":81,"until":"2026-12-02T19:24:47.248Z"}
+{"type":"verified","utc":"2026-12-02T19:24:47.735Z","money":{"posted":0,"refunds":0,"budget":"reserved"},"history":[{"id":"1","event":"claimed","generation":1,"leaseUntil":"2026-12-03T03:24:47.248494+08:00","occurredAt":"2026-12-03T03:23:17.248494+08:00","operatorId":null},{"id":"2","event":"expired","generation":1,"leaseUntil":"2026-12-03T03:24:47.248494+08:00","occurredAt":"2026-12-03T03:24:47.682475+08:00","operatorId":null},{"id":"3","event":"claimed","generation":2,"leaseUntil":"2026-12-03T03:26:17.68037+08:00","occurredAt":"2026-12-03T03:24:47.680372+08:00","operatorId":null},{"id":"4","event":"completed","generation":2,"leaseUntil":"2026-12-03T03:26:17.68037+08:00","occurredAt":"2026-12-03T03:24:47.69161+08:00","operatorId":null}]}

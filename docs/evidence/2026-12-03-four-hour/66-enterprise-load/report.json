@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "data": "synthetic",
+  "humanParticipants": 0,
+  "model": "qwen2.5:7b",
+  "browser": true,
+  "checks": {
+    "browserFileImport": true,
+    "uniqueOriginalImport": true,
+    "caseHandoff": true,
+    "browserSourceAndInquiry": true,
+    "paginatedCashTies": true,
+    "browserTenantSwitch": true,
+    "simulatedDistribution": true,
+    "heldUnderSyntheticLoad": true,
+    "actualShadowCanonicalUnchanged": true,
+    "browserErrors": [],
+    "coldRestore": true
+  },
+  "timing": {
+    "coldRestoreMs": 1303
+  },
+  "totalMs": 205641,
+  "financial": {
+    "posted": "99000",
+    "billed": "101000",
+    "unit": "atomic-USDC",
+    "realFundsUsed": false
+  }
+}

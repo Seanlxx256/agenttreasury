@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Payment investigation pilot</title>
+<style>*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;color:#142b24;background:#f4f6f4;margin:0}main{max-width:780px;margin:30px auto;padding:26px;background:white;border:1px solid #bccbc2;border-radius:12px}button,input,select{font:inherit;padding:7px;margin:4px}button{cursor:pointer}label{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3ee;padding:9px}h1,h2{line-height:1.2}#message{color:#71401b}</style>
+</head><body><main><h1>Payment investigation pilot</h1><section id="intro">
+<p>You will review 12 test incidents. Inspect the available evidence and decide what the next operator should do. Your choices, evidence reads, visible time, and changes are saved in a local file. Participation is voluntary. You can stop and export a partial session at any point.</p>
+<label>Participant alias (3–40 letters, numbers, underscores or dashes) <input id="alias" autocomplete="off" maxlength="40"></label>
+<label><input type="checkbox" id="consent"> I am participating personally and consent to recording these task events. I have not seen the case labels or the other cohort.</label>
+<button id="start">Start pilot</button></section>
+<section id="case"></section><p role="status" id="message"></p><button id="save" hidden>Export current session</button></main>
+<script type="application/json" id="packet">__PILOT_DATA__</script>
+<script>
+'use strict';
+const packet=JSON.parse(document.getElementById('packet').textContent),el=id=>document.getElementById(id);
+const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const supplier=packet.protocol==='supplier-fee-operator-pilot-v1';
+let mode=null;
+if(supplier){
+  document.title='Supplier fee investigation study';document.querySelector('h1').textContent=document.title;
+  el('intro').querySelector('p').textContent='Review twelve fictional supplier fees. Choose the next record to request and cite the governing paragraph. A preparation note is available on some cases. Answers, visible time, edits and escalation choices stay on this device until you export them. You may skip a case or return a partial session.';
+  const label=node('label','Session type ');mode=node('select');mode.id='participation';
+  for(const [value,text] of [['','Choose'],['human-self-declared','Personal participation'],['automated-simulation','Automated rehearsal']]){
+    const option=node('option',text);option.value=value;mode.append(option);
+  }
+  label.append(mode);el('intro').insertBefore(label,el('start'));
+  el('consent').parentElement.lastChild.textContent=' I consent to recording this session in the selected mode. For personal participation, I have not seen the reference answers or other cohorts.';
+}
+let session=null,current=null,shownAt=null,timeVisible=0,visibleFrom=null;
+function visible(now){return timeVisible+(visibleFrom===null?0:now-visibleFrom);}
+document.addEventListener('visibilitychange',()=>{if(!current)return;const now=performance.now();
+  if(document.hidden){timeVisible=visible(now);visibleFrom=null;}else if(visibleFrom===null)visibleFrom=now;});
+function exportFile(){
+  if(!session)return;const link=node('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(session,null,2)+'\n'],{type:'application/json'}));
+  link.download=(supplier?'supplier-pilot-':'payment-pilot-')+packet.cohort+'-'+session.participant+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+el('save').onclick=exportFile;
+el('start').onclick=()=>{
+  const participant=el('alias').value.trim();
+  if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,39}$/.test(participant)||!el('consent').checked||(supplier&&!mode.value)){el('message').textContent='Enter a valid alias, select the session type if shown, and confirm participation.';return;}
+  session={protocol:packet.protocol,packetDigest:packet.packetDigest,cohort:packet.cohort,participant,provenance:supplier?mode.value:'human-self-declared',consent:true,completed:false,rows:[]};
+  el('intro').hidden=true;el('save').hidden=false;el('message').textContent='';startCase();
+};
+function startCase(){
+  const c=packet.cases[session.rows.length],root=el('case');root.replaceChildren();
+  if(!c){session.completed=true;current=null;root.append(node('h2','Pilot complete'),node('p','Export your session and return the JSON to the study organizer.'));return;}
+  shownAt=performance.now();timeVisible=0;visibleFrom=document.hidden?null:shownAt;
+  current={id:c.id,arm:c.arm,choice:null,supports:[],reads:[],wallMs:0,visibleMs:0,changed:0,escalated:false,skipped:false};
+  root.append(node('h2','Case '+(session.rows.length+1)+' of '+packet.cases.length+' · '+c.incident));
+  if(supplier)root.append(node('p',c.dispute));
+  root.append(node('p',c.suggestion?'Suggested disposition: '+c.suggestion.outcome+'. Referenced records: '+c.suggestion.citations.join(', ')+'.':'No supported suggestion is available.'));
+  const controls=node('div'),records=node('div');root.append(controls,records);
+  for(const tool of c.tools){
+    const b=node('button','Inspect '+tool);controls.append(b);b.onclick=()=>{
+      b.disabled=true;current.reads.push(tool);const row=node('section'),source=c.observations[tool]??{status:'missing'};
+      row.append(node('h3',tool),node('pre',JSON.stringify(source,null,2)));
+      const l=node('label'),box=node('input');box.type='checkbox';l.append(box,document.createTextNode(' Cite this record'));row.append(l);records.append(row);
+      box.onchange=()=>{current.supports=box.checked?[...current.supports,tool]:current.supports.filter(t=>t!==tool);};
+    };
+  }
+  const l=node('label','Your disposition '),select=node('select');select.append(node('option','Select an action'));
+  for(const outcome of packet.outcomes){const o=node('option',outcome);o.value=outcome;select.append(o);}l.append(select);root.append(l);
+  select.onchange=()=>{if(current.choice)current.changed++;current.choice=packet.outcomes.includes(select.value)?select.value:null;};
+  const flag=node('label'),box=node('input');box.type='checkbox';flag.append(box,document.createTextNode(' Escalate for additional human review'));root.append(flag);
+  const next=node('button','Record and continue'),skip=node('button','Skip this incident');root.append(next,skip);
+  const finish=skipped=>{
+    if(!skipped&&(!current.choice||!current.supports.length)){el('message').textContent='Choose a disposition and cite at least one inspected record, or skip.';return;}
+    const now=performance.now();current.wallMs=Math.round(now-shownAt);current.visibleMs=Math.min(current.wallMs,Math.round(visible(now)));
+    current.skipped=skipped;current.escalated=box.checked;if(skipped)current.choice=null;session.rows.push(current);
+    el('message').textContent='';current=null;startCase();
+  };
+  next.onclick=()=>finish(false);skip.onclick=()=>finish(true);
+}
+</script></body></html>

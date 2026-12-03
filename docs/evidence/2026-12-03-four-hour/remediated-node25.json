@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local portfolio acceptance with disposable PostgreSQL and loopback fixtures; archived testnet consistency replay, no new chain reads or payments.",
+  "startedAt": "2026-12-02T21:51:40.244Z",
+  "node": "v25.2.1",
+  "passed": false,
+  "steps": [
+    {
+      "name": "TypeScript build",
+      "passed": true,
+      "durationMs": 6668.019041,
+      "log": "remediated-node25.json.build.log"
+    },
+    {
+      "name": "full regression",
+      "passed": false,
+      "durationMs": 78223.874667,
+      "log": "remediated-node25.json.tests.tap"
+    }
+  ],
+  "externalValidation": {
+    "independentHumanReview": false,
+    "operatorTimeSavings": false,
+    "productionSoak": false,
+    "containerDeployment": false,
+    "mainnet": false
+  },
+  "error": "full regression failed; inspect /Users/slxx256/Desktop/web3 项目/agenttreasury/docs/evidence/2026-12-03-four-hour/remediated-node25.json.tests.tap",
+  "finishedAt": "2026-12-02T21:53:05.162Z"
+}

@@ -1,0 +1,14 @@
+{
+  "created": true,
+  "receipt": {
+    "id": "1",
+    "statementId": "2",
+    "reviewId": "4",
+    "requestId": "3a76c2a1-c1a4-4206-86ea-c59dc99c78a8",
+    "advisoryId": "3",
+    "operatorId": "north-finance",
+    "createdAt": "2026-12-02T20:33:23.756Z",
+    "evidenceSha256": "518815e6b226b33ab15c6179b07b772947bd6ad54fdd46f03b51bcba598c133c"
+  },
+  "receiptSha256": "81bcddb61d46c62861c293a45b43a71ef79fac1a7907a1c41d001ac70e606db2"
+}

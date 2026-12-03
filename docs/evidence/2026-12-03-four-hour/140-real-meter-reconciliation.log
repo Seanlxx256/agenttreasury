@@ -1,0 +1,16 @@
+✔ per-request integer pricing rounds exact fractions at the contracted boundary, including above safe JS integer range (0.943875ms)
+✔ quantity billing binds separate party exports, freezes a disputed amount and replays the corrected charge and receipt (1677.364709ms)
+✔ identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass (13.623083ms)
+✔ billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals (0.228584ms)
+✔ 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation (1815.935166ms)
+✔ UTF-8 spans and raw checksum bind repeated agreement text and Unicode quotes without normalizing the original (1.464334ms)
+✔ memo corroboration keeps incompatible lines, copied evidence, disputed facts and issued credits distinct (1.897459ms)
+✔ an original inquiry changes after buyer and merchant replies; stale approval, foreign writes and duplicate charges stay blocked (1852.552625ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2481.620125

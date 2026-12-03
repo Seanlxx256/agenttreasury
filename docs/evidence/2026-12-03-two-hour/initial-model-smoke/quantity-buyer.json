@@ -1,0 +1,19 @@
+{
+  "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+  "unit": "source-code-point",
+  "coverage": "complete",
+  "observedAt": "2025-03-13T10:00:00Z",
+  "party": "buyer",
+  "revision": 1,
+  "sourceRef": "buyer/translation-input",
+  "entries": [
+    {
+      "key": "part-A",
+      "quantity": "450"
+    },
+    {
+      "key": "part-B",
+      "quantity": "600"
+    }
+  ]
+}

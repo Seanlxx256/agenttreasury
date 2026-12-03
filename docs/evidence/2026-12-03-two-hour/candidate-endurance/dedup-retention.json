@@ -1,0 +1,182 @@
+{
+  "stop": "finished",
+  "steps": [
+    {
+      "action": "select-contract-evidence",
+      "elapsedMs": 0
+    },
+    {
+      "action": "read-buyer-dedup-retention"
+    },
+    {
+      "action": "read-merchant-dedup-retention"
+    },
+    {
+      "action": "compare-party-replies"
+    }
+  ],
+  "version": "conditional-clause-review-v1",
+  "reviewId": "4",
+  "requestId": "30adc12c-dc09-433a-8949-7b9f07609550",
+  "durationMs": 0.16287499999998545,
+  "modelInvoked": false,
+  "observations": [
+    {
+      "ref": "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/terms",
+      "data": {
+        "basis": "execution",
+        "origin": {
+          "base": {
+            "to": 50,
+            "from": 0
+          },
+          "bytes": 319,
+          "sha256": "956aeebd823ffe7a9f441248e2edb50604e86fb9c0c5c0d1a48c662fbfcc7209",
+          "encoding": "utf-8",
+          "reference": "contracts/2025-04",
+          "qualifications": [
+            {
+              "id": "p1",
+              "to": 162,
+              "from": 51
+            },
+            {
+              "id": "p2",
+              "to": 237,
+              "from": 163
+            },
+            {
+              "id": "p3",
+              "to": 319,
+              "from": 238
+            }
+          ]
+        },
+        "clauses": [
+          {
+            "id": "p1",
+            "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+          },
+          {
+            "id": "p2",
+            "text": "Calls: Use the final price and currency on the completed carrier resource."
+          },
+          {
+            "id": "p3",
+            "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+          }
+        ],
+        "version": "april"
+      },
+      "digest": "1f433f873f3c4cf3b1238fe9cc5a6e0c749c445630b51b1dd8cb7b4f1a876563"
+    },
+    {
+      "ref": "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/bill",
+      "data": {
+        "lines": [
+          "L1",
+          "L100"
+        ],
+        "billed": "2000",
+        "statements": [
+          {
+            "id": "L1",
+            "text": "Connector — disputes the repeat booking after a network timeout."
+          },
+          {
+            "id": "L100",
+            "text": "Connector — disputes the repeat booking after a network timeout."
+          }
+        ]
+      },
+      "digest": "3eeb4c1cf8bd80de174e3e4b1a5ee00523d1cd760ca279a9dee4bb3898f0f24c"
+    },
+    {
+      "ref": "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/reply/buyer/1",
+      "data": {
+        "id": "1",
+        "kind": "dedup-retention",
+        "party": "buyer",
+        "coverage": "complete",
+        "document": {
+          "repeatAt": "2025-04-03T10:03:10.000Z",
+          "requestId": "30adc12c-dc09-433a-8949-7b9f07609550",
+          "originalAt": "2025-04-03T10:00:00.000Z",
+          "stateAtRetry": "retained",
+          "repeatAttempt": "attempt-2",
+          "operationKeyRef": "example-correlation",
+          "originalAttempt": "attempt-1"
+        },
+        "revision": 1,
+        "sourceRef": "buyer/owned-source-1",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T06:54:35.908876+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "d238a2d005ed6fc6733a0fd9a1fc793cf39f2f6348a6e2bed0bbac0cd6ec1938"
+      },
+      "digest": "124c7f40e0f6f596f5c6284ba6650b3c52c6d9e0b5f66ebb1ffb590d30d5d348"
+    },
+    {
+      "ref": "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/reply/merchant/3",
+      "data": {
+        "id": "3",
+        "kind": "dedup-retention",
+        "party": "merchant",
+        "coverage": "complete",
+        "document": {
+          "repeatAt": "2025-04-03T10:03:10.000Z",
+          "requestId": "30adc12c-dc09-433a-8949-7b9f07609550",
+          "originalAt": "2025-04-03T10:00:00.000Z",
+          "stateAtRetry": "retained",
+          "repeatAttempt": "attempt-2",
+          "operationKeyRef": "example-correlation",
+          "originalAttempt": "attempt-1"
+        },
+        "revision": 2,
+        "sourceRef": "merchant/owned-source-2",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T06:54:35.937794+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "f05d7a4c7c7edb0d840b815abd5ed959985bfe29989d3381521fc5a5c905b033"
+      },
+      "digest": "b66aeadf3300c544f232d7d128cb329cead9adc686e287eba07f63e5865ac589"
+    },
+    {
+      "ref": "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/compare-party-replies",
+      "data": {
+        "action": "review-supported-records",
+        "reason": "Both submitted records describe the original operation key as retained at the retry. Finance can compare that state with the quoted clause.",
+        "sources": [
+          "1",
+          "3"
+        ],
+        "sourceTrust": "Imported party statements; agreement between submissions is contextual corroboration.",
+        "postedRefund": null,
+        "completeParties": [
+          "buyer",
+          "merchant"
+        ],
+        "differingFields": [],
+        "postedRefundReference": null
+      },
+      "digest": "9ff1f381544c0d5ad65cc8f09119c45f1e9b50dc21e731e318ea4549d53ecfcd"
+    }
+  ],
+  "amountDecision": "withheld",
+  "recommendation": {
+    "draft": "Request 30adc12c-dc09-433a-8949-7b9f07609550, agreement april, clause p1 (“Connector: A repeated booking is separately billable only if the provider discarded the original operation key.”). Both submitted records describe the original operation key as retained at the retry. Finance can compare that state with the quoted clause.",
+    "quote": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key.",
+    "outcome": "review-supported-records",
+    "clauseId": "p1",
+    "question": "dedup-retention",
+    "citations": [
+      "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/terms",
+      "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/bill",
+      "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/reply/buyer/1",
+      "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/reply/merchant/3",
+      "review:4/request:30adc12c-dc09-433a-8949-7b9f07609550/compare-party-replies"
+    ]
+  },
+  "requestedPlanner": "rules",
+  "investigationProfile": "extended"
+}

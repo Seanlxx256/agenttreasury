@@ -1,0 +1,66 @@
+{
+  "groups": [
+    {
+      "provenance": "human-self-declared",
+      "participants": 0,
+      "completed": 0,
+      "arms": [
+        {
+          "arm": "rules",
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromAdvice": 0,
+          "selectionChanges": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        },
+        {
+          "arm": "assisted",
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromAdvice": 0,
+          "selectionChanges": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        }
+      ]
+    },
+    {
+      "provenance": "automated-simulation",
+      "participants": 0,
+      "completed": 0,
+      "arms": [
+        {
+          "arm": "rules",
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromAdvice": 0,
+          "selectionChanges": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        },
+        {
+          "arm": "assisted",
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromAdvice": 0,
+          "selectionChanges": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        }
+      ]
+    }
+  ],
+  "scoring": "No frozen human labels supplied; correctness unscored.",
+  "timing": "Browser task time on prerecorded evidence and recommendations. Inference latency is not participant work time.",
+  "rows": [],
+  "labelProvenance": null
+}

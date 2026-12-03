@@ -1,0 +1,33 @@
+
+> agenttreasury@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ the twelve reviewer inputs are bound by ID and evidence alternatives are explicitly checked (8.343542ms)
+✔ a blind form works offline and only eligible complete declarations freeze to a new file (13.102875ms)
+✔ paired runner gates inference, retains failed attempts and withholds labels from each model turn (34.396834ms)
+✔ simulated labels allow a paired rehearsal and cannot enter the human freeze path (8.438ms)
+✖ independent PI reviewers can disagree on actions or citations and retain alternative paths without freezing an answer (3.892291ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.012291
+
+✖ failing tests:
+
+test at dist/test/payment-investigation-review.test.js:139:1
+✖ independent PI reviewers can disagree on actions or citations and retain alternative paths without freezing an answer (3.892291ms)
+  Error: PI-03: invalid outcome or evidence sources
+      at file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/payment-investigation-review.js:42:19
+      at Array.map (<anonymous>)
+      at validateLabels (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/payment-investigation-review.js:37:41)
+      at validatePaymentReview (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/payment-investigation-review.js:68:27)
+      at async compareInput (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/payment-investigation-review.js:95:24)
+      at async Promise.all (index 1)
+      at async comparePaymentReviews (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/payment-investigation-review.js:104:27)
+      at async paymentReviewCli (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/src/payment-investigation-review-cli.js:10:27)
+      at async TestContext.<anonymous> (file:///Users/slxx256/Desktop/web3%20%E9%A1%B9%E7%9B%AE/agenttreasury/dist/test/payment-investigation-review.test.js:154:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)

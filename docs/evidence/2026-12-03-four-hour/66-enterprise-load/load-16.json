@@ -1,0 +1,69 @@
+{
+  "concurrency": 16,
+  "seconds": 60.03486,
+  "requests": 17670,
+  "rps": 294.3,
+  "unexpected": 0,
+  "statusCounts": {
+    "200": 14725,
+    "404": 2945
+  },
+  "byOperation": {
+    "team-spend": {
+      "count": 2945,
+      "p50": 8,
+      "p95": 12.6,
+      "p99": 27.5,
+      "max": 110.2
+    },
+    "posted-services": {
+      "count": 2945,
+      "p50": 5.1,
+      "p95": 8.6,
+      "p99": 18.6,
+      "max": 61.1
+    },
+    "review": {
+      "count": 2945,
+      "p50": 2.5,
+      "p95": 6.1,
+      "p99": 19.6,
+      "max": 77.4
+    },
+    "other-tenant": {
+      "count": 2945,
+      "p50": 1.3,
+      "p95": 4.2,
+      "p99": 17,
+      "max": 60.9
+    },
+    "identical-import": {
+      "count": 2945,
+      "p50": 3.3,
+      "p95": 7.8,
+      "p99": 23.5,
+      "max": 121.2
+    },
+    "finance-cases": {
+      "count": 2945,
+      "p50": 0.7,
+      "p95": 2.3,
+      "p99": 8.3,
+      "max": 22.9
+    }
+  },
+  "combined": {
+    "count": 17670,
+    "p50": 3.1,
+    "p95": 9.4,
+    "p99": 20.2,
+    "max": 121.2
+  },
+  "returnedBytes": 741556890,
+  "eventLoopP99Ms": 22.9,
+  "rssBytes": {
+    "start": 271466496,
+    "end": 400474112
+  },
+  "failures": []
+}

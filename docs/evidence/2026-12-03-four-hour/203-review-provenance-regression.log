@@ -1,0 +1,14 @@
+
+> agenttreasury@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ an independently pinned run inventory rejects wrong pins, extra files, content changes and links (15.558375ms)
+✔ supplier study distinguishes amended, partial and unscored decisions and binds an independent review to the original (8.114042ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 545.512208

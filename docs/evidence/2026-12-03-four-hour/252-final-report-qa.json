@@ -1,0 +1,267 @@
+{
+  "pdfSha256": "b66e0d2249e2f86018007f61bf6b09e6b64293d2eff2aa280ad81e6ea432298d",
+  "docxSha256": "fe11db9ccc0d78ba3dba3dea41d37da8a58a0e136f39654b4119307c77f36eea",
+  "pageCount": 12,
+  "pages": [
+    {
+      "page": 1,
+      "cjkGlyphs": 470,
+      "fonts": [
+        "CAAAAA+HiraginoSansGB-W3",
+        "FAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "IAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "LAAAAA+HiraginoSansGB-W6",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "8dbb8b45340f1bcd321d8ef47fd14ef1ee478409a249ce744a70e4e19a1b2ba1"
+    },
+    {
+      "page": 2,
+      "cjkGlyphs": 484,
+      "fonts": [
+        "CAAAAA+HiraginoSansGB-W3",
+        "FAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "PAAAAA+HiraginoSansGB-W6",
+        "RAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "920950ab5d0d4d6e7e102f1665b513975fbf78db26f677aa946f3efdc05b531b"
+    },
+    {
+      "page": 3,
+      "cjkGlyphs": 535,
+      "fonts": [
+        "CAAAAA+HiraginoSansGB-W3",
+        "FAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "PAAAAA+HiraginoSansGB-W6",
+        "RAAAAA+HiraginoSansGB-W3",
+        "TAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "62a5e0522664dbefd761ac5a9627197496cb5314f0e3aab633098bc72407c604"
+    },
+    {
+      "page": 4,
+      "cjkGlyphs": 473,
+      "fonts": [
+        "CAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "UAAAAA+HiraginoSansGB-W6",
+        "XAAAAA+HiraginoSansGB-W3",
+        "YAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "be5541c93a175e7a944d6e942bfba1326d02d748f5d1aaa9abe799f7efa5d399"
+    },
+    {
+      "page": 5,
+      "cjkGlyphs": 384,
+      "fonts": [
+        "ABAAAA+HiraginoSansGB-W3",
+        "CAAAAA+HiraginoSansGB-W3",
+        "FAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "LAAAAA+HiraginoSansGB-W6",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "YAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "26e31c45df0d3b2daab07d90c4c14a96ca7bf574561a74fb879546bbd5f7d377"
+    },
+    {
+      "page": 6,
+      "cjkGlyphs": 443,
+      "fonts": [
+        "ABAAAA+HiraginoSansGB-W3",
+        "CAAAAA+HiraginoSansGB-W3",
+        "FAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "LAAAAA+HiraginoSansGB-W6",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "YAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "3efcfc64acc332e72146673bab0c764b4737621742408f40cfceb19feaf82a2c"
+    },
+    {
+      "page": 7,
+      "cjkGlyphs": 520,
+      "fonts": [
+        "ABAAAA+HiraginoSansGB-W3",
+        "BBAAAA+HiraginoSansGB-W3",
+        "CAAAAA+HiraginoSansGB-W3",
+        "FAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "UAAAAA+HiraginoSansGB-W6",
+        "XAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "7b3580fb07389e592c4148dde19721432852799d69f612dba407fd11854f8d25"
+    },
+    {
+      "page": 8,
+      "cjkGlyphs": 470,
+      "fonts": [
+        "CAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "PAAAAA+HiraginoSansGB-W6",
+        "RAAAAA+HiraginoSansGB-W3",
+        "TAAAAA+HiraginoSansGB-W3",
+        "YAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "deb8e98f0c151c0f439d798314890b805ab53c3e6d181efef27e6c9493ddac04"
+    },
+    {
+      "page": 9,
+      "cjkGlyphs": 471,
+      "fonts": [
+        "CAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "PAAAAA+HiraginoSansGB-W6",
+        "RAAAAA+HiraginoSansGB-W3",
+        "TAAAAA+HiraginoSansGB-W3",
+        "YAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.14,
+        813.64
+      ],
+      "pagePngSha256": "038367e209838ee66107fe66ed2e396acbd1938d38d2c8188421c5a7925aab3b"
+    },
+    {
+      "page": 10,
+      "cjkGlyphs": 573,
+      "fonts": [
+        "ABAAAA+HiraginoSansGB-W3",
+        "BBAAAA+HiraginoSansGB-W3",
+        "CAAAAA+HiraginoSansGB-W3",
+        "FAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "UAAAAA+HiraginoSansGB-W6",
+        "XAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.1,
+        813.64
+      ],
+      "pagePngSha256": "da032ab344ef7ae8328465b02e27bd8a8179491b0455f3d6edfd6edbf08cc4f1"
+    },
+    {
+      "page": 11,
+      "cjkGlyphs": 522,
+      "fonts": [
+        "CAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "PAAAAA+HiraginoSansGB-W6",
+        "RAAAAA+HiraginoSansGB-W3",
+        "TAAAAA+HiraginoSansGB-W3",
+        "YAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.1,
+        813.64
+      ],
+      "pagePngSha256": "4e524e26782a8460f5e17cca39c7028c2d58b81a71a334db92af8d04f5717f64"
+    },
+    {
+      "page": 12,
+      "cjkGlyphs": 445,
+      "fonts": [
+        "ABAAAA+HiraginoSansGB-W3",
+        "CAAAAA+HiraginoSansGB-W3",
+        "DBAAAA+HiraginoSansGB-W3",
+        "FAAAAA+HiraginoSansGB-W3",
+        "HAAAAA+HiraginoSansGB-W6",
+        "KAAAAA+HiraginoSansGB-W3",
+        "MAAAAA+HiraginoSansGB-W6",
+        "NAAAAA+HiraginoSansGB-W3",
+        "YAAAAA+HiraginoSansGB-W3"
+      ],
+      "textBoundsPoints": [
+        62.45,
+        30.26,
+        533.1,
+        813.64
+      ],
+      "pagePngSha256": "e52b0c4bcd380f3c771707caa22288a7b340eaebd2c9156dcde15b53f025c4f5"
+    }
+  ],
+  "scope": "Text extraction, embedded CJK glyphs, page boundaries and raster dimensions. Separate visual review covers tables and layout."
+}

@@ -1,0 +1,136 @@
+{
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "run": {
+    "id": "2",
+    "attempt": "model-available",
+    "planner": "model",
+    "model": "qwen2.5:7b",
+    "algorithm": "contract-evidence-source-routing-v3-model",
+    "generation": 1,
+    "status": "completed",
+    "result": {
+      "stop": "finished",
+      "steps": [
+        {
+          "usage": {
+            "input": 873,
+            "output": 11
+          },
+          "action": "select-contract-evidence",
+          "elapsedMs": 1403
+        },
+        {
+          "action": "inspect-dedup-retention"
+        }
+      ],
+      "version": "conditional-clause-review-v1",
+      "reviewId": "1",
+      "requestId": "2d6f953d-0f2d-4a88-aed3-5b90fc2eb575",
+      "durationMs": 1403.402,
+      "modelInvoked": true,
+      "observations": [
+        {
+          "ref": "review:1/request:2d6f953d-0f2d-4a88-aed3-5b90fc2eb575/terms",
+          "data": {
+            "basis": "execution",
+            "origin": {
+              "base": {
+                "to": 50,
+                "from": 0
+              },
+              "bytes": 319,
+              "sha256": "956aeebd823ffe7a9f441248e2edb50604e86fb9c0c5c0d1a48c662fbfcc7209",
+              "encoding": "utf-8",
+              "reference": "contracts/2025-04",
+              "qualifications": [
+                {
+                  "id": "p1",
+                  "to": 162,
+                  "from": 51
+                },
+                {
+                  "id": "p2",
+                  "to": 237,
+                  "from": 163
+                },
+                {
+                  "id": "p3",
+                  "to": 319,
+                  "from": 238
+                }
+              ]
+            },
+            "clauses": [
+              {
+                "id": "p1",
+                "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+              },
+              {
+                "id": "p2",
+                "text": "Calls: Use the final price and currency on the completed carrier resource."
+              },
+              {
+                "id": "p3",
+                "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+              }
+            ],
+            "version": "april"
+          },
+          "digest": "1f433f873f3c4cf3b1238fe9cc5a6e0c749c445630b51b1dd8cb7b4f1a876563"
+        },
+        {
+          "ref": "review:1/request:2d6f953d-0f2d-4a88-aed3-5b90fc2eb575/bill",
+          "data": {
+            "lines": [
+              "L1",
+              "L100"
+            ],
+            "billed": "2000",
+            "statements": [
+              {
+                "id": "L1",
+                "text": "Connector — disputes the repeat booking after a network timeout."
+              },
+              {
+                "id": "L100",
+                "text": "Connector — disputes the repeat booking after a network timeout."
+              }
+            ]
+          },
+          "digest": "3eeb4c1cf8bd80de174e3e4b1a5ee00523d1cd760ca279a9dee4bb3898f0f24c"
+        },
+        {
+          "ref": "review:1/request:2d6f953d-0f2d-4a88-aed3-5b90fc2eb575/dedup-retention",
+          "data": {
+            "status": "external-record-required",
+            "sourceOwner": "supplier",
+            "linkedRequest": "2d6f953d-0f2d-4a88-aed3-5b90fc2eb575",
+            "requestedRecord": "dedup-retention"
+          },
+          "digest": "4e33998a00a379fed2fa8fc14485c52805781e83cc714c48e532cf37e140342e"
+        }
+      ],
+      "amountDecision": "withheld",
+      "recommendation": {
+        "draft": "Request 2d6f953d-0f2d-4a88-aed3-5b90fc2eb575, agreement april, clause p1 (“Connector: A repeated booking is separately billable only if the provider discarded the original operation key.”). Please request the provider retention or eviction record for the original operation key, linked to both attempts. The time interval alone cannot prove deletion.",
+        "quote": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key.",
+        "outcome": "request-evidence",
+        "clauseId": "p1",
+        "question": "dedup-retention",
+        "citations": [
+          "review:1/request:2d6f953d-0f2d-4a88-aed3-5b90fc2eb575/terms",
+          "review:1/request:2d6f953d-0f2d-4a88-aed3-5b90fc2eb575/bill",
+          "review:1/request:2d6f953d-0f2d-4a88-aed3-5b90fc2eb575/dedup-retention"
+        ]
+      },
+      "requestedPlanner": "model",
+      "investigationProfile": "extended"
+    },
+    "startedAt": "2026-12-02T22:34:00.590Z",
+    "finishedAt": "2026-12-02T22:34:01.995Z"
+  }
+}

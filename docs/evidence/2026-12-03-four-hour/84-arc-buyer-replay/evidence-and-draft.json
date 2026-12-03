@@ -1,0 +1,208 @@
+{
+  "item": {
+    "units": "2",
+    "billed": "2000",
+    "status": "insufficient-evidence",
+    "invoice": [
+      {
+        "units": 1,
+        "amount": "1000",
+        "lineId": "reported-first",
+        "requestId": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812"
+      },
+      {
+        "units": 1,
+        "amount": "1000",
+        "lineId": "reported-retry",
+        "requestId": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812"
+      }
+    ],
+    "expected": null,
+    "purchase": {
+      "paid": "1000",
+      "taskId": "c28d7f3d-7bbe-4c01-be38-c9fc7620004b",
+      "dispute": null,
+      "evidence": [],
+      "refunded": null,
+      "batchHash": "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57",
+      "delivered": true,
+      "requestId": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812",
+      "commitment": true,
+      "refundHash": null,
+      "transferId": "66f6f97e-538e-4597-8ebe-2a0c1f181a22",
+      "authorizedAt": "2026-11-16T18:34:28.835Z",
+      "budgetStatus": "spent",
+      "sellerStored": false,
+      "authorizedAmount": "1000"
+    },
+    "netPosted": "1000",
+    "requestId": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812",
+    "rateExceptions": [],
+    "paymentEvidence": "journal-posted",
+    "verifiedMinimum": "1000",
+    "billedMinusGrossPosted": "1000"
+  },
+  "investigation": {
+    "id": "1",
+    "attempt": "archived-check",
+    "planner": "rules",
+    "model": null,
+    "algorithm": "supplier-investigation-v1",
+    "generation": 1,
+    "status": "completed",
+    "result": {
+      "stop": "finished",
+      "steps": [
+        {
+          "turn": 1,
+          "decision": {
+            "tool": "terms",
+            "action": "read"
+          },
+          "elapsedMs": 0
+        },
+        {
+          "turn": 2,
+          "decision": {
+            "tool": "bill",
+            "action": "read"
+          },
+          "elapsedMs": 0
+        },
+        {
+          "turn": 3,
+          "decision": {
+            "tool": "purchase",
+            "action": "read"
+          },
+          "elapsedMs": 0
+        },
+        {
+          "turn": 4,
+          "decision": {
+            "tool": "delivery-receipt",
+            "action": "read"
+          },
+          "elapsedMs": 0
+        },
+        {
+          "turn": 5,
+          "decision": {
+            "action": "finish",
+            "outcome": "ask-delivery",
+            "citations": [
+              "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/terms",
+              "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/bill",
+              "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/purchase",
+              "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/delivery-receipt"
+            ]
+          },
+          "elapsedMs": 0
+        }
+      ],
+      "version": "supplier-investigation-v1",
+      "reviewId": "1",
+      "requestId": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812",
+      "modelInvoked": false,
+      "observations": [
+        {
+          "ref": "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/terms",
+          "data": {
+            "basis": "successful-delivery",
+            "clause": "Synthetic exercise: bill one unit for each distinct successful delivery.",
+            "version": "replay-delivery",
+            "unitPrice": "1000"
+          },
+          "tool": "terms",
+          "digest": "2bb31430d2da335b6fd721777c08d2b9dc944d48668f73970b9cdd80c0352f08"
+        },
+        {
+          "ref": "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/bill",
+          "data": {
+            "units": "2",
+            "billed": "2000",
+            "sample": [
+              {
+                "note": null,
+                "units": 1,
+                "amount": "1000",
+                "lineId": "reported-first"
+              },
+              {
+                "note": null,
+                "units": 1,
+                "amount": "1000",
+                "lineId": "reported-retry"
+              }
+            ],
+            "lineCount": 2,
+            "priceConsistent": true
+          },
+          "tool": "bill",
+          "digest": "7baa5a067f7b04631dc4e56c49475628d273fc10a98de28a2711240cd4b9c7e3"
+        },
+        {
+          "ref": "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/purchase",
+          "data": {
+            "linked": true,
+            "posted": "1000",
+            "refund": null,
+            "taskId": "c28d7f3d-7bbe-4c01-be38-c9fc7620004b",
+            "dispute": null,
+            "transfer": "66f6f97e-538e-4597-8ebe-2a0c1f181a22",
+            "requestId": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812"
+          },
+          "tool": "purchase",
+          "digest": "26e54e6676ac9cfc6690b105d8909ec94ef28e1793f2a1d99d64ce308ec63b3f"
+        },
+        {
+          "ref": "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/delivery-receipt",
+          "data": {
+            "count": null,
+            "record": null,
+            "coverage": "unknown",
+            "revision": null,
+            "sourceRef": null,
+            "commitment": true,
+            "observedAt": null,
+            "sellerStored": false,
+            "sourceDigest": null,
+            "buyerReceived": true
+          },
+          "tool": "delivery-receipt",
+          "digest": "08f12ad3ced609060f33db2e48448fb6631e34907a1eb5a14843a1de2bbb403d"
+        }
+      ],
+      "recommendation": {
+        "draft": "Request e9c47400-1789-4a3d-bbf3-e7d4ef8f5812, terms replay-delivery, 2 invoice line(s), 2000 atomic USDC units claimed. Please supply the complete delivery receipts for the original request, including distinct result identifiers and their delivery times.",
+        "outcome": "ask-delivery",
+        "citations": [
+          "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/terms",
+          "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/bill",
+          "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/purchase",
+          "review:1/request:e9c47400-1789-4a3d-bbf3-e7d4ef8f5812/delivery-receipt"
+        ]
+      },
+      "requestedPlanner": "rules"
+    },
+    "startedAt": "2026-12-02T19:53:18.565Z",
+    "finishedAt": "2026-12-02T19:53:18.567Z"
+  },
+  "staffHistory": [
+    {
+      "note": "The archive records payment and buyer receipt; a complete roster is needed to review both reported charges.",
+      "role": "operations",
+      "action": "opened",
+      "routing": {
+        "dueAt": "2026-12-04T03:53:18.568798+08:00",
+        "priority": "normal",
+        "assigneeId": null
+      },
+      "version": 1,
+      "reviewId": "1",
+      "createdAt": "2026-12-03T03:53:18.568798+08:00",
+      "operatorId": "arc-replay-analyst",
+      "workItemId": null
+    }
+  ]
+}

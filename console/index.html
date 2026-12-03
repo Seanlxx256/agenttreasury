@@ -6,6 +6,8 @@
   <title>Finance Console | AgentTreasury</title>
   <link rel="stylesheet" href="/finance/console.css">
   <script src="/finance/console.js" defer></script>
+  <script src="/finance/supplier-billing.js" defer></script>
+  <script src="/finance/company-spend.js" defer></script>
 </head>
 <body>
   <header class="top"><div class="brand"><span class="mark" aria-hidden="true">A</span> AgentTreasury</div><span class="network">Testnet</span></header>
@@ -68,6 +70,40 @@
         <ul id="payment-work-items" class="review-queue"></ul>
         <button id="payment-work-items-more" hidden>Load more work items</button>
         <div id="payment-work-item-detail" aria-live="polite"></div>
+      </section>
+      <section class="card detail gateway" aria-labelledby="triage-heading">
+        <h2 id="triage-heading">Operations triage</h2>
+        <button id="triage-start">View case queue</button>
+        <div id="triage-controls"></div><div id="triage-cases" aria-live="polite"></div>
+      </section>
+      <section class="card detail gateway" aria-labelledby="supplier-heading">
+        <h2 id="supplier-heading">Supplier bills</h2>
+        <div class="form-actions"><button id="supplier-refresh">View statements</button><button id="supplier-more" hidden>More statements</button></div>
+        <ul class="review-queue" id="supplier-statements"></ul>
+        <button id="supplier-cases-refresh">Open fee cases</button>
+        <div id="supplier-cases"></div>
+        <div id="supplier-intake"></div>
+        <div id="supplier-detail" aria-live="polite"></div>
+      </section>
+      <section class="card detail gateway" aria-labelledby="spending-heading">
+        <h2 id="spending-heading">Company spending</h2>
+        <form id="spend-window">
+          <label>Accounting network <select name="network"><option value="arcTestnet">Arc Testnet</option><option value="arc">Arc (recorded postings)</option></select></label>
+          <label>From (UTC) <input name="from" type="date" required></label>
+          <label>Until, exclusive (UTC) <input name="until" type="date" required></label>
+          <button>View spending</button>
+        </form>
+        <div id="company-spend-detail" aria-live="polite"></div>
+      </section>
+      <section class="card detail gateway" aria-labelledby="distribution-heading">
+        <h2 id="distribution-heading">Simulated USDC distributions</h2>
+        <button id="distribution-start">Review distributions</button>
+        <div id="distribution-controls"></div><div id="distribution-detail" aria-live="polite"></div>
+      </section>
+      <section class="card detail gateway" aria-labelledby="procurement-heading">
+        <h2 id="procurement-heading">Supplier procurement</h2>
+        <button id="procurement-start">View applications</button>
+        <div id="procurement-controls"></div><div id="procurement-detail" aria-live="polite"></div>
       </section>
     </div>
   </main>

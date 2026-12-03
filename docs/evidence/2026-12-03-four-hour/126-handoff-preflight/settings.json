@@ -1,0 +1,26 @@
+{
+  "scope": "Disposable synthetic, no chain or model traffic",
+  "start": "2026-12-02T20:35:29.185Z",
+  "profile": "handoff",
+  "seconds": 8,
+  "interval": 350,
+  "node": "v25.2.1",
+  "compiledSha256": {
+    "supplier-billing": "6b03e81f0de9d884b261f6fc0d15420daee019d190d5b4fd5f61f888457309bd",
+    "supplier-billing-store": "8cf6ed3352f6d1bcd09089cab2f6fd2b5a18473622c5e3d3cd15682ec35d487e",
+    "supplier-billing-api": "35d402a0c8ee8e104d4ae4d9b8301211a00fabb0fbf49a84bb592ac585659941",
+    "supplier-fee-investigation": "43b487b7b5b1a55d2a71a2b0b3772b8ffe50abc9406aa0280331c44ddffe5886",
+    "operator-advisory-runs": "4221f41e337e1795317790d08c4c3c94fcd09f5e0af7daa4ce623fa4613d7c15",
+    "operator-model-admission": "5dac8b01633736dc6deada972650b353fd910d56632e4183903107003ba64559",
+    "operator-routes": "5d27cde2bf049133c202c835d095819e79ea42024eb564cf52b05c56a7136d36",
+    "migrate": "40ad0cafbf62d893985cf95283815ef598046e8df305c5224f7b135b96d0a002",
+    "operator-triage": "12a94de28babe96a26dfd74b10f32237adab8bb2617dc941edf2b6b79a18a670",
+    "organization-spend": "0f4f417b3078df080627e3a968f935aa99f8f06b4f0143898679d22a566f2d50",
+    "work-item-access": "dcea46d627c074498bb96ed0ccdae8892608a086f60fe7eeeeb6ee23f4636fe9",
+    "operator-triage-api": "d821d3dca8478681acfd5896232f4272a89943b56a95de6fe1e4e520e153b1fe",
+    "supplier-review-handoffs": "32e514b2ec4aba0d4383ff48a58fde919b707987285b3dee279889f5e388935d",
+    "verify-supplier-handoff": "70ea06b0da45351570c781127fe16e3035ae62c7d65f18daeccae6e806df75a6",
+    "billing-agreement-source": "a5d26e04065fce11e4b49672f877c0248314cc25e1f0153f7284078e2a88bbbc",
+    "supplier-party-replies": "b33ca87549951be046332d9ef56c0ded1c56b5c54aaefbbb715e03075b0d5b82"
+  }
+}

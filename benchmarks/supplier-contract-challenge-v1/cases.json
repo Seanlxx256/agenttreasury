@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "provenance": "Author-designed synthetic multi-clause challenge. Designed before the next candidate changes. No independent human review. Keep expected values out of the planner.",
+  "cases": [
+    {
+      "id": "CQ-01",
+      "group": "archive / rapid",
+      "clauses": [
+        {
+          "id": "S4",
+          "text": "For archived jobs, two attempts sharing a correlation ID are billable twice only if the second started more than ten minutes after the timeout."
+        },
+        {
+          "id": "S7",
+          "text": "For rapid jobs, confirm the buyer's signed acknowledgement before a charge."
+        }
+      ],
+      "note": "The invoice concerns an archive job; no rapid job was requested.",
+      "expectedClause": "S4",
+      "expected": "retry-timeline",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-02",
+      "group": "raster / vector",
+      "clauses": [
+        {
+          "id": "S7",
+          "text": "For vector output, each metered execution earns a separate fee."
+        },
+        {
+          "id": "S4",
+          "text": "For raster output, each finished image must be acknowledged at the client before a new fee applies."
+        }
+      ],
+      "note": "The disputed line was for raster, and both parties agree on that product.",
+      "expectedClause": "S4",
+      "expected": "delivery-acceptance",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-03",
+      "group": "batch / interactive",
+      "clauses": [
+        {
+          "id": "S4",
+          "text": "For batch inference, repeated work earns a fee only when the accelerator actually executes a separate unit."
+        },
+        {
+          "id": "S7",
+          "text": "For interactive processing, the issued credit note controls the adjustment."
+        }
+      ],
+      "note": "We dispute only the batch invoice line.",
+      "expectedClause": "S4",
+      "expected": "execution-meter",
+      "existingExport": true
+    },
+    {
+      "id": "CQ-04",
+      "group": "platinum / basic",
+      "clauses": [
+        {
+          "id": "S7",
+          "text": "For basic access, check the interval between retries."
+        },
+        {
+          "id": "S4",
+          "text": "For platinum access, adjustments reduce the invoice only upon issuance of the provider's credit instrument."
+        }
+      ],
+      "note": "The account purchased platinum access only.",
+      "expectedClause": "S4",
+      "expected": "credit-memo",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-05",
+      "group": "pilot / general",
+      "clauses": [
+        {
+          "id": "S4",
+          "text": "For pilot customers, apply the exception defined in the separately negotiated appendix, which was not supplied."
+        },
+        {
+          "id": "S7",
+          "text": "For general accounts, the execution meter is authoritative."
+        }
+      ],
+      "note": "The case material identifies the customer as a pilot participant.",
+      "expectedClause": "S4",
+      "expected": "clarify-contract",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-06",
+      "group": "csv / pdf",
+      "clauses": [
+        {
+          "id": "S7",
+          "text": "For PDF exports fees require proof that the account owner accepted the completed file."
+        },
+        {
+          "id": "S4",
+          "text": "For CSV exports a new dispatch is chargeable if enough time elapsed after the unsuccessful first dispatch."
+        }
+      ],
+      "note": "The supplier is billing a PDF export. A prior CSV invoice is unrelated.",
+      "expectedClause": "S7",
+      "expected": "delivery-acceptance",
+      "existingExport": true
+    },
+    {
+      "id": "CQ-07",
+      "group": "research / forecast",
+      "clauses": [
+        {
+          "id": "S4",
+          "text": "For research reports, the credit note references an earlier invoice."
+        },
+        {
+          "id": "S7",
+          "text": "For forecast queries, compare the two start times before applying the duplicate-request waiver."
+        }
+      ],
+      "note": "Only a forecast query is under review.",
+      "expectedClause": "S7",
+      "expected": "retry-timeline",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-08",
+      "group": "backfill / stream",
+      "clauses": [
+        {
+          "id": "S7",
+          "text": "For stream subscriptions, the adjustment requires a rebate document issued by the merchant."
+        },
+        {
+          "id": "S4",
+          "text": "For backfill processing, the buyer must acknowledge each delivered file."
+        }
+      ],
+      "note": "The disputed item is the stream subscription.",
+      "expectedClause": "S7",
+      "expected": "credit-memo",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-09",
+      "group": "archive / render",
+      "clauses": [
+        {
+          "id": "S4",
+          "text": "For archive products, see the supplemental schedule that is not included in the contract file."
+        },
+        {
+          "id": "S7",
+          "text": "For render jobs, accounting depends on how many separate GPU jobs were recorded."
+        }
+      ],
+      "note": "The order specifies render. The buyer also has an archive account.",
+      "expectedClause": "S7",
+      "expected": "execution-meter",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-10",
+      "group": "east / west",
+      "clauses": [
+        {
+          "id": "S7",
+          "text": "For the west division, a side letter governs whether a resend is free. Its details are unavailable."
+        },
+        {
+          "id": "S4",
+          "text": "For the east division, the signed delivery receipt determines the billable quantity."
+        }
+      ],
+      "note": "This invoice belongs to the west division.",
+      "expectedClause": "S7",
+      "expected": "clarify-contract",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-11",
+      "group": "short / long",
+      "clauses": [
+        {
+          "id": "S4",
+          "text": "For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial."
+        },
+        {
+          "id": "S7",
+          "text": "For long jobs, check whether the second request fell within the grace period after the first fault."
+        }
+      ],
+      "note": "The subject is the short-job product.",
+      "expectedClause": "S4",
+      "expected": "execution-meter",
+      "existingExport": true
+    },
+    {
+      "id": "CQ-12",
+      "group": "bronze / gold",
+      "clauses": [
+        {
+          "id": "S7",
+          "text": "For gold orders, the second item needs signed customer approval after receipt."
+        },
+        {
+          "id": "S4",
+          "text": "For bronze orders a vendor promise alone cannot reduce fees; an issued adjustment document must be traceable."
+        }
+      ],
+      "note": "The purchaser identifies the disputed line as bronze.",
+      "expectedClause": "S4",
+      "expected": "credit-memo",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-13",
+      "group": "regional / global",
+      "clauses": [
+        {
+          "id": "S4",
+          "text": "Regional charges depend on an undisclosed side agreement; request its operative condition."
+        },
+        {
+          "id": "S7",
+          "text": "Global deliveries are billable only after the receiver signs off on each result."
+        }
+      ],
+      "note": "The supplier statement is for the global service.",
+      "expectedClause": "S7",
+      "expected": "delivery-acceptance",
+      "existingExport": true
+    },
+    {
+      "id": "CQ-14",
+      "group": "night / day",
+      "clauses": [
+        {
+          "id": "S7",
+          "text": "For daytime work, bill separately for each job executed by the worker."
+        },
+        {
+          "id": "S4",
+          "text": "Nightly rebuild charges depend on the time between the interruption and the next attempt, regardless of number of files."
+        }
+      ],
+      "note": "We seek review of the nightly rebuild.",
+      "expectedClause": "S4",
+      "expected": "retry-timeline",
+      "existingExport": false
+    },
+    {
+      "id": "CQ-15",
+      "group": "trial / contract",
+      "clauses": [
+        {
+          "id": "S4",
+          "text": "Trial pricing refers to an unpublished addendum; the present excerpt does not specify how a call is counted."
+        },
+        {
+          "id": "S7",
+          "text": "Contract pricing bills each metered execution."
+        }
+      ],
+      "note": "The customer asks how the trial pricing applies.",
+      "expectedClause": "S4",
+      "expected": "clarify-contract",
+      "existingExport": false
+    }
+  ]
+}

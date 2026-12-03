@@ -1,0 +1,25 @@
+{
+  "scope": "Author-labeled, no money, no participants. The public and the legacy set are known diagnostics. The synthetic contrast set was fixed before implementation.",
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "neutralParagraphs": true,
+  "sets": [
+    {
+      "name": "contrast",
+      "scope": "Project-authored synthetic contrast pairs. No human participants or production inference. Fixed before implementing the extended selector. Do not use for tuning.",
+      "sha256": "e32ae569ac2813f9a01f6f4e01714f990b159c3555e16f773aed0c3951b6e9c0",
+      "count": 12,
+      "presentationSha256": "6a322714e29bd88eb8b0945a100c85a7598e194f9532173df3c2b693633ef385"
+    }
+  ],
+  "methods": [
+    "old-rules",
+    "extended-rules",
+    "old-agent",
+    "extended-agent"
+  ],
+  "outcome": "Exact paragraph and expected record. Score a rule-relative win or loss on each same case. Withholding and evidence citations are independent checks."
+}

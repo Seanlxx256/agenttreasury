@@ -1,0 +1,4 @@
+{"startedAt":"2026-12-02T22:54:36.086Z","at":"2026-12-02T22:54:36.150Z","runtime":"v22.23.5","secondsRequested":4570,"secondsObserved":0,"rounds":1,"mutations":1,"receipts":1,"activeRevision":3,"expectedLines":98,"elapsedMs":64}
+{"startedAt":"2026-12-02T22:54:36.086Z","at":"2026-12-02T22:55:06.151Z","runtime":"v22.23.5","secondsRequested":4570,"secondsObserved":30,"rounds":2,"mutations":1,"receipts":1,"activeRevision":3,"expectedLines":98,"elapsedMs":65}
+{"startedAt":"2026-12-02T22:54:36.086Z","at":"2026-12-02T22:55:36.161Z","runtime":"v22.23.5","secondsRequested":4570,"secondsObserved":60,"rounds":3,"mutations":1,"receipts":1,"activeRevision":3,"expectedLines":98,"elapsedMs":73}
+{"startedAt":"2026-12-02T22:54:36.086Z","at":"2026-12-02T22:56:06.159Z","runtime":"v22.23.5","secondsRequested":4570,"secondsObserved":90,"rounds":4,"mutations":1,"receipts":1,"activeRevision":3,"expectedLines":98,"elapsedMs":68}

@@ -7,8 +7,8 @@ x-runtime: &runtime
   tmpfs: [/tmp]
   security_opt: [no-new-privileges:true]
   environment: &runtime-env
-    DATABASE_URL: postgres://agenttreasury:${OPS_DB_PASSWORD:?Use a generated hex password}@postgres:5432/agenttreasury
     GATEWAY_NETWORK: arcTestnet
+    OPERATOR_RECOVERY_REQUIRED_PIN:
   depends_on:
     migrate:
       condition: service_completed_successfully
@@ -38,8 +38,13 @@ services:
     build: .
     init: true
     restart: "no"
-    environment: *runtime-env
-    command: [node, dist/src/migrate.js]
+    environment:
+      <<: *runtime-env
+      DATABASE_URL: postgres://agenttreasury:${OPS_DB_PASSWORD:?Use a generated hex password}@postgres:5432/agenttreasury
+      OPS_API_DB_PASSWORD: ${OPS_API_DB_PASSWORD:?Set a distinct generated API password}
+      OPS_GATEWAY_DB_PASSWORD: ${OPS_GATEWAY_DB_PASSWORD:?Set a distinct generated Gateway worker password}
+      OPS_BALANCE_DB_PASSWORD: ${OPS_BALANCE_DB_PASSWORD:?Set a distinct generated balance worker password}
+    command: [node, dist/src/provision-pilot-runtime.js]
     depends_on:
       postgres:
         condition: service_healthy
@@ -47,10 +52,15 @@ services:
     <<: *runtime
     environment:
       <<: *runtime-env
+      DATABASE_URL: postgres://at_pilot_api:${OPS_API_DB_PASSWORD}@postgres:5432/agenttreasury
       HOST: 0.0.0.0
       FINANCE_APPROVAL_TOKEN: ${FINANCE_APPROVAL_TOKEN:?Set a finance token}
       GATEWAY_OPERATIONS_TOKEN: ${GATEWAY_OPERATIONS_TOKEN:?Set a distinct operations token}
-      WORK_ITEM_REQUIRE_NAMED_WRITES: ${WORK_ITEM_REQUIRE_NAMED_WRITES:-false}
+      WORK_ITEM_REQUIRE_NAMED_WRITES: ${WORK_ITEM_REQUIRE_NAMED_WRITES:-true}
+      OPS_SHARED_READ_SCOPE: ${OPS_SHARED_READ_SCOPE:-aggregate}
+      GATEWAY_WORK_ITEM_MODEL: ${GATEWAY_WORK_ITEM_MODEL:-}
+      SUPPLIER_CONTRACT_MODEL: ${SUPPLIER_CONTRACT_MODEL:-}
+      SUPPLIER_CONTRACT_EVIDENCE_PROFILE: ${SUPPLIER_CONTRACT_EVIDENCE_PROFILE:-standard}
       REDIS_URL: redis://redis:6379
       REDIS_CACHE_NAMESPACE: operations-testnet
     depends_on:
@@ -64,17 +74,41 @@ services:
       interval: 10s
       timeout: 5s
       retries: 6
+  # The API and Ollama share loopback, so case data stays inside this deployment.
+  ollama:
+    image: ollama/ollama:${OPS_OLLAMA_TAG:-0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592}
+    profiles: [local-model]
+    network_mode: service:api
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "1"
+    volumes: [operations_models:/root/.ollama]
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 10s
+      timeout: 5s
+      retries: 6
   gateway-worker:
     <<: *runtime
+    environment:
+      <<: *runtime-env
+      DATABASE_URL: postgres://at_pilot_gateway:${OPS_GATEWAY_DB_PASSWORD}@postgres:5432/agenttreasury
     command: [node, dist/src/settle-gateway.js]
   balance-worker:
     <<: *runtime
     profiles: [balance-scan]
     environment:
       <<: *runtime-env
+      DATABASE_URL: postgres://at_pilot_balance:${OPS_BALANCE_DB_PASSWORD}@postgres:5432/agenttreasury
       GATEWAY_SCAN_PAYER: ${GATEWAY_SCAN_PAYER:-}
       GATEWAY_SCAN_INTERVAL_MS: "30000"
     command: [node, dist/src/scan-gateway-balances.js]
 
 volumes:
   operations_data:
+  operations_models:

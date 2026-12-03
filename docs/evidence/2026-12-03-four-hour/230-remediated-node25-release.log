@@ -1,0 +1,11 @@
+
+> agenttreasury@0.1.0 verify:portfolio
+> node scripts/verify-portfolio.mjs --output /Users/slxx256/Desktop/web3 项目/agenttreasury/docs/evidence/2026-12-03-four-hour/remediated-node25.json
+
+Verifying TypeScript build...
+Verifying full regression...
+{
+  "passed": false,
+  "report": "/Users/slxx256/Desktop/web3 项目/agenttreasury/docs/evidence/2026-12-03-four-hour/remediated-node25.json",
+  "error": "full regression failed; inspect /Users/slxx256/Desktop/web3 项目/agenttreasury/docs/evidence/2026-12-03-four-hour/remediated-node25.json.tests.tap"
+}

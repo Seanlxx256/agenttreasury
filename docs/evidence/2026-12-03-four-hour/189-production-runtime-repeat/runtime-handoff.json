@@ -1,0 +1,135 @@
+{
+  "receipt": {
+    "id": "1",
+    "statementId": "1",
+    "reviewId": "1",
+    "requestId": "94b30d75-d84d-44eb-bf3a-f0358b35fdbe",
+    "advisoryId": null,
+    "operatorId": "ship-north-audit",
+    "createdAt": "2026-12-02T21:34:51.533Z",
+    "evidenceSha256": "02992d238904f0fab7aa0242519b30fbda4eef9811b572a8aa83788b8463bd43"
+  },
+  "receiptSha256": "ad7edb3d248f9e50e8f599b1369914dadab114fbeb3683bb54eec5f79fbc56a9",
+  "content": {
+    "item": {
+      "units": "1250",
+      "billed": "4",
+      "status": "overbilled",
+      "invoice": [
+        {
+          "units": 1250,
+          "amount": "4",
+          "lineId": "l",
+          "requestId": "94b30d75-d84d-44eb-bf3a-f0358b35fdbe"
+        }
+      ],
+      "expected": "3",
+      "purchase": {
+        "paid": null,
+        "meters": [
+          {
+            "id": "1",
+            "unit": "input-token",
+            "party": "buyer",
+            "entries": [
+              {
+                "key": "first",
+                "quantity": "1250"
+              }
+            ],
+            "coverage": "complete",
+            "revision": 1,
+            "requestId": "94b30d75-d84d-44eb-bf3a-f0358b35fdbe",
+            "sourceRef": "buyer/token-report",
+            "observedAt": "2025-01-16T08:00:00+08:00",
+            "recordedAt": "2026-12-03T05:34:51.512923+08:00",
+            "recordedBy": "ship-north-audit",
+            "sourceDigest": "c42eb7b640445204e5344b2d145b5d4ba3cafd4b50e48024d1d117a85b3754b6"
+          },
+          {
+            "id": "2",
+            "unit": "input-token",
+            "party": "merchant",
+            "entries": [
+              {
+                "key": "first",
+                "quantity": "1250"
+              }
+            ],
+            "coverage": "complete",
+            "revision": 1,
+            "requestId": "94b30d75-d84d-44eb-bf3a-f0358b35fdbe",
+            "sourceRef": "merchant/token-report",
+            "observedAt": "2025-01-16T08:00:00+08:00",
+            "recordedAt": "2026-12-03T05:34:51.516228+08:00",
+            "recordedBy": "ship-north-audit",
+            "sourceDigest": "0638ff7bdae5af551da8f6b38e98ed03472c7ac5eeebc29211a4f2a675ebe589"
+          }
+        ],
+        "taskId": "a6d38680-3695-4fad-9cc7-a73c813eda39",
+        "dispute": null,
+        "evidence": [],
+        "refunded": null,
+        "batchHash": null,
+        "delivered": false,
+        "requestId": "94b30d75-d84d-44eb-bf3a-f0358b35fdbe",
+        "commitment": null,
+        "refundHash": null,
+        "transferId": null,
+        "authorizedAt": "2025-01-14T16:00:00.000Z",
+        "budgetStatus": "reserved",
+        "sellerStored": false,
+        "authorizedAmount": "2"
+      },
+      "netPosted": "0",
+      "requestId": "94b30d75-d84d-44eb-bf3a-f0358b35fdbe",
+      "measurement": {
+        "unit": "input-token",
+        "status": "agreed",
+        "buyerUnits": "1250",
+        "buyerSource": "1",
+        "differences": [],
+        "merchantUnits": "1250",
+        "agreedQuantity": "1250",
+        "merchantSource": "2"
+      },
+      "rateExceptions": [],
+      "paymentEvidence": "no-posted-journal",
+      "verifiedMinimum": "3",
+      "billedMinusGrossPosted": "4"
+    },
+    "terms": {
+      "basis": "metered-usage",
+      "meter": {
+        "unit": "input-token",
+        "rounding": "up-per-request",
+        "perQuantity": "1000"
+      },
+      "clause": "Two atomic USDC for each thousand input units, round up.",
+      "version": "archive",
+      "unitPrice": "2",
+      "effectiveFrom": "2025-01-01T00:00:00.000Z",
+      "qualifications": []
+    },
+    "format": "agenttreasury.supplier-review.v1",
+    "review": {
+      "id": "1",
+      "capturedAt": "2026-12-02T21:34:51.518Z",
+      "evidenceHash": "bc378d72b2b83d247045f8d323814ebedcbbef0dc42ee938d0dfa47536f9fece"
+    },
+    "network": "arcTestnet",
+    "advisory": null,
+    "agreement": null,
+    "requestId": "94b30d75-d84d-44eb-bf3a-f0358b35fdbe",
+    "statement": {
+      "id": "1",
+      "version": "archive",
+      "periodEnd": "2025-02-01T00:00:00.000Z",
+      "reference": "runtime",
+      "merchantId": "5c515177-9a48-4414-81d2-9afba0dd9d6f",
+      "contentHash": "15201853f76f4e018c1a4a9a65b8985941fa83a60b75d6bcae0b9399e79bc274",
+      "periodStart": "2025-01-01T00:00:00.000Z"
+    },
+    "organizationId": "ship-north"
+  }
+}

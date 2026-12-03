@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Supplier fee evidence review</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#182433;background:#f6f8fa}body{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}
+h1{font-size:1.7rem}fieldset,article{background:white;border:1px solid #bcc6d2;padding:1rem;margin:1rem 0}legend{font-weight:600}
+textarea,input,select,button{font:inherit;max-width:100%;box-sizing:border-box}textarea{width:100%;min-height:5rem}
+label{display:block;margin:.5rem 0}button{padding:.35rem .7rem;margin:.25rem .4rem .25rem 0;cursor:pointer}
+dt{font-weight:650;margin-top:.5rem}dd{margin-left:1.5rem}.pairing{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end}
+#notice{font-weight:600}small{display:block}.case-nav{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+</style>
+<h1>Independent supplier fee review</h1>
+<p>Which original record should finance request next, and which contract paragraph makes it relevant? Record every pairing you consider defensible. Use the materials in this file. Keep model outputs and participant forms closed during your review.</p>
+<div class="case-nav"><label>Case <select id="case"></select></label><output id="progress"></output></div>
+<article aria-labelledby="case-title"><h2 id="case-title"></h2><p id="dispute"></p><dl id="clauses"></dl></article>
+<fieldset><legend>Evidence to request</legend>
+<div class="pairing"><label>Paragraph <select id="paragraph"></select></label><label>Original record <select id="document"></select></label><button id="add">Add pairing</button></div>
+<ul id="accepted"></ul>
+<label>Why would these checks help? <textarea id="reason" maxlength="3000"></textarea></label>
+<button id="next">Next case</button></fieldset>
+<fieldset><legend>Reviewer and export</legend>
+<label>Reviewer alias <input id="alias" maxlength="40" autocomplete="off"></label>
+<label>How was this review prepared? <select id="provenance"><option value="">Choose</option><option value="independent">Independently reviewed by me</option><option value="practice">Practice, automation or author review</option></select></label>
+<label>Have you seen prototype answers for this set? <select id="exposure"><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+<button id="draft">Download draft</button><button id="finish">Export completed review</button>
+<label>Resume a saved draft <input id="resume" type="file" accept=".json,application/json"></label></fieldset>
+<p id="notice" role="status"></p>
+<small>Work stays in this browser tab. Download a draft before closing. Return the JSON file privately to the study coordinator.</small>
+<script type="application/json" id="source">{"format":"supplier-fee-human-review-v1","sourceDigest":"c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07","reviewer":"","independentlyReviewed":false,"sawPrototypeAnswers":null,"instructions":"Review the evidence yourself. Supply one or more acceptable {paragraph, document} pairs and a short reason for every case. Do not consult the cohort forms, model traces or author labels.","documents":["retry-timeline","delivery-acceptance","execution-meter","credit-memo","clarify-contract","usage-quantity","plan-configuration","provider-price","dedup-retention"],"cases":[{"id":"Q-01","clauses":[{"id":"p1","text":"Rendering: Charge the renderer in increments of 250 milliseconds spent running."},{"id":"p2","text":"Account reports: A monthly statement is available upon request."}],"dispute":"Rendering — One render completed. Finance disputes the length of time charged.","accepted":[],"reason":""},{"id":"Q-02","clauses":[{"id":"p1","text":"Account reports: A monthly statement is available upon request."},{"id":"p2","text":"Rendering: A run earns a flat charge once the job starts on a render worker."}],"dispute":"Rendering — The buyer accepts the duration but disputes that a second job ever ran.","accepted":[],"reason":""},{"id":"Q-03","clauses":[{"id":"p1","text":"Account reports: A monthly statement is available upon request."},{"id":"p2","text":"SMS dispatch: Finalize the fee when the carrier posts its currency and monetary charge on the message resource."}],"dispute":"SMS dispatch — Delivery was confirmed, but the amount in the carrier record is still empty.","accepted":[],"reason":""},{"id":"Q-04","clauses":[{"id":"p1","text":"SMS dispatch: Only bill notifications with an acknowledgement issued by the receiving device."},{"id":"p2","text":"Account reports: A monthly statement is available upon request."}],"dispute":"SMS dispatch — The account has an agreed price but no proof that the device received the second notification.","accepted":[],"reason":""},{"id":"Q-05","clauses":[{"id":"p1","text":"Identity lookup: A repeat is a new unit only after the server has discarded the first operation key."},{"id":"p2","text":"Account reports: A monthly statement is available upon request."}],"dispute":"Identity lookup — Both timestamps are known. Was the earlier key actually retained?","accepted":[],"reason":""},{"id":"Q-06","clauses":[{"id":"p1","text":"Account reports: A monthly statement is available upon request."},{"id":"p2","text":"Identity lookup: One fee covers a second lookup within eight minutes of the first timeout."}],"dispute":"Identity lookup — The operator disputes how long it took before the next attempt.","accepted":[],"reason":""},{"id":"Q-07","clauses":[{"id":"p1","text":"Account reports: A monthly statement is available upon request."},{"id":"p2","text":"Data export: The private endpoint uses a separate schedule when the account has the enterprise entitlement and a private connector."}],"dispute":"Data export — Finance needs proof of which configuration applied on the date of the request.","accepted":[],"reason":""},{"id":"Q-08","clauses":[{"id":"p1","text":"Data export: Exceptions to the regular charge will be decided by both parties at a later meeting."},{"id":"p2","text":"Account reports: A monthly statement is available upon request."}],"dispute":"Data export — Neither side has agreed which evidence can determine the surcharge.","accepted":[],"reason":""},{"id":"Q-09","clauses":[{"id":"p1","text":"Speech input: Count the incoming audio milliseconds used by the recognizer. Leave out the generated audio."},{"id":"p2","text":"Account reports: A monthly statement is available upon request."}],"dispute":"Speech input — Our statement and the supplier log count different quantities, although both list two successful jobs.","accepted":[],"reason":""},{"id":"Q-10","clauses":[{"id":"p1","text":"Account reports: A monthly statement is available upon request."},{"id":"p2","text":"Speech input: A courtesy credit applies only once the merchant issues an adjustment referencing the original fee."}],"dispute":"Speech input — We have a promise and want to know whether the adjustment has been issued.","accepted":[],"reason":""},{"id":"Q-11","clauses":[{"id":"p1","text":"Account reports: A monthly statement is available upon request."},{"id":"p2","text":"Network relay: Use the original posted charge on the operator resource, with its billing currency."}],"dispute":"Network relay — The route and the payment amount are known. What did the originating operator quote as its final charge?","accepted":[],"reason":""},{"id":"Q-12","clauses":[{"id":"p1","text":"Storage restore: The rate depends on the storage class and retrieval tier active at the time of the request."},{"id":"p2","text":"Account reports: A monthly statement is available upon request."}],"dispute":"Storage restore — The job ran and its duration is known. We need an independent source for the tier.","accepted":[],"reason":""}]}</script>
+<script>
+'use strict';
+const element=id=>document.getElementById(id);
+const source=JSON.parse(element('source').textContent);
+let cases=structuredClone(source.cases),index=0;
+const options=(list,ids)=>{list.replaceChildren(...ids.map(id=>new Option(id,id)));};
+options(element('case'),cases.map(c=>c.id));
+options(element('document'),source.documents);
+const keys=o=>o.id+'\n'+o.dispute+'\n'+JSON.stringify(o.clauses);
+const okReason=s=>typeof s==='string'&&s.trim().length>=10&&s.length<=3000;
+const validPair=(c,p)=>p&&c.clauses.some(x=>x.id===p.paragraph)&&source.documents.includes(p.document);
+const complete=c=>c.accepted.length>0&&okReason(c.reason);
+const notice=s=>{element('notice').textContent=s;};
+const syncProgress=()=>{element('progress').textContent=cases.filter(complete).length+' / '+cases.length+' reviewed';};
+function draw(){
+  const c=cases[index];
+  element('case').value=c.id;element('case-title').textContent=c.id;element('dispute').textContent=c.dispute;
+  element('clauses').replaceChildren(...c.clauses.flatMap(v=>{
+    const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=v.id;b.textContent=v.text;return [a,b];
+  }));
+  options(element('paragraph'),c.clauses.map(p=>p.id));
+  element('accepted').replaceChildren(...c.accepted.map((p,i)=>{
+    const li=document.createElement('li'),button=document.createElement('button');
+    li.append(document.createTextNode(p.paragraph+' · '+p.document+' '));button.textContent='Remove';
+    button.setAttribute('aria-label','Remove '+p.paragraph+' '+p.document);
+    button.onclick=()=>{c.accepted.splice(i,1);draw();};li.append(button);return li;
+  }));
+  element('reason').value=c.reason;element('next').disabled=index===cases.length-1;syncProgress();
+}
+element('case').onchange=()=>{index=element('case').selectedIndex;notice('');draw();};
+element('next').onclick=()=>{if(index+1<cases.length)index++;notice('');draw();};
+element('reason').oninput=()=>{cases[index].reason=element('reason').value;syncProgress();};
+element('add').onclick=()=>{
+  const c=cases[index],paragraph=element('paragraph').value,doc=element('document').value;
+  if(c.accepted.some(p=>p.paragraph===paragraph&&p.document===doc)){notice('This pairing is already listed.');return;}
+  c.accepted.push({paragraph,document:doc});notice('');draw();
+};
+function exportReview(final){
+  if(final){
+    const missing=cases.findIndex(c=>!complete(c));
+    if(missing!==-1){index=missing;draw();notice('Add a pairing and a reason of at least ten characters for '+cases[index].id+'.');return;}
+    if(!/^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$/.test(element('alias').value.trim())||!element('provenance').value||!element('exposure').value){
+      notice('Complete the alias and both reviewer declarations.');return;
+    }
+  }
+  const provenance=element('provenance').value,exposure=element('exposure').value;
+  const data={...source,reviewer:element('alias').value.trim(),independentlyReviewed:provenance==='independent',
+    sawPrototypeAnswers:exposure?exposure==='yes':null,reviewMode:provenance,reviewStatus:final?'complete':'draft',cases};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='supplier-review-'+(final?'completed':'draft')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),800);
+  notice(final?'Completed review exported.':'Draft exported.');
+}
+element('draft').onclick=()=>exportReview(false);element('finish').onclick=()=>exportReview(true);
+element('resume').onchange=async()=>{
+  try{
+    const file=element('resume').files[0];if(!file||file.size>150000)throw Error();
+    const v=JSON.parse(await file.text());
+    if(v.sourceDigest!==source.sourceDigest||v.format!==source.format||!Array.isArray(v.cases)||v.cases.length!==source.cases.length)throw Error();
+    const loaded=v.cases.map((r,i)=>{
+      const c=source.cases[i];if(keys(r)!==keys(c)||!Array.isArray(r.accepted)||r.accepted.length>18||
+        !r.accepted.every(p=>validPair(c,p))||new Set(r.accepted.map(p=>p.paragraph+'#'+p.document)).size!==r.accepted.length||
+        typeof r.reason!=='string'||r.reason.length>3000)throw Error();
+      return {...c,accepted:r.accepted.map(p=>({paragraph:p.paragraph,document:p.document})),reason:r.reason};
+    });
+    cases=loaded;element('alias').value=typeof v.reviewer==='string'?v.reviewer:'';
+    element('provenance').value=v.reviewMode??(v.independentlyReviewed?'independent':'');
+    element('exposure').value=v.sawPrototypeAnswers===true?'yes':v.sawPrototypeAnswers===false?'no':'';
+    index=Math.max(0,cases.findIndex(c=>!complete(c)));draw();notice('Draft restored.');
+  }catch{notice('This draft does not match the original review packet.');}
+  element('resume').value='';
+};draw();
+</script>
+</html>

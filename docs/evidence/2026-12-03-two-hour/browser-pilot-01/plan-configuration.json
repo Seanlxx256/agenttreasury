@@ -1,0 +1,173 @@
+{
+  "stop": "finished",
+  "steps": [
+    {
+      "action": "select-contract-evidence",
+      "elapsedMs": 0
+    },
+    {
+      "action": "read-buyer-plan-configuration"
+    },
+    {
+      "action": "read-merchant-plan-configuration"
+    },
+    {
+      "action": "compare-party-replies"
+    }
+  ],
+  "version": "conditional-clause-review-v1",
+  "reviewId": "4",
+  "requestId": "fa5b6f23-1ef5-44af-b11f-08dd9211dc7e",
+  "durationMs": 0.14108399999895482,
+  "modelInvoked": false,
+  "observations": [
+    {
+      "ref": "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/terms",
+      "data": {
+        "basis": "execution",
+        "origin": {
+          "base": {
+            "to": 50,
+            "from": 0
+          },
+          "bytes": 319,
+          "sha256": "956aeebd823ffe7a9f441248e2edb50604e86fb9c0c5c0d1a48c662fbfcc7209",
+          "encoding": "utf-8",
+          "reference": "contracts/2025-04",
+          "qualifications": [
+            {
+              "id": "p1",
+              "to": 162,
+              "from": 51
+            },
+            {
+              "id": "p2",
+              "to": 237,
+              "from": 163
+            },
+            {
+              "id": "p3",
+              "to": 319,
+              "from": 238
+            }
+          ]
+        },
+        "clauses": [
+          {
+            "id": "p1",
+            "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+          },
+          {
+            "id": "p2",
+            "text": "Calls: Use the final price and currency on the completed carrier resource."
+          },
+          {
+            "id": "p3",
+            "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+          }
+        ],
+        "version": "april"
+      },
+      "digest": "1f433f873f3c4cf3b1238fe9cc5a6e0c749c445630b51b1dd8cb7b4f1a876563"
+    },
+    {
+      "ref": "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/bill",
+      "data": {
+        "lines": [
+          "L3"
+        ],
+        "billed": "1000",
+        "statements": [
+          {
+            "id": "L3",
+            "text": "Storage — was the account in the negotiated service class?"
+          }
+        ]
+      },
+      "digest": "2f3e845131d09d901a55b8eaa8da8d5a7e2f244d3cb9cf66a31487122a77cd1f"
+    },
+    {
+      "ref": "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/reply/buyer/8",
+      "data": {
+        "id": "8",
+        "kind": "plan-configuration",
+        "party": "buyer",
+        "coverage": "complete",
+        "document": {
+          "requestId": "fa5b6f23-1ef5-44af-b11f-08dd9211dc7e",
+          "accountPlan": "enterprise-eu",
+          "effectiveFrom": "2025-04-01T00:00:00.000Z",
+          "effectiveUntil": null,
+          "configurationRef": "archive/v3"
+        },
+        "revision": 1,
+        "sourceRef": "buyer/owned-source-1",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T06:49:39.65418+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "c46ddbf620de9c7c4da0a4192197a4775d0c9271e85cb51854c704fa5af16892"
+      },
+      "digest": "215251a674c9bb54178863a61e30c1ff9241494a2a397e00175f82379afd0c8c"
+    },
+    {
+      "ref": "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/reply/merchant/9",
+      "data": {
+        "id": "9",
+        "kind": "plan-configuration",
+        "party": "merchant",
+        "coverage": "complete",
+        "document": {
+          "requestId": "fa5b6f23-1ef5-44af-b11f-08dd9211dc7e",
+          "accountPlan": "enterprise-eu",
+          "effectiveFrom": "2025-04-01T00:00:00.000Z",
+          "effectiveUntil": null,
+          "configurationRef": "archive/v3"
+        },
+        "revision": 1,
+        "sourceRef": "merchant/owned-source-1",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T06:49:39.656153+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "e33ae0aac7c5422c978c9e15849c1a222b233249ddc68a6a553250f0d2979031"
+      },
+      "digest": "bdd4c8f8f3084f4fa1e9ab933911ae5c07d3aefb0200240b381d77b5fffa6a16"
+    },
+    {
+      "ref": "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/compare-party-replies",
+      "data": {
+        "action": "review-supported-records",
+        "reason": "Both submissions identify the same plan and configuration at purchase time. Finance can compare them with the quoted clause.",
+        "sources": [
+          "8",
+          "9"
+        ],
+        "sourceTrust": "Imported party statements; agreement between submissions is contextual corroboration.",
+        "postedRefund": null,
+        "completeParties": [
+          "buyer",
+          "merchant"
+        ],
+        "differingFields": [],
+        "postedRefundReference": null
+      },
+      "digest": "7e8af117901e218b77e65a0cd02f6979cd82210a223933adda96df9b14840af8"
+    }
+  ],
+  "amountDecision": "withheld",
+  "recommendation": {
+    "draft": "Request fa5b6f23-1ef5-44af-b11f-08dd9211dc7e, agreement april, clause p3 (“Storage: Fees depend on the account plan and configuration effective at purchase.”). Both submissions identify the same plan and configuration at purchase time. Finance can compare them with the quoted clause.",
+    "quote": "Storage: Fees depend on the account plan and configuration effective at purchase.",
+    "outcome": "review-supported-records",
+    "clauseId": "p3",
+    "question": "plan-configuration",
+    "citations": [
+      "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/terms",
+      "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/bill",
+      "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/reply/buyer/8",
+      "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/reply/merchant/9",
+      "review:4/request:fa5b6f23-1ef5-44af-b11f-08dd9211dc7e/compare-party-replies"
+    ]
+  },
+  "requestedPlanner": "rules",
+  "investigationProfile": "extended"
+}

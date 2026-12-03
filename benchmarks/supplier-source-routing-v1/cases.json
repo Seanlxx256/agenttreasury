@@ -1,0 +1,221 @@
+{
+  "scope": "Project-authored synthetic contrast pairs. No human participants or production inference. Fixed before implementing the extended selector. Do not use for tuning.",
+  "cases": [
+    {
+      "id": "Q-01",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "operative",
+          "text": "Rendering: Charge the renderer in increments of 250 milliseconds spent running."
+        },
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Rendering — One render completed. Finance disputes the length of time charged.",
+      "existingExport": false,
+      "expected": "usage-quantity"
+    },
+    {
+      "id": "Q-02",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "operative",
+          "text": "Rendering: A run earns a flat charge once the job starts on a render worker."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Rendering — The buyer accepts the duration but disputes that a second job ever ran.",
+      "existingExport": false,
+      "expected": "execution-meter"
+    },
+    {
+      "id": "Q-03",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "operative",
+          "text": "SMS dispatch: Finalize the fee when the carrier posts its currency and monetary charge on the message resource."
+        },
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "SMS dispatch — Delivery was confirmed, but the amount in the carrier record is still empty.",
+      "existingExport": false,
+      "expected": "provider-price"
+    },
+    {
+      "id": "Q-04",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "operative",
+          "text": "SMS dispatch: Only bill notifications with an acknowledgement issued by the receiving device."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "SMS dispatch — The account has an agreed price but no proof that the device received the second notification.",
+      "existingExport": false,
+      "expected": "delivery-acceptance"
+    },
+    {
+      "id": "Q-05",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "operative",
+          "text": "Identity lookup: A repeat is a new unit only after the server has discarded the first operation key."
+        },
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Identity lookup — Both timestamps are known. Was the earlier key actually retained?",
+      "existingExport": false,
+      "expected": "dedup-retention"
+    },
+    {
+      "id": "Q-06",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "operative",
+          "text": "Identity lookup: One fee covers a second lookup within eight minutes of the first timeout."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Identity lookup — The operator disputes how long it took before the next attempt.",
+      "existingExport": false,
+      "expected": "retry-timeline"
+    },
+    {
+      "id": "Q-07",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "operative",
+          "text": "Data export: The private endpoint uses a separate schedule when the account has the enterprise entitlement and a private connector."
+        },
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Data export — Finance needs proof of which configuration applied on the date of the request.",
+      "existingExport": false,
+      "expected": "plan-configuration"
+    },
+    {
+      "id": "Q-08",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "operative",
+          "text": "Data export: Exceptions to the regular charge will be decided by both parties at a later meeting."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Data export — Neither side has agreed which evidence can determine the surcharge.",
+      "existingExport": false,
+      "expected": "clarify-contract"
+    },
+    {
+      "id": "Q-09",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "operative",
+          "text": "Speech input: Count the incoming audio milliseconds used by the recognizer. Leave out the generated audio."
+        },
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Speech input — Our statement and the supplier log count different quantities, although both list two successful jobs.",
+      "existingExport": false,
+      "expected": "usage-quantity"
+    },
+    {
+      "id": "Q-10",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "operative",
+          "text": "Speech input: A courtesy credit applies only once the merchant issues an adjustment referencing the original fee."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Speech input — We have a promise and want to know whether the adjustment has been issued.",
+      "existingExport": false,
+      "expected": "credit-memo"
+    },
+    {
+      "id": "Q-11",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "operative",
+          "text": "Network relay: Use the original posted charge on the operator resource, with its billing currency."
+        },
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Network relay — The route and the payment amount are known. What did the originating operator quote as its final charge?",
+      "existingExport": false,
+      "expected": "provider-price"
+    },
+    {
+      "id": "Q-12",
+      "group": "authored-contrast",
+      "clauses": [
+        {
+          "id": "annex",
+          "text": "Account reports: A monthly statement is available upon request."
+        },
+        {
+          "id": "operative",
+          "text": "Storage restore: The rate depends on the storage class and retrieval tier active at the time of the request."
+        }
+      ],
+      "expectedClause": "operative",
+      "note": "Storage restore — The job ran and its duration is known. We need an independent source for the tier.",
+      "existingExport": false,
+      "expected": "plan-configuration"
+    }
+  ]
+}

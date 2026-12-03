@@ -1,0 +1,15 @@
+{
+  "phase": "invalid",
+  "status": "failed",
+  "stop": "invalid-choice",
+  "runId": "5",
+  "modelInvoked": true,
+  "question": null,
+  "duplicatePreserved": true,
+  "rulesAvailable": true,
+  "money": {
+    "payments": 0,
+    "refunds": 0,
+    "feeDecisions": 0
+  }
+}

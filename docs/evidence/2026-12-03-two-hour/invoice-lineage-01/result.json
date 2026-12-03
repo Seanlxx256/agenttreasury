@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "source": "synthetic buyer and vendor records",
+  "humanParticipants": 0,
+  "realFunds": false,
+  "model": null,
+  "originalLines": 100,
+  "originalBilled": "100000",
+  "effectiveLines": 99,
+  "effectiveBilled": "99000",
+  "amountUnit": "atomic USDC",
+  "caseEvent": "statement-corrected",
+  "originalReceipt": {
+    "verified": true,
+    "receiptSha256": "20d05c4098b37b2a75e5912bea6ce055c7143cdd867745e1cddae1d0ef26acb8",
+    "externallyPinned": true,
+    "statement": "APR-TEST",
+    "requestId": "90b24b7c-b8ff-46c8-b48d-334c910a0628",
+    "originalAgreement": true,
+    "verifiedSourceRecords": 2,
+    "groundedObservations": 5,
+    "adviceStatus": "finished",
+    "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+  },
+  "counts": {
+    "payments": 99,
+    "refunds": 0,
+    "revisions": 2
+  }
+}

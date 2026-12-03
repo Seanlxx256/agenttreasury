@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-12-02T23:03:48.043Z",
+  "at": "2026-12-03T00:10:08.012Z",
+  "runtime": "v22.23.5",
+  "secondsRequested": 3980,
+  "secondsObserved": 3980,
+  "rounds": 133,
+  "mutations": 34,
+  "receipts": 34,
+  "activeRevision": 36,
+  "expectedLines": 99,
+  "passed": true,
+  "scope": "Repeated synthetic correction lineage with two organizations and an unchanged payment journal"
+}

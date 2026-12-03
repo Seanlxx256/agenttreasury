@@ -1,0 +1,86 @@
+{
+  "scope": "Synthetic product-headed agreements only. Failure to identify exactly one product yields abstention. No external labels or money.",
+  "transferSha256": "efefaf01b074b471d20910698fcdc72aabe87cf0cf82ea07bd60d8da3d268b58",
+  "baseManifestSha256": "3ab8698c48cd6541687db7f2b28eb9b26ab9e3dddccf09bf9206bfc2de4da8d9",
+  "adapterSha256": "d30634e58031d429825cecacb48142a91ed7f9200ea8a67ae5ec2e67a274e940",
+  "summary": {
+    "lexical": {
+      "n": 25,
+      "correct": 20,
+      "abstainedOnScope": 0,
+      "byTopic": {
+        "retry-timeline": 3,
+        "delivery-acceptance": 3,
+        "execution-meter": 4,
+        "credit-memo": 5,
+        "clarify-contract": 5
+      },
+      "predictions": {
+        "terms": 10,
+        "time": 3,
+        "receipt": 3,
+        "run": 4,
+        "credit": 5
+      },
+      "medianMs": null
+    },
+    "naiveBayes": {
+      "n": 25,
+      "correct": 17,
+      "abstainedOnScope": 0,
+      "byTopic": {
+        "retry-timeline": 4,
+        "delivery-acceptance": 3,
+        "execution-meter": 2,
+        "credit-memo": 5,
+        "clarify-contract": 3
+      },
+      "predictions": {
+        "run": 4,
+        "time": 5,
+        "receipt": 6,
+        "credit": 7,
+        "terms": 3
+      },
+      "medianMs": null
+    },
+    "base": {
+      "n": 25,
+      "correct": 6,
+      "abstainedOnScope": 0,
+      "byTopic": {
+        "retry-timeline": 5,
+        "delivery-acceptance": 0,
+        "execution-meter": 0,
+        "credit-memo": 1,
+        "clarify-contract": 0
+      },
+      "predictions": {
+        "time": 22,
+        "terms": 2,
+        "credit": 1
+      },
+      "medianMs": 53.36
+    },
+    "adapter": {
+      "n": 25,
+      "correct": 19,
+      "abstainedOnScope": 0,
+      "byTopic": {
+        "retry-timeline": 3,
+        "delivery-acceptance": 3,
+        "execution-meter": 5,
+        "credit-memo": 3,
+        "clarify-contract": 5
+      },
+      "predictions": {
+        "time": 3,
+        "run": 6,
+        "terms": 9,
+        "receipt": 4,
+        "credit": 3
+      },
+      "medianMs": 55.66
+    }
+  }
+}

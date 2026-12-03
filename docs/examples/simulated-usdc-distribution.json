@@ -1,0 +1,94 @@
+{
+  "mode": "simulated",
+  "reference": "north-fund-sim-01",
+  "recordDate": "2026-01-31",
+  "poolUnits": "1000000",
+  "network": "arcTestnet",
+  "asset": "USDC",
+  "holders": [
+    {
+      "holderId": "holder-a",
+      "shares": "1",
+      "recipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceRef": "snapshot/a"
+    },
+    {
+      "holderId": "holder-b",
+      "shares": "1",
+      "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sourceRef": "snapshot/b"
+    },
+    {
+      "holderId": "holder-c",
+      "shares": "1",
+      "recipient": "0xcccccccccccccccccccccccccccccccccccccccc",
+      "sourceRef": "snapshot/c"
+    }
+  ],
+  "transfers": [
+    {
+      "holderId": "holder-a",
+      "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "logIndex": 0,
+      "recipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "amount": "333334",
+      "sourceRef": "synthetic/a"
+    },
+    {
+      "holderId": "holder-a",
+      "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "logIndex": 0,
+      "recipient": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "amount": "333334",
+      "sourceRef": "synthetic/duplicate-a"
+    },
+    {
+      "holderId": "holder-b",
+      "txHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "logIndex": 0,
+      "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "amount": "300000",
+      "sourceRef": "synthetic/b"
+    },
+    {
+      "holderId": "holder-b",
+      "txHash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+      "logIndex": 0,
+      "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "amount": "30000",
+      "sourceRef": "synthetic/second-b"
+    },
+    {
+      "holderId": "holder-c",
+      "txHash": "0x4444444444444444444444444444444444444444444444444444444444444444",
+      "logIndex": 0,
+      "recipient": "0xdddddddddddddddddddddddddddddddddddddddd",
+      "amount": "333333",
+      "sourceRef": "synthetic/c"
+    },
+    {
+      "holderId": "unknown",
+      "txHash": "0x5555555555555555555555555555555555555555555555555555555555555555",
+      "logIndex": 0,
+      "recipient": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "amount": "42",
+      "sourceRef": "synthetic/unknown"
+    },
+    {
+      "holderId": "holder-b",
+      "txHash": "0x6666666666666666666666666666666666666666666666666666666666666666",
+      "logIndex": 0,
+      "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "amount": "3333",
+      "sourceRef": "synthetic/disputed-a"
+    },
+    {
+      "holderId": "holder-b",
+      "txHash": "0x6666666666666666666666666666666666666666666666666666666666666666",
+      "logIndex": 0,
+      "recipient": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "amount": "3334",
+      "sourceRef": "synthetic/disputed-b"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "format": "agenttreasury.identity-recovery.v1",
+  "deployment": "2ed0b384-2cdf-49db-8019-f6ade4026655",
+  "capturedAt": "2026-12-02T21:14:33.110Z",
+  "principals": [
+    {
+      "id": "pitr-after",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "2139993ca1e28ba3a411e34966e3cd7dc850c641ddab42a81b74778720efc15d"
+    },
+    {
+      "id": "pitr-auditor",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "68e006df3d67cc504c78cf248eee2594d0f895547917c8f277925bff38ea414d"
+    },
+    {
+      "id": "pitr-export",
+      "organization": "pitr-north",
+      "kind": "service",
+      "role": "operations",
+      "permissions": [
+        "read"
+      ],
+      "expiresAt": "2026-12-02T22:14:32.143Z",
+      "revoked": false,
+      "credentialFingerprint": "ca18b44c63816aa04d35f5e87a9ef4e1f217c42983ebcf532dacf2d75692475a"
+    },
+    {
+      "id": "pitr-north-person",
+      "organization": "pitr-north",
+      "kind": "person",
+      "role": "finance",
+      "permissions": [
+        "accept",
+        "collect-evidence",
+        "follow-up",
+        "open",
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": true,
+      "credentialFingerprint": "f1b7f7eb0b6c72e9779b5fbea5f9e43cc88e6d79ae918086bd02ccd722b697eb"
+    },
+    {
+      "id": "pitr-south-person",
+      "organization": "pitr-south",
+      "kind": "person",
+      "role": "finance",
+      "permissions": [
+        "accept",
+        "collect-evidence",
+        "follow-up",
+        "open",
+        "read"
+      ],
+      "expiresAt": null,
+      "revoked": false,
+      "credentialFingerprint": "93e62373e91e3a8934b9b9aad9a4d64a3ffbaa487b061899cca3cd71493471e0"
+    }
+  ]
+}

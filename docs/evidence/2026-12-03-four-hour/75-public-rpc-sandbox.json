@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "origin": "https://rpc.testnet.arc.io",
+  "startedAt": "2026-12-02T19:43:25.486Z",
+  "source": "https://docs.arc.network/arc/references/connect-to-arc",
+  "archiveDigest": "a2f557a1410242b7672ab6e91efd8c3420a83064d5a9ba037874b3a94062f839",
+  "archivedBatchHash": "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57",
+  "steps": [],
+  "error": {
+    "message": "fetch failed",
+    "cause": "ENOTFOUND"
+  },
+  "completedAt": "2026-12-02T19:43:25.665Z"
+}

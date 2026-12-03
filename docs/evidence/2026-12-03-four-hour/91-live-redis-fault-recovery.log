@@ -1,0 +1,12 @@
+Redis server v=7.4.12 sha=00000000:1 malloc=libc bits=64 build=58fa23f5bf92eb4
+✔ real Redis: shared cache, TTL, deletion, and closed-client fallback (374.123583ms)
+✔ real Redis + PostgreSQL API: network loss falls back, fresh DB evidence survives, reconnect restores hits (6157.905417ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7222.841917
+Owned Redis stopped and ephemeral credential removed.

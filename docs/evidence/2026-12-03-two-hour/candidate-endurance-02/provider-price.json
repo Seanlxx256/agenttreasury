@@ -1,0 +1,175 @@
+{
+  "stop": "finished",
+  "steps": [
+    {
+      "action": "select-contract-evidence",
+      "elapsedMs": 0
+    },
+    {
+      "action": "read-buyer-provider-price"
+    },
+    {
+      "action": "read-merchant-provider-price"
+    },
+    {
+      "action": "compare-party-replies"
+    }
+  ],
+  "version": "conditional-clause-review-v1",
+  "reviewId": "4",
+  "requestId": "3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b",
+  "durationMs": 0.14179200000035053,
+  "modelInvoked": false,
+  "observations": [
+    {
+      "ref": "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/terms",
+      "data": {
+        "basis": "execution",
+        "origin": {
+          "base": {
+            "to": 50,
+            "from": 0
+          },
+          "bytes": 319,
+          "sha256": "956aeebd823ffe7a9f441248e2edb50604e86fb9c0c5c0d1a48c662fbfcc7209",
+          "encoding": "utf-8",
+          "reference": "contracts/2025-04",
+          "qualifications": [
+            {
+              "id": "p1",
+              "to": 162,
+              "from": 51
+            },
+            {
+              "id": "p2",
+              "to": 237,
+              "from": 163
+            },
+            {
+              "id": "p3",
+              "to": 319,
+              "from": 238
+            }
+          ]
+        },
+        "clauses": [
+          {
+            "id": "p1",
+            "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+          },
+          {
+            "id": "p2",
+            "text": "Calls: Use the final price and currency on the completed carrier resource."
+          },
+          {
+            "id": "p3",
+            "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+          }
+        ],
+        "version": "april"
+      },
+      "digest": "1f433f873f3c4cf3b1238fe9cc5a6e0c749c445630b51b1dd8cb7b4f1a876563"
+    },
+    {
+      "ref": "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/bill",
+      "data": {
+        "lines": [
+          "L2"
+        ],
+        "billed": "1000",
+        "statements": [
+          {
+            "id": "L2",
+            "text": "Calls — what did the carrier charge?"
+          }
+        ]
+      },
+      "digest": "a1ab3075ea5ae5d389bc40ac707d5e0785632666ec2ae226ceb00286fdcd0737"
+    },
+    {
+      "ref": "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/reply/buyer/6",
+      "data": {
+        "id": "6",
+        "kind": "provider-price",
+        "party": "buyer",
+        "coverage": "complete",
+        "document": {
+          "price": "0",
+          "state": "final",
+          "currency": "USD",
+          "postedAt": "2025-04-03T10:00:00.000Z",
+          "requestId": "3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b",
+          "resourceRef": "carrier-19"
+        },
+        "revision": 2,
+        "sourceRef": "buyer/owned-source-2",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T07:03:47.912908+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "688291c849ec81ac5c09e14bdb58b6be12b562dc030e0d8659984f1f357c2863"
+      },
+      "digest": "9217dc9c0ac3c614547d08b82ec632c318fbe39e1e28f10c19cbfdd3eb649dfd"
+    },
+    {
+      "ref": "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/reply/merchant/7",
+      "data": {
+        "id": "7",
+        "kind": "provider-price",
+        "party": "merchant",
+        "coverage": "complete",
+        "document": {
+          "price": "0",
+          "state": "final",
+          "currency": "USD",
+          "postedAt": "2025-04-03T10:00:00.000Z",
+          "requestId": "3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b",
+          "resourceRef": "carrier-19"
+        },
+        "revision": 2,
+        "sourceRef": "merchant/owned-source-2",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T07:03:47.915176+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "08c49ce057a5ac7cc571492c5cdbae9cd4307b5f7fcf7956622581453c2cde6d"
+      },
+      "digest": "d1c3e428443228346da592be96d5c9d4ea8a99e3962cb98298e3425742042519"
+    },
+    {
+      "ref": "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/compare-party-replies",
+      "data": {
+        "action": "review-supported-records",
+        "reason": "Both submissions report the final resource price as 0 USD. Verify its contractual treatment and any currency conversion separately.",
+        "sources": [
+          "6",
+          "7"
+        ],
+        "sourceTrust": "Imported party statements; agreement between submissions is contextual corroboration.",
+        "postedRefund": null,
+        "completeParties": [
+          "buyer",
+          "merchant"
+        ],
+        "differingFields": [],
+        "postedRefundReference": null
+      },
+      "digest": "8eb51a356c93e5047386f93999c2432840123e749f4525f987537348b69cd7f0"
+    }
+  ],
+  "amountDecision": "withheld",
+  "recommendation": {
+    "draft": "Request 3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b, agreement april, clause p2 (“Calls: Use the final price and currency on the completed carrier resource.”). Both submissions report the final resource price as 0 USD. Verify its contractual treatment and any currency conversion separately.",
+    "quote": "Calls: Use the final price and currency on the completed carrier resource.",
+    "outcome": "review-supported-records",
+    "clauseId": "p2",
+    "question": "provider-price",
+    "citations": [
+      "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/terms",
+      "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/bill",
+      "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/reply/buyer/6",
+      "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/reply/merchant/7",
+      "review:4/request:3cf2aa52-a26e-41d2-8a62-05f5a05a6d0b/compare-party-replies"
+    ]
+  },
+  "requestedPlanner": "rules",
+  "investigationProfile": "extended"
+}

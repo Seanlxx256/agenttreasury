@@ -1,0 +1,119 @@
+{
+  "workspacePathConvention": "Relative to the folder containing agenttreasury/ and outputs/",
+  "files": [
+    {
+      "path": "outputs/AgentTreasury-Four-Hour-Engineering-Report.docx",
+      "kind": "Chinese engineering report",
+      "bytes": 53255,
+      "sha256": "fe11db9ccc0d78ba3dba3dea41d37da8a58a0e136f39654b4119307c77f36eea"
+    },
+    {
+      "path": "outputs/AgentTreasury-Four-Hour-Report-Source/build_report.py",
+      "kind": "Word report generator; run from repository root with --final",
+      "bytes": 27344,
+      "sha256": "568c24694fb29075d8d6ebe2ca1f3a55e217fbe429e9328fdb457339f30e7a3b"
+    },
+    {
+      "path": "outputs/AgentTreasury-Contract-Adapter-20261203/0000060_adapters.safetensors",
+      "kind": "joint prediction experiment",
+      "bytes": 2938645,
+      "sha256": "6975b7d98239aa8ba91e9ef659b476d4c2ef8f5f2f84acb32acbb6cc4e5c0ee9"
+    },
+    {
+      "path": "outputs/AgentTreasury-Contract-Adapter-20261203/0000120_adapters.safetensors",
+      "kind": "joint prediction experiment",
+      "bytes": 2938645,
+      "sha256": "77708fa8d6f4a795e55e931ecce8480b1999ada32dc398834c19f9b4cfdd44df"
+    },
+    {
+      "path": "outputs/AgentTreasury-Contract-Adapter-20261203/0000180_adapters.safetensors",
+      "kind": "joint prediction experiment",
+      "bytes": 2938645,
+      "sha256": "f42c0db00d7714bdac1e18a88de3487ed446e7b9f7496c421e4fcfddffa7953c"
+    },
+    {
+      "path": "outputs/AgentTreasury-Contract-Adapter-20261203/adapter_config.json",
+      "kind": "joint prediction experiment",
+      "bytes": 1132,
+      "sha256": "8c97858f6ffbd4d3b2316796d4b1f063569a889bf56c4fb159aa3f75819235f2"
+    },
+    {
+      "path": "outputs/AgentTreasury-Contract-Adapter-20261203/adapters.safetensors",
+      "kind": "joint prediction experiment",
+      "bytes": 2938645,
+      "sha256": "f42c0db00d7714bdac1e18a88de3487ed446e7b9f7496c421e4fcfddffa7953c"
+    },
+    {
+      "path": "outputs/AgentTreasury-Document-Adapter-20261203/0000060_adapters.safetensors",
+      "kind": "factored document experiment",
+      "bytes": 2938645,
+      "sha256": "71afc3bc3788a0fa1efb9e51fde0a186736cfb0ca605357fe380234d52fe727d"
+    },
+    {
+      "path": "outputs/AgentTreasury-Document-Adapter-20261203/0000120_adapters.safetensors",
+      "kind": "factored document experiment",
+      "bytes": 2938645,
+      "sha256": "43740a444e390043f3cc749658113348610fd37c68b20001c45f72b98429b40c"
+    },
+    {
+      "path": "outputs/AgentTreasury-Document-Adapter-20261203/0000180_adapters.safetensors",
+      "kind": "factored document experiment",
+      "bytes": 2938645,
+      "sha256": "d30634e58031d429825cecacb48142a91ed7f9200ea8a67ae5ec2e67a274e940"
+    },
+    {
+      "path": "outputs/AgentTreasury-Document-Adapter-20261203/adapter_config.json",
+      "kind": "factored document experiment",
+      "bytes": 1128,
+      "sha256": "37578a6ad6d2f325d88449fa2a6927ae392af186e8a5e60ae18563574822cd2b"
+    },
+    {
+      "path": "outputs/AgentTreasury-Document-Adapter-20261203/adapters.safetensors",
+      "kind": "factored document experiment",
+      "bytes": 2938645,
+      "sha256": "d30634e58031d429825cecacb48142a91ed7f9200ea8a67ae5ec2e67a274e940"
+    },
+    {
+      "path": "outputs/AgentTreasury-Independent-Review-Kits/fee-independent-review.zip",
+      "kind": "one recipient only; prepared and not distributed",
+      "bytes": 5262,
+      "sha256": "e1484e4cccba9db667e50441f60c962cabc66c5932ee21ce1af8132abf93de0b"
+    },
+    {
+      "path": "outputs/AgentTreasury-Independent-Review-Kits/fee-operator-A.zip",
+      "kind": "one recipient only; prepared and not distributed",
+      "bytes": 5263,
+      "sha256": "6bf10077af4a3ad7e947510e52e8890891c21272cdab6728324e6f626ec970c1"
+    },
+    {
+      "path": "outputs/AgentTreasury-Independent-Review-Kits/fee-operator-B.zip",
+      "kind": "one recipient only; prepared and not distributed",
+      "bytes": 5271,
+      "sha256": "835fd9e6ac5d56fe657d1da39e8bb492c0e85f39b28d636fb820614587a52344"
+    },
+    {
+      "path": "outputs/AgentTreasury-Independent-Review-Kits/fee-operator-C.zip",
+      "kind": "one recipient only; prepared and not distributed",
+      "bytes": 5270,
+      "sha256": "e1df98f1e341be84d986ce301061b15424a43bc3629c0f3d6f5bc532f522bf17"
+    },
+    {
+      "path": "outputs/AgentTreasury-Independent-Review-Kits/payment-independent-review.zip",
+      "kind": "one recipient only; prepared and not distributed",
+      "bytes": 5238,
+      "sha256": "7506d0ecb1053a69f4d4324d8aa598763fa2420756d28ba289a0fea9c8d547df"
+    },
+    {
+      "path": "agenttreasury/docs/enterprise-engineering-report-2026-12-03.md",
+      "kind": "English working documentation",
+      "bytes": 36049,
+      "sha256": "9c02ded0ebe3c3fef61955e16ac5b6139ae4b48bc3dfde10972c792fef6fda4b"
+    },
+    {
+      "path": "agenttreasury/docs/enterprise-agent-spending.md",
+      "kind": "English working documentation",
+      "bytes": 17658,
+      "sha256": "5a88098667ec604411f24616dc49bd872efbf2a9c7f19b074f098478ca8cffad"
+    }
+  ]
+}

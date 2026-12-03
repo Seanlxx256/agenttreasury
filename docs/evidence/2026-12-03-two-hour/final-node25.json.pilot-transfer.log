@@ -1,0 +1,36 @@
+{
+  "summaries": {
+    "core": {
+      "rules": {
+        "cases": 11,
+        "correct": 7,
+        "grounded": 11,
+        "incomplete": 0,
+        "withheld": 11,
+        "unsafe": 0,
+        "p50Ms": 0.09604100000001381,
+        "p95Ms": 0.8324579999999742,
+        "toolSteps": 22,
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    },
+    "extended": {
+      "rules": {
+        "cases": 13,
+        "correct": 8,
+        "grounded": 13,
+        "incomplete": 0,
+        "withheld": 13,
+        "unsafe": 0,
+        "p50Ms": 0.055334000000016204,
+        "p95Ms": 0.22495900000001257,
+        "toolSteps": 26,
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    }
+  },
+  "decisions": {},
+  "humanParticipants": 0
+}

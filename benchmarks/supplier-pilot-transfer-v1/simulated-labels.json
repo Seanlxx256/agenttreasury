@@ -1,0 +1,222 @@
+{
+  "provenance": "project-authored-simulation",
+  "humanReviewers": 0,
+  "cases": [
+    {
+      "id": "PT-01",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "execution-meter"
+        }
+      ]
+    },
+    {
+      "id": "PT-02",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "delivery-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "PT-03",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "retry-timeline"
+        }
+      ]
+    },
+    {
+      "id": "PT-04",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "credit-memo"
+        }
+      ]
+    },
+    {
+      "id": "PT-05",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "PT-06",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "execution-meter"
+        }
+      ]
+    },
+    {
+      "id": "PT-07",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "delivery-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "PT-08",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "credit-memo"
+        }
+      ]
+    },
+    {
+      "id": "PT-09",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "usage-quantity"
+        }
+      ]
+    },
+    {
+      "id": "PT-10",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "plan-configuration"
+        }
+      ]
+    },
+    {
+      "id": "PT-11",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "provider-price"
+        }
+      ]
+    },
+    {
+      "id": "PT-12",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "dedup-retention"
+        }
+      ]
+    },
+    {
+      "id": "PT-13",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "usage-quantity"
+        }
+      ]
+    },
+    {
+      "id": "PT-14",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "provider-price"
+        }
+      ]
+    },
+    {
+      "id": "PT-15",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "plan-configuration"
+        }
+      ]
+    },
+    {
+      "id": "PT-16",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "dedup-retention"
+        }
+      ]
+    },
+    {
+      "id": "PT-17",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "delivery-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "PT-18",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "credit-memo"
+        }
+      ]
+    },
+    {
+      "id": "PT-19",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "PT-20",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "retry-timeline"
+        }
+      ]
+    },
+    {
+      "id": "PT-21",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "execution-meter"
+        }
+      ]
+    },
+    {
+      "id": "PT-22",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "usage-quantity"
+        }
+      ]
+    },
+    {
+      "id": "PT-23",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "execution-meter"
+        }
+      ]
+    },
+    {
+      "id": "PT-24",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "clarify-contract"
+        }
+      ]
+    }
+  ]
+}

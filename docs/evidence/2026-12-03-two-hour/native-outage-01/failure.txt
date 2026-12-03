@@ -1,0 +1,1 @@
+Node v22.23.5 returned exit code 1 during the ready phase. PostgreSQL folded the unquoted alias feeDecisions to feedecisions. All three observed monetary counters were zero. The harness rejected the object shape before stopping the model. The harness now quotes its camel-case alias.

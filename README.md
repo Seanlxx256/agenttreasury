@@ -1,11 +1,10 @@
 # AgentTreasury
 
-The portfolio implementation is complete through Stage 16. Start with the
-[final acceptance and proposal matrix](docs/stage-16-portfolio-acceptance.md),
-[project highlights](docs/project-highlights.md), and
-[current agent findings](docs/agent-increment-findings.md). Completion describes the
-local/testnet engineering deliverables; production readiness and model productivity
-are not established.
+AgentTreasury helps an enterprise buyer investigate what its agents purchased with USDC and whether a supplier's invoice agrees with its contract, delivery records and payment journal. Start with the [enterprise spending and fee investigation guide](docs/enterprise-agent-spending.md). The finance console supports original contract quotes, buyer and supplier responses, named case ownership, separate network totals, and offline-verifiable internal handoffs.
+
+The [two-hour pilot acceptance report](docs/pilot-remediation-2026-12-03.md) follows a supplier correction through three invoices, a restored database and a named finance review. It also reports where the local 7B model gains or loses accuracy and why the trained attachment classifier remains experimental.
+
+The [original stage 16 acceptance matrix](docs/stage-16-portfolio-acceptance.md), [project highlights](docs/project-highlights.md) and [agent findings](docs/agent-increment-findings.md) cover the earlier local and testnet work. The enterprise trial reports synthetic results, archived public testnet evidence and local resilience measurements separately. Independent human outcomes are pending. The [four-hour engineering report](docs/enterprise-engineering-report-2026-12-03.md) includes reproducible release, payment recovery, invoice reconciliation and model comparisons.
 
 An optional [Redis operations cache](docs/redis-operations-cache.md) now reduces
 repeated dashboard aggregate queries with a five-second TTL, bounded connection

@@ -1,0 +1,36 @@
+{
+  "kind": "synthetic adapter replay on frozen family split",
+  "testSha256": "bf1edaabe2b115a995950ab9ed15d8a6dacccd320c1e5c75fa4c09bc9c9a8694",
+  "adapterSha256": "f42c0db00d7714bdac1e18a88de3487ed446e7b9f7496c421e4fcfddffa7953c",
+  "inferenceScope": "The recorded constrained model selection is replayed through the real conditional investigation and draft generation.",
+  "humanReviewed": false,
+  "summary": {
+    "lexical": {
+      "cases": 40,
+      "joint": 16,
+      "clause": 40,
+      "document": 16,
+      "cited": 40,
+      "withheld": 40,
+      "sourceState": 16
+    },
+    "base": {
+      "cases": 40,
+      "joint": 2,
+      "clause": 16,
+      "document": 8,
+      "cited": 40,
+      "withheld": 40,
+      "sourceState": 21
+    },
+    "adapter": {
+      "cases": 40,
+      "joint": 3,
+      "clause": 14,
+      "document": 8,
+      "cited": 40,
+      "withheld": 40,
+      "sourceState": 8
+    }
+  }
+}

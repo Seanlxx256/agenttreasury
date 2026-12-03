@@ -1,0 +1,13 @@
+Redis server v=7.4.12 sha=00000000:1 malloc=libc bits=64 build=58fa23f5bf92eb4
+✔ real Redis isolates the aggregate deployment counters from a detailed wallet cache entry (50.739834ms)
+✔ real Redis: shared cache, TTL, deletion, and closed-client fallback (356.499166ms)
+✔ real Redis + PostgreSQL API: network loss falls back, fresh DB evidence survives, reconnect restores hits (6442.606375ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7609.3055
+Owned Redis stopped and ephemeral credential removed.

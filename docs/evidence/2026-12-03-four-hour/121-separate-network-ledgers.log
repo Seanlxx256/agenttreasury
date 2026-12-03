@@ -1,0 +1,13 @@
+✔ two concurrent upgrades preserve pre-queue decisions, historical attribution and named organization access (1972.43ms)
+✔ testnet and mainnet-tagged fixtures never share totals, approvals or cursors; contradictory refunds remain inspectable (1609.104291ms)
+✔ identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass (11.222917ms)
+✔ billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals (0.224125ms)
+✔ 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation (1704.677041ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2606.503125

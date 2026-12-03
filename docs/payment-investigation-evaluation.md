@@ -143,6 +143,14 @@ node --test dist/test/payment-investigation-verification.test.js
 
 ## Review, freeze and compare the 12-case packet
 
+When two external reviewers are available, ask them to work independently on separate copies of the blank packet. The coordinator can compare the returned files before adjudication. The report shows all common and reviewer-only paths, distinguishes different dispositions from the same disposition supported by different observations, and retains both explanations and file fingerprints. Discuss disagreements and retain a separately attributable final review before freezing labels. An agreement report has no scoring authority. A single eligible return can still follow the existing process.
+
+```sh
+npm run review:payment-investigation -- compare --review first-return.json --second second-return.json --output adjudication-queue.json
+```
+
+The separate `--simulated` option takes two explicitly simulated forms for a rehearsal. The independent comparison refuses them. See the [recorded mechanical example](evidence/2026-12-03-four-hour/213-simulated-agreement.json).
+
 The [reviewer packet](../benchmarks/payment-investigation-review-v1/README.md)
 contains PI-01 through PI-12, two synthetic cases in each incident category.
 Prepare a self-contained HTML file and give it to a reviewer who did not develop
@@ -230,3 +238,47 @@ Simulated comparisons require a review explicitly declared as a simulation.
 The report and journal carry `evaluationMode: simulated-labels`. The human
 label freeze rejects this file. Keep the evaluated prompt and rules fixed for
 the planned human-label comparison on the same cases.
+
+### Known-case regression after the first simulated run
+
+We used the 15 development fixtures to try a shorter investigation prompt and
+an evidence-dependent response schema. The prompt alone passed 8/15. With
+the schema it passed 10/15. Adding an extra incident-specific question
+lowered that result to 9/15, so we kept the shorter prompt. We then locked
+the candidates and ran each once on the original 12 simulated cases using
+the same Qwen2.5 3B weights, settings, executor, read budget and labels.
+
+| Measure on the same 12 simulated cases | Rules | Original Agent | Revised prompt | Revised prompt + schema |
+| --- | ---: | ---: | ---: | ---: |
+| Correct outcome | 12 | 2 | 8 | 11 |
+| Accepted with supporting citations | 12 | 2 | 8 | 10 |
+| Failed-payment claim without a failed Gateway record | 0 | 10 | 3 | 0 |
+| Stopped before reading required evidence | 0 | 1 | 0 | 0 |
+| Matched / cited sources | 12/12 | 2/12 | 8/12 | 11/13 |
+| Evidence reads | 15 | 14 | 16 | 16 |
+
+The schema checks what evidence has arrived. A payment case needs a Gateway
+read before it can finish. Only a current failed Gateway record enables a
+failure recommendation. The schema left just one possible terminal outcome
+in eight cases. The model still chose its citations. In the four comparison
+cases with two possible outcomes it chose correctly three times.
+
+Two proposals were blocked. On PI-03 the Agent read the pending Gateway
+record and correctly recommended waiting, but also cited a delivery receipt
+that could not establish the payment state. On PI-10 it flagged a conflict
+even though both refund linkage and amount matched. The candidate used
+28 model calls and had a median case latency of 1.77 seconds. Rules passed
+all 12 cases in the same run with a median latency of 0.19 milliseconds.
+
+The [prompt-only report](evidence/payment-investigation-simulated-prompt-v1.json)
+and [constrained report](evidence/payment-investigation-simulated-guided-v1.json)
+contain every attempt. Each has a matching JSONL journal. Results use
+assistant-written labels on cases whose prior errors informed this work.
+They measure regression on known cases. The original policy remains the
+default for work items and the planned blinded comparison. Evaluating either
+candidate independently requires a new packet.
+
+```sh
+npm run eval:payment-investigation -- --model qwen2.5:3b --variant guided-prompt-v1 --simulated-review docs/evidence/payment-investigation-phase6-simulated-labels.json --output /tmp/payment-prompt-run.json
+npm run eval:payment-investigation -- --model qwen2.5:3b --variant guided-schema-v1 --simulated-review docs/evidence/payment-investigation-phase6-simulated-labels.json --output /tmp/payment-schema-run.json
+```

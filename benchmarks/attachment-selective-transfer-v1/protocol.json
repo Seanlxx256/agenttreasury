@@ -1,0 +1,32 @@
+{
+  "format": "attachment-selective-transfer-v1",
+  "frozenAt": "2026-12-02T23:21:35.038979+00:00",
+  "files": {
+    "inputs.json": "bdac7da45ca3e4623a79c1d0a4bb74fb1174dbfc4a0f15d5505133603189e0ce",
+    "simulated-labels.json": "7858572c6335078433b5b07e6b8a7f3b4eac2088fe1d613f985e17a0d65b92b6"
+  },
+  "origin": "Fictional third set prepared after observing five false-ready predictions on the prior 30 items. This set uses eight new service families and no independent reviewers.",
+  "methods": [
+    "rules",
+    "raw-adapter",
+    "agreement-only",
+    "calibrated-agreement",
+    "always-review"
+  ],
+  "fit": "Keep the existing 180-step adapter. Calibrate solely on the nine distinct validation clauses from attachment-triage-v1, using the shortest wording variant per family. Save the selected threshold before opening these transfer inputs.",
+  "gate": "A ready disposition requires both lexical and model predictions to be ready and a top-two model logit margin at or above the threshold. Reject ready to manual review otherwise. Use the threshold with the most accepted true-ready validation examples subject to zero false-ready and at least two distinct true-ready cases. Break ties conservatively with the largest eligible tested threshold. With no qualifying threshold, withhold all model-ready choices.",
+  "thresholds": [
+    0,
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "report": "Count of true-ready and false-ready, explicit abstentions, ready precision, ready recall, total exact dispositions, non-abstention coverage. Report counts by source family and retain all predictions. Do not claim a human workload saving.",
+  "eligibility": "For further simulated advisory work only if there are zero false-ready predictions and at least four of eight true-ready cases are released. Human acceptance and deployment remain separate."
+}

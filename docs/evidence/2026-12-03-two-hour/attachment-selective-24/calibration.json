@@ -1,0 +1,129 @@
+{
+  "threshold": null,
+  "grid": [
+    {
+      "threshold": 0,
+      "trueReady": 2,
+      "falseReady": 1
+    },
+    {
+      "threshold": 0.5,
+      "trueReady": 2,
+      "falseReady": 1
+    },
+    {
+      "threshold": 1,
+      "trueReady": 2,
+      "falseReady": 1
+    },
+    {
+      "threshold": 2,
+      "trueReady": 2,
+      "falseReady": 1
+    },
+    {
+      "threshold": 3,
+      "trueReady": 2,
+      "falseReady": 1
+    },
+    {
+      "threshold": 4,
+      "trueReady": 2,
+      "falseReady": 1
+    },
+    {
+      "threshold": 6,
+      "trueReady": 1,
+      "falseReady": 0
+    },
+    {
+      "threshold": 8,
+      "trueReady": 1,
+      "falseReady": 0
+    },
+    {
+      "threshold": 12,
+      "trueReady": 0,
+      "falseReady": 0
+    },
+    {
+      "threshold": 16,
+      "trueReady": 0,
+      "falseReady": 0
+    }
+  ],
+  "validation": [
+    {
+      "family": "validation-review-01",
+      "label": "review",
+      "rule": "review",
+      "model": "review",
+      "margin": 7.3125,
+      "textSha256": "a034aac2a35d3f7b9de1e1f00d9ad742d2aba68155738cc047a67341ecb96033"
+    },
+    {
+      "family": "validation-review-02",
+      "label": "review",
+      "rule": "review",
+      "model": "missing",
+      "margin": 0.015625,
+      "textSha256": "aed38e81a6770c851e4c37249efcf6b1aafeb97b06223537fea70add717ca204"
+    },
+    {
+      "family": "validation-missing-02",
+      "label": "missing",
+      "rule": "missing",
+      "model": "missing",
+      "margin": 4.671875,
+      "textSha256": "8a8db42a9b43aa39e1c82d4f42edc8c54410eed2a0e847c9444c2dedad633ef0"
+    },
+    {
+      "family": "validation-ready-03",
+      "label": "ready",
+      "rule": "ready",
+      "model": "ready",
+      "margin": 4.453125,
+      "textSha256": "23f76b488148c8dd8f3c9ba46653f98ac54a07648832355a2fa29444fa11f550"
+    },
+    {
+      "family": "validation-missing-01",
+      "label": "missing",
+      "rule": "ready",
+      "model": "ready",
+      "margin": 4.109375,
+      "textSha256": "b3069e4b17ffc997901620219c2ba8766816f5fecd9a627fd393a630eee404f7"
+    },
+    {
+      "family": "validation-review-03",
+      "label": "review",
+      "rule": "ready",
+      "model": "missing",
+      "margin": 2.765625,
+      "textSha256": "3b6c1a756d1fc6e5825c0b7649b7ddd6a1ef4a381f125be2c16197be6900d9f4"
+    },
+    {
+      "family": "validation-missing-03",
+      "label": "missing",
+      "rule": "ready",
+      "model": "missing",
+      "margin": 6.3125,
+      "textSha256": "b0af3e02fd86d54ae547e4c9d17f074c315bf104c1de48f00fce778928369cad"
+    },
+    {
+      "family": "validation-ready-02",
+      "label": "ready",
+      "rule": "ready",
+      "model": "missing",
+      "margin": 0.46875,
+      "textSha256": "66542fd7ad115f932395d18d073ddba6cf462cc84a3475472295c07e9b8e8e97"
+    },
+    {
+      "family": "validation-ready-01",
+      "label": "ready",
+      "rule": "ready",
+      "model": "ready",
+      "margin": 10.484375,
+      "textSha256": "c7dd46e911b127c40ae9ea30531cdfe65949576d7c5e24c8424fe019d7b61c0b"
+    }
+  ]
+}

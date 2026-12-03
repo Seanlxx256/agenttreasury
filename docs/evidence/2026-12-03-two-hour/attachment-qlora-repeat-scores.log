@@ -1,0 +1,1 @@
+{"rules": {"correct": 22, "falseReady": 7}, "naive-bayes": {"correct": 22, "falseReady": 6}, "base": {"correct": 10, "falseReady": 0}, "adapter": {"correct": 23, "falseReady": 5}}

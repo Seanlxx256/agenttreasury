@@ -1,0 +1,16 @@
+{
+  "filesExamined": 735,
+  "textBytesExamined": 13552914,
+  "categories": [
+    "operator-bearer",
+    "PEM-secret",
+    "private-key-assignment",
+    "credential-in-postgres-uri",
+    "github-access-token",
+    "api-secret-token",
+    "AWS-access-key"
+  ],
+  "counts": {},
+  "locations": [],
+  "scope": "Text formats in the published evidence directory only. No external services, local secrets or private environment opened. Heuristic scan; source records and hashes do not authenticate an external author."
+}

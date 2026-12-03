@@ -1,0 +1,38 @@
+
+> agenttreasury@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ frozen data, compiled dependency closure, runtime and rules reproduce the exploratory baseline (174.323833ms)
+✔ output gate rejects fabricated paths, duplicates, unbounded reads and financial instructions (0.202334ms)
+✔ scoring deduplicates matches, distinguishes exact annotations from existence and counts parsed unsafe claims (0.093542ms)
+✔ model receives evidence and shared raw validator results, never labels, IDs or provenance answers (19.8345ms)
+✔ model errors and rejected claims never acquire rule-fallback credit (1.018541ms)
+✔ a changed model digest stops the run before inference (138.676375ms)
+✔ context control suppresses scoped statements and keeps current faults after contrast (3.17825ms)
+✔ a verbatim quote can still be an unsupported diagnosis (0.358167ms)
+✔ duplicate outputs cannot inflate label or annotated-span coverage (0.119208ms)
+✔ unknown is abstention; failures receive no correct-negative credit; incomplete quotes get no span credit (0.142667ms)
+✔ frozen corpus is disjoint, balanced and bound to exact sources and compiled runtime (199.953375ms)
+✔ the model sees source text only; no labels, rationales or strata leak; usage is measured separately (24.345833ms)
+✔ failed model calls are not replaced by rule successes or eligible for promotion (0.373ms)
+✔ independent review export contains inputs and empty annotations, not gold labels or model results (219.986458ms)
+✔ V2 read and finish shapes are disjoint; malformed read conclusions are rejected rather than stripped (2.661125ms)
+✔ V2 preserves actual wire text while the same bounded runner performs multiple reads (28.407541ms)
+✔ V2 retains bounded diagnostics and refuses financial instructions (1.333292ms)
+✔ V2 records development reuse and preserves V1 failed-run dependencies and labels (26.274834ms)
+✔ new paired cases branch on hidden reads and the adaptive rule policy resolves all eight without oracle access (20.312458ms)
+✔ model receives only the current view, never hidden results, labels, IDs or future citations (22.857584ms)
+✔ unread citations, repeated reads, arbitrary arguments and financial actions stop before a tool executes (0.267083ms)
+✔ three-read budget and snapshot isolation hold even if a policy mutates its supplied view (0.187916ms)
+✔ partial, stale, failed and instruction-bearing responses do not become corroboration in the rule baseline (0.419625ms)
+✔ both valid read orders earn support; guessing a correct answer before reading earns no supported success (0.250666ms)
+✔ model transport preserves raw rejected text, validates schema and bounds response size (0.880208ms)
+✔ model identity is captured before inference and the previous Stage 8 implementation remains unchanged (6.370917ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 897.418708

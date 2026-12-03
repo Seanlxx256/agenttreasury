@@ -1,0 +1,570 @@
+{
+  "snapshot": {
+    "agents": {
+      "rows": 2,
+      "sha256": "d945eafa851f05315332e1f6c1d219ca80c2bd7b385169ccf31514a66b07756d"
+    },
+    "audit_history": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "daily_spend": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "finance_refund_jobs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_blocks": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_cursors": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_discrepancies": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_evidence": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_heads": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_scans": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_case_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_case_packets": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_delivery_disputes": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_demo_deliveries": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_demo_purchases": {
+      "rows": 1,
+      "sha256": "0de8d566b2abdb1a99f5e3a7c83f823b12de8480c9a1851ec6dd9cce2d8c0d3a"
+    },
+    "gateway_investigation_checkpoints": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_investigation_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_investigation_work_item_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_investigation_work_items": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_merchants": {
+      "rows": 1,
+      "sha256": "f3bd07ded88864a9de89ec90e750ca1500ac447025d6f2a9c489f5fbfae81d28"
+    },
+    "gateway_payment_journal": {
+      "rows": 1,
+      "sha256": "5380edc2b049700a2d721959818a3a453c22493a67d83b5632a952b249241325"
+    },
+    "gateway_payment_observations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_payment_refunds": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_reconciliation_cases": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_refund_authorizations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_refund_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_signatures": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_task_grants": {
+      "rows": 2,
+      "sha256": "0ee6687e4dce31c4897b00cfd201d5a18e49921be993341cbf95d9f3945bd547"
+    },
+    "gateway_triage_reviews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_worker_health": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "merchant_deliveries": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_access_denials": {
+      "rows": 1,
+      "sha256": "7d3f145c72134b0044e4adfcf61f0be0dddddeff718e3fd12586dffc27e1a456"
+    },
+    "operator_advisory_attempt_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_advisory_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_credential_events": {
+      "rows": 2,
+      "sha256": "d1174ae3328fb36d4c05923ce883ae3ad8026573333e25ef417df097e4f8c615"
+    },
+    "operator_model_admissions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_recovery_applications": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_recovery_lineage": {
+      "rows": 1,
+      "sha256": "f32b77cc756cc0788e66c2a1801394758435164617d5b8d4419bdd3c416b33aa"
+    },
+    "outbox": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "payment_intents": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "payment_journal": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "payment_refunds": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "procurement_discovery_pages": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reconciliation_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refund_authorizations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refund_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "research_tasks": {
+      "rows": 2,
+      "sha256": "88610290899e50dbbd9367b05810caac0a1f96c4719bd7cc4ae3e14ae91ef6eb"
+    },
+    "schema_migrations": {
+      "rows": 68,
+      "sha256": "34dd4bd49c60f3a5bd50a343c19b6b9579e8d9e90049b156d10e2eff17947f6e"
+    },
+    "services": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "simulated_distribution_reviews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_billing_terms": {
+      "rows": 1,
+      "sha256": "ff55d69625d41bfc02ec109fd0684198151a1051de90641b5a2a4313779c22b5"
+    },
+    "supplier_fee_case_events": {
+      "rows": 1,
+      "sha256": "e917c6c3d417af51bfd3954bd1c3665977fcb5e2888f375559a2a391c17278a4"
+    },
+    "supplier_fee_cases": {
+      "rows": 1,
+      "sha256": "5d005c4a5bc49485f638b7e2acdd731efb97c74b8b9a6528a90abae77a1f6e28"
+    },
+    "supplier_party_replies": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_procurement_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_procurement_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_quantity_readings": {
+      "rows": 2,
+      "sha256": "76f529144ca231f942137179da03dc18f854b276b584a56b9362c4dcb16f1cb1"
+    },
+    "supplier_review_captures": {
+      "rows": 1,
+      "sha256": "38a33e9d8316ce66a4aa3300b874f2d703d85ed346b4a025dfa5a415d716384c"
+    },
+    "supplier_review_handoffs": {
+      "rows": 1,
+      "sha256": "db42b0e4619c6cda5ee83216b4ce2ca52b3d922f21cda25450ebd11a71524049"
+    },
+    "supplier_service_evidence": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_statement_decisions": {
+      "rows": 1,
+      "sha256": "7c4d2f2fcf1ed3b389ee9e9c5ba25439935f4f413099a445f8caacaaa102416a"
+    },
+    "supplier_statement_reviews": {
+      "rows": 1,
+      "sha256": "06500d663fa4dc9095865753c41fb16de71e8ee533767dc5cb0efd2ae4a4e163"
+    },
+    "supplier_statements": {
+      "rows": 1,
+      "sha256": "fd92cb7616c4b0648df9c640d899582d599519d3fa75f785095dccda2ed0f3bc"
+    },
+    "task_procurement_bindings": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "task_procurement_history": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "task_services": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wallet_funding": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "work_item_operators": {
+      "rows": 2,
+      "sha256": "663caea8757bf66d5005fcdf21bb0abdb93820afaa905fba419ba309b071c30a"
+    },
+    "work_item_organizations": {
+      "rows": 3,
+      "sha256": "de5daced5a225a8c1118b2a9355f1ed92c061d394428d5abccfd0a40b778eaf7"
+    }
+  },
+  "restored": {
+    "agents": {
+      "rows": 2,
+      "sha256": "d945eafa851f05315332e1f6c1d219ca80c2bd7b385169ccf31514a66b07756d"
+    },
+    "audit_history": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "daily_spend": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "finance_refund_jobs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_blocks": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_cursors": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_discrepancies": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_evidence": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_heads": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_balance_scans": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_case_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_case_packets": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_delivery_disputes": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_demo_deliveries": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_demo_purchases": {
+      "rows": 1,
+      "sha256": "0de8d566b2abdb1a99f5e3a7c83f823b12de8480c9a1851ec6dd9cce2d8c0d3a"
+    },
+    "gateway_investigation_checkpoints": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_investigation_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_investigation_work_item_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_investigation_work_items": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_merchants": {
+      "rows": 1,
+      "sha256": "f3bd07ded88864a9de89ec90e750ca1500ac447025d6f2a9c489f5fbfae81d28"
+    },
+    "gateway_payment_journal": {
+      "rows": 1,
+      "sha256": "5380edc2b049700a2d721959818a3a453c22493a67d83b5632a952b249241325"
+    },
+    "gateway_payment_observations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_payment_refunds": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_reconciliation_cases": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_refund_authorizations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_refund_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_signatures": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_task_grants": {
+      "rows": 2,
+      "sha256": "0ee6687e4dce31c4897b00cfd201d5a18e49921be993341cbf95d9f3945bd547"
+    },
+    "gateway_triage_reviews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "gateway_worker_health": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "merchant_deliveries": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_access_denials": {
+      "rows": 1,
+      "sha256": "7d3f145c72134b0044e4adfcf61f0be0dddddeff718e3fd12586dffc27e1a456"
+    },
+    "operator_advisory_attempt_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_advisory_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_credential_events": {
+      "rows": 2,
+      "sha256": "d1174ae3328fb36d4c05923ce883ae3ad8026573333e25ef417df097e4f8c615"
+    },
+    "operator_model_admissions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_recovery_applications": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "operator_recovery_lineage": {
+      "rows": 1,
+      "sha256": "f32b77cc756cc0788e66c2a1801394758435164617d5b8d4419bdd3c416b33aa"
+    },
+    "outbox": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "payment_intents": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "payment_journal": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "payment_refunds": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "procurement_discovery_pages": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reconciliation_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refund_authorizations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "refund_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "research_tasks": {
+      "rows": 2,
+      "sha256": "88610290899e50dbbd9367b05810caac0a1f96c4719bd7cc4ae3e14ae91ef6eb"
+    },
+    "schema_migrations": {
+      "rows": 68,
+      "sha256": "34dd4bd49c60f3a5bd50a343c19b6b9579e8d9e90049b156d10e2eff17947f6e"
+    },
+    "services": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "simulated_distribution_reviews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_billing_terms": {
+      "rows": 1,
+      "sha256": "ff55d69625d41bfc02ec109fd0684198151a1051de90641b5a2a4313779c22b5"
+    },
+    "supplier_fee_case_events": {
+      "rows": 1,
+      "sha256": "e917c6c3d417af51bfd3954bd1c3665977fcb5e2888f375559a2a391c17278a4"
+    },
+    "supplier_fee_cases": {
+      "rows": 1,
+      "sha256": "5d005c4a5bc49485f638b7e2acdd731efb97c74b8b9a6528a90abae77a1f6e28"
+    },
+    "supplier_party_replies": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_procurement_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_procurement_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_quantity_readings": {
+      "rows": 2,
+      "sha256": "76f529144ca231f942137179da03dc18f854b276b584a56b9362c4dcb16f1cb1"
+    },
+    "supplier_review_captures": {
+      "rows": 1,
+      "sha256": "38a33e9d8316ce66a4aa3300b874f2d703d85ed346b4a025dfa5a415d716384c"
+    },
+    "supplier_review_handoffs": {
+      "rows": 1,
+      "sha256": "db42b0e4619c6cda5ee83216b4ce2ca52b3d922f21cda25450ebd11a71524049"
+    },
+    "supplier_service_evidence": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_statement_decisions": {
+      "rows": 1,
+      "sha256": "7c4d2f2fcf1ed3b389ee9e9c5ba25439935f4f413099a445f8caacaaa102416a"
+    },
+    "supplier_statement_reviews": {
+      "rows": 1,
+      "sha256": "06500d663fa4dc9095865753c41fb16de71e8ee533767dc5cb0efd2ae4a4e163"
+    },
+    "supplier_statements": {
+      "rows": 1,
+      "sha256": "fd92cb7616c4b0648df9c640d899582d599519d3fa75f785095dccda2ed0f3bc"
+    },
+    "task_procurement_bindings": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "task_procurement_history": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "task_services": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wallet_funding": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "work_item_operators": {
+      "rows": 2,
+      "sha256": "663caea8757bf66d5005fcdf21bb0abdb93820afaa905fba419ba309b071c30a"
+    },
+    "work_item_organizations": {
+      "rows": 3,
+      "sha256": "de5daced5a225a8c1118b2a9355f1ed92c061d394428d5abccfd0a40b778eaf7"
+    }
+  },
+  "sourceAfter": {
+    "rows": 2,
+    "sha256": "50bfc91534c9c7f4aa5099cfec97a9242ca4dc351c6c699a71ae8cf942a969ae"
+  }
+}

@@ -1,0 +1,11 @@
+✔ identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass (10.258542ms)
+✔ billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals (0.192084ms)
+✔ 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation (1234.024709ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1824.337959

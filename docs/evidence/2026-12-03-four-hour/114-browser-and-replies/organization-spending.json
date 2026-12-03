@@ -1,0 +1,42 @@
+{
+  "organizationId": "north",
+  "from": "2025-01-01",
+  "until": "2025-02-01",
+  "timezone": "UTC",
+  "unit": "atomic-USDC",
+  "totals": {
+    "posted": "99000",
+    "refunded": "0",
+    "netPosted": "99000",
+    "stillReserved": "0",
+    "orders": 99,
+    "verifiedDeliveries": 99,
+    "unresolvedBillGroups": 4
+  },
+  "groups": [
+    {
+      "agentId": "6f0bb990-4a6d-4e27-abb0-fe8f2dd11b7f",
+      "taskId": "261dbd68-5474-4826-9319-f2391ee35c26",
+      "merchantId": "f7743d8c-bb78-4446-b9cf-23e1c8ba8a56",
+      "orders": 99,
+      "verifiedDeliveries": 99,
+      "stillReserved": "0",
+      "posted": "99000",
+      "refunded": "0",
+      "netPosted": "99000"
+    }
+  ],
+  "bills": [
+    {
+      "id": "1",
+      "reference": "January-service-usage",
+      "merchantId": "f7743d8c-bb78-4446-b9cf-23e1c8ba8a56",
+      "reviewId": "1",
+      "periodStart": "2025-01-01T00:00:00.000Z",
+      "periodEnd": "2025-02-01T00:00:00.000Z",
+      "windowCoverage": "contained",
+      "billed": "101000",
+      "unresolvedGroups": 4
+    }
+  ]
+}

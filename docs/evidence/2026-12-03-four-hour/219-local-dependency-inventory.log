@@ -1,0 +1,34 @@
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: /private/tmp/agenttreasury-node22.Isq0Uryv/node-v22.23.5-darwin-arm64/bin/node /private/tmp/agenttreasury-node22.Isq0Uryv/node-v22.23.5-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js sbom --sbom-format=cyclonedx --omit=dev --offline
+npm error code ESBOMPROBLEMS
+npm error missing: @types/node@^22.20.5, required by agenttreasury@0.1.0
+npm error missing: @types/pg@^8.23.1, required by agenttreasury@0.1.0
+npm error missing: embedded-postgres@^18.6.0-beta.19, required by agenttreasury@0.1.0
+npm error Log files were not written due to an error writing to the directory: /Users/slxx256/.npm/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at ChildProcess.exithandler (node:child_process:417:12)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at Socket.<anonymous> (node:internal/child_process:456:11)
+    at Socket.emit (node:events:519:28)
+    at Pipe.<anonymous> (node:net:347:12) {
+  code: 1,
+  killed: false,
+  signal: null,
+  cmd: '/private/tmp/agenttreasury-node22.Isq0Uryv/node-v22.23.5-darwin-arm64/bin/node /private/tmp/agenttreasury-node22.Isq0Uryv/node-v22.23.5-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js sbom --sbom-format=cyclonedx --omit=dev --offline',
+  stdout: '',
+  stderr: 'npm error code ESBOMPROBLEMS\n' +
+    'npm error missing: @types/node@^22.20.5, required by agenttreasury@0.1.0\n' +
+    'npm error missing: @types/pg@^8.23.1, required by agenttreasury@0.1.0\n' +
+    'npm error missing: embedded-postgres@^18.6.0-beta.19, required by agenttreasury@0.1.0\n' +
+    'npm error Log files were not written due to an error writing to the directory: /Users/slxx256/.npm/_logs\n' +
+    'npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal\n'
+}
+
+Node.js v22.23.5

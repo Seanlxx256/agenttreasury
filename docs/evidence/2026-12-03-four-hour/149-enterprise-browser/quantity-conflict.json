@@ -1,0 +1,149 @@
+{
+  "id": "6",
+  "evidenceHash": "d7ee82bfddeb0039da105927e38fe5d53001cd9119a78ef215c03c3d6a586512",
+  "report": {
+    "asset": "USDC",
+    "items": [
+      {
+        "units": "1050",
+        "billed": "8",
+        "status": "conflicting-evidence",
+        "invoice": [
+          {
+            "units": 450,
+            "amount": "3",
+            "lineId": "part-A",
+            "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4"
+          },
+          {
+            "units": 600,
+            "amount": "5",
+            "lineId": "part-B",
+            "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4"
+          }
+        ],
+        "expected": null,
+        "purchase": {
+          "paid": null,
+          "meters": [
+            {
+              "id": "1",
+              "unit": "source-code-point",
+              "party": "buyer",
+              "entries": [
+                {
+                  "key": "part-A",
+                  "quantity": "450"
+                },
+                {
+                  "key": "part-B",
+                  "quantity": "600"
+                }
+              ],
+              "coverage": "complete",
+              "revision": 1,
+              "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4",
+              "sourceRef": "buyer/translation-input",
+              "observedAt": "2025-03-13T18:00:00+08:00",
+              "recordedAt": "2026-12-03T04:59:16.506534+08:00",
+              "recordedBy": "north-finance",
+              "sourceDigest": "bcdc965b561d6bc7430db4aa250cae2e82911b4d671fb95fedc3921e38c7c5e1"
+            },
+            {
+              "id": "2",
+              "unit": "source-code-point",
+              "party": "merchant",
+              "entries": [
+                {
+                  "key": "part-A",
+                  "quantity": "451"
+                },
+                {
+                  "key": "part-B",
+                  "quantity": "599"
+                }
+              ],
+              "coverage": "complete",
+              "revision": 1,
+              "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4",
+              "sourceRef": "merchant/translation-meter",
+              "observedAt": "2025-03-13T18:00:00+08:00",
+              "recordedAt": "2026-12-03T04:59:16.588745+08:00",
+              "recordedBy": "north-finance",
+              "sourceDigest": "5fe874a39e513a07f1c42d4c25dc22f3c3351b8fb6888109c64c8c4968c9da03"
+            }
+          ],
+          "taskId": "6423fe32-2e92-4c6c-9123-02f553258c20",
+          "dispute": null,
+          "evidence": [],
+          "refunded": null,
+          "batchHash": null,
+          "delivered": true,
+          "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4",
+          "commitment": true,
+          "refundHash": null,
+          "transferId": null,
+          "authorizedAt": "2025-03-12T05:20:00.000Z",
+          "budgetStatus": "reserved",
+          "sellerStored": false,
+          "authorizedAmount": "1000"
+        },
+        "netPosted": "0",
+        "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4",
+        "measurement": {
+          "unit": "source-code-point",
+          "status": "quantity-conflict",
+          "buyerUnits": "1050",
+          "buyerSource": "1",
+          "differences": [
+            "part-A",
+            "part-B"
+          ],
+          "merchantUnits": "1050",
+          "agreedQuantity": null,
+          "merchantSource": "2"
+        },
+        "rateExceptions": [],
+        "paymentEvidence": "no-posted-journal",
+        "verifiedMinimum": null,
+        "billedMinusGrossPosted": "8"
+      }
+    ],
+    "terms": {
+      "basis": "metered-usage",
+      "meter": {
+        "unit": "source-code-point",
+        "rounding": "nearest-half-up-per-request",
+        "perQuantity": "1000"
+      },
+      "clause": "Bill seven atomic USDC per thousand source code points; round half up once per original request.",
+      "origin": {
+        "base": {
+          "to": 135,
+          "from": 39
+        },
+        "bytes": 135,
+        "sha256": "27113e125c2d75317ec5c69bb9ebf7fd412e217bd842a7e292a5994dc3103773",
+        "encoding": "utf-8",
+        "reference": "archive/buyer-merchant-march",
+        "qualifications": []
+      },
+      "version": "march-character-rate",
+      "unitPrice": "7",
+      "effectiveFrom": "2025-03-01T00:00:00.000Z",
+      "qualifications": []
+    },
+    "totals": {
+      "billed": "8",
+      "netPosted": "0",
+      "purchases": 1,
+      "exceptions": 1,
+      "grossPosted": "0",
+      "refundsPosted": "0",
+      "supplierLines": 2,
+      "unknownExpected": 1,
+      "knownContractualAmount": "0"
+    },
+    "decimals": 6
+  }
+}

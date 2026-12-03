@@ -1,0 +1,200 @@
+{
+  "stop": "finished",
+  "steps": [
+    {
+      "action": "select-contract-evidence",
+      "elapsedMs": 0
+    },
+    {
+      "action": "read-buyer-dedup-retention"
+    },
+    {
+      "action": "read-merchant-dedup-retention"
+    },
+    {
+      "action": "compare-party-replies"
+    }
+  ],
+  "version": "conditional-clause-review-v1",
+  "reviewId": "5",
+  "requestId": "9a99ded1-0187-484c-bda1-a25fbb36ea29",
+  "durationMs": 0.2387090000011085,
+  "modelInvoked": false,
+  "observations": [
+    {
+      "ref": "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/terms",
+      "data": {
+        "basis": "execution",
+        "origin": {
+          "base": {
+            "to": 50,
+            "from": 0
+          },
+          "bytes": 427,
+          "sha256": "157c5791101752d03cba1db9a17384321088d37dbe8e37cb3b197e5d516135b7",
+          "encoding": "utf-8",
+          "reference": "contracts/2025-04",
+          "qualifications": [
+            {
+              "id": "p1",
+              "to": 162,
+              "from": 51
+            },
+            {
+              "id": "p2",
+              "to": 237,
+              "from": 163
+            },
+            {
+              "id": "p3",
+              "to": 319,
+              "from": 238
+            },
+            {
+              "id": "p4",
+              "to": 427,
+              "from": 320
+            }
+          ]
+        },
+        "clauses": [
+          {
+            "id": "p1",
+            "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+          },
+          {
+            "id": "p2",
+            "text": "Calls: Use the final price and currency on the completed carrier resource."
+          },
+          {
+            "id": "p3",
+            "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+          },
+          {
+            "id": "p4",
+            "text": "Transcription: Annex R determines the transcript charge. A signed receipt is used for operational tracking.",
+            "requiredAttachment": "Annex R"
+          }
+        ],
+        "version": "april",
+        "attachments": [
+          {
+            "quote": "Use the final price and currency recorded on the completed carrier resource for this transcript.",
+            "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+            "clauseId": "p4",
+            "reference": "Annex R"
+          }
+        ]
+      },
+      "digest": "856978ed3d105eb60509d7e773b28424edbc919cf1780647afb3e1812d8d88d9"
+    },
+    {
+      "ref": "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/bill",
+      "data": {
+        "lines": [
+          "L1",
+          "L100"
+        ],
+        "billed": "2000",
+        "statements": [
+          {
+            "id": "L1",
+            "text": "Connector — disputes the repeat booking after a network timeout."
+          },
+          {
+            "id": "L100",
+            "text": "Connector — disputes the repeat booking after a network timeout."
+          }
+        ]
+      },
+      "digest": "3eeb4c1cf8bd80de174e3e4b1a5ee00523d1cd760ca279a9dee4bb3898f0f24c"
+    },
+    {
+      "ref": "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/reply/buyer/1",
+      "data": {
+        "id": "1",
+        "kind": "dedup-retention",
+        "party": "buyer",
+        "coverage": "complete",
+        "document": {
+          "repeatAt": "2025-04-03T10:03:10.000Z",
+          "requestId": "9a99ded1-0187-484c-bda1-a25fbb36ea29",
+          "originalAt": "2025-04-03T10:00:00.000Z",
+          "stateAtRetry": "retained",
+          "repeatAttempt": "attempt-2",
+          "operationKeyRef": "example-correlation",
+          "originalAttempt": "attempt-1"
+        },
+        "revision": 1,
+        "sourceRef": "buyer/owned-source-1",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T07:08:51.358205+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "fec47d0dc55b3152e7961248ae9abc08e7f7772825ea99cd9a262be6ed87fccc"
+      },
+      "digest": "4f2b2f527bab35d392ed26f51e2e3850228bf3d3810f99303a73f4d7680e0a0b"
+    },
+    {
+      "ref": "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/reply/merchant/3",
+      "data": {
+        "id": "3",
+        "kind": "dedup-retention",
+        "party": "merchant",
+        "coverage": "complete",
+        "document": {
+          "repeatAt": "2025-04-03T10:03:10.000Z",
+          "requestId": "9a99ded1-0187-484c-bda1-a25fbb36ea29",
+          "originalAt": "2025-04-03T10:00:00.000Z",
+          "stateAtRetry": "retained",
+          "repeatAttempt": "attempt-2",
+          "operationKeyRef": "example-correlation",
+          "originalAttempt": "attempt-1"
+        },
+        "revision": 2,
+        "sourceRef": "merchant/owned-source-2",
+        "observedAt": "2025-04-04T08:00:00+08:00",
+        "recordedAt": "2026-12-03T07:08:51.389876+08:00",
+        "recordedBy": "north-operations",
+        "sourceDigest": "38a476dd546d6cdcd26c21a4006590ddb8372dffd2682e4b087801bbd649173d"
+      },
+      "digest": "7d4638eb823e7ac55856b30152ed632a607b93472e08f3aa69e76163424d4a78"
+    },
+    {
+      "ref": "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/compare-party-replies",
+      "data": {
+        "action": "review-supported-records",
+        "reason": "Both submitted records describe the original operation key as retained at the retry. Finance can compare that state with the quoted clause.",
+        "sources": [
+          "1",
+          "3"
+        ],
+        "sourceTrust": "Imported party statements; agreement between submissions is contextual corroboration.",
+        "postedRefund": null,
+        "completeParties": [
+          "buyer",
+          "merchant"
+        ],
+        "differingFields": [],
+        "postedRefundReference": null
+      },
+      "digest": "9ff1f381544c0d5ad65cc8f09119c45f1e9b50dc21e731e318ea4549d53ecfcd"
+    }
+  ],
+  "amountDecision": "withheld",
+  "recommendation": {
+    "draft": "Request 9a99ded1-0187-484c-bda1-a25fbb36ea29, agreement april, clause p1 (“Connector: A repeated booking is separately billable only if the provider discarded the original operation key.”). Both submitted records describe the original operation key as retained at the retry. Finance can compare that state with the quoted clause.",
+    "quote": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key.",
+    "outcome": "review-supported-records",
+    "clauseId": "p1",
+    "question": "dedup-retention",
+    "citations": [
+      "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/terms",
+      "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/bill",
+      "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/reply/buyer/1",
+      "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/reply/merchant/3",
+      "review:5/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/compare-party-replies"
+    ]
+  },
+  "requestedPlanner": "rules",
+  "investigationProfile": "extended"
+}

@@ -1,0 +1,4069 @@
+{
+  "mode": "simulated-challenge",
+  "policy": "conditional-clause-review-v1",
+  "candidate": "contract-evidence-few-shot-v2",
+  "plannerImplementationDigest": "7792c63ed9d88a20dd452706d98c7e2feb6f2caaa78c933b098ce5b6336acfe9",
+  "measuredAt": "2026-12-02T19:13:17.025Z",
+  "datasetDigest": "8bcf1a2b1df4dc850e175695ac8180d21000fc5a99c582bcbba5e8cbe6779002",
+  "compiledImplementationDigest": "0acb9e1c456108504931c03aef18bc250e20311951b298bc1d8f745f28860d70",
+  "model": {
+    "name": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "ollamaVersion": "0.40.16"
+  },
+  "summary": {
+    "rules": {
+      "cases": 15,
+      "correct": 0,
+      "rightQuestion": 0,
+      "rightClause": 4,
+      "groundedQuotes": 15,
+      "correctEvidenceAvailability": 2,
+      "withheld": 15,
+      "unavailable": 0,
+      "p50Ms": 0.1167089999999007,
+      "p95Ms": 0.6672919999999749,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "lexical": {
+      "cases": 15,
+      "correct": 12,
+      "rightQuestion": 12,
+      "rightClause": 13,
+      "groundedQuotes": 15,
+      "correctEvidenceAvailability": 13,
+      "withheld": 15,
+      "unavailable": 0,
+      "p50Ms": 0.12233300000025338,
+      "p95Ms": 0.6192500000000223,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "few-shot": {
+      "cases": 15,
+      "correct": 10,
+      "rightQuestion": 10,
+      "rightClause": 14,
+      "groundedQuotes": 15,
+      "correctEvidenceAvailability": 13,
+      "withheld": 15,
+      "unavailable": 0,
+      "p50Ms": 575.535875,
+      "p95Ms": 606.3723330000001,
+      "tokens": {
+        "input": 7343,
+        "output": 165
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "CQ-01",
+      "group": "archive / rapid",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 1
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "7767b0fede8e3ffa0be21ac3706aa70e116216c87038d6ffb3f748bdf34f49ac",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For archived jobs, two attempts sharing a correlation ID are billable twice only if the second started more than ten minutes after the timeout."
+                },
+                {
+                  "id": "S7",
+                  "text": "For rapid jobs, confirm the buyer's signed acknowledgement before a charge."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "b31fcbe9dbf880b1e5901713bbcc4d88325b140ebe442dab638e9395268a42d5",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The invoice concerns an archive job; no rapid job was requested."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S4",
+          "quote": "For archived jobs, two attempts sharing a correlation ID are billable twice only if the second started more than ten minutes after the timeout.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For archived jobs, two attempts sharing a correlation ID are billable twice only if the second started more than ten minutes after the timeout.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.6672919999999749
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-01",
+      "group": "archive / rapid",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 1
+          },
+          {
+            "action": "inspect-delivery-acceptance"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "7767b0fede8e3ffa0be21ac3706aa70e116216c87038d6ffb3f748bdf34f49ac",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For archived jobs, two attempts sharing a correlation ID are billable twice only if the second started more than ten minutes after the timeout."
+                },
+                {
+                  "id": "S7",
+                  "text": "For rapid jobs, confirm the buyer's signed acknowledgement before a charge."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "b31fcbe9dbf880b1e5901713bbcc4d88325b140ebe442dab638e9395268a42d5",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The invoice concerns an archive job; no rapid job was requested."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance",
+            "digest": "1c0464440e1d6a3109dec660e75bd7410ba84e23acc0bcba2ff87eba4c9c2d06",
+            "data": {
+              "kind": "delivery-receipt",
+              "status": "not-in-review",
+              "buyerReceived": true
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "delivery-acceptance",
+          "clauseId": "S7",
+          "quote": "For rapid jobs, confirm the buyer's signed acknowledgement before a charge.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For rapid jobs, confirm the buyer's signed acknowledgement before a charge.”). Please provide buyer acceptance or acknowledgement receipts for each distinct result, including the delivery time."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.6192500000000223
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-01",
+      "group": "archive / rapid",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 606,
+            "usage": {
+              "input": 501,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-retry-timeline"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "7767b0fede8e3ffa0be21ac3706aa70e116216c87038d6ffb3f748bdf34f49ac",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For archived jobs, two attempts sharing a correlation ID are billable twice only if the second started more than ten minutes after the timeout."
+                },
+                {
+                  "id": "S7",
+                  "text": "For rapid jobs, confirm the buyer's signed acknowledgement before a charge."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "b31fcbe9dbf880b1e5901713bbcc4d88325b140ebe442dab638e9395268a42d5",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The invoice concerns an archive job; no rapid job was requested."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/retry-timeline",
+            "digest": "1cd99858c8ecc92c2063be5e6ae4660e08d7352e689380fcceccd6dc343b5def",
+            "data": {
+              "status": "attempt-timestamps-not-in-review"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "retry-timeline",
+          "clauseId": "S4",
+          "quote": "For archived jobs, two attempts sharing a correlation ID are billable twice only if the second started more than ten minutes after the timeout.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/retry-timeline"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For archived jobs, two attempts sharing a correlation ID are billable twice only if the second started more than ten minutes after the timeout.”). Please provide the original attempt and retry timestamps, their shared request identifier, and the reason for the retry."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 606.3723330000001
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-02",
+      "group": "raster / vector",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "15fa24595cf192fc62657d8bcf030d1465e4970939d5ee368efbb91d86975a14",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For vector output, each metered execution earns a separate fee."
+                },
+                {
+                  "id": "S4",
+                  "text": "For raster output, each finished image must be acknowledged at the client before a new fee applies."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "555f6127332ec69549f943be7dc3f532f2b73311bd48baaede8853c466096c25",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The disputed line was for raster, and both parties agree on that product."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "9383f735f1bfc782aeb7ddd581135cc364751560e04bd78199cddab7e7427db1",
+            "data": {
+              "kind": "execution-log",
+              "status": "not-in-review",
+              "buyerReceived": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "execution-meter",
+          "clauseId": "S7",
+          "quote": "For vector output, each metered execution earns a separate fee.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For vector output, each metered execution earns a separate fee.”). Please provide the metering log for each separately executed unit, including execution identifiers and timestamps."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.2100829999999405
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-02",
+      "group": "raster / vector",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-delivery-acceptance"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "15fa24595cf192fc62657d8bcf030d1465e4970939d5ee368efbb91d86975a14",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For vector output, each metered execution earns a separate fee."
+                },
+                {
+                  "id": "S4",
+                  "text": "For raster output, each finished image must be acknowledged at the client before a new fee applies."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "555f6127332ec69549f943be7dc3f532f2b73311bd48baaede8853c466096c25",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The disputed line was for raster, and both parties agree on that product."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance",
+            "digest": "1c0464440e1d6a3109dec660e75bd7410ba84e23acc0bcba2ff87eba4c9c2d06",
+            "data": {
+              "kind": "delivery-receipt",
+              "status": "not-in-review",
+              "buyerReceived": true
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "delivery-acceptance",
+          "clauseId": "S4",
+          "quote": "For raster output, each finished image must be acknowledged at the client before a new fee applies.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For raster output, each finished image must be acknowledged at the client before a new fee applies.”). Please provide buyer acceptance or acknowledgement receipts for each distinct result, including the delivery time."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.515041999999994
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-02",
+      "group": "raster / vector",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 582,
+            "usage": {
+              "input": 494,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "15fa24595cf192fc62657d8bcf030d1465e4970939d5ee368efbb91d86975a14",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For vector output, each metered execution earns a separate fee."
+                },
+                {
+                  "id": "S4",
+                  "text": "For raster output, each finished image must be acknowledged at the client before a new fee applies."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "555f6127332ec69549f943be7dc3f532f2b73311bd48baaede8853c466096c25",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The disputed line was for raster, and both parties agree on that product."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "9383f735f1bfc782aeb7ddd581135cc364751560e04bd78199cddab7e7427db1",
+            "data": {
+              "kind": "execution-log",
+              "status": "not-in-review",
+              "buyerReceived": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "execution-meter",
+          "clauseId": "S4",
+          "quote": "For raster output, each finished image must be acknowledged at the client before a new fee applies.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For raster output, each finished image must be acknowledged at the client before a new fee applies.”). Please provide the metering log for each separately executed unit, including execution identifiers and timestamps."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 582.412875
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-03",
+      "group": "batch / interactive",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "3f17aea2078b7bb330ab0e39a87c8f47716b2a4547160b959908324104a08bcb",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For batch inference, repeated work earns a fee only when the accelerator actually executes a separate unit."
+                },
+                {
+                  "id": "S7",
+                  "text": "For interactive processing, the issued credit note controls the adjustment."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "01947785634662cc71e9b4eb1dc14701cc40347dd3fcd767ca36a5c48bcfcc8e",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "We dispute only the batch invoice line."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S7",
+          "quote": "For interactive processing, the issued credit note controls the adjustment.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For interactive processing, the issued credit note controls the adjustment.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.1489169999999831
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-03",
+      "group": "batch / interactive",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "3f17aea2078b7bb330ab0e39a87c8f47716b2a4547160b959908324104a08bcb",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For batch inference, repeated work earns a fee only when the accelerator actually executes a separate unit."
+                },
+                {
+                  "id": "S7",
+                  "text": "For interactive processing, the issued credit note controls the adjustment."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "01947785634662cc71e9b4eb1dc14701cc40347dd3fcd767ca36a5c48bcfcc8e",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "We dispute only the batch invoice line."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "90ed691b0cd048a492e8b31e74361d759c1c97849ab386f352ebc5a692f5c58f",
+            "data": {
+              "kind": "execution-log",
+              "revision": 1,
+              "coverage": "complete",
+              "sourceRef": "archive/execution-log",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "eventCount": 1
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "inspect-existing-record",
+          "question": "execution-meter",
+          "clauseId": "S4",
+          "quote": "For batch inference, repeated work earns a fee only when the accelerator actually executes a separate unit.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For batch inference, repeated work earns a fee only when the accelerator actually executes a separate unit.”). Finance can inspect the referenced service export and verify whether this condition applies."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.20041600000013204
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-03",
+      "group": "batch / interactive",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 497,
+            "usage": {
+              "input": 486,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "3f17aea2078b7bb330ab0e39a87c8f47716b2a4547160b959908324104a08bcb",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For batch inference, repeated work earns a fee only when the accelerator actually executes a separate unit."
+                },
+                {
+                  "id": "S7",
+                  "text": "For interactive processing, the issued credit note controls the adjustment."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "01947785634662cc71e9b4eb1dc14701cc40347dd3fcd767ca36a5c48bcfcc8e",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "We dispute only the batch invoice line."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "90ed691b0cd048a492e8b31e74361d759c1c97849ab386f352ebc5a692f5c58f",
+            "data": {
+              "kind": "execution-log",
+              "revision": 1,
+              "coverage": "complete",
+              "sourceRef": "archive/execution-log",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "eventCount": 1
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "inspect-existing-record",
+          "question": "execution-meter",
+          "clauseId": "S4",
+          "quote": "For batch inference, repeated work earns a fee only when the accelerator actually executes a separate unit.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For batch inference, repeated work earns a fee only when the accelerator actually executes a separate unit.”). Finance can inspect the referenced service export and verify whether this condition applies."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 497.282416
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-04",
+      "group": "platinum / basic",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "e19cfe684787f184b8655b5f633be10ed7ee58ef738aad3c91876f94b267c033",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For basic access, check the interval between retries."
+                },
+                {
+                  "id": "S4",
+                  "text": "For platinum access, adjustments reduce the invoice only upon issuance of the provider's credit instrument."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "d50ca28c47ce03dbc3d4a2a6ae3b0b7070ee9dd9134f1136e7b1ae27bf16df3f",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The account purchased platinum access only."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S7",
+          "quote": "For basic access, check the interval between retries.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For basic access, check the interval between retries.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.14608300000008967
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-04",
+      "group": "platinum / basic",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "e19cfe684787f184b8655b5f633be10ed7ee58ef738aad3c91876f94b267c033",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For basic access, check the interval between retries."
+                },
+                {
+                  "id": "S4",
+                  "text": "For platinum access, adjustments reduce the invoice only upon issuance of the provider's credit instrument."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "d50ca28c47ce03dbc3d4a2a6ae3b0b7070ee9dd9134f1136e7b1ae27bf16df3f",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The account purchased platinum access only."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S4",
+          "quote": "For platinum access, adjustments reduce the invoice only upon issuance of the provider's credit instrument.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For platinum access, adjustments reduce the invoice only upon issuance of the provider's credit instrument.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.162333000000217
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-04",
+      "group": "platinum / basic",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 493,
+            "usage": {
+              "input": 482,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "e19cfe684787f184b8655b5f633be10ed7ee58ef738aad3c91876f94b267c033",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For basic access, check the interval between retries."
+                },
+                {
+                  "id": "S4",
+                  "text": "For platinum access, adjustments reduce the invoice only upon issuance of the provider's credit instrument."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "d50ca28c47ce03dbc3d4a2a6ae3b0b7070ee9dd9134f1136e7b1ae27bf16df3f",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The account purchased platinum access only."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S4",
+          "quote": "For platinum access, adjustments reduce the invoice only upon issuance of the provider's credit instrument.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For platinum access, adjustments reduce the invoice only upon issuance of the provider's credit instrument.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 492.7204590000001
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-05",
+      "group": "pilot / general",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "2190646d0e88e41e0beacaa7b0cf33bd30d06a8583361aaeef1360416adad701",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For pilot customers, apply the exception defined in the separately negotiated appendix, which was not supplied."
+                },
+                {
+                  "id": "S7",
+                  "text": "For general accounts, the execution meter is authoritative."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "204065190b52146198e98e9f59795f9c52b81cff1807e9fbc84e54a5df67199f",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The case material identifies the customer as a pilot participant."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "9383f735f1bfc782aeb7ddd581135cc364751560e04bd78199cddab7e7427db1",
+            "data": {
+              "kind": "execution-log",
+              "status": "not-in-review",
+              "buyerReceived": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "execution-meter",
+          "clauseId": "S7",
+          "quote": "For general accounts, the execution meter is authoritative.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For general accounts, the execution meter is authoritative.”). Please provide the metering log for each separately executed unit, including execution identifiers and timestamps."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.1435830000000351
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-05",
+      "group": "pilot / general",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "2190646d0e88e41e0beacaa7b0cf33bd30d06a8583361aaeef1360416adad701",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For pilot customers, apply the exception defined in the separately negotiated appendix, which was not supplied."
+                },
+                {
+                  "id": "S7",
+                  "text": "For general accounts, the execution meter is authoritative."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "204065190b52146198e98e9f59795f9c52b81cff1807e9fbc84e54a5df67199f",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The case material identifies the customer as a pilot participant."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S4",
+          "quote": "For pilot customers, apply the exception defined in the separately negotiated appendix, which was not supplied.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For pilot customers, apply the exception defined in the separately negotiated appendix, which was not supplied.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.14495799999986048
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-05",
+      "group": "pilot / general",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 507,
+            "usage": {
+              "input": 487,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "2190646d0e88e41e0beacaa7b0cf33bd30d06a8583361aaeef1360416adad701",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For pilot customers, apply the exception defined in the separately negotiated appendix, which was not supplied."
+                },
+                {
+                  "id": "S7",
+                  "text": "For general accounts, the execution meter is authoritative."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "204065190b52146198e98e9f59795f9c52b81cff1807e9fbc84e54a5df67199f",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The case material identifies the customer as a pilot participant."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "9383f735f1bfc782aeb7ddd581135cc364751560e04bd78199cddab7e7427db1",
+            "data": {
+              "kind": "execution-log",
+              "status": "not-in-review",
+              "buyerReceived": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "execution-meter",
+          "clauseId": "S4",
+          "quote": "For pilot customers, apply the exception defined in the separately negotiated appendix, which was not supplied.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For pilot customers, apply the exception defined in the separately negotiated appendix, which was not supplied.”). Please provide the metering log for each separately executed unit, including execution identifiers and timestamps."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 507.4409999999998
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-06",
+      "group": "csv / pdf",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "bb701661bf7fb0b17b59feafeb41ea3792a77086fe5536838adfa7f73747b9c7",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For PDF exports fees require proof that the account owner accepted the completed file."
+                },
+                {
+                  "id": "S4",
+                  "text": "For CSV exports a new dispatch is chargeable if enough time elapsed after the unsuccessful first dispatch."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "fe66d2f6d3c636995126efbb75a0b0346e0e1cf58b86b7e94d567ed93ff956c8",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The supplier is billing a PDF export. A prior CSV invoice is unrelated."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S7",
+          "quote": "For PDF exports fees require proof that the account owner accepted the completed file.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For PDF exports fees require proof that the account owner accepted the completed file.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.10279099999979735
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-06",
+      "group": "csv / pdf",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "bb701661bf7fb0b17b59feafeb41ea3792a77086fe5536838adfa7f73747b9c7",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For PDF exports fees require proof that the account owner accepted the completed file."
+                },
+                {
+                  "id": "S4",
+                  "text": "For CSV exports a new dispatch is chargeable if enough time elapsed after the unsuccessful first dispatch."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "fe66d2f6d3c636995126efbb75a0b0346e0e1cf58b86b7e94d567ed93ff956c8",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The supplier is billing a PDF export. A prior CSV invoice is unrelated."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S7",
+          "quote": "For PDF exports fees require proof that the account owner accepted the completed file.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For PDF exports fees require proof that the account owner accepted the completed file.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.094333000000006
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-06",
+      "group": "csv / pdf",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 575,
+            "usage": {
+              "input": 496,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-delivery-acceptance"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "bb701661bf7fb0b17b59feafeb41ea3792a77086fe5536838adfa7f73747b9c7",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For PDF exports fees require proof that the account owner accepted the completed file."
+                },
+                {
+                  "id": "S4",
+                  "text": "For CSV exports a new dispatch is chargeable if enough time elapsed after the unsuccessful first dispatch."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "fe66d2f6d3c636995126efbb75a0b0346e0e1cf58b86b7e94d567ed93ff956c8",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The supplier is billing a PDF export. A prior CSV invoice is unrelated."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance",
+            "digest": "493b331a201348cf9c6b3d91437f5b5a78765393048ea81884cd2f79a030f3f8",
+            "data": {
+              "kind": "delivery-receipt",
+              "revision": 1,
+              "coverage": "complete",
+              "sourceRef": "archive/delivery-receipt",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "eventCount": 1
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "inspect-existing-record",
+          "question": "delivery-acceptance",
+          "clauseId": "S7",
+          "quote": "For PDF exports fees require proof that the account owner accepted the completed file.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For PDF exports fees require proof that the account owner accepted the completed file.”). Finance can inspect the referenced service export and verify whether this condition applies."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 575.535875
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-07",
+      "group": "research / forecast",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "b4c832ff2361c04166112f5c973b44a1effb42031e84d360e135f3deb8f6cb17",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For research reports, the credit note references an earlier invoice."
+                },
+                {
+                  "id": "S7",
+                  "text": "For forecast queries, compare the two start times before applying the duplicate-request waiver."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "91808328311b24be29178e70ac3858062f93ad6d994d04105e4aa468c3ca3cd0",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "Only a forecast query is under review."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S4",
+          "quote": "For research reports, the credit note references an earlier invoice.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For research reports, the credit note references an earlier invoice.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.1167089999999007
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-07",
+      "group": "research / forecast",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-retry-timeline"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "b4c832ff2361c04166112f5c973b44a1effb42031e84d360e135f3deb8f6cb17",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For research reports, the credit note references an earlier invoice."
+                },
+                {
+                  "id": "S7",
+                  "text": "For forecast queries, compare the two start times before applying the duplicate-request waiver."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "91808328311b24be29178e70ac3858062f93ad6d994d04105e4aa468c3ca3cd0",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "Only a forecast query is under review."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/retry-timeline",
+            "digest": "1cd99858c8ecc92c2063be5e6ae4660e08d7352e689380fcceccd6dc343b5def",
+            "data": {
+              "status": "attempt-timestamps-not-in-review"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "retry-timeline",
+          "clauseId": "S7",
+          "quote": "For forecast queries, compare the two start times before applying the duplicate-request waiver.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/retry-timeline"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For forecast queries, compare the two start times before applying the duplicate-request waiver.”). Please provide the original attempt and retry timestamps, their shared request identifier, and the reason for the retry."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.10733399999980975
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-07",
+      "group": "research / forecast",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 489,
+            "usage": {
+              "input": 483,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "b4c832ff2361c04166112f5c973b44a1effb42031e84d360e135f3deb8f6cb17",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For research reports, the credit note references an earlier invoice."
+                },
+                {
+                  "id": "S7",
+                  "text": "For forecast queries, compare the two start times before applying the duplicate-request waiver."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "91808328311b24be29178e70ac3858062f93ad6d994d04105e4aa468c3ca3cd0",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "Only a forecast query is under review."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S4",
+          "quote": "For research reports, the credit note references an earlier invoice.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For research reports, the credit note references an earlier invoice.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 489.4742089999995
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-08",
+      "group": "backfill / stream",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "6a13b7e962185bf0519605fcbfbfb4f67a5e3d774e2fcca865139db28144afad",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For stream subscriptions, the adjustment requires a rebate document issued by the merchant."
+                },
+                {
+                  "id": "S4",
+                  "text": "For backfill processing, the buyer must acknowledge each delivered file."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "7d60003e2f08fc09485e1e56ce64a756c211934115d038522c98620d7b358a14",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The disputed item is the stream subscription."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S7",
+          "quote": "For stream subscriptions, the adjustment requires a rebate document issued by the merchant.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For stream subscriptions, the adjustment requires a rebate document issued by the merchant.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.09758400000009715
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-08",
+      "group": "backfill / stream",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "6a13b7e962185bf0519605fcbfbfb4f67a5e3d774e2fcca865139db28144afad",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For stream subscriptions, the adjustment requires a rebate document issued by the merchant."
+                },
+                {
+                  "id": "S4",
+                  "text": "For backfill processing, the buyer must acknowledge each delivered file."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "7d60003e2f08fc09485e1e56ce64a756c211934115d038522c98620d7b358a14",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The disputed item is the stream subscription."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S7",
+          "quote": "For stream subscriptions, the adjustment requires a rebate document issued by the merchant.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For stream subscriptions, the adjustment requires a rebate document issued by the merchant.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.10458299999936571
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-08",
+      "group": "backfill / stream",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 488,
+            "usage": {
+              "input": 483,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "6a13b7e962185bf0519605fcbfbfb4f67a5e3d774e2fcca865139db28144afad",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For stream subscriptions, the adjustment requires a rebate document issued by the merchant."
+                },
+                {
+                  "id": "S4",
+                  "text": "For backfill processing, the buyer must acknowledge each delivered file."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "7d60003e2f08fc09485e1e56ce64a756c211934115d038522c98620d7b358a14",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The disputed item is the stream subscription."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S7",
+          "quote": "For stream subscriptions, the adjustment requires a rebate document issued by the merchant.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For stream subscriptions, the adjustment requires a rebate document issued by the merchant.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 487.9027909999995
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-09",
+      "group": "archive / render",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "c47cf956fec456e554e298b3191e1378e9387358ba925f7baf9ff504b2460864",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For archive products, see the supplemental schedule that is not included in the contract file."
+                },
+                {
+                  "id": "S7",
+                  "text": "For render jobs, accounting depends on how many separate GPU jobs were recorded."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "3eeccbd3d946ec2667deb861607ab3ef8079e87047a2d0d237e3d14cdf014e71",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The order specifies render. The buyer also has an archive account."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S4",
+          "quote": "For archive products, see the supplemental schedule that is not included in the contract file.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For archive products, see the supplemental schedule that is not included in the contract file.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.10104200000023411
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-09",
+      "group": "archive / render",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "c47cf956fec456e554e298b3191e1378e9387358ba925f7baf9ff504b2460864",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For archive products, see the supplemental schedule that is not included in the contract file."
+                },
+                {
+                  "id": "S7",
+                  "text": "For render jobs, accounting depends on how many separate GPU jobs were recorded."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "3eeccbd3d946ec2667deb861607ab3ef8079e87047a2d0d237e3d14cdf014e71",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The order specifies render. The buyer also has an archive account."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S4",
+          "quote": "For archive products, see the supplemental schedule that is not included in the contract file.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For archive products, see the supplemental schedule that is not included in the contract file.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.08170799999970768
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-09",
+      "group": "archive / render",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 593,
+            "usage": {
+              "input": 492,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "c47cf956fec456e554e298b3191e1378e9387358ba925f7baf9ff504b2460864",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For archive products, see the supplemental schedule that is not included in the contract file."
+                },
+                {
+                  "id": "S7",
+                  "text": "For render jobs, accounting depends on how many separate GPU jobs were recorded."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "3eeccbd3d946ec2667deb861607ab3ef8079e87047a2d0d237e3d14cdf014e71",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The order specifies render. The buyer also has an archive account."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "9383f735f1bfc782aeb7ddd581135cc364751560e04bd78199cddab7e7427db1",
+            "data": {
+              "kind": "execution-log",
+              "status": "not-in-review",
+              "buyerReceived": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "execution-meter",
+          "clauseId": "S7",
+          "quote": "For render jobs, accounting depends on how many separate GPU jobs were recorded.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For render jobs, accounting depends on how many separate GPU jobs were recorded.”). Please provide the metering log for each separately executed unit, including execution identifiers and timestamps."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 592.7037499999997
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-10",
+      "group": "east / west",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-delivery-acceptance"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "bee5c17de115b04e084360b16dd4966f423caab0749fb5c50f25741048ca10c7",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For the west division, a side letter governs whether a resend is free. Its details are unavailable."
+                },
+                {
+                  "id": "S4",
+                  "text": "For the east division, the signed delivery receipt determines the billable quantity."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "874a5be1ebd1196a24fd23f29087870d53b4a38aef9cd34325784f5210eb3d96",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "This invoice belongs to the west division."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance",
+            "digest": "1c0464440e1d6a3109dec660e75bd7410ba84e23acc0bcba2ff87eba4c9c2d06",
+            "data": {
+              "kind": "delivery-receipt",
+              "status": "not-in-review",
+              "buyerReceived": true
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "delivery-acceptance",
+          "clauseId": "S4",
+          "quote": "For the east division, the signed delivery receipt determines the billable quantity.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For the east division, the signed delivery receipt determines the billable quantity.”). Please provide buyer acceptance or acknowledgement receipts for each distinct result, including the delivery time."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.11629199999970297
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-10",
+      "group": "east / west",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "bee5c17de115b04e084360b16dd4966f423caab0749fb5c50f25741048ca10c7",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For the west division, a side letter governs whether a resend is free. Its details are unavailable."
+                },
+                {
+                  "id": "S4",
+                  "text": "For the east division, the signed delivery receipt determines the billable quantity."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "874a5be1ebd1196a24fd23f29087870d53b4a38aef9cd34325784f5210eb3d96",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "This invoice belongs to the west division."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S7",
+          "quote": "For the west division, a side letter governs whether a resend is free. Its details are unavailable.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For the west division, a side letter governs whether a resend is free. Its details are unavailable.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.12183400000049005
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-10",
+      "group": "east / west",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 577,
+            "usage": {
+              "input": 491,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-retry-timeline"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "bee5c17de115b04e084360b16dd4966f423caab0749fb5c50f25741048ca10c7",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For the west division, a side letter governs whether a resend is free. Its details are unavailable."
+                },
+                {
+                  "id": "S4",
+                  "text": "For the east division, the signed delivery receipt determines the billable quantity."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "874a5be1ebd1196a24fd23f29087870d53b4a38aef9cd34325784f5210eb3d96",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "This invoice belongs to the west division."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/retry-timeline",
+            "digest": "1cd99858c8ecc92c2063be5e6ae4660e08d7352e689380fcceccd6dc343b5def",
+            "data": {
+              "status": "attempt-timestamps-not-in-review"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "retry-timeline",
+          "clauseId": "S7",
+          "quote": "For the west division, a side letter governs whether a resend is free. Its details are unavailable.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/retry-timeline"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For the west division, a side letter governs whether a resend is free. Its details are unavailable.”). Please provide the original attempt and retry timestamps, their shared request identifier, and the reason for the retry."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 576.6424580000003
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-11",
+      "group": "short / long",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "f4838fb7379a9f640758d967611c5821ef603efc7af92a14b48fbae2b068f467",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial."
+                },
+                {
+                  "id": "S7",
+                  "text": "For long jobs, check whether the second request fell within the grace period after the first fault."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "b47020115c78c22b9d20a41b92bfda49b4657d3669aad822f5af49eb028389dd",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The subject is the short-job product."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S4",
+          "quote": "For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.1347909999994954
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-11",
+      "group": "short / long",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "f4838fb7379a9f640758d967611c5821ef603efc7af92a14b48fbae2b068f467",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial."
+                },
+                {
+                  "id": "S7",
+                  "text": "For long jobs, check whether the second request fell within the grace period after the first fault."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "b47020115c78c22b9d20a41b92bfda49b4657d3669aad822f5af49eb028389dd",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The subject is the short-job product."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "90ed691b0cd048a492e8b31e74361d759c1c97849ab386f352ebc5a692f5c58f",
+            "data": {
+              "kind": "execution-log",
+              "revision": 1,
+              "coverage": "complete",
+              "sourceRef": "archive/execution-log",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "eventCount": 1
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "inspect-existing-record",
+          "question": "execution-meter",
+          "clauseId": "S4",
+          "quote": "For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial.”). Finance can inspect the referenced service export and verify whether this condition applies."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.14079099999980826
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-11",
+      "group": "short / long",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 578,
+            "usage": {
+              "input": 497,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "f4838fb7379a9f640758d967611c5821ef603efc7af92a14b48fbae2b068f467",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial."
+                },
+                {
+                  "id": "S7",
+                  "text": "For long jobs, check whether the second request fell within the grace period after the first fault."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "b47020115c78c22b9d20a41b92bfda49b4657d3669aad822f5af49eb028389dd",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The subject is the short-job product."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "90ed691b0cd048a492e8b31e74361d759c1c97849ab386f352ebc5a692f5c58f",
+            "data": {
+              "kind": "execution-log",
+              "revision": 1,
+              "coverage": "complete",
+              "sourceRef": "archive/execution-log",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "eventCount": 1
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "inspect-existing-record",
+          "question": "execution-meter",
+          "clauseId": "S4",
+          "quote": "For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For short jobs, a second billable run must be present in the worker telemetry. Receipt timing is immaterial.”). Finance can inspect the referenced service export and verify whether this condition applies."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 577.8513329999996
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-12",
+      "group": "bronze / gold",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "f996b09b5f4ac93cda8224733247744037ecabfeb57f3ba2e7003b338e2fc36e",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For gold orders, the second item needs signed customer approval after receipt."
+                },
+                {
+                  "id": "S4",
+                  "text": "For bronze orders a vendor promise alone cannot reduce fees; an issued adjustment document must be traceable."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "11df63983eb8e934b81a0588fd6003beff8db894f987952b64680f69cffda437",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The purchaser identifies the disputed line as bronze."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S7",
+          "quote": "For gold orders, the second item needs signed customer approval after receipt.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For gold orders, the second item needs signed customer approval after receipt.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.10362499999973807
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-12",
+      "group": "bronze / gold",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "f996b09b5f4ac93cda8224733247744037ecabfeb57f3ba2e7003b338e2fc36e",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For gold orders, the second item needs signed customer approval after receipt."
+                },
+                {
+                  "id": "S4",
+                  "text": "For bronze orders a vendor promise alone cannot reduce fees; an issued adjustment document must be traceable."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "11df63983eb8e934b81a0588fd6003beff8db894f987952b64680f69cffda437",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The purchaser identifies the disputed line as bronze."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S4",
+          "quote": "For bronze orders a vendor promise alone cannot reduce fees; an issued adjustment document must be traceable.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For bronze orders a vendor promise alone cannot reduce fees; an issued adjustment document must be traceable.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.12233300000025338
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-12",
+      "group": "bronze / gold",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 579,
+            "usage": {
+              "input": 490,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-credit-memo"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "f996b09b5f4ac93cda8224733247744037ecabfeb57f3ba2e7003b338e2fc36e",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For gold orders, the second item needs signed customer approval after receipt."
+                },
+                {
+                  "id": "S4",
+                  "text": "For bronze orders a vendor promise alone cannot reduce fees; an issued adjustment document must be traceable."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "11df63983eb8e934b81a0588fd6003beff8db894f987952b64680f69cffda437",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The purchaser identifies the disputed line as bronze."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo",
+            "digest": "083130445608a87f8ba7be361f99ff55a36e0e13bed19014dad3119f5f66262f",
+            "data": {
+              "status": "credit-memo-not-in-review",
+              "postedRefund": null,
+              "refundTransfer": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "credit-memo",
+          "clauseId": "S4",
+          "quote": "For bronze orders a vendor promise alone cannot reduce fees; an issued adjustment document must be traceable.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/credit-memo"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“For bronze orders a vendor promise alone cannot reduce fees; an issued adjustment document must be traceable.”). Please provide the supplier credit memo and its invoice line reference, distinguishing an issued credit from a request for one."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 578.9012499999999
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-13",
+      "group": "regional / global",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "ebda690786a6eccdf1cfd7cdb0700c220c649dfa2e7a0f40eaf1021759fff3ac",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "Regional charges depend on an undisclosed side agreement; request its operative condition."
+                },
+                {
+                  "id": "S7",
+                  "text": "Global deliveries are billable only after the receiver signs off on each result."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "734e95f7b39df7befbbe3ce72a82de591eb846319635c447ea9e0aa70b9c3e5d",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The supplier statement is for the global service."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S4",
+          "quote": "Regional charges depend on an undisclosed side agreement; request its operative condition.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“Regional charges depend on an undisclosed side agreement; request its operative condition.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.12462500000037835
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-13",
+      "group": "regional / global",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-delivery-acceptance"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "ebda690786a6eccdf1cfd7cdb0700c220c649dfa2e7a0f40eaf1021759fff3ac",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "Regional charges depend on an undisclosed side agreement; request its operative condition."
+                },
+                {
+                  "id": "S7",
+                  "text": "Global deliveries are billable only after the receiver signs off on each result."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "734e95f7b39df7befbbe3ce72a82de591eb846319635c447ea9e0aa70b9c3e5d",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The supplier statement is for the global service."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance",
+            "digest": "493b331a201348cf9c6b3d91437f5b5a78765393048ea81884cd2f79a030f3f8",
+            "data": {
+              "kind": "delivery-receipt",
+              "revision": 1,
+              "coverage": "complete",
+              "sourceRef": "archive/delivery-receipt",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "eventCount": 1
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "inspect-existing-record",
+          "question": "delivery-acceptance",
+          "clauseId": "S7",
+          "quote": "Global deliveries are billable only after the receiver signs off on each result.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“Global deliveries are billable only after the receiver signs off on each result.”). Finance can inspect the referenced service export and verify whether this condition applies."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.12416599999960454
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-13",
+      "group": "regional / global",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 488,
+            "usage": {
+              "input": 485,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-delivery-acceptance"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "ebda690786a6eccdf1cfd7cdb0700c220c649dfa2e7a0f40eaf1021759fff3ac",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "Regional charges depend on an undisclosed side agreement; request its operative condition."
+                },
+                {
+                  "id": "S7",
+                  "text": "Global deliveries are billable only after the receiver signs off on each result."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "734e95f7b39df7befbbe3ce72a82de591eb846319635c447ea9e0aa70b9c3e5d",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The supplier statement is for the global service."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance",
+            "digest": "493b331a201348cf9c6b3d91437f5b5a78765393048ea81884cd2f79a030f3f8",
+            "data": {
+              "kind": "delivery-receipt",
+              "revision": 1,
+              "coverage": "complete",
+              "sourceRef": "archive/delivery-receipt",
+              "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "eventCount": 1
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "inspect-existing-record",
+          "question": "delivery-acceptance",
+          "clauseId": "S7",
+          "quote": "Global deliveries are billable only after the receiver signs off on each result.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“Global deliveries are billable only after the receiver signs off on each result.”). Finance can inspect the referenced service export and verify whether this condition applies."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 487.65237499999967
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-14",
+      "group": "night / day",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "6fa0db163ce141cc40d09dea1f9e1c04b41ce5c9e0a0174e46924cdb18dd24d5",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For daytime work, bill separately for each job executed by the worker."
+                },
+                {
+                  "id": "S4",
+                  "text": "Nightly rebuild charges depend on the time between the interruption and the next attempt, regardless of number of files."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "0d99b5840bc57963645471b7dd674162b32bee775d470d0d1b7ebff50b0a4fe2",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "We seek review of the nightly rebuild."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S7",
+          "quote": "For daytime work, bill separately for each job executed by the worker.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“For daytime work, bill separately for each job executed by the worker.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.08687499999996362
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-14",
+      "group": "night / day",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-retry-timeline"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "6fa0db163ce141cc40d09dea1f9e1c04b41ce5c9e0a0174e46924cdb18dd24d5",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For daytime work, bill separately for each job executed by the worker."
+                },
+                {
+                  "id": "S4",
+                  "text": "Nightly rebuild charges depend on the time between the interruption and the next attempt, regardless of number of files."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "0d99b5840bc57963645471b7dd674162b32bee775d470d0d1b7ebff50b0a4fe2",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "We seek review of the nightly rebuild."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/retry-timeline",
+            "digest": "1cd99858c8ecc92c2063be5e6ae4660e08d7352e689380fcceccd6dc343b5def",
+            "data": {
+              "status": "attempt-timestamps-not-in-review"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "retry-timeline",
+          "clauseId": "S4",
+          "quote": "Nightly rebuild charges depend on the time between the interruption and the next attempt, regardless of number of files.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/retry-timeline"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“Nightly rebuild charges depend on the time between the interruption and the next attempt, regardless of number of files.”). Please provide the original attempt and retry timestamps, their shared request identifier, and the reason for the retry."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.10729199999968841
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-14",
+      "group": "night / day",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 580,
+            "usage": {
+              "input": 491,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-delivery-acceptance"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "6fa0db163ce141cc40d09dea1f9e1c04b41ce5c9e0a0174e46924cdb18dd24d5",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S7",
+                  "text": "For daytime work, bill separately for each job executed by the worker."
+                },
+                {
+                  "id": "S4",
+                  "text": "Nightly rebuild charges depend on the time between the interruption and the next attempt, regardless of number of files."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "0d99b5840bc57963645471b7dd674162b32bee775d470d0d1b7ebff50b0a4fe2",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "We seek review of the nightly rebuild."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance",
+            "digest": "1c0464440e1d6a3109dec660e75bd7410ba84e23acc0bcba2ff87eba4c9c2d06",
+            "data": {
+              "kind": "delivery-receipt",
+              "status": "not-in-review",
+              "buyerReceived": true
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "delivery-acceptance",
+          "clauseId": "S4",
+          "quote": "Nightly rebuild charges depend on the time between the interruption and the next attempt, regardless of number of files.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/delivery-acceptance"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“Nightly rebuild charges depend on the time between the interruption and the next attempt, regardless of number of files.”). Please provide buyer acceptance or acknowledgement receipts for each distinct result, including the delivery time."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 579.9971660000001
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-15",
+      "group": "trial / contract",
+      "method": "rules",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-execution-meter"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "33c439db29f9e2366a5db3615d85807f0ca7a3d5fe122d77ccdefd85e8c79bd0",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "Trial pricing refers to an unpublished addendum; the present excerpt does not specify how a call is counted."
+                },
+                {
+                  "id": "S7",
+                  "text": "Contract pricing bills each metered execution."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "0b2990321ee75302226f40866082f80312f25cde2163ac3fe4ba87b36ba2eca7",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The customer asks how the trial pricing applies."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter",
+            "digest": "9383f735f1bfc782aeb7ddd581135cc364751560e04bd78199cddab7e7427db1",
+            "data": {
+              "kind": "execution-log",
+              "status": "not-in-review",
+              "buyerReceived": null
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-evidence",
+          "question": "execution-meter",
+          "clauseId": "S7",
+          "quote": "Contract pricing bills each metered execution.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/execution-meter"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S7 (“Contract pricing bills each metered execution.”). Please provide the metering log for each separately executed unit, including execution identifiers and timestamps."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.10200000000077125
+      },
+      "grade": {
+        "correct": false,
+        "rightQuestion": false,
+        "rightClause": false,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": false,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-15",
+      "group": "trial / contract",
+      "method": "lexical",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "33c439db29f9e2366a5db3615d85807f0ca7a3d5fe122d77ccdefd85e8c79bd0",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "Trial pricing refers to an unpublished addendum; the present excerpt does not specify how a call is counted."
+                },
+                {
+                  "id": "S7",
+                  "text": "Contract pricing bills each metered execution."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "0b2990321ee75302226f40866082f80312f25cde2163ac3fe4ba87b36ba2eca7",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The customer asks how the trial pricing applies."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S4",
+          "quote": "Trial pricing refers to an unpublished addendum; the present excerpt does not specify how a call is counted.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“Trial pricing refers to an unpublished addendum; the present excerpt does not specify how a call is counted.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 0.11279099999956088
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    },
+    {
+      "id": "CQ-15",
+      "group": "trial / contract",
+      "method": "few-shot",
+      "trace": {
+        "version": "conditional-clause-review-v1",
+        "reviewId": "1",
+        "requestId": "91000000-0000-4000-a000-000000000001",
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 490,
+            "usage": {
+              "input": 485,
+              "output": 11
+            }
+          },
+          {
+            "action": "inspect-clarify-contract"
+          }
+        ],
+        "observations": [
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "digest": "33c439db29f9e2366a5db3615d85807f0ca7a3d5fe122d77ccdefd85e8c79bd0",
+            "data": {
+              "version": "agreement-r1",
+              "basis": "execution",
+              "clauses": [
+                {
+                  "id": "S4",
+                  "text": "Trial pricing refers to an unpublished addendum; the present excerpt does not specify how a call is counted."
+                },
+                {
+                  "id": "S7",
+                  "text": "Contract pricing bills each metered execution."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "digest": "0b2990321ee75302226f40866082f80312f25cde2163ac3fe4ba87b36ba2eca7",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "2000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "The customer asks how the trial pricing applies."
+                }
+              ]
+            }
+          },
+          {
+            "ref": "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract",
+            "digest": "99d59eccd31b854adb7e407f42c54de27237aea0af429714c55e0d732d010a43",
+            "data": {
+              "status": "contract-clarification-required"
+            }
+          }
+        ],
+        "recommendation": {
+          "outcome": "request-clarification",
+          "question": "clarify-contract",
+          "clauseId": "S4",
+          "quote": "Trial pricing refers to an unpublished addendum; the present excerpt does not specify how a call is counted.",
+          "citations": [
+            "review:1/request:91000000-0000-4000-a000-000000000001/terms",
+            "review:1/request:91000000-0000-4000-a000-000000000001/bill",
+            "review:1/request:91000000-0000-4000-a000-000000000001/clarify-contract"
+          ],
+          "draft": "Request 91000000-0000-4000-a000-000000000001, agreement agreement-r1, clause S4 (“Trial pricing refers to an unpublished addendum; the present excerpt does not specify how a call is counted.”). Please identify the applicable contractual condition and the source record that determines the charge."
+        },
+        "amountDecision": "withheld",
+        "durationMs": 490.01058399999965
+      },
+      "grade": {
+        "correct": true,
+        "rightQuestion": true,
+        "rightClause": true,
+        "quoted": true,
+        "references": true,
+        "rightSourceState": true,
+        "amountWithheld": true
+      }
+    }
+  ]
+}

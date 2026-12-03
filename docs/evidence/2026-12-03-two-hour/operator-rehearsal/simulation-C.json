@@ -1,0 +1,203 @@
+{
+  "protocol": "supplier-fee-operator-pilot-v1",
+  "packetDigest": "9e3f456a016a6b43b2d4f902e2e065d535dd42f43225e60f71e40fc73500381b",
+  "cohort": "C",
+  "participant": "simulation-C",
+  "provenance": "automated-simulation",
+  "consent": true,
+  "completed": true,
+  "rows": [
+    {
+      "id": "Q-09",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-10",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "credit-memo",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-11",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "provider-price",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-12",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "plan-configuration",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-01",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "usage-quantity",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-02",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-03",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "provider-price",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-04",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "delivery-acceptance",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-05",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "dedup-retention",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-06",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "retry-timeline",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-07",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p2"
+      ],
+      "choice": "plan-configuration",
+      "changed": 0,
+      "escalated": false,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    },
+    {
+      "id": "Q-08",
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "supports": [
+        "p1"
+      ],
+      "choice": "clarify-contract",
+      "changed": 0,
+      "escalated": true,
+      "skipped": false,
+      "wallMs": 0,
+      "visibleMs": 0
+    }
+  ]
+}

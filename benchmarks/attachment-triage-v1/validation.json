@@ -1,0 +1,92 @@
+[
+  {
+    "family": "validation-ready-03",
+    "text": "Billing operations received this packet. The attached usage supplement names billable bytes. A raw count is outstanding.",
+    "label": "ready"
+  },
+  {
+    "family": "validation-review-03",
+    "text": "Case file: Two eligible accounts occupy one invoice line; no source identifies the actual plan.",
+    "label": "review"
+  },
+  {
+    "family": "validation-ready-02",
+    "text": "Case file: The legal text directly makes an acknowledged receipt decisive. An unrelated escalation directory is absent.",
+    "label": "ready"
+  },
+  {
+    "family": "validation-review-01",
+    "text": "Case file: Executed schedules disagree about who must sign. Both purport to control.",
+    "label": "review"
+  },
+  {
+    "family": "validation-missing-02",
+    "text": "Case file: Only the omitted amount rider defines the test; invoice labels are descriptive.",
+    "label": "missing"
+  },
+  {
+    "family": "validation-missing-03",
+    "text": "Case file: The base agreement provides no decision criterion and its referenced binding leaf is absent.",
+    "label": "missing"
+  },
+  {
+    "family": "validation-review-01",
+    "text": "Billing operations received this packet. Executed schedules disagree about who must sign. Both purport to control.",
+    "label": "review"
+  },
+  {
+    "family": "validation-review-02",
+    "text": "Case file: A proposed rate switch has an uncertain start date relative to this order.",
+    "label": "review"
+  },
+  {
+    "family": "validation-missing-01",
+    "text": "Billing operations received this packet. An offsite document sets the sole charging definition. No copy has been received.",
+    "label": "missing"
+  },
+  {
+    "family": "validation-missing-03",
+    "text": "Billing operations received this packet. The base agreement provides no decision criterion and its referenced binding leaf is absent.",
+    "label": "missing"
+  },
+  {
+    "family": "validation-missing-02",
+    "text": "Billing operations received this packet. Only the omitted amount rider defines the test; invoice labels are descriptive.",
+    "label": "missing"
+  },
+  {
+    "family": "validation-ready-01",
+    "text": "Billing operations received this packet. A completed render gets a fee if the second job has its own execution record. The seller must send that record.",
+    "label": "ready"
+  },
+  {
+    "family": "validation-review-03",
+    "text": "Billing operations received this packet. Two eligible accounts occupy one invoice line; no source identifies the actual plan.",
+    "label": "review"
+  },
+  {
+    "family": "validation-missing-01",
+    "text": "Case file: An offsite document sets the sole charging definition. No copy has been received.",
+    "label": "missing"
+  },
+  {
+    "family": "validation-ready-01",
+    "text": "Case file: A completed render gets a fee if the second job has its own execution record. The seller must send that record.",
+    "label": "ready"
+  },
+  {
+    "family": "validation-ready-02",
+    "text": "Billing operations received this packet. The legal text directly makes an acknowledged receipt decisive. An unrelated escalation directory is absent.",
+    "label": "ready"
+  },
+  {
+    "family": "validation-review-02",
+    "text": "Billing operations received this packet. A proposed rate switch has an uncertain start date relative to this order.",
+    "label": "review"
+  },
+  {
+    "family": "validation-ready-03",
+    "text": "Case file: The attached usage supplement names billable bytes. A raw count is outstanding.",
+    "label": "ready"
+  }
+]

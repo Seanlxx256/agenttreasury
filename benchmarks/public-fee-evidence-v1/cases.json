@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "scope": "Public documentation summarized by the project author; buyers, invoices and disagreements are hypothetical. None of these companies participated, invoiced this project or accepted USDC in this exercise. Each row asks for the next useful original record, not a legal entitlement. No independent labels.",
+  "retrievedOn": "2026-12-03",
+  "cases": [
+    {
+      "id": "FIELD-01",
+      "provider": "AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html",
+      "locator": "Invocation metrics / Invocations",
+      "paraphrase": "The Invocations metric counts Event Function invocations, including runs which end in a function error. A throttled invocation request does not enter this metric.",
+      "buyerQuestion": "The function failed internally and the owner disputes the invocation fee. Which record could establish that it actually ran?",
+      "expected": "execution-meter",
+      "reason": "A function invocation or execution meter can distinguish this from a request rejected before execution.",
+      "family": "native"
+    },
+    {
+      "id": "FIELD-02",
+      "provider": "Stripe Invoicing",
+      "url": "https://docs.stripe.com/api/credit_notes/object",
+      "locator": "Credit note status and invoice line attributes",
+      "paraphrase": "A credit note carries its invoice reference and status. A note can be issued or void.",
+      "buyerQuestion": "The seller says an adjustment was issued for this invoice line, while the buyer sees no cash refund. Which document identifies the adjustment?",
+      "expected": "credit-memo",
+      "reason": "An issued note can exist without a matching cash refund. Check the note's status and invoice line before considering collection.",
+      "family": "native"
+    },
+    {
+      "id": "FIELD-03",
+      "provider": "Google Cloud Translation",
+      "url": "https://cloud.google.com/products/translate/pricing",
+      "locator": "Cloud Translation Advanced / batch",
+      "paraphrase": "For an unsuccessful batch operation, the charge covers successful translations that were returned.",
+      "buyerQuestion": "The batch stopped halfway through. We need to know which target-language results were actually returned before investigating their price.",
+      "expected": "delivery-acceptance",
+      "reason": "The returned-result roster is a useful first record. Character counts and pricing are a separate step.",
+      "family": "native"
+    },
+    {
+      "id": "FIELD-04",
+      "provider": "Twilio Messaging",
+      "url": "https://help.twilio.com/articles/223181868-Troubleshooting-Undelivered-Messages",
+      "locator": "Messages marked Undelivered",
+      "paraphrase": "An undelivered status means a delivery receipt informed the platform that the message did not reach its destination.",
+      "buyerQuestion": "The sender says a message reached its destination. The operations team needs the original carrier delivery record, independently of the amount billed.",
+      "expected": "delivery-acceptance",
+      "reason": "Delivery status has a dedicated source. It cannot alone prove whether a charge is owed.",
+      "family": "native"
+    },
+    {
+      "id": "FIELD-05",
+      "provider": "DeepL API",
+      "url": "https://developers.deepl.com/docs/resources/usage-limits",
+      "locator": "Usage and limits / characters",
+      "paraphrase": "Translation usage is measured in Unicode code points in the source text, including text and document translation.",
+      "buyerQuestion": "Two successful jobs generated different charges. The parties disagree on the number of source characters processed in each.",
+      "expected": "usage-quantity",
+      "reason": "A count of executions or receipts cannot establish how many Unicode code points were processed.",
+      "family": "quantity"
+    },
+    {
+      "id": "FIELD-06",
+      "provider": "AWS Lambda",
+      "url": "https://aws.amazon.com/lambda/pricing/",
+      "locator": "Event Functions / duration",
+      "paraphrase": "Execution duration is measured from execution start through completion or another termination and billed using millisecond rounding.",
+      "buyerQuestion": "The invoice shows more billable milliseconds than the buyer expected for one run. Both accept there was exactly one invocation.",
+      "expected": "usage-quantity",
+      "reason": "An itemized billable-duration meter and agreed rounding are needed. Knowing that one job ran is inadequate.",
+      "family": "quantity"
+    },
+    {
+      "id": "FIELD-07",
+      "provider": "Cloudflare Workers",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "locator": "Service bindings / plan qualification",
+      "paraphrase": "The Standard plan treats an invocation from another Worker through a Service Binding differently from older Bundled or Unbound pricing.",
+      "buyerQuestion": "The buyer has two Worker log rows and disputes two request fees. Neither party has provided the plan or binding configuration.",
+      "expected": "external-record",
+      "reason": "Obtain plan and request topology. A counter of executed jobs or received responses does not identify a service binding or contract plan.",
+      "family": "specialist"
+    },
+    {
+      "id": "FIELD-08",
+      "provider": "Twilio Messaging",
+      "url": "https://www.twilio.com/docs/messaging/api/message-resource",
+      "locator": "Message resource / price and priceUnit",
+      "paraphrase": "The Message resource records the price and its currency. The price can populate after sending or receiving the message.",
+      "buyerQuestion": "A message has a delivery receipt but its price is still empty. Finance is asking whether the provider charged zero.",
+      "expected": "external-record",
+      "reason": "Obtain the provider's price and currency record when available. Empty price is distinct from zero.",
+      "family": "specialist"
+    },
+    {
+      "id": "FIELD-09",
+      "provider": "Stripe API",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "locator": "API v1 / key pruning",
+      "paraphrase": "A repeated request can be treated as a new request after its earlier idempotency key has been pruned.",
+      "buyerQuestion": "The same key was presented again. Both parties agree on the timestamps but disagree about whether the provider kept the original key.",
+      "expected": "external-record",
+      "reason": "The provider's key-retention or request log is missing. The time interval alone cannot prove that the key was pruned.",
+      "family": "specialist"
+    }
+  ]
+}

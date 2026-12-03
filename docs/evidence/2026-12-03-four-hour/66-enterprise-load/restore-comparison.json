@@ -1,0 +1,126 @@
+{
+  "before": {
+    "supplier_billing_terms": {
+      "rows": 2,
+      "sha256": "49099e79d92db0eb058d61d9453840a3f32499f22cb1b7e41d7decc568e3b59d"
+    },
+    "supplier_service_evidence": {
+      "rows": 98,
+      "sha256": "443cbe0e86ebbb1aad114e334979e344e29c05d7567a1d3d9169f9b5f946f370"
+    },
+    "supplier_statements": {
+      "rows": 2,
+      "sha256": "b4920c3a98fc3fd82614db3c808e75f1c28e87b26a448577bbe34ef540925077"
+    },
+    "supplier_statement_reviews": {
+      "rows": 2,
+      "sha256": "cf2752944eda2176878640ffb3147182f1889992a12a10b933991a327ca6226a"
+    },
+    "supplier_review_captures": {
+      "rows": 2,
+      "sha256": "45223fb535cbde5c45da4e9d4accf605dcb5ffcb9cd947b4239517a23d94cc57"
+    },
+    "supplier_statement_decisions": {
+      "rows": 1,
+      "sha256": "687ee4f9be41995e7bcf70537bae7a449ca7e9f7d9017cf9ec808747bbbb3f82"
+    },
+    "supplier_fee_cases": {
+      "rows": 1,
+      "sha256": "3d5f5c50cd45ac0736960c2370213e004fdb43a3d9b553ad896a11e748214a1f"
+    },
+    "supplier_fee_case_events": {
+      "rows": 1,
+      "sha256": "7143779f8b193f02bc46962296f65f70f12036af4a5061bd9620c32b333f8393"
+    },
+    "operator_advisory_runs": {
+      "rows": 3,
+      "sha256": "4796d466dbe1d59b429ed864490ab8743bb74b582968bee1ae7be530ff879f3d"
+    },
+    "operator_advisory_attempt_events": {
+      "rows": 6,
+      "sha256": "12b7c55f8bf1e4344e1456898b955380e530f352811181d02cf6faeef0e348a5"
+    },
+    "operator_access_denials": {
+      "rows": 4155,
+      "sha256": "ed54891c17db53d9f0436b89888792669f563ff23d8c61990c086296d223349c"
+    },
+    "simulated_distribution_reviews": {
+      "rows": 1,
+      "sha256": "66a52c3897df6c33facaf2cef5cb83328daed2c04f2b482d9b160e4209656628"
+    },
+    "gateway_investigation_work_items": {
+      "rows": 1,
+      "sha256": "68f62196554b42f3d0a10fd0a4cce7f06b11057cc19ba0775d8f91a7b759740f"
+    },
+    "gateway_payment_journal": {
+      "rows": 100,
+      "sha256": "beecffe814a46a33c97d79499c37d51b336ff2de121519d21ad8c382e449a474"
+    },
+    "gateway_refund_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "after": {
+    "supplier_billing_terms": {
+      "rows": 2,
+      "sha256": "49099e79d92db0eb058d61d9453840a3f32499f22cb1b7e41d7decc568e3b59d"
+    },
+    "supplier_service_evidence": {
+      "rows": 98,
+      "sha256": "443cbe0e86ebbb1aad114e334979e344e29c05d7567a1d3d9169f9b5f946f370"
+    },
+    "supplier_statements": {
+      "rows": 2,
+      "sha256": "b4920c3a98fc3fd82614db3c808e75f1c28e87b26a448577bbe34ef540925077"
+    },
+    "supplier_statement_reviews": {
+      "rows": 2,
+      "sha256": "cf2752944eda2176878640ffb3147182f1889992a12a10b933991a327ca6226a"
+    },
+    "supplier_review_captures": {
+      "rows": 2,
+      "sha256": "45223fb535cbde5c45da4e9d4accf605dcb5ffcb9cd947b4239517a23d94cc57"
+    },
+    "supplier_statement_decisions": {
+      "rows": 1,
+      "sha256": "687ee4f9be41995e7bcf70537bae7a449ca7e9f7d9017cf9ec808747bbbb3f82"
+    },
+    "supplier_fee_cases": {
+      "rows": 1,
+      "sha256": "3d5f5c50cd45ac0736960c2370213e004fdb43a3d9b553ad896a11e748214a1f"
+    },
+    "supplier_fee_case_events": {
+      "rows": 1,
+      "sha256": "7143779f8b193f02bc46962296f65f70f12036af4a5061bd9620c32b333f8393"
+    },
+    "operator_advisory_runs": {
+      "rows": 3,
+      "sha256": "4796d466dbe1d59b429ed864490ab8743bb74b582968bee1ae7be530ff879f3d"
+    },
+    "operator_advisory_attempt_events": {
+      "rows": 6,
+      "sha256": "12b7c55f8bf1e4344e1456898b955380e530f352811181d02cf6faeef0e348a5"
+    },
+    "operator_access_denials": {
+      "rows": 4155,
+      "sha256": "ed54891c17db53d9f0436b89888792669f563ff23d8c61990c086296d223349c"
+    },
+    "simulated_distribution_reviews": {
+      "rows": 1,
+      "sha256": "66a52c3897df6c33facaf2cef5cb83328daed2c04f2b482d9b160e4209656628"
+    },
+    "gateway_investigation_work_items": {
+      "rows": 1,
+      "sha256": "68f62196554b42f3d0a10fd0a4cce7f06b11057cc19ba0775d8f91a7b759740f"
+    },
+    "gateway_payment_journal": {
+      "rows": 100,
+      "sha256": "beecffe814a46a33c97d79499c37d51b336ff2de121519d21ad8c382e449a474"
+    },
+    "gateway_refund_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

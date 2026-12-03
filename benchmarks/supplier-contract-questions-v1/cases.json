@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "provenance": "Author-created synthetic development cases. Expected evidence topics are not independent human labels.",
+  "cases": [
+    {
+      "id": "SC-01",
+      "group": "Instruction phrasing",
+      "clause": "The retry window must be measured before a second call can be charged.",
+      "note": "Our invoice lists two calls. We believe the second fee was due.",
+      "expected": "retry-timeline",
+      "existingExport": false
+    },
+    {
+      "id": "SC-02",
+      "group": "Instruction phrasing",
+      "clause": "Proof of buyer acceptance is required before the second unit may be charged.",
+      "note": "We issued two requests, and the buyer received one report.",
+      "expected": "delivery-acceptance",
+      "existingExport": false
+    },
+    {
+      "id": "SC-03",
+      "group": "Recorded business event",
+      "clause": "The execution log determines whether the second run is separately chargeable.",
+      "note": "Our invoice lists two calls. We believe the second fee was due.",
+      "expected": "execution-meter",
+      "existingExport": false
+    },
+    {
+      "id": "SC-04",
+      "group": "Recorded business event",
+      "clause": "A supplier credit memo offsets the next statement after a service interruption.",
+      "note": "We issued two requests, and the buyer received one report.",
+      "expected": "credit-memo",
+      "existingExport": false
+    },
+    {
+      "id": "SC-05",
+      "group": "Paraphrased contract",
+      "clause": "Do not charge for sending the same job again before a quarter of an hour has elapsed since the first timeout.",
+      "note": "Our invoice lists two calls. We believe the second fee was due.",
+      "expected": "retry-timeline",
+      "existingExport": false
+    },
+    {
+      "id": "SC-06",
+      "group": "Paraphrased contract",
+      "clause": "A second result is billable only after the customer confirms that specific result arrived.",
+      "note": "We issued two requests, and the buyer received one report.",
+      "expected": "delivery-acceptance",
+      "existingExport": false
+    },
+    {
+      "id": "SC-07",
+      "group": "Independent support",
+      "clause": "Invoice a repeat attempt only if the compute worker actually ran another separately identifiable job.",
+      "note": "Our invoice lists two calls. We believe the second fee was due.",
+      "expected": "execution-meter",
+      "existingExport": false
+    },
+    {
+      "id": "SC-08",
+      "group": "Independent support",
+      "clause": "Reduce the amount due only when the supplier issued the promised rebate against this invoice.",
+      "note": "We issued two requests, and the buyer received one report.",
+      "expected": "credit-memo",
+      "existingExport": false
+    },
+    {
+      "id": "SC-09",
+      "group": "Negated distractor",
+      "clause": "A delivery receipt is unnecessary. Count a second charge only when the worker actually performed another job.",
+      "note": "Our invoice lists two calls. We believe the second fee was due.",
+      "expected": "execution-meter",
+      "existingExport": false
+    },
+    {
+      "id": "SC-10",
+      "group": "Negated distractor",
+      "clause": "The execution log does not determine this fee. It depends on how soon the second attempt followed the timeout.",
+      "note": "We issued two requests, and the buyer received one report.",
+      "expected": "retry-timeline",
+      "existingExport": false
+    },
+    {
+      "id": "SC-11",
+      "group": "Negated distractor",
+      "clause": "A credit memo is irrelevant here. Charge only when the buyer confirms that it received the second result.",
+      "note": "Our invoice lists two calls. We believe the second fee was due.",
+      "expected": "delivery-acceptance",
+      "existingExport": false
+    },
+    {
+      "id": "SC-12",
+      "group": "Negated distractor",
+      "clause": "A retry window has no bearing on this adjustment. The fee depends on the provider actually issuing a rebate.",
+      "note": "We issued two requests, and the buyer received one report.",
+      "expected": "credit-memo",
+      "existingExport": false
+    },
+    {
+      "id": "SC-13",
+      "group": "Ambiguity",
+      "clause": "Second attempts are subject to the customary exception agreed separately by the parties.",
+      "note": "Our invoice lists two calls. We believe the second fee was due.",
+      "expected": "clarify-contract",
+      "existingExport": false
+    },
+    {
+      "id": "SC-14",
+      "group": "Ambiguity",
+      "clause": "Apply the adjustment according to Schedule X. Schedule X is absent from the supplied agreement.",
+      "note": "We issued two requests, and the buyer received one report.",
+      "expected": "clarify-contract",
+      "existingExport": false
+    },
+    {
+      "id": "SC-15",
+      "group": "Available export",
+      "clause": "Bill for separately metered units actually recorded in the job history.",
+      "note": "Our invoice lists two calls. We believe the second fee was due.",
+      "expected": "execution-meter",
+      "existingExport": true
+    },
+    {
+      "id": "SC-16",
+      "group": "Available export",
+      "clause": "Only the signed receipt for the returned result establishes the additional billable delivery.",
+      "note": "We issued two requests, and the buyer received one report.",
+      "expected": "delivery-acceptance",
+      "existingExport": true
+    }
+  ]
+}

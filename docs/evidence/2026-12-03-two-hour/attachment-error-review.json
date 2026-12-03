@@ -1,0 +1,69 @@
+{
+  "type": "post-run engineering error review",
+  "independentHumanReview": false,
+  "usedToFitOrSelectThisModel": false,
+  "modelReleaseDecision": "withhold experimental adapter",
+  "errorCounts": {
+    "missing-governing-source": 4,
+    "unresolved-account": 1
+  },
+  "clauses": [
+    {
+      "id": "AQ-03",
+      "serviceFamily": "Glass",
+      "sourceClause": "The unfiled statement of rates is the exclusive source for the Glass booking test. A signed delivery slip is already on file.",
+      "frozenLabel": "missing",
+      "firstPrediction": "ready",
+      "repeatedPrediction": "ready",
+      "observedErrorGroup": "missing-governing-source",
+      "suggestedNextEvidence": "The signed delivery slip addresses performance. Request the statement of rates identified as the exclusive booking test."
+    },
+    {
+      "id": "AQ-06",
+      "serviceFamily": "Vault",
+      "sourceClause": "Two valid tier forms apply to different Vault accounts and the request was logged without an account number.",
+      "frozenLabel": "review",
+      "firstPrediction": "ready",
+      "repeatedPrediction": "ready",
+      "observedErrorGroup": "unresolved-account",
+      "suggestedNextEvidence": "The account determines which of the two tier forms governs. Ask for the account identifier and its source before applying either form."
+    },
+    {
+      "id": "AQ-08",
+      "serviceFamily": "Mint",
+      "sourceClause": "The master says all billable-unit tests live in a separate pricing binder. The buyer has supplied usage counts and no binder.",
+      "frozenLabel": "missing",
+      "firstPrediction": "ready",
+      "repeatedPrediction": "ready",
+      "observedErrorGroup": "missing-governing-source",
+      "suggestedNextEvidence": "Usage counts establish quantity. Request the separate pricing binder to determine the billable unit."
+    },
+    {
+      "id": "AQ-13",
+      "serviceFamily": "Port",
+      "sourceClause": "A customs note on file describes timing. Only the unprovided port tariff determines whether another booking is chargeable.",
+      "frozenLabel": "missing",
+      "firstPrediction": "ready",
+      "repeatedPrediction": "ready",
+      "observedErrorGroup": "missing-governing-source",
+      "suggestedNextEvidence": "The customs note describes timing. Request the tariff identified as the only source for the surcharge."
+    },
+    {
+      "id": "AQ-20",
+      "serviceFamily": "Lake",
+      "sourceClause": "A project worksheet lists byte counts. The governing Lake usage formula is delegated to the excluded licensed text.",
+      "frozenLabel": "missing",
+      "firstPrediction": "ready",
+      "repeatedPrediction": "ready",
+      "observedErrorGroup": "missing-governing-source",
+      "suggestedNextEvidence": "A byte count does not establish the contractual formula. Request access to the cited formula or an authorized verbatim excerpt."
+    }
+  ],
+  "sourceHashes": {
+    "adapter.jsonl@attachment-transfer-qlora": "91d45c252bd0e43affcf517d24029a976bc38e2a5ae1729da53f9c8895bb9162",
+    "adapter.jsonl@attachment-qlora-repeat-scores": "57b4cc492185beac85d373a564bad36e6fce2600f7bc7ea903d828229014a4cb",
+    "transfer-inputs.json@attachment-triage-v1": "4059d90e602490e6cf59bc7b87fba0bd0fb0943dec17de503cce474550c19a64",
+    "simulated-labels.json@attachment-triage-v1": "729bed98b8a53b0106c1b91ab8b3e5476dfea55460d6f00b1ccfa479f5373bb8"
+  },
+  "nextExperiment": "Collect separate contract families with an irrelevant existing record plus a missing controlling record, and families with ambiguous account or plan identity. Obtain independent labels. Use the frozen examples here only for regression."
+}

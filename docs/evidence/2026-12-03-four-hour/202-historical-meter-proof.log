@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "receiptSha256": "d2bd3fdf49c50940b1ffa45bd7f07d5a6b29f220e35d1f2751c13eff1e67b662",
+  "externallyPinned": true,
+  "statement": "March-translation-usage",
+  "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4",
+  "originalAgreement": true,
+  "verifiedSourceRecords": 2,
+  "groundedObservations": 5,
+  "adviceStatus": "finished",
+  "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+}

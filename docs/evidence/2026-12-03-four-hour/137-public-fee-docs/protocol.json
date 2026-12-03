@@ -1,0 +1,14 @@
+{
+  "datasetSha256": "d51dca359d81826cf0fc24be44c98c1b7b0b066c5e942e26442f8abe31cf3406",
+  "methods": [
+    "lexical",
+    "few-shot"
+  ],
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "scope": "Public documentation summarized by the project author; buyers, invoices and disagreements are hypothetical. None of these companies participated, invoiced this project or accepted USDC in this exercise. Each row asks for the next useful original record, not a legal entitlement. No independent labels.",
+  "protocol": "Use a single author-paraphrased public paragraph and hypothetical question. Resolve source text separately. The original five-action selectors run unchanged. Mark an exact record type separately from an explicit request for clarification; withholding money is a different check."
+}

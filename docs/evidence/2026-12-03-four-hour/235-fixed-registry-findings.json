@@ -1,0 +1,9 @@
+{
+  "registry": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+  "observedAt": "2026-12-02T21:52:42.737Z",
+  "components": 85,
+  "uniqueNames": 84,
+  "inventorySha256": "ca1fa09fff3a65e2a6c6f2655d2273c9790382806c2f274248b986a0561951d8",
+  "findings": [],
+  "scope": "Known registry advisories matched to installed public npm versions at query time. Application behavior, deployment and unpublished issues require other evidence."
+}

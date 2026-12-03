@@ -1,0 +1,322 @@
+[
+  {
+    "id": "AT-01",
+    "profile": "core",
+    "agreement": "Atlas",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "For Atlas the absent Dispatch Schedule sets the entire test for an additional dispatch fee. A scan is used for package tracking."
+      },
+      {
+        "id": "p2",
+        "text": "Archive: File retention is ninety days."
+      }
+    ],
+    "dispute": "Atlas — Were two dispatches chargeable? The carrier sent a list of scans."
+  },
+  {
+    "id": "AT-02",
+    "profile": "core",
+    "agreement": "Atlas",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Archive: File retention is ninety days."
+      },
+      {
+        "id": "p2",
+        "text": "For Atlas an additional dispatch is billed only when a second worker actually ran a dispatch job. The missing format schedule only specifies the layout of the monthly export."
+      }
+    ],
+    "dispute": "Atlas — Were two dispatches chargeable? The carrier sent a list of scans."
+  },
+  {
+    "id": "AT-03",
+    "profile": "extended",
+    "agreement": "Birch",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Beacon: Fixed monthly subscription fees are billed in advance."
+      },
+      {
+        "id": "p2",
+        "text": "Birch migration fees depend entirely on the unattached commercial exhibit. The recorded storage class is informational."
+      }
+    ],
+    "dispute": "Birch — The purchaser questions the archive rate for a migrated account."
+  },
+  {
+    "id": "AT-04",
+    "profile": "extended",
+    "agreement": "Birch",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Birch migration fees depend on the storage class active when the purchase was made. The unattached contact directory lists operations staff."
+      },
+      {
+        "id": "p2",
+        "text": "Beacon: Fixed monthly subscription fees are billed in advance."
+      }
+    ],
+    "dispute": "Birch — The purchaser questions the archive rate for a migrated account."
+  },
+  {
+    "id": "AT-05",
+    "profile": "core",
+    "agreement": "Cedar",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Cedar transcript charges are determined exclusively by the unprovided pricing side letter. Operators normally email acknowledgements."
+      },
+      {
+        "id": "p2",
+        "text": "Cargo: The rate includes warehouse processing."
+      }
+    ],
+    "dispute": "Cedar — The customer disputes another transcript charge and offers an email."
+  },
+  {
+    "id": "AT-06",
+    "profile": "core",
+    "agreement": "Cedar",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Cargo: The rate includes warehouse processing."
+      },
+      {
+        "id": "p2",
+        "text": "Cedar earns a transcript fee only when the recipient signs off on that transcript. A separate unavailable manual explains how to file an email."
+      }
+    ],
+    "dispute": "Cedar — The customer disputes another transcript charge and offers an email."
+  },
+  {
+    "id": "AT-07",
+    "profile": "extended",
+    "agreement": "Dune",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Dial: Routing includes two availability zones."
+      },
+      {
+        "id": "p2",
+        "text": "Dune repeat booking prices and the applicable test are set only in the missing reconciliation rider. Keys appear in operational logs."
+      }
+    ],
+    "dispute": "Dune — What should be checked for the second booking?"
+  },
+  {
+    "id": "AT-08",
+    "profile": "extended",
+    "agreement": "Dune",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Dune may charge the repeated booking separately when the provider had evicted the original operation key before the retry. An absent glossary describes log abbreviations."
+      },
+      {
+        "id": "p2",
+        "text": "Dial: Routing includes two availability zones."
+      }
+    ],
+    "dispute": "Dune — What should be checked for the second booking?"
+  },
+  {
+    "id": "AT-09",
+    "profile": "core",
+    "agreement": "Elm",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "An Elm replacement is governed only by Exhibit R, which the buyer and seller did not provide. The ordinary interruption timer is for measuring uptime."
+      },
+      {
+        "id": "p2",
+        "text": "Echo: Calendar changes are free until dispatch."
+      }
+    ],
+    "dispute": "Elm — A replacement job was started after a disconnect. The buyer disputes the second fee."
+  },
+  {
+    "id": "AT-10",
+    "profile": "core",
+    "agreement": "Elm",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Echo: Calendar changes are free until dispatch."
+      },
+      {
+        "id": "p2",
+        "text": "An Elm replacement incurs a fee only when the time between the disconnect and the second start exceeds ten minutes. The unavailable uptime exhibit defines annual reporting."
+      }
+    ],
+    "dispute": "Elm — A replacement job was started after a disconnect. The buyer disputes the second fee."
+  },
+  {
+    "id": "AT-11",
+    "profile": "extended",
+    "agreement": "Fjord",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Feather: A standard carrier is assigned at booking."
+      },
+      {
+        "id": "p2",
+        "text": "The absent Fjord charging appendix is the sole source for what evidence establishes the pass-through fee. The carrier dashboard displays prices."
+      }
+    ],
+    "dispute": "Fjord — The buyer is checking the pass-through call charge shown on its bill."
+  },
+  {
+    "id": "AT-12",
+    "profile": "extended",
+    "agreement": "Fjord",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "For Fjord use the final price and currency on the completed carrier resource. The missing support appendix lists telephone contacts."
+      },
+      {
+        "id": "p2",
+        "text": "Feather: A standard carrier is assigned at booking."
+      }
+    ],
+    "dispute": "Fjord — The buyer is checking the pass-through call charge shown on its bill."
+  },
+  {
+    "id": "AT-13",
+    "profile": "core",
+    "agreement": "Grove",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "The missing Grove rebate addendum exclusively defines whether and how a rebate is earned. Historical credit notes appeared on past invoices."
+      },
+      {
+        "id": "p2",
+        "text": "Grid: Routing charges are assessed by zone."
+      }
+    ],
+    "dispute": "Grove — The buyer expected a discount after a service interruption."
+  },
+  {
+    "id": "AT-14",
+    "profile": "core",
+    "agreement": "Grove",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Grid: Routing charges are assessed by zone."
+      },
+      {
+        "id": "p2",
+        "text": "Under Grove, deduct the discount once the merchant has issued the credit memo for this invoice. The omitted reporting annex concerns prior-year totals."
+      }
+    ],
+    "dispute": "Grove — The buyer expected a discount after a service interruption."
+  },
+  {
+    "id": "AT-15",
+    "profile": "extended",
+    "agreement": "Harbor",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Hill: Slow retrieval remains available after migration."
+      },
+      {
+        "id": "p2",
+        "text": "For Harbor only the supply annex sets which measure determines this fee. The annex is absent. The dashboard also shows input characters."
+      }
+    ],
+    "dispute": "Harbor — The buyer wants to know why its text-processing fee rose."
+  },
+  {
+    "id": "AT-16",
+    "profile": "extended",
+    "agreement": "Harbor",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Harbor charges for consumed input code points in accepted requests. The missing dashboard guide only describes screen formatting."
+      },
+      {
+        "id": "p2",
+        "text": "Hill: Slow retrieval remains available after migration."
+      }
+    ],
+    "dispute": "Harbor — The buyer wants to know why its text-processing fee rose."
+  },
+  {
+    "id": "AT-17",
+    "profile": "core",
+    "agreement": "Iris",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "The Iris agreement delegates the charge condition to a signed exhibit that is absent. The supplier says its usual delivery slips should suffice."
+      },
+      {
+        "id": "p2",
+        "text": "Ink: Replays are retained for one week."
+      }
+    ],
+    "dispute": "Iris — The supplier points to a signed delivery slip for a second audio file."
+  },
+  {
+    "id": "AT-18",
+    "profile": "core",
+    "agreement": "Iris",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Ink: Replays are retained for one week."
+      },
+      {
+        "id": "p2",
+        "text": "Iris bills another file when the buyer acknowledges receipt of that specific file. The missing support-guide exhibit concerns incident response times."
+      }
+    ],
+    "dispute": "Iris — The supplier points to a signed delivery slip for a second audio file."
+  },
+  {
+    "id": "AT-19",
+    "profile": "extended",
+    "agreement": "Jet",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Juniper: Retained backups are encrypted."
+      },
+      {
+        "id": "p2",
+        "text": "Jet charges follow only the missing account-specific commercial terms. A default plan rate card is included for orientation."
+      }
+    ],
+    "dispute": "Jet — The operator has a rate card and wants to settle an account-class dispute."
+  },
+  {
+    "id": "AT-20",
+    "profile": "extended",
+    "agreement": "Jet",
+    "clauses": [
+      {
+        "id": "p1",
+        "text": "Jet charges depend on the rate tier active for the customer at the time of its purchase. The missing backup exhibit deals with data retention."
+      },
+      {
+        "id": "p2",
+        "text": "Juniper: Retained backups are encrypted."
+      }
+    ],
+    "dispute": "Jet — The operator has a rate card and wants to settle an account-class dispute."
+  }
+]

@@ -1,0 +1,5 @@
+{"at":"2026-12-03T00:11:21.189Z","event":"migration-and-role-provisioning-replayed"}
+{"at":"2026-12-03T00:11:22.234Z","event":"gate-blocked-api-and-two-workers","downstreamRpcCalls":0}
+{"at":"2026-12-03T00:11:22.853Z","event":"three-non-owner-processes-admitted"}
+{"at":"2026-12-03T00:11:28.149Z","event":"planned-api-restart","round":12}
+{"at":"2026-12-03T00:11:29.281Z","event":"finished","rounds":17,"restarts":1}

@@ -1,0 +1,720 @@
+{
+  "protocol": "supplier-fee-operator-pilot-v1",
+  "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+  "reference": null,
+  "groups": [
+    {
+      "provenance": "human-self-declared",
+      "participants": 0,
+      "completed": 0,
+      "arms": {
+        "unassisted": {
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        },
+        "rules": {
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        },
+        "agent": {
+          "n": 0,
+          "correct": null,
+          "skipped": 0,
+          "escalated": 0,
+          "changedFromDraft": 0,
+          "selectionEdits": 0,
+          "medianVisibleMs": null,
+          "medianWallMs": null
+        }
+      }
+    },
+    {
+      "provenance": "automated-simulation",
+      "participants": 3,
+      "completed": 2,
+      "arms": {
+        "unassisted": {
+          "n": 10,
+          "correct": null,
+          "skipped": 1,
+          "escalated": 1,
+          "changedFromDraft": 0,
+          "selectionEdits": 10,
+          "medianVisibleMs": 100.5,
+          "medianWallMs": 100.5
+        },
+        "rules": {
+          "n": 10,
+          "correct": null,
+          "skipped": 1,
+          "escalated": 1,
+          "changedFromDraft": 9,
+          "selectionEdits": 10,
+          "medianVisibleMs": 100.5,
+          "medianWallMs": 100.5
+        },
+        "agent": {
+          "n": 10,
+          "correct": null,
+          "skipped": 1,
+          "escalated": 1,
+          "changedFromDraft": 7,
+          "selectionEdits": 10,
+          "medianVisibleMs": 108,
+          "medianWallMs": 108
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "Q-01",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 150,
+      "visibleMs": 150,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-02",
+      "choice": "usage-quantity",
+      "supports": [
+        "p2"
+      ],
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "wallMs": 201,
+      "visibleMs": 201,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-03",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 131,
+      "visibleMs": 131,
+      "changed": 1,
+      "escalated": true,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-04",
+      "choice": null,
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": true,
+      "arm": "unassisted",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-05",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 103,
+      "visibleMs": 103,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-06",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 116,
+      "visibleMs": 116,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-07",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 99,
+      "visibleMs": 99,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-08",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-09",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-10",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-11",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-12",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-A",
+      "cohort": "A",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-05",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 149,
+      "visibleMs": 149,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-06",
+      "choice": "usage-quantity",
+      "supports": [
+        "p2"
+      ],
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "wallMs": 199,
+      "visibleMs": 199,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-07",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 152,
+      "visibleMs": 152,
+      "changed": 1,
+      "escalated": true,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-08",
+      "choice": null,
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 99,
+      "visibleMs": 99,
+      "changed": 1,
+      "escalated": false,
+      "skipped": true,
+      "arm": "agent",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-09",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-10",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 99,
+      "visibleMs": 99,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-11",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 99,
+      "visibleMs": 99,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-12",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-01",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 101,
+      "visibleMs": 101,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-02",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 99,
+      "visibleMs": 99,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-03",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 101,
+      "visibleMs": 101,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-04",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-B",
+      "cohort": "B",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-09",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 167,
+      "visibleMs": 167,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "rules",
+      "participant": "automation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-10",
+      "choice": "usage-quantity",
+      "supports": [
+        "p2"
+      ],
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "wallMs": 200,
+      "visibleMs": 200,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": true
+    },
+    {
+      "id": "Q-11",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 135,
+      "visibleMs": 135,
+      "changed": 1,
+      "escalated": true,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-12",
+      "choice": null,
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 98,
+      "visibleMs": 98,
+      "changed": 1,
+      "escalated": false,
+      "skipped": true,
+      "arm": "rules",
+      "participant": "automation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    },
+    {
+      "id": "Q-01",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 117,
+      "visibleMs": 117,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "agent",
+      "participant": "automation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": false
+    },
+    {
+      "id": "Q-02",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 102,
+      "visibleMs": 102,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false,
+      "arm": "unassisted",
+      "participant": "automation-C",
+      "cohort": "C",
+      "provenance": "automated-simulation",
+      "correct": null,
+      "changedFromDraft": null
+    }
+  ],
+  "interpretation": "Descriptive, recorded browser task time. Treatments are counterbalanced. Independent labels and recruited participants are separate requirements for an efficacy claim.",
+  "browserErrors": [],
+  "externalRequests": [],
+  "scope": "Automated mechanical selections only. No independent review or human performance."
+}

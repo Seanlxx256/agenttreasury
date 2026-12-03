@@ -1,0 +1,146 @@
+{
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "run": {
+    "id": "2",
+    "attempt": "model-available",
+    "planner": "model",
+    "model": "qwen2.5:7b",
+    "algorithm": "contract-evidence-source-routing-v3-model",
+    "generation": 1,
+    "status": "completed",
+    "result": {
+      "stop": "finished",
+      "steps": [
+        {
+          "usage": {
+            "input": 900,
+            "output": 11
+          },
+          "action": "select-contract-evidence",
+          "elapsedMs": 13311
+        },
+        {
+          "action": "inspect-dedup-retention"
+        }
+      ],
+      "version": "conditional-clause-review-v1",
+      "reviewId": "1",
+      "requestId": "9a99ded1-0187-484c-bda1-a25fbb36ea29",
+      "durationMs": 13321.518,
+      "modelInvoked": true,
+      "observations": [
+        {
+          "ref": "review:1/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/terms",
+          "data": {
+            "basis": "execution",
+            "origin": {
+              "base": {
+                "to": 50,
+                "from": 0
+              },
+              "bytes": 427,
+              "sha256": "157c5791101752d03cba1db9a17384321088d37dbe8e37cb3b197e5d516135b7",
+              "encoding": "utf-8",
+              "reference": "contracts/2025-04",
+              "qualifications": [
+                {
+                  "id": "p1",
+                  "to": 162,
+                  "from": 51
+                },
+                {
+                  "id": "p2",
+                  "to": 237,
+                  "from": 163
+                },
+                {
+                  "id": "p3",
+                  "to": 319,
+                  "from": 238
+                },
+                {
+                  "id": "p4",
+                  "to": 427,
+                  "from": 320
+                }
+              ]
+            },
+            "clauses": [
+              {
+                "id": "p1",
+                "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+              },
+              {
+                "id": "p2",
+                "text": "Calls: Use the final price and currency on the completed carrier resource."
+              },
+              {
+                "id": "p3",
+                "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+              },
+              {
+                "id": "p4",
+                "text": "Transcription: Annex R determines the transcript charge. A signed receipt is used for operational tracking.",
+                "requiredAttachment": "Annex R"
+              }
+            ],
+            "version": "april"
+          },
+          "digest": "c3a5a4d94f897cb0a966c0cdb190f87c1699ed55291d3b7921ad465a81e3451e"
+        },
+        {
+          "ref": "review:1/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/bill",
+          "data": {
+            "lines": [
+              "L1",
+              "L100"
+            ],
+            "billed": "2000",
+            "statements": [
+              {
+                "id": "L1",
+                "text": "Connector — disputes the repeat booking after a network timeout."
+              },
+              {
+                "id": "L100",
+                "text": "Connector — disputes the repeat booking after a network timeout."
+              }
+            ]
+          },
+          "digest": "3eeb4c1cf8bd80de174e3e4b1a5ee00523d1cd760ca279a9dee4bb3898f0f24c"
+        },
+        {
+          "ref": "review:1/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/dedup-retention",
+          "data": {
+            "status": "external-record-required",
+            "sourceOwner": "supplier",
+            "linkedRequest": "9a99ded1-0187-484c-bda1-a25fbb36ea29",
+            "requestedRecord": "dedup-retention"
+          },
+          "digest": "c85d8e5c1affdfad098fb27cf34368349b6350cb2bb6fac37801209d6331f072"
+        }
+      ],
+      "amountDecision": "withheld",
+      "recommendation": {
+        "draft": "Request 9a99ded1-0187-484c-bda1-a25fbb36ea29, agreement april, clause p1 (“Connector: A repeated booking is separately billable only if the provider discarded the original operation key.”). Please request the provider retention or eviction record for the original operation key, linked to both attempts. The time interval alone cannot prove deletion.",
+        "quote": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key.",
+        "outcome": "request-evidence",
+        "clauseId": "p1",
+        "question": "dedup-retention",
+        "citations": [
+          "review:1/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/terms",
+          "review:1/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/bill",
+          "review:1/request:9a99ded1-0187-484c-bda1-a25fbb36ea29/dedup-retention"
+        ]
+      },
+      "requestedPlanner": "model",
+      "investigationProfile": "extended"
+    },
+    "startedAt": "2026-12-02T23:08:25.169Z",
+    "finishedAt": "2026-12-02T23:08:38.549Z"
+  }
+}

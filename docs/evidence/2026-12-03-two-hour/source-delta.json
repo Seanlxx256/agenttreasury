@@ -1,0 +1,798 @@
+{
+  "comparedAgainst": "AgentTreasury-Four-Hour-Owner-Archive.zip",
+  "previousArchiveSha256": "c5e26bf1d2fa31d3dde214d626af5f24406021ebb8cc1f7b4de958dbe56b9fcc",
+  "previousSources": 439,
+  "currentSources": 485,
+  "changed": 84,
+  "patchSha256": "9c78a6ef7219da8f70365ab211035bfef0e82e51d83357a284f0bb02310f9ddf",
+  "appliedAndVerifiedEverySource": true,
+  "scope": "Public code, configuration, documentation and benchmarks compared with the previously delivered owner ZIP. This is a delivery-to-delivery comparison. Evidence directories and the separate report and adapter artifacts are catalogued independently.",
+  "changes": [
+    {
+      "path": ".github/compose-model-fixture.yaml",
+      "previous": null,
+      "current": {
+        "sha256": "67cfaae0d0b32138be7bc7b5274b46693dd5dbf279b40c731c1822d48475e261",
+        "executable": false
+      }
+    },
+    {
+      "path": ".github/model-fixture.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "9a58a709893ad85d6b48034e78073c04d164810e8233ddade8575210092bf07e",
+        "executable": false
+      }
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "previous": {
+        "sha256": "57cf52f1f4ba3ea552bb6b7f8854ebcae94535a299cc1d14c689159cfb1da804",
+        "executable": false
+      },
+      "current": {
+        "sha256": "b702b6fafc3d73f8dfcf288a247b35c6bb92a4ff9fba61b5b405cbef4801b64f",
+        "executable": false
+      }
+    },
+    {
+      "path": "README.md",
+      "previous": {
+        "sha256": "f7a5c4798aa7663846e961e44f352a419c2fe784ae3c3710ed4cb0f24847106f",
+        "executable": false
+      },
+      "current": {
+        "sha256": "8eaccab8be3aaa422990183da89cf3daf4099f267ebc8be7ca8c23c1f047dc25",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/attachment-selective-transfer-v1/inputs.json",
+      "previous": null,
+      "current": {
+        "sha256": "bdac7da45ca3e4623a79c1d0a4bb74fb1174dbfc4a0f15d5505133603189e0ce",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/attachment-selective-transfer-v1/protocol.json",
+      "previous": null,
+      "current": {
+        "sha256": "b0a9711a462b9b89daac95652a21d23fb8985745a1306a1acb5e100e24c6f8a6",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/attachment-selective-transfer-v1/simulated-labels.json",
+      "previous": null,
+      "current": {
+        "sha256": "7858572c6335078433b5b07e6b8a7f3b4eac2088fe1d613f985e17a0d65b92b6",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/attachment-triage-v1/protocol.json",
+      "previous": null,
+      "current": {
+        "sha256": "2586833f90976759f7192256dcbd6ffe061cda759153c7d0a3a38792749fb235",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/attachment-triage-v1/simulated-labels.json",
+      "previous": null,
+      "current": {
+        "sha256": "729bed98b8a53b0106c1b91ab8b3e5476dfea55460d6f00b1ccfa479f5373bb8",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/attachment-triage-v1/training.json",
+      "previous": null,
+      "current": {
+        "sha256": "35fa940a9a29fe35c5586f268bd4f2b82248b5c6e12ca91de3d3e0a57fdc25e0",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/attachment-triage-v1/transfer-inputs.json",
+      "previous": null,
+      "current": {
+        "sha256": "4059d90e602490e6cf59bc7b87fba0bd0fb0943dec17de503cce474550c19a64",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/attachment-triage-v1/validation.json",
+      "previous": null,
+      "current": {
+        "sha256": "14dac68183dc80af44eabd0e59ced7f33aae32c38faff678829bc5b07be0d14c",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/supplier-attachment-transfer-v1/inputs.json",
+      "previous": null,
+      "current": {
+        "sha256": "369ba9489e496d9356b2be9a34c3dee5775785c99650780d2051d3f884ba2011",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/supplier-attachment-transfer-v1/protocol.json",
+      "previous": null,
+      "current": {
+        "sha256": "c7848318afcb532d00d99689fc932f71ce525bb76080df8e1f9f59a10a70e7fc",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/supplier-attachment-transfer-v1/simulated-labels.json",
+      "previous": null,
+      "current": {
+        "sha256": "f494ac337e81209622db07471a10fd5a45adb4c2c283657aef086422806c4a51",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/supplier-pilot-transfer-v1/inputs.json",
+      "previous": null,
+      "current": {
+        "sha256": "4ad359ae149112ddc4366eead6b091d462f7f98564141df8198e16c59ec958c0",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/supplier-pilot-transfer-v1/protocol.json",
+      "previous": null,
+      "current": {
+        "sha256": "189b0f4a1eb6040e4acd92d80da5c858331b120ec18ea78a9b09aed7c8e883e0",
+        "executable": false
+      }
+    },
+    {
+      "path": "benchmarks/supplier-pilot-transfer-v1/simulated-labels.json",
+      "previous": null,
+      "current": {
+        "sha256": "edfd51c4e9eb37fc1b08c230e61d0f478c85674a32e7fcf0b3c38afefbf40059",
+        "executable": false
+      }
+    },
+    {
+      "path": "compose.operations.yaml",
+      "previous": {
+        "sha256": "b2c53aadbe0ab6fd3e677cfdf8c267ad0a36373bc952575f6ebb801ede80e22e",
+        "executable": false
+      },
+      "current": {
+        "sha256": "a03cc2ecc4d9a30fc4dff24a6c75805b33255456e42ffb77ef0bb0969b418ccf",
+        "executable": false
+      }
+    },
+    {
+      "path": "console/company-spend.js",
+      "previous": {
+        "sha256": "75e24154880a53aabfebe6fe5dcb641483444ab1fa233a2e51d71314a08041d4",
+        "executable": false
+      },
+      "current": {
+        "sha256": "60be402adfee498896830d3fcb170bbcb5cf731c82f0282bca8d364ce0780c4b",
+        "executable": false
+      }
+    },
+    {
+      "path": "console/console.js",
+      "previous": {
+        "sha256": "47c9be928015f8cbdd93ae68bd224585bafdb8ff065a06c4ffb3efd1d8f31eea",
+        "executable": false
+      },
+      "current": {
+        "sha256": "fa900594e8cc1e4640c82707736676ed1c1a1fadfab19982a3494fcf664074f9",
+        "executable": false
+      }
+    },
+    {
+      "path": "console/supplier-billing.js",
+      "previous": {
+        "sha256": "6b52ab7ab31ae8e75b41e54508d6fde390538de0a089ef45fbede4adbe8d3e3b",
+        "executable": false
+      },
+      "current": {
+        "sha256": "e68bca5109a8f56cbc6ab54a5abcffe8b717e7421cfe43afe1258bd27cd2d391",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/069_pilot_lock_permissions.sql",
+      "previous": null,
+      "current": {
+        "sha256": "7cb7e4150cf303fc235c522c8afa1d0a07faf3ad0f149ccbcb1e57c54ebf52be",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/070_supplier_source_documents.sql",
+      "previous": null,
+      "current": {
+        "sha256": "fb2a7b0d6f0662dba79b27c029c0e82d37f0c237328081207e276f30de649955",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/071_supplier_statement_revisions.sql",
+      "previous": null,
+      "current": {
+        "sha256": "ebc514a6eba156f27fab176246e9184dad08c4470a0c4b69a17ecfd175789f1b",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/072_supplier_investigation_profile.sql",
+      "previous": null,
+      "current": {
+        "sha256": "e8f5ddd2825892ec8f1d4c2d875efc9aefe9dd5c0b990ce0a9a05b42c9201ee6",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/073_named_refund_review.sql",
+      "previous": null,
+      "current": {
+        "sha256": "61f9e01fe33ad6c60002ab1aa5f7bf5c29ecbc71733aa0edf4c6c01705711a1a",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/074_supplier_handoff_lineage.sql",
+      "previous": null,
+      "current": {
+        "sha256": "e0aa204be462b0720f1fa33729d65783fed84da78d8d1c0a07831336b622266c",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/075_supplier_agreement_attachments.sql",
+      "previous": null,
+      "current": {
+        "sha256": "7fcb6bac4d7ba0e790dc11f8da51712f413b536b0a540e05040a2c64e9a43aa9",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/076_supplier_withdrawn_disputes.sql",
+      "previous": null,
+      "current": {
+        "sha256": "9d11df2fc7cd8e66e3ee9e167831f6034c7d77d65bd8db8abc75ce6f9f6187b8",
+        "executable": false
+      }
+    },
+    {
+      "path": "db/operations/runtime-grants.sql",
+      "previous": null,
+      "current": {
+        "sha256": "d46f363f7d47242ef4f8460139fed64a33bf4f05973279005fbbbcaa11dd1919",
+        "executable": false
+      }
+    },
+    {
+      "path": "docs/enterprise-agent-spending.md",
+      "previous": {
+        "sha256": "5a88098667ec604411f24616dc49bd872efbf2a9c7f19b074f098478ca8cffad",
+        "executable": false
+      },
+      "current": {
+        "sha256": "51542d3b0c4627fcd6fbd4163fd5ef3746c67881a30c7d83e5cef0f3f17e6001",
+        "executable": false
+      }
+    },
+    {
+      "path": "docs/pilot-remediation-2026-12-03.md",
+      "previous": null,
+      "current": {
+        "sha256": "4f8261a498f1169c600d4add75d36aafbe86f95e19abd2c09275aca65a4b2589",
+        "executable": false
+      }
+    },
+    {
+      "path": "docs/redis-operations-cache.md",
+      "previous": {
+        "sha256": "b649f54451c0421a6c21379b1776f960796e59ad32d90d46adde81a4342be00b",
+        "executable": false
+      },
+      "current": {
+        "sha256": "2b77e9027e67a6f5355e0b183554a20f8eb22a88cfe4da3dd063bcfd15e0aa5f",
+        "executable": false
+      }
+    },
+    {
+      "path": "docs/stage-1-operations.md",
+      "previous": {
+        "sha256": "76551a801bdb74afc4d286a3eaaa1099d52c43304acdf3886eba2d0093931fbd",
+        "executable": false
+      },
+      "current": {
+        "sha256": "9f0888055fda6ad3e31415712631f5751a3368882f11d7b4b61395a353399d1d",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/attachment-triage-study.py",
+      "previous": null,
+      "current": {
+        "sha256": "46efd7901ac80b38e12f02e4ed6fa3e8a30a71a3e7d07b16f1443b2f9b65b9d3",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/calibrate-attachment-policy.py",
+      "previous": null,
+      "current": {
+        "sha256": "df006310c2a1e26f0ed2fedda8baafd7af83d5ea8533e7a2358c175b6ac6753f",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/compose-model-probe.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "f36a574bd3ac5780812fb9626224957511210a3a1feb41d739599b19fe1cf925",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/local-model-outage.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "0aac2916c8e920de52dc9c498eb4fe367bc2212a2b1a2a1c128c0571f15775e1",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/pilot-attachment-trial.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "beb3ba9c6844144b984e096718c4ffb2c5ef181c8b3e394fb5a9c4eb2a0f870c",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/pilot-invoice-browser.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "495781f0f19551253a9908e7d482a6ccb90f958accb8553ebac8213ff6f43a62",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/pilot-invoice-trial.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "97252fd212d9bd1a3a58266077b3e0ab7501fc2771f64531c416d70921dc278b",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/pilot-withdrawal-trial.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "9e7cc4d748336821384e380bc53aaa378b6d28576ac2d3b9eef78afa1524d458",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/production-pilot-drill.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "9236118c8b89d76cc9e7d3ac3ca17f8a33cbb2a383b5d376348085fafa8df0a9",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/simulate-supplier-review.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "fe497390d61b2f949da16f9e99eb4c8490c9c9e20a82d149c0b130d154eaa9d5",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/soak-statement-revisions.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "e0c9ae88d63c018d2b1442304c28c46c1b01372e8e41ef75e05232d0bf9c90de",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/supplier-pilot-transfer.mjs",
+      "previous": null,
+      "current": {
+        "sha256": "79a33840612ddcf6d2de15618fc6c368eef521d29a317b251c5c67142c1f96e1",
+        "executable": false
+      }
+    },
+    {
+      "path": "scripts/verify-portfolio.mjs",
+      "previous": {
+        "sha256": "87feb5049823f90b7afc3b100134e78829897c5dd9891daf11bdadea8d7819a8",
+        "executable": false
+      },
+      "current": {
+        "sha256": "967212d6d6b95e272e45df3421d5a3e773a8c97d9820e1df9e58a0129e220954",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/app.ts",
+      "previous": {
+        "sha256": "7f4228d9ace9909d377b5ab8162cfec7a7f6a87fe7a672c86f676eded71f4bbc",
+        "executable": false
+      },
+      "current": {
+        "sha256": "524047a83edd306ab2dd3f4e89190ba44e49e2dffa8f5afc68785e3462b92ee0",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/billing-attachments.ts",
+      "previous": null,
+      "current": {
+        "sha256": "5da293dba319714776bd4e6b0f2107f3b370cce65d510becd0ced475cc0b07b5",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/conditional-fee-investigation.ts",
+      "previous": {
+        "sha256": "c801f67555ad4b50ef812846ef7801f2265adc2f79148f98ecde0984a87f7b94",
+        "executable": false
+      },
+      "current": {
+        "sha256": "29109c16a2a1fa7d7857c8e03e4c31cbd879f18574deb6b4467002f452c4db09",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/contract-evidence-planners.ts",
+      "previous": {
+        "sha256": "2e5137e9b06fa252a7286b5314c5cf7b62ff1fb25d7a94a17f36171345aa0028",
+        "executable": false
+      },
+      "current": {
+        "sha256": "6888ebd7c7da0a3057f56d3e3f7612fd14f101c1c99954558c65e49db2593e69",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/evaluate-contract-questions.ts",
+      "previous": {
+        "sha256": "6f00bec532ab8ab6fae76de168db6c54a6ed58141cc96b0202bd906a09253e75",
+        "executable": false
+      },
+      "current": {
+        "sha256": "f1c6af05d32e52692079400b2bae12af350fbaa8bb31657fd084d3ef0e039655",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/gateway-cases.ts",
+      "previous": {
+        "sha256": "a39077bb08c8ce5a76b00bc3f76145dc929173c59f6925d6f3fe3437c17c3e9c",
+        "executable": false
+      },
+      "current": {
+        "sha256": "2df2e5fc7c94615a5f15bbba683bdfc056044599fe0e419f873085df60f2a309",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/gateway-delivery-disputes.ts",
+      "previous": {
+        "sha256": "d8fdc50cf9ea71e0d86feaf3e191f6942f20099bad96f1c8ccae7123e7ddecee",
+        "executable": false
+      },
+      "current": {
+        "sha256": "287dec95402cb189ddaa614b4a96c30fbb979010415a3c14e56132a083bfd6aa",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/gateway-operations.ts",
+      "previous": {
+        "sha256": "54fc4084bfebeb95a2f4dac6190b20a008cab62171359740867bb3d54fc7bf1e",
+        "executable": false
+      },
+      "current": {
+        "sha256": "f102824b0e2bf8919690734c78e10773215b269cbe746c420f18d80859accb3f",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/gateway-refund-requests.ts",
+      "previous": {
+        "sha256": "a1b496ebafa65562588b41bb7709ae48ee31e36875c1eeda17f65f5271b3dd7e",
+        "executable": false
+      },
+      "current": {
+        "sha256": "e6baf80a28c9d6fc1f2503a4bdd542591e2b657049356a612a1dc7ec00b0722b",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/gateway-work-items.ts",
+      "previous": {
+        "sha256": "a7f458f1fb7ea418531713ecc34635c9823848672848b86cef10b6ab147ddc9b",
+        "executable": false
+      },
+      "current": {
+        "sha256": "4aa2bf901ae939c1ee8d382f9cb965e2116652a23484706f25e494a761fd894c",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/migrate.ts",
+      "previous": {
+        "sha256": "0fdcae73eb28946b2df2e15877920558704e3eb6984a3f6cfa7b50298f9264c1",
+        "executable": false
+      },
+      "current": {
+        "sha256": "37373d4403739c74538268ea83657bc2c88cfac3702c49325456aafd5c7a5a17",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/named-refund-review.ts",
+      "previous": null,
+      "current": {
+        "sha256": "d1da20735cc9f1dfcdbaff25a23611d2ded222c69743355161c3c07c2a7d445a",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/operations-cache.ts",
+      "previous": {
+        "sha256": "030958b0645b0fad23fd54f95e2a46d208d7af0a62a6cbeadad176cacb558fc4",
+        "executable": false
+      },
+      "current": {
+        "sha256": "62227ba81b9f7332396a019c2ed492ca1c94ba6acdcf0d31ae81e090453ffc4f",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/operator-advisory-runs.ts",
+      "previous": {
+        "sha256": "4c725b047c843afad9b2c1927459df3717e7a8c76a27d780bbeedbfd0f1274d2",
+        "executable": false
+      },
+      "current": {
+        "sha256": "bc95aa3831174015d07c685b5eae35f7890f6fddcab053a69fcf389b21033622",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/operator-routes.ts",
+      "previous": {
+        "sha256": "cd583419e371e4ef547744d7419f0a5cc37e16a4a28bc3dffab3fbeab3480efa",
+        "executable": false
+      },
+      "current": {
+        "sha256": "22863ef8ed50358c684309c6e77fbf33356745b30d125e66ae492583d81145dd",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/organization-spend.ts",
+      "previous": {
+        "sha256": "7a6f2f22dd69d4c0583be941e1ed0b220cecd6464f38d615f0b96e9a41222f8a",
+        "executable": false
+      },
+      "current": {
+        "sha256": "2e893bff2a99025fa2cafb7fb6cd5d0193108074067c4e35f129811d16423438",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/provision-pilot-runtime.ts",
+      "previous": null,
+      "current": {
+        "sha256": "274380efa2ede28787478ca4aa75457bee6e3315b85deafe3849a1568811dcf1",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/recovery-admission.ts",
+      "previous": null,
+      "current": {
+        "sha256": "64cdc9b7e110141708eceaf0979c8b1df6fd02ece60c736c063059230a7a0ed4",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/refund-requests.ts",
+      "previous": {
+        "sha256": "a9e5a655b329cd4bea0f891b66554bbd06ca928ae64a2136dfb65be676a9a329",
+        "executable": false
+      },
+      "current": {
+        "sha256": "69af026b7d25ae65251e4c76a8bdbe58864edefafe47ec9c2e42dafed3af1a90",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/scan-gateway-balances.ts",
+      "previous": {
+        "sha256": "4bab2bcc49d47b3b635beff24f19b64a0bad3810fd048989a2026635d29001bc",
+        "executable": false
+      },
+      "current": {
+        "sha256": "4f0db1b33d27a2291a3817ecb763ad5342ee32228560ea93ab8ddba2ae4bfd6c",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/settle-gateway.ts",
+      "previous": {
+        "sha256": "bc17f23db41aeb3c7f2e296bb06dab9ca85119aee018fd86fbe1a3ab9250219b",
+        "executable": false
+      },
+      "current": {
+        "sha256": "bcfa1a1ea5b814bc7eb1a9dfb0984f9f57beeea0375d3da328689773a91238f9",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/supplier-billing-api.ts",
+      "previous": {
+        "sha256": "dd4ef562762cb4cd503841a05cfc9f4370225866bf9c2e4328efc2a348814df5",
+        "executable": false
+      },
+      "current": {
+        "sha256": "0877ada1673839534e4c60b4a9b3ae665de198f761e4d6b4950f84d4d3c70a40",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/supplier-billing-store.ts",
+      "previous": {
+        "sha256": "75dc652e08336f27d5773077b71ede7362777caa953269c9690d652c0b090b1f",
+        "executable": false
+      },
+      "current": {
+        "sha256": "f0d1d2aa48b72c040c97dd4bc6674d186a1ef64bec43d207d4414f55dbf5636b",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/supplier-billing.ts",
+      "previous": {
+        "sha256": "375a8ddcb85222288c7dbdaba82404af5e63990385c8ff1090362d43ff7059b3",
+        "executable": false
+      },
+      "current": {
+        "sha256": "b7da59af1598cef1f4e84405784c9ecea8822eeb0b93e136aece9689fa616fc2",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/supplier-fee-cases.ts",
+      "previous": {
+        "sha256": "c7be9f688c6a63463ac6211972b7096e8da24516673c4c32edee5ffb2dbe161e",
+        "executable": false
+      },
+      "current": {
+        "sha256": "f56024aa359a96e4f62fd997ba5ad2623b8eda1732e8bee0d0fb27c97053bce6",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/supplier-party-replies.ts",
+      "previous": {
+        "sha256": "07cc41bb506ce19932c61db317ac4f0907b79a5f0f2f37b4ef1669f20bf24398",
+        "executable": false
+      },
+      "current": {
+        "sha256": "ee4f004fc4c8f61183ceeb979f5f904e42e5bf9210f6b15315c0108b2c610780",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/supplier-review-handoffs.ts",
+      "previous": {
+        "sha256": "cb71d9950f3a37cb9952e947dc998f1af6348191c55edff13b24713158f4f5d5",
+        "executable": false
+      },
+      "current": {
+        "sha256": "ed5d1806e82d8282576ab7a92817b08acf92320b60d366096923055d0b2df353",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/verify-supplier-handoff.ts",
+      "previous": {
+        "sha256": "b3110010db9cf940fcba10af1a409f5d8d2b10072a40bf284a0da67550296f50",
+        "executable": false
+      },
+      "current": {
+        "sha256": "f18c998500aa4c0186c038f7587cb42ca35981f05282340ba9714ed5944d594c",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/work-item-access.ts",
+      "previous": {
+        "sha256": "1d1e037a1652a6ac49fa6560ed8cc3d16c492ccf305628c32a861da43ba3865e",
+        "executable": false
+      },
+      "current": {
+        "sha256": "8ba78deffcec6936c276dfb49d10aa157fd6d990822a9cdb0d5e9106b218dd93",
+        "executable": false
+      }
+    },
+    {
+      "path": "src/work-item-operator-cli.ts",
+      "previous": {
+        "sha256": "c01b4c3963a9af899b4e3a500df8319c465ab3b4ef9d68863df126847e20f5f6",
+        "executable": false
+      },
+      "current": {
+        "sha256": "626e33cc6eaca2524fb878f24c6e403dda5f7f2d73e22615d606d60e8d0ac9b8",
+        "executable": false
+      }
+    },
+    {
+      "path": "test/named-refund-review.test.ts",
+      "previous": null,
+      "current": {
+        "sha256": "c7182223adc1472d0f0b0002bfec4efaa5b6d0f4f58a1423368205211a738679",
+        "executable": false
+      }
+    },
+    {
+      "path": "test/operations-cache.test.ts",
+      "previous": {
+        "sha256": "b076431cb7e3ca2d783a5662a45691703f423b23786a85616a42884e67f8e41a",
+        "executable": false
+      },
+      "current": {
+        "sha256": "20cd1cb8598e8ffc8fe4578c420d6be23c0d1c317eb778511e6a1f82d9dc2765",
+        "executable": false
+      }
+    },
+    {
+      "path": "test/pilot-runtime.test.ts",
+      "previous": null,
+      "current": {
+        "sha256": "ff5f7dffab27e244008a1329b5429259f2ea13c79c05f4b3300f18d5dcf9b352",
+        "executable": false
+      }
+    },
+    {
+      "path": "test/redis-integration.ts",
+      "previous": {
+        "sha256": "1a471f6ccefa3d95597e5594a36452f1469f68a1291ec4549fdf91a9aaf7c4d5",
+        "executable": false
+      },
+      "current": {
+        "sha256": "df6507b3edb11ba09ecd7ab921ffab22f0a4c1928178e9468ef4a5add8c3f825",
+        "executable": false
+      }
+    },
+    {
+      "path": "test/supplier-governing-attachment.test.ts",
+      "previous": null,
+      "current": {
+        "sha256": "853442fb6fd4e22d22ff6793d896aa788b0f28dd5bfac0073e6db1d80419e429",
+        "executable": false
+      }
+    },
+    {
+      "path": "test/supplier-pilot-trial.test.ts",
+      "previous": null,
+      "current": {
+        "sha256": "6ab11de0eaca6ae0787eb63527918f760ba0dd778cb43769ea2e3e25bb02d9c2",
+        "executable": false
+      }
+    }
+  ]
+}

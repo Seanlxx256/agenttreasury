@@ -1,0 +1,15 @@
+{
+  "phase": "outage",
+  "status": "failed",
+  "stop": "unavailable",
+  "runId": "2",
+  "modelInvoked": true,
+  "question": null,
+  "duplicatePreserved": true,
+  "rulesAvailable": true,
+  "money": {
+    "payments": 0,
+    "refunds": 0,
+    "feeDecisions": 0
+  }
+}

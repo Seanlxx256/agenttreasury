@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "cases": 12,
+  "multiplePaths": true,
+  "originalInputVerified": true,
+  "blankCompletionBlocked": true,
+  "duplicatePairRejected": true,
+  "partialResumed": true,
+  "alteredInputRejected": true,
+  "practiceExportRejectedAtFreeze": true,
+  "externalRequests": [],
+  "browserErrors": [],
+  "independentParticipants": 0
+}

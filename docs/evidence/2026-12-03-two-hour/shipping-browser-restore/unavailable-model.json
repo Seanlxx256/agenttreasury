@@ -1,0 +1,106 @@
+{
+  "id": "3",
+  "attempt": "model-missing",
+  "planner": "model",
+  "model": "uninstalled-pilot-fixture:missing",
+  "algorithm": "contract-evidence-source-routing-v3-model-attachment-v2",
+  "generation": 1,
+  "status": "failed",
+  "result": {
+    "stop": "unavailable",
+    "steps": [],
+    "version": "conditional-attachment-review-v2",
+    "reviewId": "1",
+    "requestId": "fe3b9371-c7ca-49e1-a5ee-8bfaab37654b",
+    "durationMs": 6.505165999999008,
+    "modelInvoked": true,
+    "observations": [
+      {
+        "ref": "review:1/request:fe3b9371-c7ca-49e1-a5ee-8bfaab37654b/terms",
+        "data": {
+          "basis": "execution",
+          "origin": {
+            "base": {
+              "to": 50,
+              "from": 0
+            },
+            "bytes": 427,
+            "sha256": "157c5791101752d03cba1db9a17384321088d37dbe8e37cb3b197e5d516135b7",
+            "encoding": "utf-8",
+            "reference": "contracts/2025-04",
+            "qualifications": [
+              {
+                "id": "p1",
+                "to": 162,
+                "from": 51
+              },
+              {
+                "id": "p2",
+                "to": 237,
+                "from": 163
+              },
+              {
+                "id": "p3",
+                "to": 319,
+                "from": 238
+              },
+              {
+                "id": "p4",
+                "to": 427,
+                "from": 320
+              }
+            ]
+          },
+          "clauses": [
+            {
+              "id": "p1",
+              "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+            },
+            {
+              "id": "p2",
+              "text": "Calls: Use the final price and currency on the completed carrier resource."
+            },
+            {
+              "id": "p3",
+              "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+            },
+            {
+              "id": "p4",
+              "text": "Transcription: Annex R determines the transcript charge. A signed receipt is used for operational tracking.",
+              "requiredAttachment": "Annex R"
+            }
+          ],
+          "version": "april"
+        },
+        "digest": "c3a5a4d94f897cb0a966c0cdb190f87c1699ed55291d3b7921ad465a81e3451e"
+      },
+      {
+        "ref": "review:1/request:fe3b9371-c7ca-49e1-a5ee-8bfaab37654b/bill",
+        "data": {
+          "lines": [
+            "L1",
+            "L100"
+          ],
+          "billed": "2000",
+          "statements": [
+            {
+              "id": "L1",
+              "text": "Connector — disputes the repeat booking after a network timeout."
+            },
+            {
+              "id": "L100",
+              "text": "Connector — disputes the repeat booking after a network timeout."
+            }
+          ]
+        },
+        "digest": "3eeb4c1cf8bd80de174e3e4b1a5ee00523d1cd760ca279a9dee4bb3898f0f24c"
+      }
+    ],
+    "amountDecision": "withheld",
+    "recommendation": null,
+    "requestedPlanner": "model",
+    "investigationProfile": "extended"
+  },
+  "startedAt": "2026-12-03T00:13:25.697Z",
+  "finishedAt": "2026-12-03T00:13:25.704Z"
+}

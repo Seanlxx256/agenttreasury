@@ -88,7 +88,10 @@ async function consoleHarness(role: string, reconciliationCase?: Record<string, 
       return Response.json(path.endsWith('review-queue') ? [] : purchase);
     },
   });
-  runInContext(await readFile(new URL('../../console/console.js', import.meta.url), 'utf8'), context);
+  const markup=await readFile(new URL('../../console/index.html',import.meta.url),'utf8');
+  for(const match of markup.matchAll(/<script src="\/finance\/([a-z-]+[.]js)" defer><\/script>/g)){
+    runInContext(await readFile(new URL('../../console/'+match[1],import.meta.url),'utf8'),context);
+  }
   runInContext(`role = ${JSON.stringify(role)}; showGatewayPurchase(purchase, '/gateway-purchases/case-1', generation)`, context);
   return { context, root: byId('gateway-detail'), caseRoot:byId('reconciliation-case-detail'), posts, byId,
     advanceTime: (ms: number) => { clockMs += ms; } };
@@ -176,7 +179,7 @@ test('an organization operator collects purchase evidence and opens an item from
     await handler({preventDefault(){}});
   };
   await submit(collect);
-  assert.match(section.textContent,/Gateway, delivery and journal checks/);
+  assert.match(section.textContent,/Purchase evidence checks/);
   const open = section.all().find(node=>node.tag==='form' && node !== collect)!;
   const selects = open.all().filter(node=>node.tag==='select');
   selects[0]!.value='payment-timeout'; selects[1]!.value='rules';

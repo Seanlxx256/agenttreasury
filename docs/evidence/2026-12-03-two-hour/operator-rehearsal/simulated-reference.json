@@ -1,0 +1,118 @@
+{
+  "format": "supplier-fee-simulated-labels-v1",
+  "reviewMode": "automated-simulation",
+  "humanReviewers": 0,
+  "source": "Existing project-author reference mapped to the identical neutral paragraph text. No independent review.",
+  "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+  "labelSha256": "cfbaf378653d4bc7d16ac86c766e67ad8c962fbc671c879ee47952876be6673e",
+  "cases": [
+    {
+      "id": "Q-01",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "usage-quantity"
+        }
+      ]
+    },
+    {
+      "id": "Q-02",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "execution-meter"
+        }
+      ]
+    },
+    {
+      "id": "Q-03",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "provider-price"
+        }
+      ]
+    },
+    {
+      "id": "Q-04",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "delivery-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "Q-05",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "dedup-retention"
+        }
+      ]
+    },
+    {
+      "id": "Q-06",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "retry-timeline"
+        }
+      ]
+    },
+    {
+      "id": "Q-07",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "plan-configuration"
+        }
+      ]
+    },
+    {
+      "id": "Q-08",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "Q-09",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "usage-quantity"
+        }
+      ]
+    },
+    {
+      "id": "Q-10",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "credit-memo"
+        }
+      ]
+    },
+    {
+      "id": "Q-11",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "provider-price"
+        }
+      ]
+    },
+    {
+      "id": "Q-12",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "plan-configuration"
+        }
+      ]
+    }
+  ]
+}

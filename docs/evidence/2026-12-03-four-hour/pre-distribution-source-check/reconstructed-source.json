@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "startingCommit": "881573223e1cac5599533bacaa2ba445c83169e6",
+  "sourcePatchSha256": "37346d60b2ab1545c20ecac8bcef65bc660fb75e98b5f265b2caed19507c5c8e",
+  "verifiedPaths": 145,
+  "scope": "Clean git archive + checked patch apply + final content hashes. Omitted historical evidence and the separate run vault are outside this operation."
+}

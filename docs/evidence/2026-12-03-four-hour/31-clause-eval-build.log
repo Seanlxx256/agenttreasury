@@ -1,0 +1,6 @@
+
+> agenttreasury@0.1.0 build
+> tsc -p tsconfig.json
+
+src/evaluate-contract-questions.ts(33,13): error TS7034: Variable 'rows' implicitly has type 'any[]' in some locations where its type cannot be determined.
+src/evaluate-contract-questions.ts(38,20): error TS7005: Variable 'rows' implicitly has an 'any[]' type.

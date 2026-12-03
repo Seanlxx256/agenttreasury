@@ -1,0 +1,319 @@
+{
+  "receipt": {
+    "id": "1",
+    "reviewId": "5",
+    "createdAt": "2026-12-02T22:23:55.975Z",
+    "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+    "advisoryId": "4",
+    "operatorId": "north-finance",
+    "statementId": "3",
+    "evidenceSha256": "b6c2027c339c7f0445006bd18b9e7afbd946c7149080fc9116abb8beac08a010"
+  },
+  "content": {
+    "item": {
+      "units": "1050",
+      "billed": "8",
+      "status": "overbilled",
+      "invoice": [
+        {
+          "units": 450,
+          "amount": "3",
+          "lineId": "part-A",
+          "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d"
+        },
+        {
+          "units": 600,
+          "amount": "5",
+          "lineId": "part-B",
+          "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d"
+        }
+      ],
+      "expected": "7",
+      "purchase": {
+        "paid": null,
+        "meters": [
+          {
+            "id": "1",
+            "unit": "source-code-point",
+            "party": "buyer",
+            "entries": [
+              {
+                "key": "part-A",
+                "quantity": "450"
+              },
+              {
+                "key": "part-B",
+                "quantity": "600"
+              }
+            ],
+            "coverage": "complete",
+            "revision": 1,
+            "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+            "sourceRef": "buyer/translation-input",
+            "observedAt": "2025-03-13T18:00:00+08:00",
+            "recordedAt": "2026-12-03T06:23:55.924673+08:00",
+            "recordedBy": "north-finance",
+            "sourceDigest": "0669d8286a1ff74a9b04473336468f554d66c3f0eac12e2bb2a4f2d103ea60ba"
+          },
+          {
+            "id": "3",
+            "unit": "source-code-point",
+            "party": "merchant",
+            "entries": [
+              {
+                "key": "part-A",
+                "quantity": "450"
+              },
+              {
+                "key": "part-B",
+                "quantity": "600"
+              }
+            ],
+            "coverage": "complete",
+            "revision": 2,
+            "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+            "sourceRef": "merchant/translation-meter",
+            "observedAt": "2025-03-13T18:00:00+08:00",
+            "recordedAt": "2026-12-03T06:23:55.946173+08:00",
+            "recordedBy": "north-finance",
+            "sourceDigest": "027886ffdec61ef215eba6ffd33a973907d6ac7e16b0b0fde19f6065b4e8d144"
+          }
+        ],
+        "taskId": "37100925-0d3c-40df-a476-4f65b126903d",
+        "dispute": null,
+        "evidence": [],
+        "refunded": null,
+        "batchHash": null,
+        "delivered": true,
+        "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+        "commitment": true,
+        "refundHash": null,
+        "transferId": null,
+        "authorizedAt": "2025-03-12T05:20:00.000Z",
+        "budgetStatus": "reserved",
+        "sellerStored": false,
+        "authorizedAmount": "1000"
+      },
+      "netPosted": "0",
+      "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+      "measurement": {
+        "unit": "source-code-point",
+        "status": "agreed",
+        "buyerUnits": "1050",
+        "buyerSource": "1",
+        "differences": [],
+        "merchantUnits": "1050",
+        "agreedQuantity": "1050",
+        "merchantSource": "3"
+      },
+      "rateExceptions": [],
+      "paymentEvidence": "no-posted-journal",
+      "verifiedMinimum": "7",
+      "billedMinusGrossPosted": "8"
+    },
+    "terms": {
+      "basis": "metered-usage",
+      "meter": {
+        "unit": "source-code-point",
+        "rounding": "nearest-half-up-per-request",
+        "perQuantity": "1000"
+      },
+      "clause": "Bill seven atomic USDC per thousand source code points; round half up once per original request.",
+      "origin": {
+        "base": {
+          "to": 135,
+          "from": 39
+        },
+        "bytes": 135,
+        "sha256": "27113e125c2d75317ec5c69bb9ebf7fd412e217bd842a7e292a5994dc3103773",
+        "encoding": "utf-8",
+        "reference": "archive/buyer-merchant-march",
+        "qualifications": []
+      },
+      "version": "march-character-rate",
+      "unitPrice": "7",
+      "effectiveFrom": "2025-03-01T00:00:00.000Z",
+      "qualifications": []
+    },
+    "format": "agenttreasury.supplier-review.v1",
+    "review": {
+      "id": "5",
+      "capturedAt": "2026-12-02T22:23:55.950Z",
+      "evidenceHash": "5dc195b3552f18fd8985b6e8a5ae8d868d02d716ac86d5a4a771f141d08051c0"
+    },
+    "network": "arcTestnet",
+    "advisory": {
+      "id": "4",
+      "model": null,
+      "result": {
+        "stop": "finished",
+        "steps": [
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/terms",
+            "action": "inspect"
+          },
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/invoice",
+            "action": "inspect"
+          },
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity/buyer/1",
+            "action": "inspect"
+          },
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity/merchant/3",
+            "action": "inspect"
+          },
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity-comparison",
+            "action": "inspect"
+          }
+        ],
+        "version": "metered-fee-evidence-v1",
+        "reviewId": "5",
+        "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+        "modelInvoked": false,
+        "observations": [
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/terms",
+            "data": {
+              "rule": {
+                "unit": "source-code-point",
+                "rounding": "nearest-half-up-per-request",
+                "perQuantity": "1000"
+              },
+              "clause": "Bill seven atomic USDC per thousand source code points; round half up once per original request.",
+              "version": "march-character-rate",
+              "unitPrice": "7"
+            },
+            "digest": "92dfffd3e90b5e2aaa46a30f39a4e5d33f9cee9b2233f60927e20d483a589145"
+          },
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/invoice",
+            "data": {
+              "lines": [
+                "part-A",
+                "part-B"
+              ],
+              "billed": "8",
+              "linked": true,
+              "claimedUnits": "1050"
+            },
+            "digest": "ba7cfd668d2698d8ae6702f37aefb30d68d65d27f8383dc5234c9524b934b5ab"
+          },
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity/buyer/1",
+            "data": {
+              "id": "1",
+              "unit": "source-code-point",
+              "party": "buyer",
+              "entries": [
+                {
+                  "key": "part-A",
+                  "quantity": "450"
+                },
+                {
+                  "key": "part-B",
+                  "quantity": "600"
+                }
+              ],
+              "coverage": "complete",
+              "revision": 1,
+              "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+              "sourceRef": "buyer/translation-input",
+              "observedAt": "2025-03-13T18:00:00+08:00",
+              "recordedAt": "2026-12-03T06:23:55.924673+08:00",
+              "recordedBy": "north-finance",
+              "sourceDigest": "0669d8286a1ff74a9b04473336468f554d66c3f0eac12e2bb2a4f2d103ea60ba"
+            },
+            "digest": "735fc0f2bdcbc7c9bdf248ebb3a6dc8877069d2bff8f57625a3fb4f1e4929956"
+          },
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity/merchant/3",
+            "data": {
+              "id": "3",
+              "unit": "source-code-point",
+              "party": "merchant",
+              "entries": [
+                {
+                  "key": "part-A",
+                  "quantity": "450"
+                },
+                {
+                  "key": "part-B",
+                  "quantity": "600"
+                }
+              ],
+              "coverage": "complete",
+              "revision": 2,
+              "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+              "sourceRef": "merchant/translation-meter",
+              "observedAt": "2025-03-13T18:00:00+08:00",
+              "recordedAt": "2026-12-03T06:23:55.946173+08:00",
+              "recordedBy": "north-finance",
+              "sourceDigest": "027886ffdec61ef215eba6ffd33a973907d6ac7e16b0b0fde19f6065b4e8d144"
+            },
+            "digest": "325658873f33cd8ecb230cc5dc1466f760daedc7ffeccf189cf3a19a999eb1fa"
+          },
+          {
+            "ref": "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity-comparison",
+            "data": {
+              "check": {
+                "unit": "source-code-point",
+                "status": "agreed",
+                "buyerUnits": "1050",
+                "buyerSource": "1",
+                "differences": [],
+                "merchantUnits": "1050",
+                "agreedQuantity": "1050",
+                "merchantSource": "3"
+              },
+              "verifiedAmount": "7"
+            },
+            "digest": "ccb6e1b1cf74aa2e3271d32fa47ebe4b709b05ccd19335bafdda69339d54b3d4"
+          }
+        ],
+        "amountDecision": "finance-review",
+        "recommendation": {
+          "draft": "Request 9750921b-8dd2-45bc-8388-acbd3dd0814d, agreement march-character-rate. Compare the invoiced quantity and amount against the agreed meter and the contract rounding rule.",
+          "outcome": "review-charge",
+          "citations": [
+            "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/terms",
+            "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/invoice",
+            "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity/buyer/1",
+            "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity/merchant/3",
+            "review:5/request:9750921b-8dd2-45bc-8388-acbd3dd0814d/quantity-comparison"
+          ]
+        },
+        "requestedPlanner": "model"
+      },
+      "status": "completed",
+      "planner": "rules",
+      "algorithm": "metered-fee-evidence-v1"
+    },
+    "agreement": {
+      "base": {
+        "to": 135,
+        "from": 39
+      },
+      "text": "March synthetic translation agreement.\nBill seven atomic USDC per thousand source code points; round half up once per original request.",
+      "bytes": 135,
+      "sha256": "27113e125c2d75317ec5c69bb9ebf7fd412e217bd842a7e292a5994dc3103773",
+      "encoding": "utf-8",
+      "reference": "archive/buyer-merchant-march",
+      "qualifications": []
+    },
+    "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+    "statement": {
+      "id": "3",
+      "version": "march-character-rate",
+      "periodEnd": "2025-04-01T00:00:00.000Z",
+      "reference": "March-translation-usage",
+      "merchantId": "318d4930-f4c3-42e0-a0f6-af06c0f0a3ef",
+      "contentHash": "59a291e24334a3d22488853e00b371dae34b0aa81851622cd5196339077adef2",
+      "periodStart": "2025-03-01T00:00:00.000Z"
+    },
+    "organizationId": "north"
+  },
+  "receiptSha256": "db6a1b18e2956b638f845178910a351266a2751b407a5b0855f01fdf36e485ad"
+}

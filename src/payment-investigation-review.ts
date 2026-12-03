@@ -78,14 +78,51 @@ export async function validatePaymentReview(value: unknown, now = Date.now()) {
   return {dataset:blank.dataset, packetSha256:packetDigest, reviewer, cases:blank.cases.map(item => ({id:item.id,review:rows.get(item.id)!}))};
 }
 
+function requireIndependentReview(review: Awaited<ReturnType<typeof validatePaymentReview>>) {
+  if (review.reviewer.relationship !== 'external-declared' || review.reviewer.usedModelAssistance || review.reviewer.sawPriorResults) {
+    throw new Error('This operation requires a completed, self-declared external, unassisted and blinded human review');
+  }
+}
+
 async function frozenLabels(review: Awaited<ReturnType<typeof readBoundedReview>>, frozenAt: string, now: number) {
   const validated = await validatePaymentReview(review.value,now);
-  if (validated.reviewer.relationship !== 'external-declared' || validated.reviewer.usedModelAssistance || validated.reviewer.sawPriorResults) {
-    throw new Error('Formal freeze requires a completed, self-declared external, unassisted and blinded human review');
-  }
+  requireIndependentReview(validated);
   if (Date.parse(timestamp(frozenAt,now)) < Date.parse(validated.reviewer.completedAt)) throw new Error('Freeze predates review completion');
   return {schemaVersion:1,status:'labels-frozen',frozenAt,reviewFileSha256:review.digest,
     labelsSha256:digest(JSON.stringify(validated)),...validated};
+}
+
+export async function comparePaymentReviews(leftPath:string,rightPath:string,simulated=false) {
+  const compareInput = async (path:string) => {
+    const file=await readBoundedReview(path);
+    const review=await validatePaymentReview(file.value);
+    if(simulated){
+      if(review.reviewer.relationship!=='simulation')throw new Error('Rehearsal requires two explicitly simulated reviews');
+    }else requireIndependentReview(review);
+    return {fileSha256:file.digest,review};
+  };
+  const [left,right]=await Promise.all([compareInput(leftPath),compareInput(rightPath)]);
+  if(left.fileSha256===right.fileSha256||left.review.reviewer.pseudonym.toLowerCase()===right.review.reviewer.pseudonym.toLowerCase()){
+    throw new Error('Use two distinct reviewer aliases and source files');
+  }
+  const key=(p:Alternative)=>JSON.stringify([p.outcome,p.sources]);
+  const cases=left.review.cases.map(({id,review:a},i)=>{
+    const b=right.review.cases[i]!.review;
+    const leftKeys=new Set(a.acceptable.map(key)),rightKeys=new Set(b.acceptable.map(key));
+    const shared=a.acceptable.filter(p=>rightKeys.has(key(p)));
+    const leftOnly=a.acceptable.filter(p=>!rightKeys.has(key(p))),rightOnly=b.acceptable.filter(p=>!leftKeys.has(key(p)));
+    const outcomeOverlap=a.acceptable.some(p=>b.acceptable.some(q=>p.outcome===q.outcome));
+    const category=!leftOnly.length&&!rightOnly.length?'identical-path-sets':shared.length?'overlapping-path-sets':
+      outcomeOverlap?'shared-outcome-different-evidence':'different-outcomes';
+    return {id,category,shared,leftOnly,rightOnly,needsAdjudication:category!=='identical-path-sets',
+      leftComment:{rationale:a.rationale,openQuestions:a.openQuestions},rightComment:{rationale:b.rationale,openQuestions:b.openQuestions}};
+  });
+  return {schemaVersion:1,kind:'payment-review-agreement',mode:simulated?'simulated-rehearsal':'external-reviewer-self-declarations',
+    dataset:left.review.dataset,packetSha256:packetDigest,identityVerified:false,frozen:false,
+    reviewers:[left,right].map(r=>({alias:r.review.reviewer.pseudonym,reviewFileSha256:r.fileSha256})),
+    caseCount:cases.length,identicalPathSets:cases.filter(c=>!c.needsAdjudication).length,
+    withSharedPath:cases.filter(c=>c.shared.length>0).length,adjudicationQueue:cases.filter(c=>c.needsAdjudication).map(c=>c.id),
+    cases,interpretation:'Different accepted paths remain visible. A coordinator resolves differences and retains the original reviews. Agreement does not establish the correctness of either decision.'};
 }
 
 export async function freezePaymentReview(reviewPath: string, now = Date.now()) {

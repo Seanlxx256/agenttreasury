@@ -1,0 +1,14 @@
+{
+  "party": "merchant",
+  "revision": 1,
+  "coverage": "complete",
+  "sourceRef": "merchant/independent-archive",
+  "observedAt": "2025-02-11T00:00:00Z",
+  "document": {
+    "originalRef": "attempt-001",
+    "repeatRef": "attempt-002",
+    "originalAt": "2025-02-10T09:00:00Z",
+    "repeatAt": "2025-02-10T09:22:00Z",
+    "trigger": "timeout"
+  }
+}

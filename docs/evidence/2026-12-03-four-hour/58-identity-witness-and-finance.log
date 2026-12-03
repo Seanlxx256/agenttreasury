@@ -1,0 +1,12 @@
+✔ money evidence handles address casing, bad payer bindings and historical disagreements outside the polling window (1310.856125ms)
+✔ identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass (11.192083ms)
+✔ billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals (0.253708ms)
+✔ 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation (1798.342083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2425.9325

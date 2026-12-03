@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "schema": 76,
+  "upgrade": "fresh schema",
+  "historicalPrematureClosuresObserved": 0,
+  "originalDisputes": 3,
+  "omittedDisputesKeptOpen": 2,
+  "ordinarySuccessorsVerified": 1,
+  "returnedChargeRequiresFreshFinanceDecision": true,
+  "namedClosures": [
+    {
+      "id": "1",
+      "requestId": "d4c77384-e50d-4e84-9319-dadf218c2139",
+      "history": [
+        {
+          "note": "Compared the effective supplier statement and the original disputed charge.",
+          "role": "finance",
+          "action": "acknowledge-correction",
+          "routing": {
+            "dueAt": "2026-12-04T07:50:31.935919+08:00",
+            "priority": "normal",
+            "assigneeId": null
+          },
+          "version": 3,
+          "reviewId": "3",
+          "createdAt": "2026-12-03T07:50:32.035323+08:00",
+          "operatorId": "withdrawal-north-finance",
+          "workItemId": null
+        },
+        {
+          "note": "Disputed request omitted from corrected statement 2. The supplier withdrew the first two lines.",
+          "role": "finance",
+          "action": "line-removed",
+          "routing": {
+            "dueAt": "2026-12-04T07:50:31.935919+08:00",
+            "priority": "normal",
+            "assigneeId": null
+          },
+          "version": 2,
+          "reviewId": "2",
+          "createdAt": "2026-12-03T07:50:31.962995+08:00",
+          "operatorId": "withdrawal-north-finance",
+          "workItemId": null
+        },
+        {
+          "note": "Buyer has no original request for this charge.",
+          "role": "finance",
+          "action": "opened",
+          "routing": {
+            "dueAt": "2026-12-04T07:50:31.935919+08:00",
+            "priority": "normal",
+            "assigneeId": null
+          },
+          "version": 1,
+          "reviewId": "1",
+          "createdAt": "2026-12-03T07:50:31.935919+08:00",
+          "operatorId": "withdrawal-north-finance",
+          "workItemId": null
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "requestId": "1b425f94-3678-401f-9bc3-d776cb07b4ff",
+      "history": [
+        {
+          "note": "Compared the effective supplier statement and the original disputed charge.",
+          "role": "finance",
+          "action": "acknowledge-correction",
+          "routing": {
+            "dueAt": "2026-12-04T07:50:31.946403+08:00",
+            "priority": "normal",
+            "assigneeId": null
+          },
+          "version": 3,
+          "reviewId": "3",
+          "createdAt": "2026-12-03T07:50:32.049667+08:00",
+          "operatorId": "withdrawal-north-finance",
+          "workItemId": null
+        },
+        {
+          "note": "Disputed request omitted from corrected statement 2. The supplier withdrew the first two lines.",
+          "role": "finance",
+          "action": "line-removed",
+          "routing": {
+            "dueAt": "2026-12-04T07:50:31.946403+08:00",
+            "priority": "normal",
+            "assigneeId": null
+          },
+          "version": 2,
+          "reviewId": "2",
+          "createdAt": "2026-12-03T07:50:31.962995+08:00",
+          "operatorId": "withdrawal-north-finance",
+          "workItemId": null
+        },
+        {
+          "note": "Buyer has no original request for this charge.",
+          "role": "finance",
+          "action": "opened",
+          "routing": {
+            "dueAt": "2026-12-04T07:50:31.946403+08:00",
+            "priority": "normal",
+            "assigneeId": null
+          },
+          "version": 1,
+          "reviewId": "1",
+          "createdAt": "2026-12-03T07:50:31.946403+08:00",
+          "operatorId": "withdrawal-north-finance",
+          "workItemId": null
+        }
+      ]
+    }
+  ],
+  "chargeReinstatedAfterClosure": {
+    "caseId": "7",
+    "priorCaseId": "1",
+    "statementId": "4",
+    "status": "open",
+    "history": [
+      {
+        "note": "The supplier reinstated the charge previously withdrawn in case 1. Review the new charge.",
+        "role": "system",
+        "action": "carried-forward",
+        "routing": {
+          "dueAt": "2026-12-04T07:50:31.935919+08:00",
+          "priority": "normal",
+          "assigneeId": null
+        },
+        "version": 1,
+        "reviewId": "4",
+        "createdAt": "2026-12-03T07:50:32.077031+08:00",
+        "operatorId": null,
+        "workItemId": null
+      }
+    ]
+  },
+  "otherTenantStatus": 404,
+  "operationsStatus": 403,
+  "staleReviewStatus": 409,
+  "repeatedAcknowledgementsCreatedEvents": 0,
+  "data": "synthetic supplier-only records",
+  "browser": false,
+  "humanParticipants": 0,
+  "realFunds": false,
+  "payments": 0,
+  "refunds": 0
+}

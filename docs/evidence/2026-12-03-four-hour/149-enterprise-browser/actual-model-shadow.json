@@ -1,0 +1,199 @@
+{
+  "created": true,
+  "run": {
+    "id": "4",
+    "attempt": "comparison-1",
+    "planner": "model",
+    "model": "qwen2.5:7b",
+    "algorithm": "witness-guided-v2",
+    "generation": 1,
+    "status": "completed",
+    "result": {
+      "mode": "shadow",
+      "stop": "finished",
+      "rules": {
+        "stop": "finished",
+        "input": {
+          "subject": "88ac5f5c-b31c-4275-a0c0-68211edb2885",
+          "incident": "payment-timeout",
+          "revision": "4a1c1c0acdf0a88342cd256aceb7878594ad14bceeb7dedd8d2e13fecd450fa0"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "usage": null,
+            "decision": {
+              "tool": "gateway",
+              "action": "read"
+            },
+            "rejection": null,
+            "durationMs": 0.06837500000074215,
+            "availableTools": [
+              "gateway",
+              "delivery"
+            ]
+          },
+          {
+            "type": "read",
+            "failure": null,
+            "evidence": {
+              "id": "evidence-1",
+              "data": {
+                "state": "pending"
+              },
+              "tool": "gateway",
+              "status": "ok",
+              "sourceRef": "gateway_payment_observations:1"
+            },
+            "durationMs": 0.06241599999884784
+          },
+          {
+            "type": "decision",
+            "usage": null,
+            "decision": {
+              "action": "finish",
+              "outcome": "wait-for-payment",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.02208299999983865,
+            "availableTools": [
+              "delivery"
+            ]
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "protocol": "payment-investigation-v2",
+        "durationMs": 0.16804100000081235,
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "wait-for-payment",
+          "citations": [
+            "evidence-1"
+          ]
+        }
+      },
+      "agrees": true,
+      "candidate": {
+        "stop": "finished",
+        "input": {
+          "subject": "88ac5f5c-b31c-4275-a0c0-68211edb2885",
+          "incident": "payment-timeout",
+          "revision": "4a1c1c0acdf0a88342cd256aceb7878594ad14bceeb7dedd8d2e13fecd450fa0"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "usage": {
+              "inputTokens": 278,
+              "outputTokens": 17
+            },
+            "decision": {
+              "tool": "gateway",
+              "action": "read"
+            },
+            "rejection": null,
+            "durationMs": 1345.1491670000014,
+            "availableTools": [
+              "gateway",
+              "delivery"
+            ]
+          },
+          {
+            "type": "read",
+            "failure": null,
+            "evidence": {
+              "id": "evidence-1",
+              "data": {
+                "state": "pending"
+              },
+              "tool": "gateway",
+              "status": "ok",
+              "sourceRef": "gateway_payment_observations:1"
+            },
+            "durationMs": 0.07579100000111794
+          },
+          {
+            "type": "decision",
+            "usage": {
+              "inputTokens": 297,
+              "outputTokens": 17
+            },
+            "decision": {
+              "tool": "delivery",
+              "action": "read"
+            },
+            "rejection": null,
+            "durationMs": 1518.701500000001,
+            "availableTools": [
+              "delivery"
+            ]
+          },
+          {
+            "type": "read",
+            "failure": null,
+            "evidence": {
+              "id": "evidence-2",
+              "data": {
+                "stored": false
+              },
+              "tool": "delivery",
+              "status": "ok",
+              "sourceRef": "purchase-snapshot:88ac5f5c-b31c-4275-a0c0-68211edb2885:delivery"
+            },
+            "durationMs": 0.18616600000132166
+          },
+          {
+            "type": "decision",
+            "usage": {
+              "inputTokens": 318,
+              "outputTokens": 35
+            },
+            "decision": {
+              "action": "finish",
+              "outcome": "wait-for-payment",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 2660.273916,
+            "availableTools": []
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "protocol": "payment-investigation-v2",
+        "durationMs": 5524.476833999999,
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "wait-for-payment",
+          "citations": [
+            "evidence-1"
+          ]
+        }
+      },
+      "freshness": "unchanged",
+      "sourceRevision": "4a1c1c0acdf0a88342cd256aceb7878594ad14bceeb7dedd8d2e13fecd450fa0"
+    },
+    "startedAt": "2026-12-02T20:59:10.642Z",
+    "finishedAt": "2026-12-02T20:59:16.179Z"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "start": "2026-12-02T23:50:29.833406+00:00",
+  "finish": "2026-12-03T00:05:32.595420+00:00",
+  "rounds": 16,
+  "freshDatabases": 16,
+  "distinctWithdrawnRequests": 32,
+  "reinstatements": 16,
+  "durationSeconds": 902.711,
+  "payments": 0,
+  "refunds": 0,
+  "humanParticipants": 0,
+  "scope": "Every round created a fresh 76-schema database and two tenant identities with new random request IDs. Concurrent acknowledgments and re-billing were exercised through the HTTP API."
+}

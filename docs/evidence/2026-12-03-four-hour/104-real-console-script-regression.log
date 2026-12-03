@@ -1,0 +1,25 @@
+✔ the work item console displays the original proposal, holds blocked recommendations and submits the displayed version (34.50575ms)
+✔ a personal session loads only the work queue and renders the granted actions (3.111208ms)
+✔ an organization operator collects purchase evidence and opens an item from the returned run (14.613291ms)
+✔ case console requires an outcome and binds resolution to displayed evidence/version (2.727334ms)
+✔ investigation console renders untrusted evidence as text and flags stale snapshots (1.429083ms)
+✔ investigation console distinguishes unknown freshness from confirmed changed or unchanged snapshots (1.386792ms)
+✔ checkpoint console shows saved evidence safely and resumes only the selected unfinished checkpoint without option overrides (1.979208ms)
+✔ operations queue paginates across purchases, safely shows evidence and refreshes counts after explicit recovery (2.254041ms)
+✔ a busy recovery stays in the operations queue and is not automatically retried (3.359709ms)
+✔ older queue responses and responses arriving after logout cannot repopulate operator data (1.595958ms)
+✔ case packet console submits party claims separately, renders text safely and shows stale advisory evidence (1.808083ms)
+✔ case packet review requires rationale and source, submits selected topics and browses read-only history (2.256666ms)
+✔ review display timing restarts on reload and long sessions are missing rather than capped (1.999125ms)
+✔ held candidates remain visible but are not preselected; operator can select a current topic (1.3945ms)
+✔ finance sees evidence before approving and submits the exact displayed version (1.411583ms)
+✔ operations can read evidence but has no finance approval buttons (1.543125ms)
+✔ triage displays model interpretations apart from record facts and preserves source references (1.160208ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.555459

@@ -1,0 +1,148 @@
+ M .github/workflows/ci.yml
+ M README.md
+ M compose.operations.yaml
+ M console/console.js
+ M console/index.html
+ M docs/payment-investigation-evaluation.md
+ M package-lock.json
+ M package.json
+ M scripts/investigation-recovery-drill.mjs
+ M scripts/verify-portfolio.mjs
+ M src/app.ts
+ M src/evaluate-payment-investigation.ts
+ M src/finance-console.ts
+ M src/gateway-budget.ts
+ M src/gateway-investigation-run.ts
+ M src/gateway-purchase.ts
+ M src/gateway-work-item-api.ts
+ M src/gateway-work-item-evidence.ts
+ M src/gateway-work-items.ts
+ M src/migrate.ts
+ M src/payment-investigation-model.ts
+ M src/payment-investigation-protocol.ts
+ M src/payment-investigation-review-cli.ts
+ M src/payment-investigation-review.ts
+ M src/work-item-access.ts
+ M src/work-item-operator-cli.ts
+ M src/work-item-source.ts
+ M test/finance-console-ui.test.ts
+ M test/frozen-dependencies.ts
+ M test/gateway-dispute-refund-flow.test.ts
+ M test/gateway-migration-upgrade.test.ts
+ M test/gateway-work-items.test.ts
+ M test/payment-investigation-model.test.ts
+ M test/payment-investigation-review.test.ts
+?? benchmarks/payment-operator-pilot-v1/
+?? benchmarks/public-fee-evidence-v1/
+?? benchmarks/supplier-contract-challenge-v1/
+?? benchmarks/supplier-contract-questions-v1/
+?? benchmarks/supplier-document-transfer-v1/
+?? benchmarks/supplier-source-routing-v1/
+?? console/company-spend.js
+?? console/supplier-billing.js
+?? db/046_operator_access_denials.sql
+?? db/047_work_item_investigation_types.sql
+?? db/048_supplier_billing.sql
+?? db/049_model_admission_and_advisory_runs.sql
+?? db/050_procurement_intake.sql
+?? db/051_conditional_supplier_terms.sql
+?? db/052_supplier_case_handoff.sql
+?? db/053_supplier_capture_history.sql
+?? db/054_advisory_attempt_evidence.sql
+?? db/055_simulated_distributions.sql
+?? db/056_work_item_model_fallback.sql
+?? db/057_operator_case_assignment.sql
+?? db/058_operator_capacity_audit.sql
+?? db/059_operator_service_credentials.sql
+?? db/060_supplier_party_replies.sql
+?? db/061_supplier_agreement_sources.sql
+?? db/062_import_prior_fee_escalations.sql
+?? db/063_compare_refund_networks.sql
+?? db/064_supplier_review_handoffs.sql
+?? db/065_restricted_handoff_reader.sql
+?? db/066_quantity_metered_billing.sql
+?? db/067_meter_review_capacity.sql
+?? db/068_identity_recovery_checkpoints.sql
+?? docs/enterprise-agent-spending.md
+?? docs/enterprise-engineering-report-2026-12-03.md
+?? docs/evidence/2026-12-03-four-hour.manifest.json
+?? docs/evidence/2026-12-03-four-hour.verification.json
+?? docs/evidence/2026-12-03-four-hour/
+?? docs/evidence/2026-12-03-two-hour/
+?? docs/evidence/payment-investigation-simulated-guided-v1.json
+?? docs/evidence/payment-investigation-simulated-guided-v1.json.jsonl
+?? docs/evidence/payment-investigation-simulated-prompt-v1.json
+?? docs/evidence/payment-investigation-simulated-prompt-v1.json.jsonl
+?? docs/examples/
+?? scripts/advisory-crash-drill.mjs
+?? scripts/audit-contract-training.py
+?? scripts/audit-run-evidence.mjs
+?? scripts/contract-adapter-data.py
+?? scripts/contract-order-stability.mjs
+?? scripts/enterprise-acceptance.mjs
+?? scripts/enterprise-load.mjs
+?? scripts/enterprise-online-backup.mjs
+?? scripts/enterprise-point-in-time-restore.mjs
+?? scripts/enterprise-quantity-trial.mjs
+?? scripts/factorized-document-study.py
+?? scripts/fetch-contract-study-model.py
+?? scripts/public-fee-evidence-study.mjs
+?? scripts/read-circle-discovery.mjs
+?? scripts/rehearse-fee-reviewer.mjs
+?? scripts/rehearse-supplier-pilot.mjs
+?? scripts/replay-arc-buyer-bill.mjs
+?? scripts/replay-contract-adapter.mjs
+?? scripts/score-contract-adapter.py
+?? scripts/soak-supplier-billing.mjs
+?? scripts/source-routing-study.mjs
+?? scripts/supplier-operator-pilot.mjs
+?? scripts/test-disposable-redis.mjs
+?? scripts/verify-archived-arc-batch.mjs
+?? src/billing-agreement-source.ts
+?? src/conditional-fee-investigation.ts
+?? src/contract-evidence-planners.ts
+?? src/distribution-review-api.ts
+?? src/distribution-review.ts
+?? src/evaluate-contract-questions.ts
+?? src/evaluate-supplier-billing.ts
+?? src/local-structured-model.ts
+?? src/metered-fees.ts
+?? src/operator-advisory-runs.ts
+?? src/operator-model-admission.ts
+?? src/operator-recovery-checkpoint.ts
+?? src/operator-routes.ts
+?? src/operator-triage-api.ts
+?? src/operator-triage.ts
+?? src/organization-spend.ts
+?? src/payment-operator-pilot-cli.ts
+?? src/payment-operator-pilot.ts
+?? src/payment-training-export.ts
+?? src/procurement-discovery.ts
+?? src/restricted-handoff-reader.ts
+?? src/supplier-billing-api.ts
+?? src/supplier-billing-store.ts
+?? src/supplier-billing.ts
+?? src/supplier-evaluation-cases.ts
+?? src/supplier-fee-cases.ts
+?? src/supplier-fee-investigation.ts
+?? src/supplier-party-replies.ts
+?? src/supplier-procurement-api.ts
+?? src/supplier-procurement.ts
+?? src/supplier-review-handoffs.ts
+?? src/verify-supplier-handoff.ts
+?? src/work-item-shadow.ts
+?? test/distribution-review.test.ts
+?? test/enterprise-schema-upgrade.test.ts
+?? test/extended-fee-inquiry.test.ts
+?? test/gateway-money-witness.test.ts
+?? test/metered-fees.test.ts
+?? test/operator-recovery-checkpoint.test.ts
+?? test/operator-service-identity.test.ts
+?? test/operator-test-database.ts
+?? test/payment-operator-pilot.test.ts
+?? test/payment-training-export.test.ts
+?? test/spend-network-boundary.test.ts
+?? test/supplier-billing.test.ts
+?? test/supplier-party-replies.test.ts
+?? test/supplier-pilot-and-archive.test.ts
+?? test/supplier-procurement.test.ts

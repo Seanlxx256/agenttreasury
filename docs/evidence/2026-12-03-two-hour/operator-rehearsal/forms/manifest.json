@@ -1,0 +1,13 @@
+{
+  "protocol": "supplier-fee-operator-pilot-v1",
+  "traceSha256": "a81e9678e1dd4c10f67b44f4e850ebca0a1e666398f0cd2d9f59ed5f9a63c49d",
+  "sourceDigest": "c06adbac3118508644bf90c565cd224c92e4df69b77ab1992fb7273c3ec9be07",
+  "cohorts": [
+    "A",
+    "B",
+    "C"
+  ],
+  "numberOfCases": 12,
+  "participants": 0,
+  "distribution": "Each person receives one HTML file only. Keep coordinator data, source traces and reference labels separate."
+}

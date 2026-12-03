@@ -1,0 +1,29 @@
+{
+  "scope": "Disposable synthetic, no chain or model traffic",
+  "start": "2026-12-02T21:54:05.282Z",
+  "profile": "metered",
+  "seconds": 420,
+  "interval": 5000,
+  "node": "v22.23.5",
+  "compiledSha256": {
+    "app": "254bf3a4c47325821123a1ffe3e8ceb547a84020fa036b395ad8f0a661483a7f",
+    "supplier-billing": "7bff8b5fc4484731b312f5f00a3ec0422af2df2059365446d43b25ac532a1ebd",
+    "supplier-billing-store": "d274d09323af0fec37180371474f1e75f7c306ba3646e464929acbd893bfbaac",
+    "supplier-billing-api": "b3114fed3d1ccb717769f5b4a047825e816171e18dc6149e102ceee55ad2fb33",
+    "supplier-fee-investigation": "43b487b7b5b1a55d2a71a2b0b3772b8ffe50abc9406aa0280331c44ddffe5886",
+    "operator-advisory-runs": "4221f41e337e1795317790d08c4c3c94fcd09f5e0af7daa4ce623fa4613d7c15",
+    "operator-model-admission": "5dac8b01633736dc6deada972650b353fd910d56632e4183903107003ba64559",
+    "operator-routes": "5d27cde2bf049133c202c835d095819e79ea42024eb564cf52b05c56a7136d36",
+    "migrate": "bbc9e23008b34ebe04156c7e4f3800efb1174943d7adad908b10c4927e9eaee1",
+    "operator-triage": "12a94de28babe96a26dfd74b10f32237adab8bb2617dc941edf2b6b79a18a670",
+    "organization-spend": "0f4f417b3078df080627e3a968f935aa99f8f06b4f0143898679d22a566f2d50",
+    "work-item-access": "dcea46d627c074498bb96ed0ccdae8892608a086f60fe7eeeeb6ee23f4636fe9",
+    "operator-triage-api": "d821d3dca8478681acfd5896232f4272a89943b56a95de6fe1e4e520e153b1fe",
+    "supplier-review-handoffs": "1c3db3cbf7ee4c2559a32bb37e921a99789aca447adc5a9d1059c7f7a7907a10",
+    "verify-supplier-handoff": "595f7b9d2a373f8375c30465039317806e754ff741cf473ef067b6a429cb7ae9",
+    "billing-agreement-source": "a5d26e04065fce11e4b49672f877c0248314cc25e1f0153f7284078e2a88bbbc",
+    "supplier-party-replies": "b33ca87549951be046332d9ef56c0ded1c56b5c54aaefbbb715e03075b0d5b82",
+    "metered-fees": "04a1a8ddf91f00bd8b5ada48669636154ab95977c87a3b755d4f9ba3a64af59d",
+    "operator-recovery-checkpoint": "f96f7c633dea3993d68818af661b9ac72c4d67e1e9f45f0d47bf98db591084a4"
+  }
+}

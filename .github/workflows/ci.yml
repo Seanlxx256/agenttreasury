@@ -19,21 +19,40 @@ jobs:
       - run: npm ci
       # Includes legacy upgrades, concurrency and the cold-backup restore drill.
       # All providers are fixtures; no secrets, RPC or funds are required.
-      - run: npm test
+      - run: npm run verify:portfolio -- --output "$RUNNER_TEMP/agenttreasury-portfolio.json"
       - run: npm run test:redis
         env:
           REDIS_TEST_URL: redis://127.0.0.1:6379
       - run: docker build --tag agenttreasury:ci .
-      - name: Validate compose and boot the isolated API
+      - name: Exercise the isolated API, model transport and dependency outages
         env:
+          COMPOSE_PROJECT_NAME: agenttreasury_ci
+          SUPPLIER_CONTRACT_MODEL: ci-pilot-fixture
           OPS_DB_PASSWORD: ci_only_database_password
+          OPS_API_DB_PASSWORD: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          OPS_GATEWAY_DB_PASSWORD: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          OPS_BALANCE_DB_PASSWORD: "cccccccccccccccccccccccccccccccc"
           FINANCE_APPROVAL_TOKEN: ci_finance_token
           GATEWAY_OPERATIONS_TOKEN: ci_operations_token
         run: |
           docker compose -f compose.operations.yaml config --quiet
-          docker compose -f compose.operations.yaml up --build --detach --wait api
+          pilot() { docker compose -f compose.operations.yaml -f .github/compose-model-fixture.yaml --profile local-model "$@"; }
+          probe() {
+            pilot run --rm --no-deps -T -e PILOT_SMOKE_ALLOW_SYNTHETIC=yes -e PILOT_SMOKE_PHASE="$1" \
+              migrate node --input-type=module - < scripts/compose-model-probe.mjs
+          }
+          trap 'pilot down --volumes' EXIT
+          pilot config --quiet
+          pilot up --build --detach --wait api gateway-worker ollama
+          probe ready
+          pilot stop ollama
+          probe outage
+          pilot up --detach --wait ollama
+          probe recovered
+          export PILOT_FIXTURE_REPLY=invalid
+          pilot up --detach --wait --no-deps --force-recreate ollama
+          probe invalid
           curl --fail http://127.0.0.1:3000/health/ready
           node scripts/check-redis-api.mjs warm
-          docker compose -f compose.operations.yaml stop redis
+          pilot stop redis
           node scripts/check-redis-api.mjs outage
-          docker compose -f compose.operations.yaml down --volumes

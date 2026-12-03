@@ -17,6 +17,8 @@ import { runGatewayInvestigation } from '../src/gateway-investigation-run.js';
 import { manageWorkItemOperator } from '../src/work-item-operator-cli.js';
 import { tokenDigest } from '../src/payments.js';
 import { ruleInvestigator } from '../src/payment-investigation-protocol.js';
+import { shadowWorkItem } from '../src/work-item-shadow.js';
+import { withModelAdmission } from '../src/operator-model-admission.js';
 import { migrate } from '../src/migrate.js';
 import { seedGateway } from '../src/seed.js';
 
@@ -84,6 +86,13 @@ test('payment work item handoff preserves evidence, enforces ownership and never
       (await pool.query(`SELECT to_jsonb(t) FROM ${table} t ORDER BY to_jsonb(t)::text`)).rows));
   }
   const before = await money();
+  const walletCase = await call(open(ready),finance,{incident:'balance-discrepancy'});
+  assert.equal(walletCase.statusCode,201,walletCase.body);
+  const walletId = walletCase.json().id;
+  assert.equal((await call(queue+'/'+walletId,finance)).json().trace.acceptedRecommendation.outcome,'review-missing-evidence');
+  assert.equal((await call(queue+'/'+walletId,ops)).statusCode,404);
+  assert.equal((await call(open(ready),ops,{incident:'balance-discrepancy'})).statusCode,403);
+  assert.ok(!(await call(queue,ops)).json().items.some((i:{id:string})=>i.id===walletId));
   assert.equal((await call(queue)).statusCode,401);
   assert.equal((await call(queue,seed.token)).statusCode,401);
   assert.equal((await call(open({...ready,id:conflict.id}),ops,request)).statusCode,404);
@@ -94,18 +103,68 @@ test('payment work item handoff preserves evidence, enforces ownership and never
   assert.equal(detail.headers['cache-control'],'no-store');
   assert.equal(detail.json().trace.acceptedRecommendation.outcome,'wait-for-payment');
   assert.equal(detail.json().events.length,1);
+  await t.test('shadow comparisons are fenced from the canonical trace, replays and shared model capacity',async()=>{
+    const staff={role:'operations',operatorId:null,organizationId:'legacy',permissions:['read','open']} as const;
+    let notify!:()=>void,release!:()=>void;
+    const started=new Promise<void>(resolve=>{notify=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;});
+    const running=shadowWorkItem(pool,staff,id,'shadow-A','fixture',async(view,signal)=>{notify();await gate;return ruleInvestigator(view,signal);});
+    await started;
+    const duplicate=await shadowWorkItem(pool,staff,id,'shadow-A','fixture',ruleInvestigator);
+    assert.equal(duplicate.run.status,'running');assert.equal(duplicate.created,false);
+    let notifySlot!:()=>void;
+    const slotStarted=new Promise<void>(resolve=>{notifySlot=resolve;});
+    const second=withModelAdmission(pool,staff,'other-local-job',undefined,async()=>{notifySlot();await gate;});
+    await slotStarted;
+    try {
+      await assert.rejects(withModelAdmission(pool,staff,'third-local-job',undefined,async()=>{}),{code:'MODEL_ADMISSION_LIMIT'});
+      await assert.rejects(withModelAdmission(pool,staff,'other-local-job',undefined,async()=>{}),{code:'MODEL_ATTEMPT_IN_PROGRESS'});
+      await assert.rejects(shadowWorkItem(pool,staff,id,'after-overload','fixture',ruleInvestigator),{code:'MODEL_ADMISSION_LIMIT'});
+      assert.equal((await pool.query("SELECT count(*)::int AS n FROM operator_advisory_runs WHERE attempt='after-overload'")).rows[0].n,0);
+    } finally {release();}
+    const [shadow]=await Promise.all([running,second]);
+    assert.equal(shadow.run.result.agrees,true);
+    assert.deepEqual(shadow.run.result.rules.input,shadow.run.result.candidate.input);
+    assert.deepEqual((await call(queue+'/'+id,ops)).json().trace,detail.json().trace);
+    assert.equal((await call(queue+'/'+id,ops)).json().version,detail.json().version);
+    assert.equal((await call(queue+'/'+id+'/shadows',ops)).json().items.length,1);
+    assert.equal((await shadowWorkItem(pool,staff,id,'shadow-A','fixture',ruleInvestigator)).run.id,shadow.run.id);
+    const retried=await shadowWorkItem(pool,staff,id,'after-overload','fixture',ruleInvestigator);
+    assert.equal(retried.run.status,'completed');assert.equal(retried.run.generation,1);
+    const controller=new AbortController();controller.abort();
+    const cancelled=await shadowWorkItem(pool,staff,id,'shadow-B','fixture',ruleInvestigator,controller.signal);
+    assert.equal(cancelled.run.status,'cancelled');
+    await assert.rejects(shadowWorkItem(pool,{...staff,organizationId:'another'},id,'shadow-A','fixture',ruleInvestigator),{code:'WORK_ITEM_NOT_FOUND'});
+    assert.equal((await pool.query('SELECT count(*)::int AS n FROM operator_model_admissions WHERE finished_at IS NULL')).rows[0].n,0);
+    const disconnect=new AbortController();let began!:()=>void,unblock!:()=>void;
+    const ready=new Promise<void>(r=>{began=r;}),hold=new Promise<void>(r=>{unblock=r;});
+    const uncooperative=withModelAdmission(pool,staff,'ignores-abort',disconnect.signal,async()=>{began();await hold;});
+    await ready;const at=performance.now();disconnect.abort();
+    try{await assert.rejects(uncooperative,{code:'MODEL_REQUEST_CANCELLED'});assert.ok(performance.now()-at<5000);
+      await assert.rejects(withModelAdmission(pool,staff,'ignores-abort',undefined,async()=>{}),{code:'MODEL_ATTEMPT_IN_PROGRESS'});
+    }finally{unblock();}
+    const health=await call('/finance/operations/triage/model-activity',ops);
+    assert.equal(health.statusCode,200);assert.equal(health.json().totals.active,1);
+  });
   const createConflict = await call(open(conflict),ops,request);
   const gapId = createConflict.json().id;
   assert.equal(createConflict.statusCode,201,createConflict.body);
   assert.equal((await call(queue+'/'+gapId,ops)).json().trace.acceptedRecommendation.outcome,'review-missing-evidence');
   const blocked = await openWorkItem(pool,conflict.id,conflict.runId,'missing-delivery',{role:'operations', operatorId:null, organizationId:'legacy', permissions:['open']},{
-    name:'fixture',policy:async(view)=>({decision:view.evidence.length
+    name:'fixture',fallbackToRules:true,policy:async(view)=>({decision:view.evidence.length
       ? {action:'finish',outcome:'review-failed-payment',citations:[view.evidence[0]!.id]} : {action:'read',tool:'gateway'}}),
   });
   const blockedDetail = (await call(queue+'/'+blocked.id,ops)).json();
   assert.equal(blockedDetail.trace.stop,'unsupported-recommendation');
   assert.equal(blockedDetail.trace.acceptedRecommendation,null);
   assert.equal(blockedDetail.trace.events.at(-2).decision.outcome,'review-failed-payment');
+  const fallback=await openWorkItem(pool,ready.id,ready.runId,'missing-delivery',{role:'operations',operatorId:null,organizationId:'legacy',permissions:['open']},{
+    name:'offline-fixture',fallbackToRules:true,policy:async()=>{throw new Error('Unreachable test model');}
+  });
+  const degraded=(await call(queue+'/'+fallback.id,ops)).json();
+  assert.equal(degraded.planner,'rules');assert.equal(degraded.model,null);assert.equal(degraded.trace.stop,'finished');
+  assert.equal(degraded.modelFailure.model,'offline-fixture');assert.equal(degraded.modelFailure.trace.stop,'policy-unavailable');
+  assert.deepEqual(degraded.trace.input,degraded.modelFailure.trace.input);
+  await assert.rejects(pool.query('UPDATE gateway_investigation_work_items SET model_failure=NULL WHERE id=$1',[fallback.id]),{code:'23514'});
   assert.equal((await call(queue+'/'+id+'/investigation',ops)).json().runId,ready.runId);
   assert.ok(!detail.body.includes('SECRET_RETRIEVAL'));
   const transition = (item: string, actor: string, action: string, expectedVersion: number, extra = {}) =>
@@ -253,7 +312,7 @@ test('payment work item handoff preserves evidence, enforces ownership and never
       const report = captured.json();
       assert.equal(report.requestId,p.id);
       assert.equal(report.view,'purchase-evidence');
-      assert.deepEqual(report.checks.map((c:{tool:string})=>c.tool),['gateway','delivery','journal']);
+      assert.deepEqual(report.checks.map((c:{tool:string})=>c.tool),['gateway','delivery','journal','authorization','refund']);
       const created = await call(open({id:p.id,runId:report.runId}),member,request);
       assert.equal(created.statusCode,201,created.body);
       const item = created.json().id as string;
@@ -282,6 +341,7 @@ test('payment work item handoff preserves evidence, enforces ownership and never
         assert.equal((await call('/finance/gateway-purchases/'+other.purchaseId+'/investigation',token)).statusCode,401);
       }
       assert.equal((await call(evidence(other.purchaseId),member,{})).statusCode,404);
+      assert.equal((await call(queue+'/purchases/'+other.purchaseId+'/trail',member)).statusCode,404);
       assert.equal((await call(open({id:other.purchaseId,runId:other.runId}),member,request)).statusCode,404);
       assert.equal((await call(open({id:own.purchaseId,runId:other.runId}),member,request)).statusCode,404);
       for (const action of ['follow-up','assign','escalate','accept']) {
@@ -302,6 +362,12 @@ test('payment work item handoff preserves evidence, enforces ownership and never
       assert.equal((await transition(own.item,own.member,'escalate',2)).statusCode,200);
       assert.equal((await transition(own.item,own.member,'accept',3)).statusCode,403);
       assert.equal((await transition(own.item,own.reviewer,'accept',3)).json().status,'reviewed');
+      const {rows:denials} = await pool.query(`SELECT request_id, organization_id, operator_id, action,
+        method, route, status, reason FROM operator_access_denials WHERE operator_id=$1`,[own.org+'-ops']);
+      assert.ok(denials.some(d => d.status===404 && d.method==='GET' && d.reason==='WORK_ITEM_NOT_FOUND'));
+      assert.ok(denials.some(d => d.status===403 && d.action==='accept' && d.reason==='WORK_ITEM_FINANCE_OWNED'));
+      assert.ok(denials.every(d => d.organization_id===own.org && d.request_id && d.route.startsWith('/finance/')));
+      assert.ok(!JSON.stringify(denials).includes(own.member));
     }
     const legacyView = (await call(queue+'/'+oldItem.id+'/investigation',ops)).json();
     assert.equal(legacyView.view,'purchase-evidence');
@@ -321,5 +387,26 @@ test('payment work item handoff preserves evidence, enforces ownership and never
       VALUES($1,'operations',$2,'{}')`,[b.purchaseId,a.org+'-ops']),{code:'23514'});
     await assert.rejects(pool.query(`INSERT INTO gateway_investigation_work_item_events(work_item_id,version,actor,action,owner,status,note,operator_id)
       VALUES($1,5,'operations','follow-up','finance','reviewed','Test note.',$2)`,[b.item,a.org+'-ops']),{code:'23514'});
+  });
+  await t.test('named routing keeps priority, deadline and replayable history independently of money',async()=>{
+    const task=await purchase('pending'),token=(await manageWorkItemOperator(pool,['create','route-lead','operations','read,assign,open,escalate,follow-up']))!;
+    const analyst=(await manageWorkItemOperator(pool,['create','route-analyst','operations','read,follow-up']))!;
+    const w=(await call(open(task),token,request)).json(),base='/finance/operations/triage',path=base+'/payment/'+w.id+'/routing';
+    const input={expectedVersion:1,assigneeId:'route-analyst',priority:'urgent',dueAt:'2025-01-01T12:00:00Z',note:'Escalate the overdue evidence request first.'};
+    const moneyBefore=await money();
+    assert.equal((await call(path,analyst,input)).statusCode,403);
+    assert.equal((await call(path,token,{...input,assigneeId:'missing-user'})).statusCode,422);
+    const duplicate=await Promise.all([call(path,token,input),call(path,token,input)]);
+    assert.deepEqual(duplicate.map(r=>r.statusCode).sort(),[200,201],duplicate[0]!.body);
+    assert.equal((await call(path,token,{...input,priority:'low'})).statusCode,409);
+    const mine=(await call(base+'?queue=mine',analyst)).json();assert.equal(mine.items[0].id,w.id);assert.equal(mine.items[0].overdue,true);
+    const original=(await call(queue+'/'+w.id,token)).json();assert.equal(original.events[0].routing.assigneeId,'route-analyst');
+    await manageWorkItemOperator(pool,['revoke','route-analyst']);
+    assert.ok((await call(base+'?queue=needs-owner',token)).json().items.some((r:{id:string})=>r.id===w.id));
+    assert.equal((await transition(w.id,token,'escalate',2)).statusCode,200);
+    const moved=(await call(queue+'/'+w.id,token)).json();assert.equal(moved.assigneeId,null);assert.equal(moved.owner,'finance');
+    assert.equal(moved.events[0].routing.assigneeId,null);assert.equal(moved.events[1].routing.assigneeId,'route-analyst');
+    assert.equal((await call(path,token,{...input,expectedVersion:3,assigneeId:null})).statusCode,403);
+    assert.deepEqual(await money(),moneyBefore);
   });
 });

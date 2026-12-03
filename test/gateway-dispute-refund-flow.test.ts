@@ -16,6 +16,8 @@ import { recordGatewayRefund, type GatewayRefundChain } from '../src/gateway-ref
 import { resolveRefundTransaction } from '../src/gateway-refund-send.js';
 import { traceDeliveryCommitment } from '../src/delivery-commitment.js';
 import { arcTestnetUsdc } from '../src/gateway-x402.js';
+import { collectWorkItemSource } from '../src/work-item-source.js';
+import { openWorkItem, readPurchaseTrail, readWorkItem } from '../src/gateway-work-items.js';
 
 async function availablePort() {
   const probe = createServer();
@@ -88,6 +90,10 @@ test('commitment violation flows through dispute, approval, refund and reconcili
   // 1. The objective assessment is snapshotted onto the dispute at raise time.
   const raised = await raiseGatewayDeliveryDispute(pool, requestId, seeded.agentId, reason,
     { claim: 'delivery-content-mismatch' });
+  const operator = {operatorId:null, organizationId:'legacy', role:'finance', permissions:['read','open','collect-evidence']} as const;
+  const source = await collectWorkItemSource(pool,requestId,operator);
+  const work = await openWorkItem(pool,requestId,source.runId,'refund-disputed',operator);
+  assert.equal((await readPurchaseTrail(pool,requestId,operator)).items[0]?.id,work.id);
   assert.equal(raised.status, 'OPEN');
   assert.equal(raised.deliveryAssessment?.satisfied, false);
   assert.deepEqual(raised.deliveryAssessment?.violations, ['trace.calls[0] type WRONG_TYPE != CALL']);
@@ -96,6 +102,9 @@ test('commitment violation flows through dispute, approval, refund and reconcili
   const decided = await decideGatewayDeliveryDispute(pool, requestId, 'REFUND');
   assert.equal(decided.status, 'REFUND_APPROVED');
   assert.equal(decided.decidedBy, 'finance-operator');
+  const approved = await readPurchaseTrail(pool,requestId,operator);
+  assert.equal(approved.dispute?.status,'REFUND_APPROVED');
+  assert.equal(approved.postedRefund,null);
 
   // 3. The refund now executes through the normal broadcast entry point, which
   //    recognizes the dispute's REFUNDED approval (not only a refund request).
@@ -134,6 +143,15 @@ test('commitment violation flows through dispute, approval, refund and reconcili
   const recorded = await recordGatewayRefund(pool, chain, requestId, refundHash, 5, reason);
   assert.equal(recorded.requestId, requestId);
   assert.equal(recorded.transactionHash, refundHash);
+  const posted = await readPurchaseTrail(pool,requestId,operator);
+  assert.equal(posted.dispute?.status,'REFUNDED');
+  assert.equal(posted.postedRefund?.amountUnits,'1000');
+  assert.equal(posted.postedRefund?.hash,refundHash);
+  assert.equal((await readWorkItem(pool,work.id,operator)).freshness.stale,true);
+  const after = await collectWorkItemSource(pool,requestId,operator);
+  const refreshed = await openWorkItem(pool,requestId,after.runId,'refund-disputed',operator);
+  assert.equal((await readWorkItem(pool,refreshed.id,operator)).trace.acceptedRecommendation?.outcome,'records-agree');
+  assert.deepEqual((await readPurchaseTrail(pool,requestId,operator)).items.map(i=>i.id),[refreshed.id,work.id]);
 
   const { rows: [finished] } = await pool.query(
     'SELECT status FROM gateway_delivery_disputes WHERE request_id = $1', [requestId]);

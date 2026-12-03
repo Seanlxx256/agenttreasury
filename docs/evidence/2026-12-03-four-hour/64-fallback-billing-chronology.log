@@ -1,0 +1,20 @@
+▶ payment work item handoff preserves evidence, enforces ownership and never alters financial records
+  ✔ migration keeps historical evidence and its operator in the legacy organization (84.643541ms)
+  ✔ shadow comparisons are fenced from the canonical trace, replays and shared model capacity (28.111209ms)
+  ✔ personal grants, queue ownership and event attribution survive rotation and revocation (55.20575ms)
+  ✔ revoking a credential or reducing its grants during planning prevents the pending write (22.285542ms)
+  ✔ named-write mode keeps shared reads and requires a personal credential for every change (52.042542ms)
+  ✔ the administrator CLI issues a usable personal token once and rotates and revokes it (272.794041ms)
+  ✔ two organizations sharing a payer and merchant can read and change only their own work items and evidence (177.527458ms)
+✔ payment work item handoff preserves evidence, enforces ownership and never alters financial records (2002.859333ms)
+✔ identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass (10.685ms)
+✔ billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals (0.214334ms)
+✔ 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation (1292.478833ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2603.535708

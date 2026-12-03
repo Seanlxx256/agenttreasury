@@ -1,0 +1,149 @@
+{
+  "created": true,
+  "run": {
+    "id": "1",
+    "attempt": "standard-fee",
+    "planner": "rules",
+    "model": null,
+    "algorithm": "supplier-investigation-v1-routed",
+    "generation": 1,
+    "status": "completed",
+    "result": {
+      "stop": "finished",
+      "steps": [
+        {
+          "turn": 1,
+          "decision": {
+            "tool": "terms",
+            "action": "read"
+          },
+          "elapsedMs": 0
+        },
+        {
+          "turn": 2,
+          "decision": {
+            "tool": "bill",
+            "action": "read"
+          },
+          "elapsedMs": 0
+        },
+        {
+          "turn": 3,
+          "decision": {
+            "tool": "purchase",
+            "action": "read"
+          },
+          "elapsedMs": 0
+        },
+        {
+          "turn": 4,
+          "decision": {
+            "tool": "delivery-receipt",
+            "action": "read"
+          },
+          "elapsedMs": 0
+        },
+        {
+          "turn": 5,
+          "decision": {
+            "action": "finish",
+            "outcome": "review-charge",
+            "citations": [
+              "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/terms",
+              "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/bill",
+              "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/purchase",
+              "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/delivery-receipt"
+            ]
+          },
+          "elapsedMs": 0
+        }
+      ],
+      "version": "supplier-investigation-v1",
+      "reviewId": "1",
+      "requestId": "9b896843-571e-497c-8d4a-32ad00be79e4",
+      "modelInvoked": false,
+      "observations": [
+        {
+          "ref": "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/terms",
+          "data": {
+            "basis": "successful-delivery",
+            "clause": "Charge each distinct successful delivery once.",
+            "version": "jan-delivery",
+            "unitPrice": "1000"
+          },
+          "tool": "terms",
+          "digest": "41d8c0c225b18d8a9300eb489044fc308a4cc7f1f41b167919c46c0aa2421333"
+        },
+        {
+          "ref": "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/bill",
+          "data": {
+            "units": "2",
+            "billed": "2000",
+            "sample": [
+              {
+                "note": null,
+                "units": 1,
+                "amount": "1000",
+                "lineId": "line-1"
+              },
+              {
+                "note": "Vendor billed a second attempt for the same request.",
+                "units": 1,
+                "amount": "1000",
+                "lineId": "line-retry"
+              }
+            ],
+            "lineCount": 2,
+            "priceConsistent": true
+          },
+          "tool": "bill",
+          "digest": "bb3d8fd76ed84634caf2926a3c04615a7a1bca5e220e5652736aef8c84a1db6d"
+        },
+        {
+          "ref": "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/purchase",
+          "data": {
+            "linked": true,
+            "posted": "1000",
+            "refund": null,
+            "taskId": "02341e7a-5511-443c-bde5-2f414a658de7",
+            "dispute": null,
+            "transfer": "12e82585-830c-493c-8360-2fff3627a819",
+            "requestId": "9b896843-571e-497c-8d4a-32ad00be79e4"
+          },
+          "tool": "purchase",
+          "digest": "a95c336fc7186550267f39bda77aea3a479aa929c395f6ca7152d328ab70876e"
+        },
+        {
+          "ref": "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/delivery-receipt",
+          "data": {
+            "count": 1,
+            "record": "1",
+            "coverage": "complete",
+            "revision": 1,
+            "sourceRef": "receipt/archive-1",
+            "commitment": true,
+            "observedAt": "2025-01-20T08:00:00+08:00",
+            "sellerStored": false,
+            "sourceDigest": "6cf08d3190e1122c074be68f028c263cf7200a981fb7461a55de969313172ed5",
+            "buyerReceived": true
+          },
+          "tool": "delivery-receipt",
+          "digest": "81a33226d2f1fd2d33ea3d01e9f4fa398a246cd64b70e12115351c2695ba550b"
+        }
+      ],
+      "recommendation": {
+        "draft": "Request 9b896843-571e-497c-8d4a-32ad00be79e4, terms jan-delivery, 2 invoice line(s), 2000 atomic USDC units claimed. Please reconcile the listed units and charges against the cited contractual unit price and the verified service count.",
+        "outcome": "review-charge",
+        "citations": [
+          "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/terms",
+          "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/bill",
+          "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/purchase",
+          "review:1/request:9b896843-571e-497c-8d4a-32ad00be79e4/delivery-receipt"
+        ]
+      },
+      "requestedPlanner": "model"
+    },
+    "startedAt": "2026-12-02T19:20:12.214Z",
+    "finishedAt": "2026-12-02T19:20:12.216Z"
+  }
+}

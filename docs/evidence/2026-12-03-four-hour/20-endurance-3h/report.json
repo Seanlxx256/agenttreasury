@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "Synthetic, parallel HTTP calls with real PostgreSQL. No external network, model, signer or operator.",
+  "finished": "2026-12-02T21:38:26.829Z",
+  "durationSeconds": 10800.005448749998,
+  "rounds": 717,
+  "requests": 4340,
+  "errors": [],
+  "counts": {
+    "payments": 1,
+    "refunds": 0,
+    "statements": 1,
+    "denials": 717,
+    "reviews": 37
+  },
+  "httpMs": {
+    "p50": 43.14,
+    "p95": 59.45,
+    "p99": 73.54,
+    "max": 1012.26
+  },
+  "processRssBytes": {
+    "start": 176177152,
+    "end": 69238784,
+    "max": 176177152
+  }
+}

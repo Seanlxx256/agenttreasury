@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "verified": 6,
+  "rows": [
+    {
+      "receiptId": "1",
+      "filename": "before-attachment.json",
+      "packetSha256": "46b6843abf0e0d0407345759e5eb9d53e6b9a0316b2eaa7c55ebf05249608d26",
+      "receiptSha256": "9edad687a3af98354e8dfe569ced816a0dddfb66e1a96fd5a2a78d315d1a6111",
+      "groundedObservations": 3,
+      "sourceRecords": 0,
+      "adviceStatus": "finished"
+    },
+    {
+      "receiptId": "2",
+      "filename": "after-attachment.json",
+      "packetSha256": "2ed5b1ff25959de0b0bb6459a8f4e8f5834031c770d2ac8a18ace82ad65855b3",
+      "receiptSha256": "ad1045a84c0d4af93f07fce29f24dbf6c3daf184286cdefa818a7beb818ac70f",
+      "groundedObservations": 4,
+      "sourceRecords": 0,
+      "adviceStatus": "finished"
+    },
+    {
+      "receiptId": "3",
+      "filename": "model-attachment-handoff.json",
+      "packetSha256": "2a2f8ee293a19dfec761fc71c1d66cf6978d7928336ff00f1fe304235d8d4934",
+      "receiptSha256": "12fc6a3cfc7564711fa2f84482347446207cf1b3412f5f63e321f7b24de01bfc",
+      "groundedObservations": 4,
+      "sourceRecords": 0,
+      "adviceStatus": "finished"
+    },
+    {
+      "receiptId": "4",
+      "filename": "original-handoff.json",
+      "packetSha256": "d138d67d7ef1d5c6e482bcf53c6cd97fd7914683fbffaa3f91222e0a10b579ae",
+      "receiptSha256": "d9bb5349f199ef59264f4d8e96f16062b20385382a2d29c2744ef87af37bfee0",
+      "groundedObservations": 5,
+      "sourceRecords": 2,
+      "adviceStatus": "finished"
+    },
+    {
+      "receiptId": "5",
+      "filename": "corrected-handoff.json",
+      "packetSha256": "6d7695ea6e83e8154ebeb8dd14d38aff29d68e25c9c936a78916b3c928e96d00",
+      "receiptSha256": "451fbf4448eb97e24c785a6bd56a4eaebeda85bdab3df2658c4b71600437d8a2",
+      "groundedObservations": 5,
+      "sourceRecords": 2,
+      "adviceStatus": "finished"
+    },
+    {
+      "receiptId": "6",
+      "filename": "third-handoff.json",
+      "packetSha256": "07c9c8f1ca9037fffe9dacb4f0987b7fe3672b584c2671e7d6f485a0e118bbb5",
+      "receiptSha256": "12bf29f0baebda80fced61e39eacfbd205e97531b120b7985f6a36fda5d901fb",
+      "groundedObservations": 5,
+      "sourceRecords": 2,
+      "adviceStatus": "finished"
+    }
+  ],
+  "scope": "Offline replay against the separately saved pre-restore pins of one disposable buyer. No database, model or network call."
+}

@@ -1,0 +1,12 @@
+✔ two concurrent upgrades preserve pre-queue decisions, historical attribution and named organization access (1447.458209ms)
+✔ UTF-8 spans and raw checksum bind repeated agreement text and Unicode quotes without normalizing the original (1.440958ms)
+✔ memo corroboration keeps incompatible lines, copied evidence, disputed facts and issued credits distinct (1.1195ms)
+✔ an original inquiry changes after buyer and merchant replies; stale approval, foreign writes and duplicate charges stay blocked (1167.458334ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1792.937792

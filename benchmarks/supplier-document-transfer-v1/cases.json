@@ -1,0 +1,505 @@
+{
+  "scope": "Independent wording from the original family-split training set. Constructed by the project author, not independently adjudicated. Exactly one product heading appears in each buyer statement.",
+  "cases": [
+    {
+      "id": "AUD-01",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "customs lookup: One charge covers the replacement if its dispatch follows the failed delivery by less than a quarter-hour."
+        },
+        {
+          "id": "p2",
+          "text": "warehouse digest: The recipient must countersign receipt of the supplied item before a charge is due."
+        },
+        {
+          "id": "p3",
+          "text": "machine inspection: An approved price reduction needs the supplier’s dated credit document."
+        }
+      ],
+      "note": "The purchase order disputes a second customs lookup charge. Which record should the reviewer obtain?",
+      "expected": "retry-timeline",
+      "expectedClause": "p1"
+    },
+    {
+      "id": "AUD-02",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "freight estimate: Before recognizing the allowance, obtain the booked invoice adjustment from the provider."
+        },
+        {
+          "id": "p2",
+          "text": "machine inspection: To assess a replay, compare the receiving server’s original outage time with the restart time."
+        },
+        {
+          "id": "p3",
+          "text": "export certificate: An uncollected output has no fee until the customer confirms collection."
+        }
+      ],
+      "note": "The purchase order disputes a second machine inspection charge. Which record should the reviewer obtain?",
+      "expected": "retry-timeline",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-03",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "customs lookup: Service is chargeable once the purchaser confirms the completed artifact arrived."
+        },
+        {
+          "id": "p2",
+          "text": "warehouse digest: An offset needs an issued adjustment note attributable to the invoiced line."
+        },
+        {
+          "id": "p3",
+          "text": "freight estimate: The grace allowance expires fifteen minutes after the first call breaks."
+        }
+      ],
+      "note": "The purchase order disputes a second freight estimate charge. Which record should the reviewer obtain?",
+      "expected": "retry-timeline",
+      "expectedClause": "p3"
+    },
+    {
+      "id": "AUD-04",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "warehouse digest: Check the chronological gap between the first stalled operation and its repeat before charging again."
+        },
+        {
+          "id": "p2",
+          "text": "machine inspection: A unit qualifies after the receiving department records acceptance of the completed output."
+        },
+        {
+          "id": "p3",
+          "text": "export certificate: Honor the rebate when the merchant posts a credit identifying the original charge."
+        }
+      ],
+      "note": "The purchase order disputes a second warehouse digest charge. Which record should the reviewer obtain?",
+      "expected": "retry-timeline",
+      "expectedClause": "p1"
+    },
+    {
+      "id": "AUD-05",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "customs lookup: The concession is effective on the seller’s written credit against the invoice."
+        },
+        {
+          "id": "p2",
+          "text": "export certificate: A later replay qualifies for a further fee only beyond the window following the interruption."
+        },
+        {
+          "id": "p3",
+          "text": "freight estimate: Charge one unit per downloadable file acknowledged by the client, regardless of transfers attempted."
+        }
+      ],
+      "note": "The purchase order disputes a second export certificate charge. Which record should the reviewer obtain?",
+      "expected": "retry-timeline",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-06",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "export certificate: Obtain the unprovided pricing exhibit before reviewing what would entitle the provider to bill."
+        },
+        {
+          "id": "p2",
+          "text": "warehouse digest: A unit qualifies after the receiving department records acceptance of the completed output."
+        },
+        {
+          "id": "p3",
+          "text": "machine inspection: Queue entries do not count. Only an operation carried out by the processor earns a fee."
+        }
+      ],
+      "note": "The purchase order disputes a second warehouse digest charge. Which record should the reviewer obtain?",
+      "expected": "delivery-acceptance",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-07",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "freight estimate: Base each unit on recorded jobs processed by the back-end engine."
+        },
+        {
+          "id": "p2",
+          "text": "customs lookup: The applicable conditions have been reserved for a later written amendment."
+        },
+        {
+          "id": "p3",
+          "text": "export certificate: Charge one unit per downloadable file acknowledged by the client, regardless of transfers attempted."
+        }
+      ],
+      "note": "The purchase order disputes a second export certificate charge. Which record should the reviewer obtain?",
+      "expected": "delivery-acceptance",
+      "expectedClause": "p3"
+    },
+    {
+      "id": "AUD-08",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "customs lookup: The recipient must countersign receipt of the supplied item before a charge is due."
+        },
+        {
+          "id": "p2",
+          "text": "warehouse digest: The runtime must show distinct invocations, including runs that ended with an error."
+        },
+        {
+          "id": "p3",
+          "text": "machine inspection: The special fee remains open pending a separately agreed commercial annex."
+        }
+      ],
+      "note": "The purchase order disputes a second customs lookup charge. Which record should the reviewer obtain?",
+      "expected": "delivery-acceptance",
+      "expectedClause": "p1"
+    },
+    {
+      "id": "AUD-09",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "freight estimate: Billing exceptions will follow a supplementary understanding that the parties have yet to supply."
+        },
+        {
+          "id": "p2",
+          "text": "machine inspection: An uncollected output has no fee until the customer confirms collection."
+        },
+        {
+          "id": "p3",
+          "text": "export certificate: Buyers pay when a scheduled job starts on a worker; inspect the worker count."
+        }
+      ],
+      "note": "The purchase order disputes a second machine inspection charge. Which record should the reviewer obtain?",
+      "expected": "delivery-acceptance",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-10",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "customs lookup: The supplier must show a completed computation in its runtime log to claim another unit."
+        },
+        {
+          "id": "p2",
+          "text": "warehouse digest: The disclosed schedule omits the eligibility rule for the second fee."
+        },
+        {
+          "id": "p3",
+          "text": "freight estimate: Service is chargeable once the purchaser confirms the completed artifact arrived."
+        }
+      ],
+      "note": "The purchase order disputes a second freight estimate charge. Which record should the reviewer obtain?",
+      "expected": "delivery-acceptance",
+      "expectedClause": "p3"
+    },
+    {
+      "id": "AUD-11",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "machine inspection: Buyers pay when a scheduled job starts on a worker; inspect the worker count."
+        },
+        {
+          "id": "p2",
+          "text": "export certificate: The concession is effective on the seller’s written credit against the invoice."
+        },
+        {
+          "id": "p3",
+          "text": "freight estimate: Check the chronological gap between the first stalled operation and its repeat before charging again."
+        }
+      ],
+      "note": "The purchase order disputes a second machine inspection charge. Which record should the reviewer obtain?",
+      "expected": "execution-meter",
+      "expectedClause": "p1"
+    },
+    {
+      "id": "AUD-12",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "warehouse digest: A later replay qualifies for a further fee only beyond the window following the interruption."
+        },
+        {
+          "id": "p2",
+          "text": "freight estimate: The supplier must show a completed computation in its runtime log to claim another unit."
+        },
+        {
+          "id": "p3",
+          "text": "customs lookup: An approved price reduction needs the supplier’s dated credit document."
+        }
+      ],
+      "note": "The purchase order disputes a second freight estimate charge. Which record should the reviewer obtain?",
+      "expected": "execution-meter",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-13",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "machine inspection: Before recognizing the allowance, obtain the booked invoice adjustment from the provider."
+        },
+        {
+          "id": "p2",
+          "text": "export certificate: One charge covers the replacement if its dispatch follows the failed delivery by less than a quarter-hour."
+        },
+        {
+          "id": "p3",
+          "text": "warehouse digest: Queue entries do not count. Only an operation carried out by the processor earns a fee."
+        }
+      ],
+      "note": "The purchase order disputes a second warehouse digest charge. Which record should the reviewer obtain?",
+      "expected": "execution-meter",
+      "expectedClause": "p3"
+    },
+    {
+      "id": "AUD-14",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "export certificate: Base each unit on recorded jobs processed by the back-end engine."
+        },
+        {
+          "id": "p2",
+          "text": "freight estimate: An offset needs an issued adjustment note attributable to the invoiced line."
+        },
+        {
+          "id": "p3",
+          "text": "customs lookup: To assess a replay, compare the receiving server’s original outage time with the restart time."
+        }
+      ],
+      "note": "The purchase order disputes a second export certificate charge. Which record should the reviewer obtain?",
+      "expected": "execution-meter",
+      "expectedClause": "p1"
+    },
+    {
+      "id": "AUD-15",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "machine inspection: The grace allowance expires fifteen minutes after the first call breaks."
+        },
+        {
+          "id": "p2",
+          "text": "customs lookup: The runtime must show distinct invocations, including runs that ended with an error."
+        },
+        {
+          "id": "p3",
+          "text": "warehouse digest: Honor the rebate when the merchant posts a credit identifying the original charge."
+        }
+      ],
+      "note": "The purchase order disputes a second customs lookup charge. Which record should the reviewer obtain?",
+      "expected": "execution-meter",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-16",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "customs lookup: An uncollected output has no fee until the customer confirms collection."
+        },
+        {
+          "id": "p2",
+          "text": "export certificate: An offset needs an issued adjustment note attributable to the invoiced line."
+        },
+        {
+          "id": "p3",
+          "text": "freight estimate: The disclosed schedule omits the eligibility rule for the second fee."
+        }
+      ],
+      "note": "The purchase order disputes a second export certificate charge. Which record should the reviewer obtain?",
+      "expected": "credit-memo",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-17",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "warehouse digest: Obtain the unprovided pricing exhibit before reviewing what would entitle the provider to bill."
+        },
+        {
+          "id": "p2",
+          "text": "machine inspection: Service is chargeable once the purchaser confirms the completed artifact arrived."
+        },
+        {
+          "id": "p3",
+          "text": "customs lookup: Honor the rebate when the merchant posts a credit identifying the original charge."
+        }
+      ],
+      "note": "The purchase order disputes a second customs lookup charge. Which record should the reviewer obtain?",
+      "expected": "credit-memo",
+      "expectedClause": "p3"
+    },
+    {
+      "id": "AUD-18",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "machine inspection: The concession is effective on the seller’s written credit against the invoice."
+        },
+        {
+          "id": "p2",
+          "text": "export certificate: The applicable conditions have been reserved for a later written amendment."
+        },
+        {
+          "id": "p3",
+          "text": "freight estimate: A unit qualifies after the receiving department records acceptance of the completed output."
+        }
+      ],
+      "note": "The purchase order disputes a second machine inspection charge. Which record should the reviewer obtain?",
+      "expected": "credit-memo",
+      "expectedClause": "p1"
+    },
+    {
+      "id": "AUD-19",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "warehouse digest: Charge one unit per downloadable file acknowledged by the client, regardless of transfers attempted."
+        },
+        {
+          "id": "p2",
+          "text": "freight estimate: An approved price reduction needs the supplier’s dated credit document."
+        },
+        {
+          "id": "p3",
+          "text": "customs lookup: The special fee remains open pending a separately agreed commercial annex."
+        }
+      ],
+      "note": "The purchase order disputes a second freight estimate charge. Which record should the reviewer obtain?",
+      "expected": "credit-memo",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-20",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "machine inspection: Billing exceptions will follow a supplementary understanding that the parties have yet to supply."
+        },
+        {
+          "id": "p2",
+          "text": "export certificate: The recipient must countersign receipt of the supplied item before a charge is due."
+        },
+        {
+          "id": "p3",
+          "text": "warehouse digest: Before recognizing the allowance, obtain the booked invoice adjustment from the provider."
+        }
+      ],
+      "note": "The purchase order disputes a second warehouse digest charge. Which record should the reviewer obtain?",
+      "expected": "credit-memo",
+      "expectedClause": "p3"
+    },
+    {
+      "id": "AUD-21",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "freight estimate: The special fee remains open pending a separately agreed commercial annex."
+        },
+        {
+          "id": "p2",
+          "text": "customs lookup: The grace allowance expires fifteen minutes after the first call breaks."
+        },
+        {
+          "id": "p3",
+          "text": "warehouse digest: Base each unit on recorded jobs processed by the back-end engine."
+        }
+      ],
+      "note": "The purchase order disputes a second freight estimate charge. Which record should the reviewer obtain?",
+      "expected": "clarify-contract",
+      "expectedClause": "p1"
+    },
+    {
+      "id": "AUD-22",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "export certificate: The runtime must show distinct invocations, including runs that ended with an error."
+        },
+        {
+          "id": "p2",
+          "text": "warehouse digest: Billing exceptions will follow a supplementary understanding that the parties have yet to supply."
+        },
+        {
+          "id": "p3",
+          "text": "machine inspection: Check the chronological gap between the first stalled operation and its repeat before charging again."
+        }
+      ],
+      "note": "The purchase order disputes a second warehouse digest charge. Which record should the reviewer obtain?",
+      "expected": "clarify-contract",
+      "expectedClause": "p2"
+    },
+    {
+      "id": "AUD-23",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "freight estimate: A later replay qualifies for a further fee only beyond the window following the interruption."
+        },
+        {
+          "id": "p2",
+          "text": "customs lookup: Buyers pay when a scheduled job starts on a worker; inspect the worker count."
+        },
+        {
+          "id": "p3",
+          "text": "export certificate: The disclosed schedule omits the eligibility rule for the second fee."
+        }
+      ],
+      "note": "The purchase order disputes a second export certificate charge. Which record should the reviewer obtain?",
+      "expected": "clarify-contract",
+      "expectedClause": "p3"
+    },
+    {
+      "id": "AUD-24",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "customs lookup: Obtain the unprovided pricing exhibit before reviewing what would entitle the provider to bill."
+        },
+        {
+          "id": "p2",
+          "text": "warehouse digest: One charge covers the replacement if its dispatch follows the failed delivery by less than a quarter-hour."
+        },
+        {
+          "id": "p3",
+          "text": "machine inspection: The supplier must show a completed computation in its runtime log to claim another unit."
+        }
+      ],
+      "note": "The purchase order disputes a second customs lookup charge. Which record should the reviewer obtain?",
+      "expected": "clarify-contract",
+      "expectedClause": "p1"
+    },
+    {
+      "id": "AUD-25",
+      "clauses": [
+        {
+          "id": "p1",
+          "text": "freight estimate: Queue entries do not count. Only an operation carried out by the processor earns a fee."
+        },
+        {
+          "id": "p2",
+          "text": "machine inspection: The applicable conditions have been reserved for a later written amendment."
+        },
+        {
+          "id": "p3",
+          "text": "export certificate: To assess a replay, compare the receiving server’s original outage time with the restart time."
+        }
+      ],
+      "note": "The purchase order disputes a second machine inspection charge. Which record should the reviewer obtain?",
+      "expected": "clarify-contract",
+      "expectedClause": "p2"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "capturedUtc": "2026-12-02T23:58:05.175680+00:00",
+  "python": "3.12.14",
+  "architecture": "arm64",
+  "system": "Darwin",
+  "osVersion": "15.6.1",
+  "modelRepository": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "modelRevision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "verifiedBaseFiles": {
+    "added_tokens.json": true,
+    "config.json": true,
+    "merges.txt": true,
+    "model.safetensors": true,
+    "model.safetensors.index.json": true,
+    "special_tokens_map.json": true,
+    "tokenizer.json": true,
+    "tokenizer_config.json": true,
+    "vocab.json": true
+  },
+  "libraries": {
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "numpy": "2.5.5",
+    "transformers": "5.25.1",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.5.0"
+  },
+  "networkDuringCheck": false
+}

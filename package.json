@@ -26,6 +26,13 @@
     "eval:gateway-evidence": "node dist/src/evaluate-gateway-evidence.js",
     "eval:gateway-investigation": "node dist/src/evaluate-gateway-investigation.js",
     "eval:gateway-patterns": "node dist/src/evaluate-gateway-patterns.js",
+    "training:payment-actions": "npm run --silent build && node dist/src/payment-training-export.js",
+    "study:payment-operators": "npm run --silent build && node dist/src/payment-operator-pilot-cli.js",
+    "recovery:operator-identities": "node dist/src/operator-recovery-checkpoint.js",
+    "read:supplier-handoff": "node dist/src/restricted-handoff-reader.js",
+    "verify:supplier-handoff": "node dist/src/verify-supplier-handoff.js",
+    "eval:supplier-fees": "npm run --silent build && node dist/src/evaluate-supplier-billing.js",
+    "eval:contract-questions": "npm run --silent build && node dist/src/evaluate-contract-questions.js",
     "study:gateway": "npm run --silent build && node dist/src/study-gateway-triage.js",
     "worker:gateway": "node dist/src/settle-gateway.js",
     "merchant:gateway": "node dist/src/gateway-merchant-server.js",
@@ -67,6 +74,9 @@
     "eval:frozen-claims": "npm run --silent build && node dist/src/frozen-claim-evaluation-cli.js",
     "verify:portfolio": "node scripts/verify-portfolio.mjs",
     "test:redis": "npm run build && node --test dist/test/redis-integration.js"
+  },
+  "overrides": {
+    "ws": "8.23.0"
   },
   "dependencies": {
     "@circle-fin/x402-batching": "^4.0.0",

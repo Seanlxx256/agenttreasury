@@ -1,0 +1,13 @@
+✔ two concurrent upgrades preserve pre-queue decisions, historical attribution and named organization access (1823.908084ms)
+✔ testnet and mainnet-tagged fixtures never share totals, approvals or cursors; contradictory refunds remain inspectable (1423.645417ms)
+✔ UTF-8 spans and raw checksum bind repeated agreement text and Unicode quotes without normalizing the original (1.416167ms)
+✔ memo corroboration keeps incompatible lines, copied evidence, disputed facts and issued credits distinct (1.1265ms)
+✔ an original inquiry changes after buyer and merchant replies; stale approval, foreign writes and duplicate charges stay blocked (1500.646375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2427.243583

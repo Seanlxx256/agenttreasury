@@ -1,7 +1,7 @@
 import type { Pool } from 'pg';
 import { transaction } from './db.js';
 import { checkInvestigationFreshness, runGatewayInvestigation } from './gateway-investigation-run.js';
-import { workItemEvidence } from './gateway-work-item-evidence.js';
+import { workItemComparisons, workItemEvidence } from './gateway-work-item-evidence.js';
 import { PaymentError } from './payments.js';
 import { authorizeWorkItemWrite, requireWorkItemPermission, type WorkItemActor } from './work-item-access.js';
 
@@ -20,9 +20,10 @@ export async function presentWorkItemSource(pool: Pool, runId: string, report: W
     return { ...report, runId, staleNow: freshness.stale };
   }
   const read = workItemEvidence(snapshot);
-  const checks = await Promise.all((['gateway','delivery','journal'] as const).map(async tool => ({tool, ...await read(tool)})));
+  const checks = await Promise.all((['gateway','delivery','journal','authorization','refund'] as const).map(async tool => ({tool, ...await read(tool)})));
   return { view: 'purchase-evidence', runId, requestId: snapshot.requestId, capturedAt: snapshot.capturedAt,
-    revision: snapshot.fingerprint, staleAtCompletion: report.staleAtCompletion, staleNow: freshness.stale, checks };
+    revision: snapshot.fingerprint, staleAtCompletion: report.staleAtCompletion, staleNow: freshness.stale, checks,
+    comparisons:workItemComparisons(snapshot) };
 }
 
 export async function readWorkItemSource(pool: Pool, requestId: string, runId: string, actor: WorkItemActor) {

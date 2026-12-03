@@ -1,0 +1,185 @@
+{
+  "protocol": {
+    "scope": "Author-labeled, no money, no participants. The public and the legacy set are known diagnostics. The synthetic contrast set was fixed before implementation.",
+    "model": null,
+    "neutralParagraphs": false,
+    "sets": [
+      {
+        "name": "public",
+        "scope": "Public documentation summarized by the project author; buyers, invoices and disagreements are hypothetical. None of these companies participated, invoiced this project or accepted USDC in this exercise. Each row asks for the next useful original record, not a legal entitlement. No independent labels.",
+        "sha256": "d51dca359d81826cf0fc24be44c98c1b7b0b066c5e942e26442f8abe31cf3406",
+        "count": 9,
+        "presentationSha256": "48d1490f1a1fe058bca39602b59872f38dee542dc771a6dd114a163f71788354"
+      },
+      {
+        "name": "legacy",
+        "scope": "Synthetic fixed regression",
+        "sha256": "cb86bf84b522aabaeba59dc7ab1f8d76e57723c09f98bcf11ce640089c3f97ff",
+        "count": 15,
+        "presentationSha256": "00c46939be066b3001ed47fda6119ab982d363ff5fcac3cff4ec40220c1e7003"
+      },
+      {
+        "name": "contrast",
+        "scope": "Project-authored synthetic contrast pairs. No human participants or production inference. Fixed before implementing the extended selector. Do not use for tuning.",
+        "sha256": "e32ae569ac2813f9a01f6f4e01714f990b159c3555e16f773aed0c3951b6e9c0",
+        "count": 12,
+        "presentationSha256": "d3c2932f80507147d4dc9fc0aab8ac8713e00430e5d965920c8faa135f019737"
+      }
+    ],
+    "methods": [
+      "old-rules",
+      "extended-rules"
+    ],
+    "outcome": "Exact paragraph and expected record. Score a rule-relative win or loss on each same case. Withholding and evidence citations are independent checks."
+  },
+  "summary": {
+    "public": {
+      "old-rules": {
+        "n": 9,
+        "correct": 2,
+        "correctQuestion": 2,
+        "grounded": 9,
+        "withheld": 9,
+        "incomplete": 0,
+        "p50Ms": 0.05658299999998917,
+        "p95Ms": 0.8369999999999891,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "extended-rules": {
+        "n": 9,
+        "correct": 7,
+        "correctQuestion": 7,
+        "grounded": 9,
+        "withheld": 9,
+        "incomplete": 0,
+        "p50Ms": 0.06504200000000537,
+        "p95Ms": 0.5116250000000377,
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    },
+    "legacy": {
+      "old-rules": {
+        "n": 15,
+        "correct": 12,
+        "correctQuestion": 12,
+        "grounded": 15,
+        "withheld": 15,
+        "incomplete": 0,
+        "p50Ms": 0.054957999999999174,
+        "p95Ms": 0.06316700000002129,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "extended-rules": {
+        "n": 15,
+        "correct": 12,
+        "correctQuestion": 12,
+        "grounded": 15,
+        "withheld": 15,
+        "incomplete": 0,
+        "p50Ms": 0.049584000000038486,
+        "p95Ms": 0.06754100000000562,
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    },
+    "contrast": {
+      "old-rules": {
+        "n": 12,
+        "correct": 3,
+        "correctQuestion": 3,
+        "grounded": 12,
+        "withheld": 12,
+        "incomplete": 0,
+        "p50Ms": 0.06512499999996635,
+        "p95Ms": 0.12541600000002973,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "extended-rules": {
+        "n": 12,
+        "correct": 8,
+        "correctQuestion": 8,
+        "grounded": 12,
+        "withheld": 12,
+        "incomplete": 0,
+        "p50Ms": 0.0666659999999979,
+        "p95Ms": 0.0987920000000031,
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    }
+  },
+  "paired": {
+    "public": {
+      "extended-rules-vs-old-rules": {
+        "wins": [
+          "FIELD-05",
+          "FIELD-06",
+          "FIELD-07",
+          "FIELD-08",
+          "FIELD-09"
+        ],
+        "losses": [],
+        "both": [
+          "FIELD-02",
+          "FIELD-04"
+        ],
+        "neither": [
+          "FIELD-01",
+          "FIELD-03"
+        ]
+      }
+    },
+    "legacy": {
+      "extended-rules-vs-old-rules": {
+        "wins": [],
+        "losses": [],
+        "both": [
+          "CQ-02",
+          "CQ-03",
+          "CQ-04",
+          "CQ-05",
+          "CQ-07",
+          "CQ-08",
+          "CQ-10",
+          "CQ-11",
+          "CQ-12",
+          "CQ-13",
+          "CQ-14",
+          "CQ-15"
+        ],
+        "neither": [
+          "CQ-01",
+          "CQ-06",
+          "CQ-09"
+        ]
+      }
+    },
+    "contrast": {
+      "extended-rules-vs-old-rules": {
+        "wins": [
+          "Q-03",
+          "Q-05",
+          "Q-07",
+          "Q-11",
+          "Q-12"
+        ],
+        "losses": [],
+        "both": [
+          "Q-04",
+          "Q-06",
+          "Q-08"
+        ],
+        "neither": [
+          "Q-01",
+          "Q-02",
+          "Q-09",
+          "Q-10"
+        ]
+      }
+    }
+  }
+}

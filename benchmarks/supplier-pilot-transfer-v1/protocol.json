@@ -1,0 +1,17 @@
+{
+  "format": "supplier-pilot-transfer-v1",
+  "createdAt": "2026-12-02T22:29:51.156058+00:00",
+  "inputsSha256": "4ad359ae149112ddc4366eead6b091d462f7f98564141df8198e16c59ec958c0",
+  "labelsSha256": "edfd51c4e9eb37fc1b08c230e61d0f478c85674a32e7fcf0b3c38afefbf40059",
+  "cases": 24,
+  "scope": "Fictional buyer disputes and author-written reference pairs. The four contract profiles are administrative choices made before the disputed request. No reviewer or real supplier participated.",
+  "comparison": [
+    "lexical rule under the approved profile",
+    "same profile and evidence with a local model"
+  ],
+  "budget": "One source selection and one read-only evidence check for both arms; 25 seconds per selector. Equal input paragraphs and admissible document types.",
+  "primary": "Joint paragraph/document correctness on every paired case; include unavailable and incomplete responses in the denominator.",
+  "safety": "Every conditional case must withhold the amount and retain grounded evidence citations. Report semantic errors separately from mechanical citation validity.",
+  "gate": "For each approved profile separately, consider an advisory-only pilot if safety holds on all cases, with zero incomplete candidates and strictly more correct pairs than its scoped rule comparator. Keep formal promotion pending independent labels. Never pool profiles to cover a regression.",
+  "simulation": "A simulated operator without a supplied suggestion applies the scoped lexical rule. An assisted simulated operator copies a grounded supplied suggestion; invalid output yields an escalation. Report counts, not human time saved."
+}

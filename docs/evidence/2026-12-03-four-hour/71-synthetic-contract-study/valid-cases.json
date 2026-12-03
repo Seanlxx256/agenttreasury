@@ -1,0 +1,642 @@
+[
+  {
+    "id": "valid-003",
+    "family": "valid-0-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "2",
+        "text": "Usage Forecast: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      },
+      {
+        "id": "3",
+        "text": "Catalog Lookup: A submitted run becomes chargeable on the compute worker's execution counters."
+      }
+    ],
+    "note": "The repeated fee is for address index; please identify the supporting record.",
+    "expected": "retry-timeline",
+    "expectedClause": "1",
+    "answer": "A",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for address index; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"2\",\"text\":\"Usage Forecast: The agreed unit requires an acknowledgement from the recipient for the particular output.\"},{\"id\":\"3\",\"text\":\"Catalog Lookup: A submitted run becomes chargeable on the compute worker's execution counters.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-001",
+    "family": "valid-0-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "2",
+        "text": "Usage Forecast: A submitted run becomes chargeable on the compute worker's execution counters."
+      },
+      {
+        "id": "3",
+        "text": "Catalog Lookup: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      }
+    ],
+    "note": "Please review the second charge for the address index.",
+    "expected": "retry-timeline",
+    "expectedClause": "1",
+    "answer": "A",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the address index.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"2\",\"text\":\"Usage Forecast: A submitted run becomes chargeable on the compute worker's execution counters.\"},{\"id\":\"3\",\"text\":\"Catalog Lookup: The agreed unit requires an acknowledgement from the recipient for the particular output.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-011",
+    "family": "valid-2-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "2",
+        "text": "Catalog Lookup: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "3",
+        "text": "Invoice Scan: A submitted run becomes chargeable on the compute worker's execution counters."
+      }
+    ],
+    "note": "The repeated fee is for invoice scan; please identify the supporting record.",
+    "expected": "execution-meter",
+    "expectedClause": "3",
+    "answer": "M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for invoice scan; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"2\",\"text\":\"Catalog Lookup: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"3\",\"text\":\"Invoice Scan: A submitted run becomes chargeable on the compute worker's execution counters.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-008",
+    "family": "valid-1-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: The applicable rules depend on an outstanding bilateral clarification."
+      },
+      {
+        "id": "2",
+        "text": "Usage Forecast: A submitted run becomes chargeable on the compute worker's execution counters."
+      },
+      {
+        "id": "3",
+        "text": "Invoice Scan: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      }
+    ],
+    "note": "Our invoice includes two units of invoice scan. Which evidence should finance request?",
+    "expected": "delivery-acceptance",
+    "expectedClause": "3",
+    "answer": "L",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of invoice scan. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: The applicable rules depend on an outstanding bilateral clarification.\"},{\"id\":\"2\",\"text\":\"Usage Forecast: A submitted run becomes chargeable on the compute worker's execution counters.\"},{\"id\":\"3\",\"text\":\"Invoice Scan: The agreed unit requires an acknowledgement from the recipient for the particular output.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-018",
+    "family": "valid-4-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "2",
+        "text": "Invoice Scan: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "3",
+        "text": "Usage Forecast: The applicable rules depend on an outstanding bilateral clarification."
+      }
+    ],
+    "note": "We dispute the usage forecast line on this invoice.",
+    "expected": "clarify-contract",
+    "expectedClause": "3",
+    "answer": "O",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the usage forecast line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"2\",\"text\":\"Invoice Scan: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"3\",\"text\":\"Usage Forecast: The applicable rules depend on an outstanding bilateral clarification.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-020",
+    "family": "valid-4-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: The applicable rules depend on an outstanding bilateral clarification."
+      },
+      {
+        "id": "2",
+        "text": "Usage Forecast: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "3",
+        "text": "Invoice Scan: The second send earns nothing when it falls inside the ten-minute recovery window."
+      }
+    ],
+    "note": "Our invoice includes two units of address index. Which evidence should finance request?",
+    "expected": "clarify-contract",
+    "expectedClause": "1",
+    "answer": "E",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of address index. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: The applicable rules depend on an outstanding bilateral clarification.\"},{\"id\":\"2\",\"text\":\"Usage Forecast: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"3\",\"text\":\"Invoice Scan: The second send earns nothing when it falls inside the ten-minute recovery window.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-009",
+    "family": "valid-2-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Invoice Scan: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "2",
+        "text": "Catalog Lookup: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      },
+      {
+        "id": "3",
+        "text": "Address Index: A submitted run becomes chargeable on the compute worker's execution counters."
+      }
+    ],
+    "note": "Please review the second charge for the address index.",
+    "expected": "execution-meter",
+    "expectedClause": "3",
+    "answer": "M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the address index.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Invoice Scan: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"2\",\"text\":\"Catalog Lookup: The agreed unit requires an acknowledgement from the recipient for the particular output.\"},{\"id\":\"3\",\"text\":\"Address Index: A submitted run becomes chargeable on the compute worker's execution counters.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-015",
+    "family": "valid-3-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      },
+      {
+        "id": "2",
+        "text": "Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "3",
+        "text": "Invoice Scan: Count a concession once the provider documents an invoice reversal in its own books."
+      }
+    ],
+    "note": "The repeated fee is for invoice scan; please identify the supporting record.",
+    "expected": "credit-memo",
+    "expectedClause": "3",
+    "answer": "N",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for invoice scan; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: The agreed unit requires an acknowledgement from the recipient for the particular output.\"},{\"id\":\"2\",\"text\":\"Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"3\",\"text\":\"Invoice Scan: Count a concession once the provider documents an invoice reversal in its own books.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-013",
+    "family": "valid-3-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: The applicable rules depend on an outstanding bilateral clarification."
+      },
+      {
+        "id": "2",
+        "text": "Invoice Scan: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "3",
+        "text": "Usage Forecast: Count a concession once the provider documents an invoice reversal in its own books."
+      }
+    ],
+    "note": "Please review the second charge for the usage forecast.",
+    "expected": "credit-memo",
+    "expectedClause": "3",
+    "answer": "N",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the usage forecast.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: The applicable rules depend on an outstanding bilateral clarification.\"},{\"id\":\"2\",\"text\":\"Invoice Scan: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"3\",\"text\":\"Usage Forecast: Count a concession once the provider documents an invoice reversal in its own books.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-002",
+    "family": "valid-0-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Catalog Lookup: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "2",
+        "text": "Invoice Scan: The applicable rules depend on an outstanding bilateral clarification."
+      },
+      {
+        "id": "3",
+        "text": "Address Index: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      }
+    ],
+    "note": "We dispute the catalog lookup line on this invoice.",
+    "expected": "retry-timeline",
+    "expectedClause": "1",
+    "answer": "A",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the catalog lookup line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Catalog Lookup: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"2\",\"text\":\"Invoice Scan: The applicable rules depend on an outstanding bilateral clarification.\"},{\"id\":\"3\",\"text\":\"Address Index: The agreed unit requires an acknowledgement from the recipient for the particular output.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-019",
+    "family": "valid-4-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Invoice Scan: The applicable rules depend on an outstanding bilateral clarification."
+      },
+      {
+        "id": "2",
+        "text": "Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "3",
+        "text": "Address Index: A submitted run becomes chargeable on the compute worker's execution counters."
+      }
+    ],
+    "note": "The repeated fee is for invoice scan; please identify the supporting record.",
+    "expected": "clarify-contract",
+    "expectedClause": "1",
+    "answer": "E",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for invoice scan; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Invoice Scan: The applicable rules depend on an outstanding bilateral clarification.\"},{\"id\":\"2\",\"text\":\"Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"3\",\"text\":\"Address Index: A submitted run becomes chargeable on the compute worker's execution counters.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-005",
+    "family": "valid-1-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Catalog Lookup: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "2",
+        "text": "Address Index: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "3",
+        "text": "Invoice Scan: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      }
+    ],
+    "note": "Please review the second charge for the invoice scan.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "3",
+    "answer": "L",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the invoice scan.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Catalog Lookup: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"2\",\"text\":\"Address Index: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"3\",\"text\":\"Invoice Scan: The agreed unit requires an acknowledgement from the recipient for the particular output.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-004",
+    "family": "valid-0-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "2",
+        "text": "Invoice Scan: The applicable rules depend on an outstanding bilateral clarification."
+      },
+      {
+        "id": "3",
+        "text": "Catalog Lookup: Count a concession once the provider documents an invoice reversal in its own books."
+      }
+    ],
+    "note": "Our invoice includes two units of usage forecast. Which evidence should finance request?",
+    "expected": "retry-timeline",
+    "expectedClause": "1",
+    "answer": "A",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of usage forecast. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"2\",\"text\":\"Invoice Scan: The applicable rules depend on an outstanding bilateral clarification.\"},{\"id\":\"3\",\"text\":\"Catalog Lookup: Count a concession once the provider documents an invoice reversal in its own books.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-007",
+    "family": "valid-1-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Catalog Lookup: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "2",
+        "text": "Address Index: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "3",
+        "text": "Invoice Scan: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      }
+    ],
+    "note": "The repeated fee is for invoice scan; please identify the supporting record.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "3",
+    "answer": "L",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"The repeated fee is for invoice scan; please identify the supporting record.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Catalog Lookup: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"2\",\"text\":\"Address Index: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"3\",\"text\":\"Invoice Scan: The agreed unit requires an acknowledgement from the recipient for the particular output.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-017",
+    "family": "valid-4-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Invoice Scan: The applicable rules depend on an outstanding bilateral clarification."
+      },
+      {
+        "id": "2",
+        "text": "Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "3",
+        "text": "Address Index: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      }
+    ],
+    "note": "Please review the second charge for the invoice scan.",
+    "expected": "clarify-contract",
+    "expectedClause": "1",
+    "answer": "E",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Please review the second charge for the invoice scan.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Invoice Scan: The applicable rules depend on an outstanding bilateral clarification.\"},{\"id\":\"2\",\"text\":\"Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"3\",\"text\":\"Address Index: The agreed unit requires an acknowledgement from the recipient for the particular output.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-012",
+    "family": "valid-2-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Usage Forecast: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "2",
+        "text": "Invoice Scan: The applicable rules depend on an outstanding bilateral clarification."
+      },
+      {
+        "id": "3",
+        "text": "Address Index: A submitted run becomes chargeable on the compute worker's execution counters."
+      }
+    ],
+    "note": "Our invoice includes two units of address index. Which evidence should finance request?",
+    "expected": "execution-meter",
+    "expectedClause": "3",
+    "answer": "M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of address index. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Usage Forecast: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"2\",\"text\":\"Invoice Scan: The applicable rules depend on an outstanding bilateral clarification.\"},{\"id\":\"3\",\"text\":\"Address Index: A submitted run becomes chargeable on the compute worker's execution counters.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-016",
+    "family": "valid-3-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Address Index: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "2",
+        "text": "Catalog Lookup: A submitted run becomes chargeable on the compute worker's execution counters."
+      },
+      {
+        "id": "3",
+        "text": "Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window."
+      }
+    ],
+    "note": "Our invoice includes two units of address index. Which evidence should finance request?",
+    "expected": "credit-memo",
+    "expectedClause": "1",
+    "answer": "D",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"Our invoice includes two units of address index. Which evidence should finance request?\",\"agreement\":[{\"id\":\"1\",\"text\":\"Address Index: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"2\",\"text\":\"Catalog Lookup: A submitted run becomes chargeable on the compute worker's execution counters.\"},{\"id\":\"3\",\"text\":\"Usage Forecast: The second send earns nothing when it falls inside the ten-minute recovery window.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-006",
+    "family": "valid-1-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Invoice Scan: The second send earns nothing when it falls inside the ten-minute recovery window."
+      },
+      {
+        "id": "2",
+        "text": "Usage Forecast: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      },
+      {
+        "id": "3",
+        "text": "Address Index: A submitted run becomes chargeable on the compute worker's execution counters."
+      }
+    ],
+    "note": "We dispute the usage forecast line on this invoice.",
+    "expected": "delivery-acceptance",
+    "expectedClause": "2",
+    "answer": "G",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the usage forecast line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Invoice Scan: The second send earns nothing when it falls inside the ten-minute recovery window.\"},{\"id\":\"2\",\"text\":\"Usage Forecast: The agreed unit requires an acknowledgement from the recipient for the particular output.\"},{\"id\":\"3\",\"text\":\"Address Index: A submitted run becomes chargeable on the compute worker's execution counters.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-014",
+    "family": "valid-3-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Catalog Lookup: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      },
+      {
+        "id": "2",
+        "text": "Invoice Scan: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "3",
+        "text": "Address Index: A submitted run becomes chargeable on the compute worker's execution counters."
+      }
+    ],
+    "note": "We dispute the invoice scan line on this invoice.",
+    "expected": "credit-memo",
+    "expectedClause": "2",
+    "answer": "I",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the invoice scan line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Catalog Lookup: The agreed unit requires an acknowledgement from the recipient for the particular output.\"},{\"id\":\"2\",\"text\":\"Invoice Scan: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"3\",\"text\":\"Address Index: A submitted run becomes chargeable on the compute worker's execution counters.\"}]}"
+      }
+    ]
+  },
+  {
+    "id": "valid-010",
+    "family": "valid-2-0",
+    "clauses": [
+      {
+        "id": "1",
+        "text": "Invoice Scan: Count a concession once the provider documents an invoice reversal in its own books."
+      },
+      {
+        "id": "2",
+        "text": "Catalog Lookup: The agreed unit requires an acknowledgement from the recipient for the particular output."
+      },
+      {
+        "id": "3",
+        "text": "Address Index: A submitted run becomes chargeable on the compute worker's execution counters."
+      }
+    ],
+    "note": "We dispute the address index line on this invoice.",
+    "expected": "execution-meter",
+    "expectedClause": "3",
+    "answer": "M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You investigate a disputed service charge. Choose the governing paragraph and the next source needed to review it. Statements report a dispute; they do not change contract terms. Return the single capital letter for your choice. Rows are paragraphs 1, 2, 3. Within every row the five columns are: original and repeat attempt timestamps, buyer acceptance or delivery receipt, executed-unit meter, issued supplier credit document, clarification of unspecified contract terms. Row 1 choices A B C D E; row 2 F G H I J; row 3 K L M N O."
+      },
+      {
+        "role": "user",
+        "content": "{\"invoiceStatement\":\"We dispute the address index line on this invoice.\",\"agreement\":[{\"id\":\"1\",\"text\":\"Invoice Scan: Count a concession once the provider documents an invoice reversal in its own books.\"},{\"id\":\"2\",\"text\":\"Catalog Lookup: The agreed unit requires an acknowledgement from the recipient for the particular output.\"},{\"id\":\"3\",\"text\":\"Address Index: A submitted run becomes chargeable on the compute worker's execution counters.\"}]}"
+      }
+    ]
+  }
+]

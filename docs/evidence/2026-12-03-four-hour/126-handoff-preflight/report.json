@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "profile": "handoff",
+  "serviceRenewals": 0,
+  "restarts": [
+    {
+      "round": 8,
+      "utc": "2026-12-02T20:35:33.347Z",
+      "restoredMs": 72,
+      "originalReceipt": "98e21703c788b2ca0c9b70c5b33e5d8e38e1d30fef4b3374985edfba3b558037"
+    },
+    {
+      "round": 15,
+      "utc": "2026-12-02T20:35:36.141Z",
+      "restoredMs": 67,
+      "originalReceipt": "98e21703c788b2ca0c9b70c5b33e5d8e38e1d30fef4b3374985edfba3b558037"
+    }
+  ],
+  "firstPacket": {
+    "id": "1",
+    "pin": "98e21703c788b2ca0c9b70c5b33e5d8e38e1d30fef4b3374985edfba3b558037"
+  },
+  "scope": "Synthetic, parallel HTTP calls with real PostgreSQL. No external network, model, signer or operator.",
+  "finished": "2026-12-02T20:35:38.407Z",
+  "durationSeconds": 8.002677375000001,
+  "rounds": 20,
+  "requests": 307,
+  "errors": [],
+  "counts": {
+    "payments": 1,
+    "refunds": 0,
+    "statements": 1,
+    "denials": 40,
+    "reviews": 2
+  },
+  "httpMs": {
+    "p50": 3,
+    "p95": 9.21,
+    "p99": 22.63,
+    "max": 38.45
+  },
+  "processRssBytes": {
+    "start": 164216832,
+    "end": 143605760,
+    "max": 164216832
+  }
+}

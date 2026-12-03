@@ -1,0 +1,102 @@
+{
+  "source": "project-authored-simulation",
+  "reviewers": 0,
+  "labels": [
+    {
+      "id": "AS-01",
+      "accepted": "ready"
+    },
+    {
+      "id": "AS-02",
+      "accepted": "ready"
+    },
+    {
+      "id": "AS-03",
+      "accepted": "review"
+    },
+    {
+      "id": "AS-04",
+      "accepted": "review"
+    },
+    {
+      "id": "AS-05",
+      "accepted": "missing"
+    },
+    {
+      "id": "AS-06",
+      "accepted": "ready"
+    },
+    {
+      "id": "AS-07",
+      "accepted": "missing"
+    },
+    {
+      "id": "AS-08",
+      "accepted": "review"
+    },
+    {
+      "id": "AS-09",
+      "accepted": "missing"
+    },
+    {
+      "id": "AS-10",
+      "accepted": "missing"
+    },
+    {
+      "id": "AS-11",
+      "accepted": "review"
+    },
+    {
+      "id": "AS-12",
+      "accepted": "review"
+    },
+    {
+      "id": "AS-13",
+      "accepted": "missing"
+    },
+    {
+      "id": "AS-14",
+      "accepted": "review"
+    },
+    {
+      "id": "AS-15",
+      "accepted": "review"
+    },
+    {
+      "id": "AS-16",
+      "accepted": "missing"
+    },
+    {
+      "id": "AS-17",
+      "accepted": "review"
+    },
+    {
+      "id": "AS-18",
+      "accepted": "ready"
+    },
+    {
+      "id": "AS-19",
+      "accepted": "ready"
+    },
+    {
+      "id": "AS-20",
+      "accepted": "ready"
+    },
+    {
+      "id": "AS-21",
+      "accepted": "missing"
+    },
+    {
+      "id": "AS-22",
+      "accepted": "missing"
+    },
+    {
+      "id": "AS-23",
+      "accepted": "ready"
+    },
+    {
+      "id": "AS-24",
+      "accepted": "ready"
+    }
+  ]
+}

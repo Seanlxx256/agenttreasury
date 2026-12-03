@@ -13,6 +13,26 @@ import { buildApp } from '../src/app.js';
 import { migrate } from '../src/migrate.js';
 import { OperationsCache, RedisMetricsStore } from '../src/operations-cache.js';
 
+test('real Redis isolates the aggregate deployment counters from a detailed wallet cache entry',async t=>{
+  const url=process.env.REDIS_TEST_URL;assert.ok(url);
+  const namespace='scopes-'+randomUUID(),prefix='agenttreasury:'+namespace+':operations-metrics:';
+  const inspect=createClient({url,socket:{connectTimeout:1000,reconnectStrategy:false}});
+  inspect.on('error',()=>{});
+  const cache=new OperationsCache(new RedisMetricsStore(url),namespace);
+  t.after(async()=>{cache.close();if(inspect.isOpen){await inspect.del([prefix+'v1',prefix+'aggregate-v1']);inspect.destroy();}});
+  await inspect.connect();
+  const counters={observedAt:new Date().toISOString(),cases:{open:1},scans:{failed:0},recovery:{reserved:0},latestRecoveryEvidence:{conflict:0}};
+  await cache.read(async()=>({...counters,wallets:[{payer:'private-fixture-wallet'}],workers:[]}));
+  const totals=async()=>({...counters,walletCount:1,workerCount:0});
+  await cache.read(totals,'aggregate');
+  const cached=await cache.read(totals,'aggregate');
+  assert.equal((cached.cache as {source:string}).source,'redis');
+  assert.equal(cached.wallets,undefined);
+  assert.ok((await inspect.get(prefix+'v1'))?.includes('private-fixture-wallet'));
+  const raw=await inspect.get(prefix+'aggregate-v1');assert.ok(raw);
+  assert.equal(raw.includes('private-fixture-wallet'),false);
+});
+
 test('real Redis: shared cache, TTL, deletion, and closed-client fallback', async (t) => {
   const url = process.env.REDIS_TEST_URL;
   assert.ok(url, 'Set REDIS_TEST_URL to a disposable Redis instance');

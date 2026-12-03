@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "restoredReceipts": 6,
+  "browser": {
+    "status": "passed",
+    "actor": "scripted finance operator in Chromium",
+    "effectiveLines": 98,
+    "billed": "98000",
+    "posted": "99000",
+    "ancestry": [
+      "1",
+      "2",
+      "3"
+    ],
+    "originalReceiptPreserved": true,
+    "disputeCarriedForward": true
+  },
+  "endurance": null,
+  "attachment": {
+    "fixture": "one finance-declared governing attachment",
+    "humanParticipants": 0,
+    "missing": "clarify-contract",
+    "supplied": "provider-price",
+    "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+    "priorReceiptVerified": true,
+    "afterReceiptVerified": true,
+    "financeIdentity": "north-pilot-finance",
+    "browser": true,
+    "model": {
+      "status": "completed",
+      "outcome": "review-competing-interpretations",
+      "question": "clarify-contract",
+      "competingSources": {
+        "proposed": "credit-memo",
+        "textMatch": "provider-price"
+      },
+      "amountDecision": "withheld"
+    }
+  },
+  "source": "synthetic buyer and vendor records",
+  "humanParticipants": 0,
+  "realFunds": false,
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "originalLines": 100,
+  "originalBilled": "100000",
+  "effectiveLines": 99,
+  "effectiveBilled": "99000",
+  "amountUnit": "atomic USDC",
+  "caseEvent": "statement-corrected",
+  "originalReceipt": {
+    "verified": true,
+    "receiptSha256": "d9bb5349f199ef59264f4d8e96f16062b20385382a2d29c2744ef87af37bfee0",
+    "externallyPinned": true,
+    "statement": "APR-TEST",
+    "requestId": "94d41af7-a5b3-446e-b560-8d09ead1d860",
+    "originalAgreement": true,
+    "verifiedSourceRecords": 2,
+    "groundedObservations": 5,
+    "adviceStatus": "finished",
+    "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+  },
+  "countsAtSecondRevision": {
+    "payments": 99,
+    "refunds": 0,
+    "revisions": 2
+  }
+}

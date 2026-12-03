@@ -1,0 +1,107 @@
+{
+  "status": "verified",
+  "origin": "https://rpc.testnet.arc.io",
+  "startedAt": "2026-12-02T19:46:46.241Z",
+  "source": "https://docs.arc.network/arc/references/connect-to-arc",
+  "archiveDigest": "a2f557a1410242b7672ab6e91efd8c3420a83064d5a9ba037874b3a94062f839",
+  "archivedBatchHash": "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57",
+  "steps": [
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "ms": 1082,
+      "value": "0x4cef52",
+      "responseDigest": "e02167ef338ec83c4782a9ea948f196f2e5a7f7fd8815fb21b1af7f3584f0517"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "finalized",
+        false
+      ],
+      "ms": 849,
+      "value": {
+        "number": "0x47ca541",
+        "hash": "0xa09e027a98dfb8d72ab9d24f93e0c004edb908f280fad6cf8ee6d2c2b475b9b6",
+        "timestamp": "0x6b1075a7"
+      },
+      "responseDigest": "41c10e1c7e7f79e70c68475dc38a36a9e94cd516d4e61d5c1f7144d85d377719"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x45395dd",
+        false
+      ],
+      "ms": 289,
+      "value": {
+        "number": "0x45395dd",
+        "hash": "0xa1df53e5757fa0fc2f8b0331e7880203b838807517cb2b45e47289aa17bcf3d1",
+        "timestamp": "0x6afb4d15"
+      },
+      "responseDigest": "b9435e4e00cc5869101431ac2e86271c9fb04962c24672b0da4e2ecf53d33ee3"
+    },
+    {
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57"
+      ],
+      "ms": 323,
+      "value": {
+        "status": "0x1",
+        "blockHash": "0xa1df53e5757fa0fc2f8b0331e7880203b838807517cb2b45e47289aa17bcf3d1",
+        "blockNumber": "0x45395dd",
+        "transactionHash": "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57",
+        "logs": [
+          {
+            "address": "0x0077777d7eba4688bdef3e311b846f25870a19b9",
+            "topics": [
+              "0x8e9878875610f80a970e0cea1889a4c7de3012c1a52ae169d9d5d3ab2c08b670",
+              "0xd85922dd23999ee7f7401c45163ad5c8cd1ae7437a63ce5d090b64fd95c448f9",
+              "0x0000000000000000000000001b2ccad4a2ff088868600a006859b5bfcd338457",
+              "0x0000000000000000000000003600000000000000000000000000000000000000"
+            ],
+            "data": "0x",
+            "logIndex": "0x0",
+            "removed": false
+          }
+        ]
+      },
+      "responseDigest": "e10b92807d828ffb19209849132e0ca8a3a6ae20b80fa29b81e468546b013b01"
+    },
+    {
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57"
+      ],
+      "ms": 297,
+      "unavailable": "missing result"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x45395dd",
+        true
+      ],
+      "ms": 282,
+      "value": {
+        "number": "0x45395dd",
+        "hash": "0xa1df53e5757fa0fc2f8b0331e7880203b838807517cb2b45e47289aa17bcf3d1",
+        "matchedTransaction": {
+          "hash": "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57",
+          "to": "0x0077777d7eba4688bdef3e311b846f25870a19b9",
+          "blockHash": "0xa1df53e5757fa0fc2f8b0331e7880203b838807517cb2b45e47289aa17bcf3d1",
+          "inputBytes": 740,
+          "inputSha256": "d963d5677fe331ca961aecd8729871b0f70532927a277e2dc44de14014f7fe0c"
+        }
+      },
+      "responseDigest": "226d7681adc41fafb50b8359d9670814571a7acfe7c88f56dfa530cff1b27b03"
+    }
+  ],
+  "directToEventContract": true,
+  "finalizedHeight": "75277633",
+  "batchHeight": "72586717",
+  "walletDelta": "-1000",
+  "scope": "Public testnet batch, finalized block, event and original calldata match archived evidence. Per-authorization inclusion, seller entitlement and delivery are outside the RPC evidence.",
+  "completedAt": "2026-12-02T19:46:49.369Z"
+}

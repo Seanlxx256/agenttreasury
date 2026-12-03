@@ -1,0 +1,61 @@
+{
+  "protocolSha256": "b0a9711a462b9b89daac95652a21d23fb8985745a1306a1acb5e100e24c6f8a6",
+  "adapterSha256": "3d2cdd5ece3acc3a28542f466f06d85f4fb48fe0fba603b38e760bbcbb4bf8d9",
+  "traceSha256": "8f417fbcf5d3e67a8be09bec9f33410624c559324ac6a1e918ce801b11fa9188",
+  "calibrationSha256": "7602adf97cadb6a3c1d27a24f6146e8dc8c14ca57e56e81f7af30a0a88bf1bbe",
+  "summary": {
+    "rules": {
+      "cases": 24,
+      "exact": 11,
+      "trueReady": 6,
+      "falseReady": 11,
+      "abstentions": 0,
+      "readyPrecision": 0.35294117647058826,
+      "readyRecall": 0.75,
+      "nonAbstentionCoverage": 1.0
+    },
+    "raw-adapter": {
+      "cases": 24,
+      "exact": 17,
+      "trueReady": 5,
+      "falseReady": 3,
+      "abstentions": 0,
+      "readyPrecision": 0.625,
+      "readyRecall": 0.625,
+      "nonAbstentionCoverage": 1.0
+    },
+    "agreement-only": {
+      "cases": 24,
+      "exact": 15,
+      "trueReady": 3,
+      "falseReady": 2,
+      "abstentions": 3,
+      "readyPrecision": 0.6,
+      "readyRecall": 0.375,
+      "nonAbstentionCoverage": 0.875
+    },
+    "calibrated-agreement": {
+      "cases": 24,
+      "exact": 12,
+      "trueReady": 0,
+      "falseReady": 0,
+      "abstentions": 8,
+      "readyPrecision": null,
+      "readyRecall": 0.0,
+      "nonAbstentionCoverage": 0.6666666666666666
+    },
+    "always-review": {
+      "cases": 24,
+      "exact": 0,
+      "trueReady": 0,
+      "falseReady": 0,
+      "abstentions": 24,
+      "readyPrecision": null,
+      "readyRecall": 0.0,
+      "nonAbstentionCoverage": 0.0
+    }
+  },
+  "eligibleForAnotherSimulatedTrial": false,
+  "productionApproved": false,
+  "humanParticipants": 0
+}

@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-02T23:45:50.711328+00:00",
+  "freezeChecks": [
+    {
+      "input": "simulated-reference.json",
+      "exitCode": 1,
+      "error": "An independent completed review on the exact sources is required",
+      "publishedFormalLabels": false
+    },
+    {
+      "input": "blank-independent-review.json",
+      "exitCode": 1,
+      "error": "An independent completed review on the exact sources is required",
+      "publishedFormalLabels": false
+    }
+  ],
+  "rawSessions": 3,
+  "humanReviewers": 0,
+  "formalLabels": null,
+  "sharedExternally": false,
+  "archives": {
+    "cohort-A.zip": "1de39f2a0944bce2cb5990181eca1c7c10955853d1fbce58d9d1bff38e5f1bf1",
+    "cohort-B.zip": "c05076f611c1958393962e1b6a482baceea2ddbc6391592cd68f5c97593519d7",
+    "cohort-C.zip": "1790a699a8c91f9f2a1fcc3e48100bb0c95f4b62e634e6aeb4bb2f381a5bd3c9",
+    "independent.zip": "07b6777c188818a5b55e8c9376f706aa4311d8df912d9cd50d556dab5f496287"
+  },
+  "instructions": "Give one archive to each intended participant. Keep the source evidence, coordinator, other arms and completed simulation files private to the study coordinator."
+}

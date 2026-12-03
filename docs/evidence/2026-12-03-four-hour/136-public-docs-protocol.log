@@ -1,0 +1,3 @@
+d51dca359d81826cf0fc24be44c98c1b7b0b066c5e942e26442f8abe31cf3406  benchmarks/public-fee-evidence-v1/cases.json
+5802cb7050336a79695990a8c669590c64d6b4cb938ea691325ff49084954c82  scripts/public-fee-evidence-study.mjs
+671dca389a320f8a40d0e75a2c6ee9f230cf7313c16ed0e4413a98c2896b305b  src/contract-evidence-planners.ts

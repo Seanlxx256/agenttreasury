@@ -1,0 +1,192 @@
+{
+  "protocol": "supplier-fee-operator-pilot-v1",
+  "packetDigest": "8c56d7f0a33818c66b4cb3c5bfadee791da9d16cd26d364cd41af971a138ac41",
+  "cohort": "A",
+  "participant": "automation-A",
+  "provenance": "automated-simulation",
+  "consent": true,
+  "completed": true,
+  "rows": [
+    {
+      "id": "Q-01",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 149,
+      "visibleMs": 149,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-02",
+      "choice": "usage-quantity",
+      "supports": [
+        "p2"
+      ],
+      "reads": [
+        "p1",
+        "p2"
+      ],
+      "wallMs": 201,
+      "visibleMs": 201,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-03",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 132,
+      "visibleMs": 132,
+      "changed": 1,
+      "escalated": true,
+      "skipped": false
+    },
+    {
+      "id": "Q-04",
+      "choice": null,
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 101,
+      "visibleMs": 101,
+      "changed": 1,
+      "escalated": false,
+      "skipped": true
+    },
+    {
+      "id": "Q-05",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 99,
+      "visibleMs": 99,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-06",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 99,
+      "visibleMs": 99,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-07",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-08",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-09",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 100,
+      "visibleMs": 100,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-10",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 99,
+      "visibleMs": 99,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-11",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 101,
+      "visibleMs": 101,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    },
+    {
+      "id": "Q-12",
+      "choice": "usage-quantity",
+      "supports": [
+        "p1"
+      ],
+      "reads": [
+        "p1"
+      ],
+      "wallMs": 118,
+      "visibleMs": 118,
+      "changed": 1,
+      "escalated": false,
+      "skipped": false
+    }
+  ]
+}

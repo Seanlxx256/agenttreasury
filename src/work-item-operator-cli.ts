@@ -20,8 +20,30 @@ export async function manageWorkItemOperator(pool: Pool, args: string[]) {
     await pool.query('INSERT INTO work_item_organizations(id) VALUES($1) ON CONFLICT DO NOTHING',[id]);
     return null;
   }
+  if (action==='create-service' || action==='renew-service') {
+    const create=action==='create-service';
+    if(args.length!==(create?5:3))throw new Error('Use create-service ID ORG PERMISSIONS EXPIRY, or renew-service ID EXPIRY.');
+    const at=create?args[4]:third;
+    if(!at || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]{1,3})?Z$/.test(at) || !Number.isFinite(Date.parse(at)) ||
+      new Date(at).toISOString().slice(0,19)!==at.slice(0,19) || Date.parse(at)<=Date.now())
+      throw new Error('Supply a future expiry time in UTC.');
+    const secret=operatorTokenPrefix+randomBytes(32).toString('base64url'),digest=tokenDigest(secret);
+    if(create) {
+      const grants=parseGrants(fourth);
+      if(grants.some(g=>!['read','open','collect-evidence'].includes(g)))throw new Error('Service grants allow read, open and collect-evidence only.');
+      const {rowCount}=await pool.query(`INSERT INTO work_item_operators(operator_id,role,permissions,token_digest,organization_id,identity_kind,expires_at)
+        SELECT $1,'operations',$2,$3,$4,'service',$5::timestamptz WHERE $5::timestamptz>clock_timestamp() ON CONFLICT(operator_id) DO NOTHING`,[id,grants,digest,third,at]);
+      if(!rowCount)throw new Error('Service ID already in use or expiry passed.');
+    } else {
+      const {rowCount}=await pool.query(`UPDATE work_item_operators SET token_digest=$2,expires_at=$3 WHERE operator_id=$1 AND identity_kind='service'
+        AND revoked_at IS NULL AND $3::timestamptz>clock_timestamp()`,[id,digest,at]);
+      if(!rowCount)throw new Error('No renewable service identity found.');
+    }
+    return secret;
+  }
   if (action === 'create' && (args.length === 4 || args.length === 5) && (third === 'operations' || third === 'finance')) {
     const grants = parseGrants(fourth);
+    if(grants.includes('approve-refund') && third!=='finance')throw new Error('Refund review is reserved for a named finance user.');
     const token = operatorTokenPrefix + randomBytes(32).toString('base64url');
     const { rowCount } = await pool.query(`INSERT INTO work_item_operators(operator_id, role, permissions, token_digest, organization_id)
       VALUES ($1,$2,$3,$4,$5) ON CONFLICT (operator_id) DO NOTHING`, [id, third, grants, tokenDigest(token),args[4] ?? 'legacy']);
@@ -32,7 +54,7 @@ export async function manageWorkItemOperator(pool: Pool, args: string[]) {
   let token: string | null = null;
   if (action === 'rotate' && args.length === 2) {
     token = operatorTokenPrefix + randomBytes(32).toString('base64url');
-    ({ rowCount } = await pool.query('UPDATE work_item_operators SET token_digest=$2 WHERE operator_id=$1 AND revoked_at IS NULL',
+    ({ rowCount } = await pool.query('UPDATE work_item_operators SET token_digest=$2 WHERE operator_id=$1 AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at>clock_timestamp())',
       [id, tokenDigest(token)]));
   } else if (action === 'revoke' && args.length === 2) {
     ({ rowCount } = await pool.query('UPDATE work_item_operators SET revoked_at=coalesce(revoked_at,now()) WHERE operator_id=$1', [id]));
@@ -40,7 +62,7 @@ export async function manageWorkItemOperator(pool: Pool, args: string[]) {
     ({ rowCount } = await pool.query('UPDATE work_item_operators SET permissions=$2 WHERE operator_id=$1 AND revoked_at IS NULL',
       [id, parseGrants(third)]));
   } else {
-    throw new Error('Use create-org ORG, create ID ROLE PERMISSIONS [ORG], permissions ID PERMISSIONS, rotate ID, or revoke ID.');
+    throw new Error('Use create-org ORG, create ID ROLE PERMISSIONS [ORG], create-service ID ORG PERMISSIONS EXPIRY, renew-service ID EXPIRY, permissions ID PERMISSIONS, rotate ID, or revoke ID.');
   }
   if (!rowCount) throw new Error('No eligible operator found.');
   return token;

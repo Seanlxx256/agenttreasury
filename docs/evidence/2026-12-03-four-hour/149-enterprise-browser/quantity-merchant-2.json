@@ -1,0 +1,19 @@
+{
+  "requestId": "e4b586a2-2d68-41ae-992a-7fa24a7f20f4",
+  "unit": "source-code-point",
+  "coverage": "complete",
+  "observedAt": "2025-03-13T10:00:00Z",
+  "party": "merchant",
+  "revision": 2,
+  "sourceRef": "merchant/translation-meter",
+  "entries": [
+    {
+      "key": "part-A",
+      "quantity": "450"
+    },
+    {
+      "key": "part-B",
+      "quantity": "600"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "filesExamined": 496,
+  "textBytesExamined": 7467330,
+  "categories": [
+    "operator-bearer",
+    "PEM-secret",
+    "private-key-assignment",
+    "credential-in-postgres-uri",
+    "github-access-token",
+    "api-secret-token",
+    "AWS-access-key"
+  ],
+  "counts": {
+    "credential-in-postgres-uri": 2
+  },
+  "locations": [
+    {
+      "path": "source-delta.patch",
+      "line": 4304,
+      "category": "credential-in-postgres-uri"
+    },
+    {
+      "path": "source-delta.patch",
+      "line": 6370,
+      "category": "credential-in-postgres-uri"
+    }
+  ],
+  "scope": "Text formats in the published evidence directory only. No external services, local secrets or private environment opened. Heuristic scan; source records and hashes do not authenticate an external author."
+}

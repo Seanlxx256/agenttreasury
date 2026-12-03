@@ -2,18 +2,21 @@ import type { FastifyRequest } from 'fastify';
 import type { Pool, PoolClient } from 'pg';
 import { PaymentError, tokenDigest } from './payments.js';
 
-export const workItemPermissions = ['read', 'open', 'collect-evidence', 'follow-up', 'assign', 'escalate', 'accept'] as const;
+export const workItemPermissions = ['read', 'open', 'collect-evidence', 'follow-up', 'assign', 'escalate', 'accept', 'approve-refund'] as const;
 export type WorkItemPermission = typeof workItemPermissions[number];
 export type WorkItemRole = 'operations' | 'finance';
-type Access = { role: WorkItemRole; organizationId: string; permissions: readonly WorkItemPermission[] };
+type Access = { identityKind?: 'person'|'service'; expiresAt?:Date|null; role: WorkItemRole; organizationId: string; permissions: readonly WorkItemPermission[] };
 export type WorkItemActor = Access & ({ operatorId: string; digest: Buffer } | { operatorId: null });
+export function platformFinance(actor: WorkItemActor) {
+  return actor.operatorId === null && actor.role === 'finance' && actor.organizationId === 'legacy';
+}
 export const operatorTokenPrefix = 'wop_';
 export const operatorTokenFormat = /^wop_[A-Za-z0-9_-]{43}$/;
 
 async function lookupOperator(db: Pool | PoolClient, digest: Buffer, lock: boolean) {
   const { rows: [operator] } = await db.query<Access & { operatorId: string }>(`
-    SELECT operator_id AS "operatorId", organization_id AS "organizationId", role, permissions FROM work_item_operators
-    WHERE token_digest=$1 AND revoked_at IS NULL ${lock ? 'FOR SHARE' : ''}`, [digest]);
+    SELECT operator_id AS "operatorId", organization_id AS "organizationId", role, permissions,identity_kind AS "identityKind",expires_at AS "expiresAt" FROM work_item_operators
+    WHERE token_digest=$1 AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at>clock_timestamp()) ${lock ? 'FOR SHARE' : ''}`, [digest]);
   if (!operator) throw new PaymentError(401, 'UNAUTHORIZED');
   return operator;
 }

@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "scope": "Disposable, local PostgreSQL 18 physical backup and WAL archive; synthetic buyer and operator only",
+  "durationMs": 2312,
+  "restoredMs": 392,
+  "counts": {
+    "post_marker": 0,
+    "payments": 1,
+    "refunds": 0
+  },
+  "events": [
+    {
+      "utc": "2026-12-02T21:08:06.596Z",
+      "step": "physical-backup-verified",
+      "ms": 675,
+      "manifestSha256": "1ad7b31475715aa010fb86395c49d9e4a75c7b09bc31c659f64e782ce14f567f",
+      "verified": "backup successfully verified",
+      "files": 1342
+    },
+    {
+      "utc": "2026-12-02T21:08:06.641Z",
+      "step": "named-target-created",
+      "label": "fee_review_4301bec096a64148a59b96ede919692a",
+      "lsn": "0/306D518",
+      "receipt": "86cae7480f0b0b93220dde1a62fe853d244fd3a41ffd3069ec1de79089a90eda"
+    },
+    {
+      "utc": "2026-12-02T21:08:06.809Z",
+      "step": "target-wal-archived",
+      "file": "000000010000000000000003",
+      "bytes": 16777216,
+      "sha256": "c77e5f13d11f0bf70aa1c92498fa4981f6ffda6b44d9c3e03a57d2ea80542e20"
+    },
+    {
+      "utc": "2026-12-02T21:08:07.288Z",
+      "step": "recovered-and-revocation-reapplied",
+      "restoredMs": 392,
+      "proof": "86cae7480f0b0b93220dde1a62fe853d244fd3a41ffd3069ec1de79089a90eda",
+      "recoveredFromWal": true,
+      "sourcePostTargetMarker": 1,
+      "restoredPostTargetMarker": 0,
+      "foreignStatus": 404,
+      "revokedStatus": 401,
+      "rotatedStatus": 401,
+      "unchangedStatus": 200,
+      "concurrentApplications": 1,
+      "trustedDirectory": "f6a20283da7cdf8d4bd5d00855533fa95768104a20d99a509a60585cfcd59dbd"
+    }
+  ],
+  "postgresRecoveryMessages": [
+    "2026-12-03 05:08:06.988 CST [4676] LOG:  database system is ready to accept read-only connections",
+    "2026-12-03 05:08:06.997 CST [4682] LOG:  recovery stopping at restore point \"fee_review_4301bec096a64148a59b96ede919692a\", time 2026-12-03 05:08:06.641362+08",
+    "2026-12-03 05:08:06.997 CST [4682] LOG:  redo done at 0/306D4B0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.04 s\n2026-12-03 05:08:06.997 CST [4682] LOG:  last completed transaction was at log time 2026-12-03 05:08:06.641057+08",
+    "2026-12-03 05:08:07.039 CST [4682] LOG:  selected new timeline ID: 2",
+    "2026-12-03 05:08:07.173 CST [4682] LOG:  archive recovery complete",
+    "2026-12-03 05:08:07.178 CST [4676] LOG:  database system is ready to accept connections"
+  ],
+  "archiveFiles": 4,
+  "limitations": [
+    "Recovery time is for this small local fixture.",
+    "Production revocations after the restore target need a trusted independent identity or change log before reopening access.",
+    "The archive and physical cluster contain synthetic authentication data and are deleted after verification."
+  ]
+}

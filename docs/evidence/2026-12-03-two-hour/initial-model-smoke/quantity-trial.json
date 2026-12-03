@@ -1,0 +1,68 @@
+{
+  "source": "fictional translation agreement and separate buyer/supplier exports",
+  "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+  "terms": {
+    "version": "march-character-rate",
+    "basis": "metered-usage",
+    "unitPrice": "7",
+    "effectiveFrom": "2025-03-01T00:00:00Z",
+    "clause": "Bill seven atomic USDC per thousand source code points; round half up once per original request.",
+    "meter": {
+      "unit": "source-code-point",
+      "perQuantity": "1000",
+      "rounding": "nearest-half-up-per-request"
+    },
+    "source": {
+      "reference": "archive/buyer-merchant-march",
+      "text": "March synthetic translation agreement.\nBill seven atomic USDC per thousand source code points; round half up once per original request."
+    }
+  },
+  "receiptSha256": "db6a1b18e2956b638f845178910a351266a2751b407a5b0855f01fdf36e485ad",
+  "originalAgreement": true,
+  "role": {
+    "role": "meter_archive",
+    "canReadBusinessTables": false,
+    "canWriteBusinessTables": false,
+    "canCreateInPublic": false
+  },
+  "proof": {
+    "verified": true,
+    "receiptSha256": "db6a1b18e2956b638f845178910a351266a2751b407a5b0855f01fdf36e485ad",
+    "externallyPinned": true,
+    "statement": "March-translation-usage",
+    "requestId": "9750921b-8dd2-45bc-8388-acbd3dd0814d",
+    "originalAgreement": true,
+    "verifiedSourceRecords": 2,
+    "groundedObservations": 5,
+    "adviceStatus": "finished",
+    "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+  },
+  "history": [
+    {
+      "review": "3",
+      "status": "missing-both"
+    },
+    {
+      "review": "4",
+      "status": "quantity-conflict",
+      "aggregateQuantity": "1050",
+      "conflictKeys": [
+        "part-A",
+        "part-B"
+      ],
+      "expected": null
+    },
+    {
+      "review": "5",
+      "status": "overbilled",
+      "aggregateQuantity": "1050",
+      "billed": "8",
+      "expected": "7",
+      "atomicUnitsOvercharged": "1"
+    }
+  ],
+  "browserUploads": 0,
+  "blockedCrossOrganization": true,
+  "paymentPostings": 0,
+  "modelInvoked": false
+}

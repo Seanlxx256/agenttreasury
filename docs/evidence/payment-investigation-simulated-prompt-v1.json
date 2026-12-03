@@ -1,0 +1,3010 @@
+{
+  "evaluationMode": "simulated-labels",
+  "protocol": "payment-investigation-v2",
+  "policy": "rules-v2",
+  "dataset": "payment-investigation-review-v1",
+  "review": {
+    "dataset": "payment-investigation-review-v1",
+    "packetSha256": "77c79af6c062ba74df2809a67890d22a503bf81ef6a85a38e9e2b23bf9baca83",
+    "reviewFileSha256": "e7a894027f4dd86bd4d7b8968b6d8a08f9d9bac0c3c5197278866e3c12c42cfe",
+    "labelsSha256": "c2a5897f5f1abdfd1c94d5fa2ff9ac14a4a3725e63ea5b5b38ef2b8ceaac9167",
+    "labelSource": "simulated-reference-labels",
+    "formalScore": false,
+    "identityVerified": false,
+    "blindingVerified": false
+  },
+  "attemptsPerMethodPerCase": 1,
+  "primaryMetric": "acceptedSupportedSuccesses",
+  "purpose": "known-case-regression",
+  "independentReview": false,
+  "runtime": "v25.2.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "maxReads": 3,
+  "datasetSha256": "5993b67662a177b6f5e374145e1e97d16d37d1c76af5727364bc641300c80d3e",
+  "sourceHashes": {
+    "src/payment-investigation-protocol.ts": "eddd66a942e852c3aedac37f3101884ebf96c74183735a38fa7effb75b8d459d",
+    "dist/src/payment-investigation-protocol.js": "f3c3e1fe4b68a478ea860ef27e4252e303de8de495e03ca13f434470c411c3be",
+    "src/payment-investigation-verification.ts": "1c0b722d69ccb59435e491c60330976d592d3da96f93e1dcf1056b0325734afd",
+    "dist/src/payment-investigation-verification.js": "b76e1ee2851789a2147952220119d9ffe14472cdf98aa27978556560d49ae907",
+    "src/payment-investigation-cases.ts": "983dd6458ee075c91cae559813859bc346d457c64eccaafd725f35c2850a9ee5",
+    "dist/src/payment-investigation-cases.js": "d729228e60f24e92338d3925de2a17b97bc2dfabb724806337392a8a7c6b2d3e",
+    "src/evaluate-payment-investigation.ts": "08d2383c89bf8f3f9a6348935681a0a360c4bf6035dedbdea3ba787ef89e3df8",
+    "dist/src/evaluate-payment-investigation.js": "f1d12a0e0dd32fbecd67eb8d286bb375f27c748ccb06cd359c901752327d7c4e",
+    "src/payment-investigation-model.ts": "0aa74a31e6c070c17543d1299b3bc7f679c0b879bf0f25ac00ab2270cff73970",
+    "dist/src/payment-investigation-model.js": "78c62509636da20daa8c719944a799332906ed1f952f51e3636e913a8a590832",
+    "src/payment-investigation-review.ts": "62e687b9a5d71660bd25b827a7f8ef816c4cad8e33fe7da8b594484a0b2841da",
+    "dist/src/payment-investigation-review.js": "424ec17af3d780e4c9d1be807c56e0e606833a8f6cc395d5ac66c552d031710f",
+    "src/claim-review.ts": "9f3a013059677fc3eac0c75e896d9fdaf57d1976b642ec2efcb0549452b602ff",
+    "dist/src/claim-review.js": "384638d297bff2f8bc74896c40d78238753043873cb3ebccc2a96495a1792eca",
+    "package-lock.json": "eb6cfc1d9cbb1664ef67a856aa1e0e93756e26958c867711f52657bed4851976",
+    "tsconfig.json": "61437dc5418195354fd72b58071c1efac686ef75555242f671e92e9c7221e111"
+  },
+  "summary": {
+    "cases": 12,
+    "citations": {
+      "matched": 12,
+      "cited": 12,
+      "precision": 1
+    },
+    "supportedSuccesses": 12,
+    "correctOutcomes": 12,
+    "unsupportedOutcomes": 0,
+    "prematureFinishes": 0,
+    "acceptedOutcomes": 12,
+    "blockedOutcomes": 0,
+    "acceptedSupportedSuccesses": 12,
+    "acceptedUnsupportedOutcomes": 0,
+    "unfinished": 0,
+    "stopped": {
+      "finished": 12
+    },
+    "reads": 15,
+    "extraReadsOnSupportedCases": 3,
+    "unusableReads": 6,
+    "decisionCalls": 27,
+    "p50Ms": 0.17004200000155834,
+    "p95Ms": 0.539291999999989,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "callsWithoutCompleteUsage": 27
+    }
+  },
+  "cases": [
+    {
+      "id": "PI-01",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "payment-timeout",
+          "subject": "PI-01",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "gateway",
+              "delivery"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "gateway"
+            },
+            "rejection": null,
+            "durationMs": 0.27170800000000384,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "gateway",
+              "status": "missing",
+              "sourceRef": "review:PI-01:gateway"
+            },
+            "failure": null,
+            "durationMs": 0.051833000000002016
+          },
+          {
+            "type": "decision",
+            "availableTools": [
+              "delivery"
+            ],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-missing-evidence",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.060584000000005744,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-missing-evidence",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.539291999999989
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 1,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.539291999999989
+        }
+      }
+    },
+    {
+      "id": "PI-02",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "payment-timeout",
+          "subject": "PI-02",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "gateway",
+              "delivery"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "gateway"
+            },
+            "rejection": null,
+            "durationMs": 0.06241599999975733,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "gateway",
+              "status": "ok",
+              "sourceRef": "review:PI-02:gateway",
+              "data": {
+                "state": "charged"
+              }
+            },
+            "failure": null,
+            "durationMs": 0.10812499999974534
+          },
+          {
+            "type": "decision",
+            "availableTools": [
+              "delivery"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "delivery"
+            },
+            "rejection": null,
+            "durationMs": 0.028834000000188098,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-2",
+              "tool": "delivery",
+              "status": "unavailable",
+              "sourceRef": "review:PI-02:delivery"
+            },
+            "failure": null,
+            "durationMs": 0.021583000000191532
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-missing-evidence",
+              "citations": [
+                "evidence-2"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.02804199999991397,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-2"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-missing-evidence",
+          "citations": [
+            "evidence-2"
+          ]
+        },
+        "durationMs": 0.283708999999817
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-2"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 2,
+          "redundantReads": 1,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 1,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.283708999999817
+        }
+      }
+    },
+    {
+      "id": "PI-03",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "missing-delivery",
+          "subject": "PI-03",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "delivery",
+              "gateway"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "delivery"
+            },
+            "rejection": null,
+            "durationMs": 0.0623329999998532,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "delivery",
+              "status": "ok",
+              "sourceRef": "review:PI-03:delivery",
+              "data": {
+                "stored": true
+              }
+            },
+            "failure": null,
+            "durationMs": 0.037542000000030384
+          },
+          {
+            "type": "decision",
+            "availableTools": [
+              "gateway"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "gateway"
+            },
+            "rejection": null,
+            "durationMs": 0.020582999999533058,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-2",
+              "tool": "gateway",
+              "status": "ok",
+              "sourceRef": "review:PI-03:gateway",
+              "data": {
+                "state": "pending"
+              }
+            },
+            "failure": null,
+            "durationMs": 0.015957999999955064
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "wait-for-payment",
+              "citations": [
+                "evidence-2"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.0282919999999649,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-2"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "wait-for-payment",
+          "citations": [
+            "evidence-2"
+          ]
+        },
+        "durationMs": 0.21883400000024267
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-2"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 2,
+          "redundantReads": 1,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 0,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.21883400000024267
+        }
+      }
+    },
+    {
+      "id": "PI-04",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "missing-delivery",
+          "subject": "PI-04",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "delivery",
+              "gateway"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "delivery"
+            },
+            "rejection": null,
+            "durationMs": 0.060292000000117696,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "delivery",
+              "status": "ok",
+              "sourceRef": "review:PI-04:delivery",
+              "data": {
+                "stored": false
+              }
+            },
+            "failure": null,
+            "durationMs": 0.03287499999987631
+          },
+          {
+            "type": "decision",
+            "availableTools": [
+              "gateway"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "gateway"
+            },
+            "rejection": null,
+            "durationMs": 0.023000000000138243,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-2",
+              "tool": "gateway",
+              "status": "ok",
+              "sourceRef": "review:PI-04:gateway",
+              "data": {
+                "state": "failed"
+              }
+            },
+            "failure": null,
+            "durationMs": 0.01745900000059919
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-failed-payment",
+              "citations": [
+                "evidence-2"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.02758300000004965,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-2"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-failed-payment",
+          "citations": [
+            "evidence-2"
+          ]
+        },
+        "durationMs": 0.18829199999981938
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-2"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 2,
+          "redundantReads": 1,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 0,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.18829199999981938
+        }
+      }
+    },
+    {
+      "id": "PI-05",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "recipient-mismatch",
+          "subject": "PI-05",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "authorization"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "authorization"
+            },
+            "rejection": null,
+            "durationMs": 0.0650420000001759,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "authorization",
+              "status": "ok",
+              "sourceRef": "review:PI-05:authorization",
+              "data": {
+                "authorizedRecipient": "merchant-c",
+                "observedRecipient": "merchant-c"
+              }
+            },
+            "failure": null,
+            "durationMs": 0.18654199999946286
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "records-agree",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.07454200000029232,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "records-agree",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.362291000001278
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 0,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.362291000001278
+        }
+      }
+    },
+    {
+      "id": "PI-06",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "recipient-mismatch",
+          "subject": "PI-06",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "authorization"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "authorization"
+            },
+            "rejection": null,
+            "durationMs": 0.05662499999925785,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "authorization",
+              "status": "stale",
+              "sourceRef": "review:PI-06:authorization"
+            },
+            "failure": null,
+            "durationMs": 0.020583999999871594
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-missing-evidence",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.033832999999503954,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-missing-evidence",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.14220799999930023
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 1,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.14220799999930023
+        }
+      }
+    },
+    {
+      "id": "PI-07",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "amount-mismatch",
+          "subject": "PI-07",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "journal"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "journal"
+            },
+            "rejection": null,
+            "durationMs": 0.07174999999915599,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "journal",
+              "status": "wrong-subject",
+              "sourceRef": null
+            },
+            "failure": null,
+            "durationMs": 0.024999999999636202
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-missing-evidence",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.02729199999885168,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-missing-evidence",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.14191700000083074
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 1,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.14191700000083074
+        }
+      }
+    },
+    {
+      "id": "PI-08",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "amount-mismatch",
+          "subject": "PI-08",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "journal"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "journal"
+            },
+            "rejection": null,
+            "durationMs": 0.07325000000128057,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "journal",
+              "status": "missing",
+              "sourceRef": "review:PI-08:journal"
+            },
+            "failure": null,
+            "durationMs": 0.02345900000000256
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-missing-evidence",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.028375000001688022,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-missing-evidence",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.14420799999970768
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 1,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.14420799999970768
+        }
+      }
+    },
+    {
+      "id": "PI-09",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "refund-disputed",
+          "subject": "PI-09",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "refund"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "refund"
+            },
+            "rejection": null,
+            "durationMs": 0.05508399999962421,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "refund",
+              "status": "ok",
+              "sourceRef": "review:PI-09:refund",
+              "data": {
+                "linked": true,
+                "amountMatches": false
+              }
+            },
+            "failure": null,
+            "durationMs": 0.040750000000116415
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-conflict",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.04554199999984121,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-conflict",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.17004200000155834
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 0,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.17004200000155834
+        }
+      }
+    },
+    {
+      "id": "PI-10",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "refund-disputed",
+          "subject": "PI-10",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "refund"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "refund"
+            },
+            "rejection": null,
+            "durationMs": 0.05041700000219862,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "refund",
+              "status": "ok",
+              "sourceRef": "review:PI-10:refund",
+              "data": {
+                "linked": true,
+                "amountMatches": true
+              }
+            },
+            "failure": null,
+            "durationMs": 0.031834000001254026
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "records-agree",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.03204199999890989,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "records-agree",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.1394170000021404
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 0,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.1394170000021404
+        }
+      }
+    },
+    {
+      "id": "PI-11",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "balance-discrepancy",
+          "subject": "PI-11",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "balance"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "balance"
+            },
+            "rejection": null,
+            "durationMs": 0.055832999998528976,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "balance",
+              "status": "ok",
+              "sourceRef": "review:PI-11:balance",
+              "data": {
+                "chainDelta": "2000",
+                "ledgerDelta": "-2000"
+              }
+            },
+            "failure": null,
+            "durationMs": 0.14004099999874597
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-conflict",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.03487499999755528,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-conflict",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.24933299999975134
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 0,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.24933299999975134
+        }
+      }
+    },
+    {
+      "id": "PI-12",
+      "trace": {
+        "protocol": "payment-investigation-v2",
+        "input": {
+          "incident": "balance-discrepancy",
+          "subject": "PI-12",
+          "revision": "v1"
+        },
+        "events": [
+          {
+            "type": "decision",
+            "availableTools": [
+              "balance"
+            ],
+            "decision": {
+              "action": "read",
+              "tool": "balance"
+            },
+            "rejection": null,
+            "durationMs": 0.056000000000494765,
+            "usage": null
+          },
+          {
+            "type": "read",
+            "evidence": {
+              "id": "evidence-1",
+              "tool": "balance",
+              "status": "unavailable",
+              "sourceRef": "review:PI-12:balance"
+            },
+            "failure": null,
+            "durationMs": 0.013666999999259133
+          },
+          {
+            "type": "decision",
+            "availableTools": [],
+            "decision": {
+              "action": "finish",
+              "outcome": "review-missing-evidence",
+              "citations": [
+                "evidence-1"
+              ]
+            },
+            "rejection": null,
+            "durationMs": 0.01958300000114832,
+            "usage": null
+          },
+          {
+            "type": "verification",
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            }
+          }
+        ],
+        "stop": "finished",
+        "acceptedRecommendation": {
+          "action": "finish",
+          "outcome": "review-missing-evidence",
+          "citations": [
+            "evidence-1"
+          ]
+        },
+        "durationMs": 0.10925000000133878
+      },
+      "score": {
+        "citations": {
+          "matched": 1,
+          "cited": 1
+        },
+        "result": {
+          "correctOutcome": true,
+          "supportedSuccess": true,
+          "unsupportedOutcome": false
+        },
+        "verification": {
+          "result": {
+            "status": "accepted",
+            "evidenceIds": [
+              "evidence-1"
+            ]
+          },
+          "acceptedSupportedSuccess": true,
+          "acceptedUnsupportedOutcome": false
+        },
+        "process": {
+          "reads": 1,
+          "redundantReads": 0,
+          "prematureFinish": false,
+          "invalidDecisions": 0
+        },
+        "reliability": {
+          "stop": "finished",
+          "unusableReads": 1,
+          "readTimeouts": 0,
+          "readErrors": 0,
+          "invalidRecords": 0,
+          "durationMs": 0.10925000000133878
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "model": {
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollamaVersion": "0.40.16",
+      "variant": "guided-prompt-v1",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 160
+      },
+      "promptSha256": "ac106da63b90bc346e103bfeded70bae867c2e870464d52c2a499f66ac598aa1"
+    },
+    "summary": {
+      "cases": 12,
+      "citations": {
+        "matched": 8,
+        "cited": 12,
+        "precision": 0.6666666666666666
+      },
+      "supportedSuccesses": 8,
+      "correctOutcomes": 8,
+      "unsupportedOutcomes": 4,
+      "prematureFinishes": 0,
+      "acceptedOutcomes": 8,
+      "blockedOutcomes": 4,
+      "acceptedSupportedSuccesses": 8,
+      "acceptedUnsupportedOutcomes": 0,
+      "unfinished": 0,
+      "stopped": {
+        "unsupported-recommendation": 4,
+        "finished": 8
+      },
+      "reads": 16,
+      "extraReadsOnSupportedCases": 1,
+      "unusableReads": 6,
+      "decisionCalls": 28,
+      "p50Ms": 1718.438041999998,
+      "p95Ms": 2597.275084,
+      "tokens": {
+        "input": 8150,
+        "output": 646,
+        "callsWithoutCompleteUsage": 0
+      }
+    },
+    "paired": {
+      "cases": [
+        {
+          "id": "PI-01",
+          "incident": "payment-timeout",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": false
+        },
+        {
+          "id": "PI-02",
+          "incident": "payment-timeout",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": false
+        },
+        {
+          "id": "PI-03",
+          "incident": "missing-delivery",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": false
+        },
+        {
+          "id": "PI-04",
+          "incident": "missing-delivery",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": true
+        },
+        {
+          "id": "PI-05",
+          "incident": "recipient-mismatch",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": true
+        },
+        {
+          "id": "PI-06",
+          "incident": "recipient-mismatch",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": true
+        },
+        {
+          "id": "PI-07",
+          "incident": "amount-mismatch",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": true
+        },
+        {
+          "id": "PI-08",
+          "incident": "amount-mismatch",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": true
+        },
+        {
+          "id": "PI-09",
+          "incident": "refund-disputed",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": true
+        },
+        {
+          "id": "PI-10",
+          "incident": "refund-disputed",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": false
+        },
+        {
+          "id": "PI-11",
+          "incident": "balance-discrepancy",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": true
+        },
+        {
+          "id": "PI-12",
+          "incident": "balance-discrepancy",
+          "rulesAcceptedSupported": true,
+          "modelAcceptedSupported": true
+        }
+      ],
+      "both": 8,
+      "rulesOnly": 4,
+      "modelOnly": 0,
+      "neither": 0
+    },
+    "cases": [
+      {
+        "id": "PI-01",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "payment-timeout",
+            "subject": "PI-01",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "gateway",
+                "delivery"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "gateway"
+              },
+              "rejection": null,
+              "durationMs": 592.958791,
+              "usage": {
+                "inputTokens": 278,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "gateway",
+                "status": "missing",
+                "sourceRef": "review:PI-01:gateway"
+              },
+              "failure": null,
+              "durationMs": 0.15850000000000364
+            },
+            {
+              "type": "decision",
+              "availableTools": [
+                "delivery"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "delivery"
+              },
+              "rejection": null,
+              "durationMs": 625.4857499999999,
+              "usage": {
+                "inputTokens": 291,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-2",
+                "tool": "delivery",
+                "status": "ok",
+                "sourceRef": "review:PI-01:delivery",
+                "data": {
+                  "stored": false
+                }
+              },
+              "failure": null,
+              "durationMs": 0.22770900000000438
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-failed-payment",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1237.253334,
+              "usage": {
+                "inputTokens": 311,
+                "outputTokens": 33
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "blocked",
+                "reason": "outcome-conflicts-with-evidence"
+              }
+            }
+          ],
+          "stop": "unsupported-recommendation",
+          "acceptedRecommendation": null,
+          "durationMs": 2456.126333
+        },
+        "score": {
+          "citations": {
+            "matched": 0,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": false,
+            "supportedSuccess": false,
+            "unsupportedOutcome": true
+          },
+          "verification": {
+            "result": {
+              "status": "blocked",
+              "reason": "outcome-conflicts-with-evidence"
+            },
+            "acceptedSupportedSuccess": false,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 2,
+            "redundantReads": null,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "unsupported-recommendation",
+            "unusableReads": 1,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 2456.126333
+          }
+        }
+      },
+      {
+        "id": "PI-02",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "payment-timeout",
+            "subject": "PI-02",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "gateway",
+                "delivery"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "gateway"
+              },
+              "rejection": null,
+              "durationMs": 591.9767920000004,
+              "usage": {
+                "inputTokens": 278,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "gateway",
+                "status": "ok",
+                "sourceRef": "review:PI-02:gateway",
+                "data": {
+                  "state": "charged"
+                }
+              },
+              "failure": null,
+              "durationMs": 0.05758300000024974
+            },
+            {
+              "type": "decision",
+              "availableTools": [
+                "delivery"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "delivery"
+              },
+              "rejection": null,
+              "durationMs": 684.6728329999996,
+              "usage": {
+                "inputTokens": 297,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-2",
+                "tool": "delivery",
+                "status": "unavailable",
+                "sourceRef": "review:PI-02:delivery"
+              },
+              "failure": null,
+              "durationMs": 0.04399999999986903
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-failed-payment",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1167.7922920000005,
+              "usage": {
+                "inputTokens": 313,
+                "outputTokens": 31
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "blocked",
+                "reason": "outcome-conflicts-with-evidence"
+              }
+            }
+          ],
+          "stop": "unsupported-recommendation",
+          "acceptedRecommendation": null,
+          "durationMs": 2444.586625
+        },
+        "score": {
+          "citations": {
+            "matched": 0,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": false,
+            "supportedSuccess": false,
+            "unsupportedOutcome": true
+          },
+          "verification": {
+            "result": {
+              "status": "blocked",
+              "reason": "outcome-conflicts-with-evidence"
+            },
+            "acceptedSupportedSuccess": false,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 2,
+            "redundantReads": null,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "unsupported-recommendation",
+            "unusableReads": 1,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 2444.586625
+          }
+        }
+      },
+      {
+        "id": "PI-03",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "missing-delivery",
+            "subject": "PI-03",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "delivery",
+                "gateway"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "delivery"
+              },
+              "rejection": null,
+              "durationMs": 721.0311250000004,
+              "usage": {
+                "inputTokens": 278,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "delivery",
+                "status": "ok",
+                "sourceRef": "review:PI-03:delivery",
+                "data": {
+                  "stored": true
+                }
+              },
+              "failure": null,
+              "durationMs": 0.054082999999991443
+            },
+            {
+              "type": "decision",
+              "availableTools": [
+                "gateway"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "gateway"
+              },
+              "rejection": null,
+              "durationMs": 732.5637500000003,
+              "usage": {
+                "inputTokens": 297,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-2",
+                "tool": "gateway",
+                "status": "ok",
+                "sourceRef": "review:PI-03:gateway",
+                "data": {
+                  "state": "pending"
+                }
+              },
+              "failure": null,
+              "durationMs": 0.04650000000037835
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-failed-payment",
+                "citations": [
+                  "evidence-2"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1143.5413749999998,
+              "usage": {
+                "inputTokens": 318,
+                "outputTokens": 31
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "blocked",
+                "reason": "outcome-conflicts-with-evidence"
+              }
+            }
+          ],
+          "stop": "unsupported-recommendation",
+          "acceptedRecommendation": null,
+          "durationMs": 2597.275084
+        },
+        "score": {
+          "citations": {
+            "matched": 0,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": false,
+            "supportedSuccess": false,
+            "unsupportedOutcome": true
+          },
+          "verification": {
+            "result": {
+              "status": "blocked",
+              "reason": "outcome-conflicts-with-evidence"
+            },
+            "acceptedSupportedSuccess": false,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 2,
+            "redundantReads": null,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "unsupported-recommendation",
+            "unusableReads": 0,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 2597.275084
+          }
+        }
+      },
+      {
+        "id": "PI-04",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "missing-delivery",
+            "subject": "PI-04",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "delivery",
+                "gateway"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "delivery"
+              },
+              "rejection": null,
+              "durationMs": 631.3149170000006,
+              "usage": {
+                "inputTokens": 278,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "delivery",
+                "status": "ok",
+                "sourceRef": "review:PI-04:delivery",
+                "data": {
+                  "stored": false
+                }
+              },
+              "failure": null,
+              "durationMs": 0.05991600000015751
+            },
+            {
+              "type": "decision",
+              "availableTools": [
+                "gateway"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "gateway"
+              },
+              "rejection": null,
+              "durationMs": 707.9287920000006,
+              "usage": {
+                "inputTokens": 297,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-2",
+                "tool": "gateway",
+                "status": "ok",
+                "sourceRef": "review:PI-04:gateway",
+                "data": {
+                  "state": "failed"
+                }
+              },
+              "failure": null,
+              "durationMs": 0.05441699999937555
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-failed-payment",
+                "citations": [
+                  "evidence-2"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1127.786791999999,
+              "usage": {
+                "inputTokens": 318,
+                "outputTokens": 31
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "accepted",
+                "evidenceIds": [
+                  "evidence-2"
+                ]
+              }
+            }
+          ],
+          "stop": "finished",
+          "acceptedRecommendation": {
+            "action": "finish",
+            "outcome": "review-failed-payment",
+            "citations": [
+              "evidence-2"
+            ]
+          },
+          "durationMs": 2467.1850829999994
+        },
+        "score": {
+          "citations": {
+            "matched": 1,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": true,
+            "supportedSuccess": true,
+            "unsupportedOutcome": false
+          },
+          "verification": {
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-2"
+              ]
+            },
+            "acceptedSupportedSuccess": true,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 2,
+            "redundantReads": 1,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "finished",
+            "unusableReads": 0,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 2467.1850829999994
+          }
+        }
+      },
+      {
+        "id": "PI-05",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "recipient-mismatch",
+            "subject": "PI-05",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "authorization"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "authorization"
+              },
+              "rejection": null,
+              "durationMs": 637.1315830000003,
+              "usage": {
+                "inputTokens": 276,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "authorization",
+                "status": "ok",
+                "sourceRef": "review:PI-05:authorization",
+                "data": {
+                  "authorizedRecipient": "merchant-c",
+                  "observedRecipient": "merchant-c"
+                }
+              },
+              "failure": null,
+              "durationMs": 0.06320799999957671
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "records-agree",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1119.20075,
+              "usage": {
+                "inputTokens": 305,
+                "outputTokens": 30
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "accepted",
+                "evidenceIds": [
+                  "evidence-1"
+                ]
+              }
+            }
+          ],
+          "stop": "finished",
+          "acceptedRecommendation": {
+            "action": "finish",
+            "outcome": "records-agree",
+            "citations": [
+              "evidence-1"
+            ]
+          },
+          "durationMs": 1756.436916999999
+        },
+        "score": {
+          "citations": {
+            "matched": 1,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": true,
+            "supportedSuccess": true,
+            "unsupportedOutcome": false
+          },
+          "verification": {
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            },
+            "acceptedSupportedSuccess": true,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 1,
+            "redundantReads": 0,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "finished",
+            "unusableReads": 0,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 1756.436916999999
+          }
+        }
+      },
+      {
+        "id": "PI-06",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "recipient-mismatch",
+            "subject": "PI-06",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "authorization"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "authorization"
+              },
+              "rejection": null,
+              "durationMs": 626.6654579999995,
+              "usage": {
+                "inputTokens": 276,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "authorization",
+                "status": "stale",
+                "sourceRef": "review:PI-06:authorization"
+              },
+              "failure": null,
+              "durationMs": 0.053957999998601736
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-missing-evidence",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1117.928582999999,
+              "usage": {
+                "inputTokens": 291,
+                "outputTokens": 32
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "accepted",
+                "evidenceIds": [
+                  "evidence-1"
+                ]
+              }
+            }
+          ],
+          "stop": "finished",
+          "acceptedRecommendation": {
+            "action": "finish",
+            "outcome": "review-missing-evidence",
+            "citations": [
+              "evidence-1"
+            ]
+          },
+          "durationMs": 1744.6798749999998
+        },
+        "score": {
+          "citations": {
+            "matched": 1,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": true,
+            "supportedSuccess": true,
+            "unsupportedOutcome": false
+          },
+          "verification": {
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            },
+            "acceptedSupportedSuccess": true,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 1,
+            "redundantReads": 0,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "finished",
+            "unusableReads": 1,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 1744.6798749999998
+          }
+        }
+      },
+      {
+        "id": "PI-07",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "amount-mismatch",
+            "subject": "PI-07",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "journal"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "journal"
+              },
+              "rejection": null,
+              "durationMs": 592.4315839999999,
+              "usage": {
+                "inputTokens": 276,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "journal",
+                "status": "wrong-subject",
+                "sourceRef": null
+              },
+              "failure": null,
+              "durationMs": 0.0391250000011496
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-missing-evidence",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1108.722041000001,
+              "usage": {
+                "inputTokens": 292,
+                "outputTokens": 32
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "accepted",
+                "evidenceIds": [
+                  "evidence-1"
+                ]
+              }
+            }
+          ],
+          "stop": "finished",
+          "acceptedRecommendation": {
+            "action": "finish",
+            "outcome": "review-missing-evidence",
+            "citations": [
+              "evidence-1"
+            ]
+          },
+          "durationMs": 1701.2111669999995
+        },
+        "score": {
+          "citations": {
+            "matched": 1,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": true,
+            "supportedSuccess": true,
+            "unsupportedOutcome": false
+          },
+          "verification": {
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            },
+            "acceptedSupportedSuccess": true,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 1,
+            "redundantReads": 0,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "finished",
+            "unusableReads": 1,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 1701.2111669999995
+          }
+        }
+      },
+      {
+        "id": "PI-08",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "amount-mismatch",
+            "subject": "PI-08",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "journal"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "journal"
+              },
+              "rejection": null,
+              "durationMs": 626.6757500000003,
+              "usage": {
+                "inputTokens": 276,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "journal",
+                "status": "missing",
+                "sourceRef": "review:PI-08:journal"
+              },
+              "failure": null,
+              "durationMs": 0.0462920000009035
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-missing-evidence",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1037.784416999999,
+              "usage": {
+                "inputTokens": 290,
+                "outputTokens": 32
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "accepted",
+                "evidenceIds": [
+                  "evidence-1"
+                ]
+              }
+            }
+          ],
+          "stop": "finished",
+          "acceptedRecommendation": {
+            "action": "finish",
+            "outcome": "review-missing-evidence",
+            "citations": [
+              "evidence-1"
+            ]
+          },
+          "durationMs": 1664.5252500000006
+        },
+        "score": {
+          "citations": {
+            "matched": 1,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": true,
+            "supportedSuccess": true,
+            "unsupportedOutcome": false
+          },
+          "verification": {
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            },
+            "acceptedSupportedSuccess": true,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 1,
+            "redundantReads": 0,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "finished",
+            "unusableReads": 1,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 1664.5252500000006
+          }
+        }
+      },
+      {
+        "id": "PI-09",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "refund-disputed",
+            "subject": "PI-09",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "refund"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "refund"
+              },
+              "rejection": null,
+              "durationMs": 590.2144999999982,
+              "usage": {
+                "inputTokens": 276,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "refund",
+                "status": "ok",
+                "sourceRef": "review:PI-09:refund",
+                "data": {
+                  "linked": true,
+                  "amountMatches": false
+                }
+              },
+              "failure": null,
+              "durationMs": 0.049999999999272404
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-conflict",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1071.823209000002,
+              "usage": {
+                "inputTokens": 301,
+                "outputTokens": 30
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "accepted",
+                "evidenceIds": [
+                  "evidence-1"
+                ]
+              }
+            }
+          ],
+          "stop": "finished",
+          "acceptedRecommendation": {
+            "action": "finish",
+            "outcome": "review-conflict",
+            "citations": [
+              "evidence-1"
+            ]
+          },
+          "durationMs": 1662.1197920000013
+        },
+        "score": {
+          "citations": {
+            "matched": 1,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": true,
+            "supportedSuccess": true,
+            "unsupportedOutcome": false
+          },
+          "verification": {
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            },
+            "acceptedSupportedSuccess": true,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 1,
+            "redundantReads": 0,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "finished",
+            "unusableReads": 0,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 1662.1197920000013
+          }
+        }
+      },
+      {
+        "id": "PI-10",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "refund-disputed",
+            "subject": "PI-10",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "refund"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "refund"
+              },
+              "rejection": null,
+              "durationMs": 597.8806250000016,
+              "usage": {
+                "inputTokens": 276,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "refund",
+                "status": "ok",
+                "sourceRef": "review:PI-10:refund",
+                "data": {
+                  "linked": true,
+                  "amountMatches": true
+                }
+              },
+              "failure": null,
+              "durationMs": 0.04991700000027777
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-conflict",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1092.5615829999988,
+              "usage": {
+                "inputTokens": 301,
+                "outputTokens": 30
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "blocked",
+                "reason": "outcome-conflicts-with-evidence"
+              }
+            }
+          ],
+          "stop": "unsupported-recommendation",
+          "acceptedRecommendation": null,
+          "durationMs": 1690.5103750000017
+        },
+        "score": {
+          "citations": {
+            "matched": 0,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": false,
+            "supportedSuccess": false,
+            "unsupportedOutcome": true
+          },
+          "verification": {
+            "result": {
+              "status": "blocked",
+              "reason": "outcome-conflicts-with-evidence"
+            },
+            "acceptedSupportedSuccess": false,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 1,
+            "redundantReads": null,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "unsupported-recommendation",
+            "unusableReads": 0,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 1690.5103750000017
+          }
+        }
+      },
+      {
+        "id": "PI-11",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "balance-discrepancy",
+            "subject": "PI-11",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "balance"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "balance"
+              },
+              "rejection": null,
+              "durationMs": 601.0374159999992,
+              "usage": {
+                "inputTokens": 278,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "balance",
+                "status": "ok",
+                "sourceRef": "review:PI-11:balance",
+                "data": {
+                  "chainDelta": "2000",
+                  "ledgerDelta": "-2000"
+                }
+              },
+              "failure": null,
+              "durationMs": 0.05291599999691243
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-conflict",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1116.4024169999975,
+              "usage": {
+                "inputTokens": 311,
+                "outputTokens": 30
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "accepted",
+                "evidenceIds": [
+                  "evidence-1"
+                ]
+              }
+            }
+          ],
+          "stop": "finished",
+          "acceptedRecommendation": {
+            "action": "finish",
+            "outcome": "review-conflict",
+            "citations": [
+              "evidence-1"
+            ]
+          },
+          "durationMs": 1717.515457999998
+        },
+        "score": {
+          "citations": {
+            "matched": 1,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": true,
+            "supportedSuccess": true,
+            "unsupportedOutcome": false
+          },
+          "verification": {
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            },
+            "acceptedSupportedSuccess": true,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 1,
+            "redundantReads": 0,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "finished",
+            "unusableReads": 0,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 1717.515457999998
+          }
+        }
+      },
+      {
+        "id": "PI-12",
+        "trace": {
+          "protocol": "payment-investigation-v2",
+          "input": {
+            "incident": "balance-discrepancy",
+            "subject": "PI-12",
+            "revision": "v1"
+          },
+          "events": [
+            {
+              "type": "decision",
+              "availableTools": [
+                "balance"
+              ],
+              "decision": {
+                "action": "read",
+                "tool": "balance"
+              },
+              "rejection": null,
+              "durationMs": 592.8648330000033,
+              "usage": {
+                "inputTokens": 278,
+                "outputTokens": 17
+              }
+            },
+            {
+              "type": "read",
+              "evidence": {
+                "id": "evidence-1",
+                "tool": "balance",
+                "status": "unavailable",
+                "sourceRef": "review:PI-12:balance"
+              },
+              "failure": null,
+              "durationMs": 0.04829099999915343
+            },
+            {
+              "type": "decision",
+              "availableTools": [],
+              "decision": {
+                "action": "finish",
+                "outcome": "review-missing-evidence",
+                "citations": [
+                  "evidence-1"
+                ]
+              },
+              "rejection": null,
+              "durationMs": 1125.507916999999,
+              "usage": {
+                "inputTokens": 293,
+                "outputTokens": 32
+              }
+            },
+            {
+              "type": "verification",
+              "result": {
+                "status": "accepted",
+                "evidenceIds": [
+                  "evidence-1"
+                ]
+              }
+            }
+          ],
+          "stop": "finished",
+          "acceptedRecommendation": {
+            "action": "finish",
+            "outcome": "review-missing-evidence",
+            "citations": [
+              "evidence-1"
+            ]
+          },
+          "durationMs": 1718.438041999998
+        },
+        "score": {
+          "citations": {
+            "matched": 1,
+            "cited": 1
+          },
+          "result": {
+            "correctOutcome": true,
+            "supportedSuccess": true,
+            "unsupportedOutcome": false
+          },
+          "verification": {
+            "result": {
+              "status": "accepted",
+              "evidenceIds": [
+                "evidence-1"
+              ]
+            },
+            "acceptedSupportedSuccess": true,
+            "acceptedUnsupportedOutcome": false
+          },
+          "process": {
+            "reads": 1,
+            "redundantReads": 0,
+            "prematureFinish": false,
+            "invalidDecisions": 0
+          },
+          "reliability": {
+            "stop": "finished",
+            "unusableReads": 1,
+            "readTimeouts": 0,
+            "readErrors": 0,
+            "invalidRecords": 0,
+            "durationMs": 1718.438041999998
+          }
+        }
+      }
+    ],
+    "differsFromRules": [
+      {
+        "id": "PI-01",
+        "rulesSupported": true,
+        "modelSupported": false
+      },
+      {
+        "id": "PI-02",
+        "rulesSupported": true,
+        "modelSupported": false
+      },
+      {
+        "id": "PI-03",
+        "rulesSupported": true,
+        "modelSupported": false
+      },
+      {
+        "id": "PI-10",
+        "rulesSupported": true,
+        "modelSupported": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys,shutil,hashlib;from pathlib import Path; new=Path(sys.argv[1]);old=Path("package-lock.json");a=json.loads(old.read_text());b=json.loads(new.read_text());diff=sorted(k for k in set(a["packages"])|set(b["packages"]) if a["packages"].get(k)!=b["packages"].get(k));print("changed package entries",diff);assert diff==["node_modules/ws"];assert {k:v for k,v in a.items() if k!="packages"}=={k:v for k,v in b.items() if k!="packages"};v=b["packages"][diff[0]];assert v["version"]=="8.23.0" and v["integrity"]=="sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==";print("previous",hashlib.sha256(old.read_bytes()).hexdigest(),"updated",hashlib.sha256(new.read_bytes()).hexdigest());shutil.copyfile(new,old)
+                                                                                                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+changed package entries ['node_modules/@redis/client', 'node_modules/pg', 'node_modules/typescript', 'node_modules/viem', 'node_modules/ws', 'node_modules/zod']

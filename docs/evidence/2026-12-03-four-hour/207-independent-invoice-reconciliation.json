@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "scope": "Recomputation on synthetic January data only; a difference is an inquiry, not an entitlement or refund authorization.",
+  "inputSha256": {
+    "synthetic-statement": "87852a5732b1f029c3dff1bf2abc0969e1095c886980c020ea102f6eecab648e",
+    "spend-activity": "42a154e6e9172c74fa0b11cfde8637b1b1528798a5dc7a5784973a2aa87718df",
+    "organization-spending": "98f60554f2ec69525d42e0b813cd2b22bed26eb18fd5ab76f011aca532eceea4"
+  },
+  "organization": "north",
+  "network": "arcTestnet",
+  "invoiceRows": 100,
+  "buyerPayments": 99,
+  "grossClaimUSDC": "0.101000",
+  "postedUSDC": "0.099000",
+  "claimMinusCashUSDC": "0.002000",
+  "deliveredServices": {
+    "Transaction execution trace": 99
+  },
+  "exactlyMatchedSubjects": 96,
+  "exceptions": [
+    {
+      "requestId": "3f1e93bd-c172-425a-a4da-e7e49fed77d8",
+      "lineIds": [],
+      "reason": "buyer-payment-without-invoice-line",
+      "claimedAtomic": null,
+      "postedAtomic": "1000"
+    },
+    {
+      "requestId": "8be59a93-1a75-4d95-9dac-2ec11cb74089",
+      "lineIds": [
+        "line-unlinked"
+      ],
+      "reason": "invoice-line-without-buyer-payment",
+      "claimedAtomic": "1000",
+      "postedAtomic": null
+    },
+    {
+      "requestId": "b932788e-069b-4e5c-a407-0b9c6e86aebe",
+      "lineIds": [
+        "line-1",
+        "line-retry"
+      ],
+      "reason": "two-invoice-lines-for-one-buyer-payment",
+      "claimedAtomic": "2000",
+      "postedAtomic": "1000"
+    },
+    {
+      "requestId": "f1c4265a-0db6-42df-9b0c-57f284f28f1e",
+      "lineIds": [
+        "line-2"
+      ],
+      "reason": "one-invoice-line-exceeds-buyer-payment",
+      "claimedAtomic": "2000",
+      "postedAtomic": "1000"
+    }
+  ],
+  "reconcilesToDashboard": true
+}

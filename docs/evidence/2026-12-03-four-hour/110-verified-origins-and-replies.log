@@ -1,0 +1,14 @@
+✔ identical records under two terms require different independent evidence, and unsupported fee opinions cannot pass (10.700583ms)
+✔ billing snapshots distinguish known zero, missing, contradictory, and conflicting unit prices, using exact integer totals (0.231709ms)
+✔ 100-line statement workflow reconciles posted USDC, invoices and delivery, preserves revision history and tenant isolation (1318.540791ms)
+✔ UTF-8 spans and raw checksum bind repeated agreement text and Unicode quotes without normalizing the original (1.469292ms)
+✔ memo corroboration keeps incompatible lines, copied evidence, disputed facts and issued credits distinct (1.127ms)
+✔ an original inquiry changes after buyer and merchant replies; stale approval, foreign writes and duplicate charges stay blocked (1222.492208ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1929.409875

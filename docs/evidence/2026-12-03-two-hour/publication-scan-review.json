@@ -1,0 +1,20 @@
+{
+  "filesExamined": 496,
+  "candidateLocations": 2,
+  "rawCredentialMatchesConfirmed": 0,
+  "reviewed": [
+    {
+      "file": "scripts/production-pilot-drill.mjs",
+      "patchLine": 4304,
+      "sourceLineSha256": "2f0759dacdfcf6b238e62c9fd9ecee27f563483d5e0164210d91fb3abde39388",
+      "disposition": "Concatenated source variables. No credential literal in the source expression."
+    },
+    {
+      "file": "test/pilot-runtime.test.ts",
+      "patchLine": 6370,
+      "sourceLineSha256": "f3ed8ac03b6d5268788362bc1a87a51f42ae4365d361f3944d9578496f343a5e",
+      "disposition": "Concatenated source variables. No credential literal in the source expression."
+    }
+  ],
+  "scope": "Heuristic scan of included evidence text only. The raw findings are retained unchanged."
+}

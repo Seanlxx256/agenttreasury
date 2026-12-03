@@ -1,0 +1,11 @@
+✔ per-request integer pricing rounds exact fractions at the contracted boundary, including above safe JS integer range (0.990958ms)
+✔ quantity billing binds separate party exports, freezes a disputed amount and replays the corrected charge and receipt (1488.541791ms)
+✔ a period with 20,000 current segments is reviewable; one extra segment preserves the last frozen capture (1662.500833ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3540.103125

@@ -1,0 +1,16 @@
+{
+  "party": "merchant",
+  "revision": 1,
+  "coverage": "complete",
+  "sourceRef": "vendor-credit/export-102",
+  "observedAt": "2025-02-05T00:00:00Z",
+  "document": {
+    "memoRef": "CM-102",
+    "lineIds": [
+      "retry-line"
+    ],
+    "amountUnits": "1000",
+    "asset": "USDC",
+    "state": "issued"
+  }
+}

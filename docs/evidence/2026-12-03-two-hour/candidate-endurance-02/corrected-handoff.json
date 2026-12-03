@@ -1,0 +1,392 @@
+{
+  "receipt": {
+    "id": "2",
+    "statementId": "2",
+    "reviewId": "5",
+    "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+    "advisoryId": "7",
+    "operatorId": "north-pilot-finance",
+    "createdAt": "2026-12-02T23:03:48.039Z",
+    "evidenceSha256": "608e1aefbf1e65421b0438e84c940eb2d97b4e13bdc1d32f65da104c0a81aa3a"
+  },
+  "receiptSha256": "ccbae91b7142315cb9cfd70b252568a739aadeb3c7138c5147b1ef090461b852",
+  "content": {
+    "item": {
+      "units": "1",
+      "billed": "1000",
+      "status": "contract-review",
+      "invoice": [
+        {
+          "note": "Connector — disputes the repeat booking after a network timeout.",
+          "units": 1,
+          "amount": "1000",
+          "lineId": "L1",
+          "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508"
+        }
+      ],
+      "expected": null,
+      "purchase": {
+        "paid": "1000",
+        "taskId": "5e36602b-0cd5-4ff3-a2f8-e0e347a52704",
+        "dispute": null,
+        "evidence": [],
+        "refunded": null,
+        "batchHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "delivered": false,
+        "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+        "commitment": null,
+        "refundHash": null,
+        "transferId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+        "authorizedAt": "2025-04-03T10:00:00.000Z",
+        "budgetStatus": "spent",
+        "partyReplies": [
+          {
+            "id": "1",
+            "kind": "dedup-retention",
+            "party": "buyer",
+            "coverage": "complete",
+            "document": {
+              "repeatAt": "2025-04-03T10:03:10.000Z",
+              "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+              "originalAt": "2025-04-03T10:00:00.000Z",
+              "stateAtRetry": "retained",
+              "repeatAttempt": "attempt-2",
+              "operationKeyRef": "example-correlation",
+              "originalAttempt": "attempt-1"
+            },
+            "revision": 1,
+            "sourceRef": "buyer/owned-source-1",
+            "observedAt": "2025-04-04T08:00:00+08:00",
+            "recordedAt": "2026-12-03T07:03:47.862053+08:00",
+            "recordedBy": "north-operations",
+            "sourceDigest": "b91ffb490dd85c7d5b04d72cdf8ea4e0c5c46ce041835bf191fd80fd80feb3e3",
+            "sourceStatementId": "1"
+          },
+          {
+            "id": "3",
+            "kind": "dedup-retention",
+            "party": "merchant",
+            "coverage": "complete",
+            "document": {
+              "repeatAt": "2025-04-03T10:03:10.000Z",
+              "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+              "originalAt": "2025-04-03T10:00:00.000Z",
+              "stateAtRetry": "retained",
+              "repeatAttempt": "attempt-2",
+              "operationKeyRef": "example-correlation",
+              "originalAttempt": "attempt-1"
+            },
+            "revision": 2,
+            "sourceRef": "merchant/owned-source-2",
+            "observedAt": "2025-04-04T08:00:00+08:00",
+            "recordedAt": "2026-12-03T07:03:47.889568+08:00",
+            "recordedBy": "north-operations",
+            "sourceDigest": "a9ca33891acc2c7c30f0291044f0a1684891e3c1a306e91962cf12c4d641e0e2",
+            "sourceStatementId": "1"
+          }
+        ],
+        "sellerStored": false,
+        "authorizedAmount": "1000"
+      },
+      "netPosted": "1000",
+      "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+      "rateExceptions": [],
+      "paymentEvidence": "journal-posted",
+      "verifiedMinimum": null,
+      "billedMinusGrossPosted": "0"
+    },
+    "terms": {
+      "basis": "execution",
+      "clause": "Use the following service-specific fee conditions.",
+      "origin": {
+        "base": {
+          "to": 50,
+          "from": 0
+        },
+        "bytes": 319,
+        "sha256": "956aeebd823ffe7a9f441248e2edb50604e86fb9c0c5c0d1a48c662fbfcc7209",
+        "encoding": "utf-8",
+        "reference": "contracts/2025-04",
+        "qualifications": [
+          {
+            "id": "p1",
+            "to": 162,
+            "from": 51
+          },
+          {
+            "id": "p2",
+            "to": 237,
+            "from": 163
+          },
+          {
+            "id": "p3",
+            "to": 319,
+            "from": 238
+          }
+        ]
+      },
+      "version": "april",
+      "unitPrice": "1000",
+      "effectiveFrom": "2025-04-01T00:00:00.000Z",
+      "qualifications": [
+        {
+          "id": "p1",
+          "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+        },
+        {
+          "id": "p2",
+          "text": "Calls: Use the final price and currency on the completed carrier resource."
+        },
+        {
+          "id": "p3",
+          "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+        }
+      ],
+      "investigationProfile": "extended"
+    },
+    "format": "agenttreasury.supplier-review.v1",
+    "review": {
+      "id": "5",
+      "capturedAt": "2026-12-02T23:03:47.960Z",
+      "evidenceHash": "1f2b72da25a1cf1da124380df21b334ecdf61789e346e2ecac336361d2770802"
+    },
+    "network": "arcTestnet",
+    "advisory": {
+      "id": "7",
+      "model": null,
+      "result": {
+        "stop": "finished",
+        "steps": [
+          {
+            "action": "select-contract-evidence",
+            "elapsedMs": 0
+          },
+          {
+            "action": "read-buyer-dedup-retention"
+          },
+          {
+            "action": "read-merchant-dedup-retention"
+          },
+          {
+            "action": "compare-party-replies"
+          }
+        ],
+        "version": "conditional-clause-review-v1",
+        "reviewId": "5",
+        "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+        "durationMs": 0.18079199999965567,
+        "modelInvoked": false,
+        "observations": [
+          {
+            "ref": "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/terms",
+            "data": {
+              "basis": "execution",
+              "origin": {
+                "base": {
+                  "to": 50,
+                  "from": 0
+                },
+                "bytes": 319,
+                "sha256": "956aeebd823ffe7a9f441248e2edb50604e86fb9c0c5c0d1a48c662fbfcc7209",
+                "encoding": "utf-8",
+                "reference": "contracts/2025-04",
+                "qualifications": [
+                  {
+                    "id": "p1",
+                    "to": 162,
+                    "from": 51
+                  },
+                  {
+                    "id": "p2",
+                    "to": 237,
+                    "from": 163
+                  },
+                  {
+                    "id": "p3",
+                    "to": 319,
+                    "from": 238
+                  }
+                ]
+              },
+              "clauses": [
+                {
+                  "id": "p1",
+                  "text": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key."
+                },
+                {
+                  "id": "p2",
+                  "text": "Calls: Use the final price and currency on the completed carrier resource."
+                },
+                {
+                  "id": "p3",
+                  "text": "Storage: Fees depend on the account plan and configuration effective at purchase."
+                }
+              ],
+              "version": "april"
+            },
+            "digest": "1f433f873f3c4cf3b1238fe9cc5a6e0c749c445630b51b1dd8cb7b4f1a876563"
+          },
+          {
+            "ref": "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/bill",
+            "data": {
+              "lines": [
+                "L1"
+              ],
+              "billed": "1000",
+              "statements": [
+                {
+                  "id": "L1",
+                  "text": "Connector — disputes the repeat booking after a network timeout."
+                }
+              ]
+            },
+            "digest": "33df0b040dcd256cd76514147c29413b1649e189e548fdf26fb5428ee2284688"
+          },
+          {
+            "ref": "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/reply/buyer/1",
+            "data": {
+              "id": "1",
+              "kind": "dedup-retention",
+              "party": "buyer",
+              "coverage": "complete",
+              "document": {
+                "repeatAt": "2025-04-03T10:03:10.000Z",
+                "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+                "originalAt": "2025-04-03T10:00:00.000Z",
+                "stateAtRetry": "retained",
+                "repeatAttempt": "attempt-2",
+                "operationKeyRef": "example-correlation",
+                "originalAttempt": "attempt-1"
+              },
+              "revision": 1,
+              "sourceRef": "buyer/owned-source-1",
+              "observedAt": "2025-04-04T08:00:00+08:00",
+              "recordedAt": "2026-12-03T07:03:47.862053+08:00",
+              "recordedBy": "north-operations",
+              "sourceDigest": "b91ffb490dd85c7d5b04d72cdf8ea4e0c5c46ce041835bf191fd80fd80feb3e3",
+              "sourceStatementId": "1"
+            },
+            "digest": "9a0d91e09d66c7a5ee2ab6738931a72c539210ea5669750016f7f82a9c9eb63e"
+          },
+          {
+            "ref": "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/reply/merchant/3",
+            "data": {
+              "id": "3",
+              "kind": "dedup-retention",
+              "party": "merchant",
+              "coverage": "complete",
+              "document": {
+                "repeatAt": "2025-04-03T10:03:10.000Z",
+                "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+                "originalAt": "2025-04-03T10:00:00.000Z",
+                "stateAtRetry": "retained",
+                "repeatAttempt": "attempt-2",
+                "operationKeyRef": "example-correlation",
+                "originalAttempt": "attempt-1"
+              },
+              "revision": 2,
+              "sourceRef": "merchant/owned-source-2",
+              "observedAt": "2025-04-04T08:00:00+08:00",
+              "recordedAt": "2026-12-03T07:03:47.889568+08:00",
+              "recordedBy": "north-operations",
+              "sourceDigest": "a9ca33891acc2c7c30f0291044f0a1684891e3c1a306e91962cf12c4d641e0e2",
+              "sourceStatementId": "1"
+            },
+            "digest": "e32867f9a921400d82409e2f1668141f0ab85e0f271a4eefddf1123671eb590c"
+          },
+          {
+            "ref": "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/compare-party-replies",
+            "data": {
+              "action": "review-supported-records",
+              "reason": "Both submitted records describe the original operation key as retained at the retry. Finance can compare that state with the quoted clause.",
+              "sources": [
+                "1",
+                "3"
+              ],
+              "sourceTrust": "Imported party statements; agreement between submissions is contextual corroboration.",
+              "postedRefund": null,
+              "completeParties": [
+                "buyer",
+                "merchant"
+              ],
+              "differingFields": [],
+              "postedRefundReference": null
+            },
+            "digest": "9ff1f381544c0d5ad65cc8f09119c45f1e9b50dc21e731e318ea4549d53ecfcd"
+          }
+        ],
+        "amountDecision": "withheld",
+        "recommendation": {
+          "draft": "Request a4df018f-ebe8-456e-a1ec-af1937763508, agreement april, clause p1 (“Connector: A repeated booking is separately billable only if the provider discarded the original operation key.”). Both submitted records describe the original operation key as retained at the retry. Finance can compare that state with the quoted clause.",
+          "quote": "Connector: A repeated booking is separately billable only if the provider discarded the original operation key.",
+          "outcome": "review-supported-records",
+          "clauseId": "p1",
+          "question": "dedup-retention",
+          "citations": [
+            "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/terms",
+            "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/bill",
+            "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/reply/buyer/1",
+            "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/reply/merchant/3",
+            "review:5/request:a4df018f-ebe8-456e-a1ec-af1937763508/compare-party-replies"
+          ]
+        },
+        "requestedPlanner": "rules",
+        "investigationProfile": "extended"
+      },
+      "status": "completed",
+      "planner": "rules",
+      "algorithm": "contract-evidence-source-routing-v3-rules"
+    },
+    "agreement": {
+      "base": {
+        "to": 50,
+        "from": 0
+      },
+      "text": "Use the following service-specific fee conditions.\nConnector: A repeated booking is separately billable only if the provider discarded the original operation key.\nCalls: Use the final price and currency on the completed carrier resource.\nStorage: Fees depend on the account plan and configuration effective at purchase.",
+      "bytes": 319,
+      "sha256": "956aeebd823ffe7a9f441248e2edb50604e86fb9c0c5c0d1a48c662fbfcc7209",
+      "encoding": "utf-8",
+      "reference": "contracts/2025-04",
+      "qualifications": [
+        {
+          "id": "p1",
+          "to": 162,
+          "from": 51
+        },
+        {
+          "id": "p2",
+          "to": 237,
+          "from": 163
+        },
+        {
+          "id": "p3",
+          "to": 319,
+          "from": 238
+        }
+      ]
+    },
+    "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+    "statement": {
+      "id": "2",
+      "history": {
+        "reason": "The supplier withdrew the second charge for the retained operation key.",
+        "revision": 2,
+        "ancestors": [
+          {
+            "id": "1",
+            "revision": 1,
+            "contentHash": "88d5a19e3e589ac91931808a75c0081e7e06ed77ff1953202dc7433a7098bcae"
+          }
+        ],
+        "supersedesId": "1"
+      },
+      "version": "april",
+      "periodEnd": "2025-05-01T00:00:00.000Z",
+      "reference": "APR-TEST",
+      "merchantId": "f611b97b-0c56-4416-adcf-c2a66b4700f6",
+      "contentHash": "29ea4a6fda264457fdee1b3da47f28999c71416e7b0d04bdcd6586248022d7d7",
+      "periodStart": "2025-04-01T00:00:00.000Z"
+    },
+    "organizationId": "north-pilot"
+  }
+}

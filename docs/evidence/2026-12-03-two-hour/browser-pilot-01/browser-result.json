@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "actor": "scripted finance operator in Chromium",
+  "effectiveLines": 98,
+  "billed": "98000",
+  "posted": "99000",
+  "ancestry": [
+    "1",
+    "2",
+    "3"
+  ],
+  "originalReceiptPreserved": true,
+  "disputeCarriedForward": true
+}

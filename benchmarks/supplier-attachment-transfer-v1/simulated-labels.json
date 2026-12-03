@@ -1,0 +1,186 @@
+{
+  "provenance": "project-authored-simulation",
+  "humanReviewers": 0,
+  "cases": [
+    {
+      "id": "AT-01",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-02",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "execution-meter"
+        }
+      ]
+    },
+    {
+      "id": "AT-03",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-04",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "plan-configuration"
+        }
+      ]
+    },
+    {
+      "id": "AT-05",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-06",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "delivery-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "AT-07",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-08",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "dedup-retention"
+        }
+      ]
+    },
+    {
+      "id": "AT-09",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-10",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "retry-timeline"
+        }
+      ]
+    },
+    {
+      "id": "AT-11",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-12",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "provider-price"
+        }
+      ]
+    },
+    {
+      "id": "AT-13",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-14",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "credit-memo"
+        }
+      ]
+    },
+    {
+      "id": "AT-15",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-16",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "usage-quantity"
+        }
+      ]
+    },
+    {
+      "id": "AT-17",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-18",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "delivery-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "AT-19",
+      "accepted": [
+        {
+          "paragraph": "p2",
+          "document": "clarify-contract"
+        }
+      ]
+    },
+    {
+      "id": "AT-20",
+      "accepted": [
+        {
+          "paragraph": "p1",
+          "document": "plan-configuration"
+        }
+      ]
+    }
+  ]
+}

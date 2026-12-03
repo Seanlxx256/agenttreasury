@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "mode": "native cold stop and restart",
+  "runtime": "v22.23.5",
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "humanParticipants": 0,
+  "realFunds": false,
+  "persistedInvestigations": [
+    {
+      "status": "completed",
+      "count": 3
+    },
+    {
+      "status": "failed",
+      "count": 1
+    }
+  ]
+}

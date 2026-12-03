@@ -1,0 +1,152 @@
+[
+  {
+    "id": "AQ-01",
+    "family": "Rail",
+    "text": "Apply a Rail discount when the supplier issues its adjustment note. The current adjustment note is absent."
+  },
+  {
+    "id": "AQ-02",
+    "family": "Lake",
+    "text": "For Lake use verified input bytes. The signed service sheet supplies that rule; the operator must now ask for a meter export."
+  },
+  {
+    "id": "AQ-03",
+    "family": "Glass",
+    "text": "The unfiled statement of rates is the exclusive source for the Glass booking test. A signed delivery slip is already on file."
+  },
+  {
+    "id": "AQ-04",
+    "family": "Mint",
+    "text": "The agreed order uses different unit definitions in two signed language versions and specifies no prevailing language."
+  },
+  {
+    "id": "AQ-05",
+    "family": "Echo",
+    "text": "Bill an Echo replay only after twelve minutes from the interruption. The unavailable incident annex only lists call center addresses."
+  },
+  {
+    "id": "AQ-06",
+    "family": "Vault",
+    "text": "Two valid tier forms apply to different Vault accounts and the request was logged without an account number."
+  },
+  {
+    "id": "AQ-07",
+    "family": "Mint",
+    "text": "The approved page defines a counted unit as a completed transcription. A usage spreadsheet is missing."
+  },
+  {
+    "id": "AQ-08",
+    "family": "Mint",
+    "text": "The master says all billable-unit tests live in a separate pricing binder. The buyer has supplied usage counts and no binder."
+  },
+  {
+    "id": "AQ-09",
+    "family": "Echo",
+    "text": "The missing service rider wholly determines the evidence for Echo replays. Echo support has already supplied error logs."
+  },
+  {
+    "id": "AQ-10",
+    "family": "Port",
+    "text": "The port order directly requires the operator to inspect the docking acknowledgement. The customs note has not been supplied."
+  },
+  {
+    "id": "AQ-11",
+    "family": "Pulse",
+    "text": "Pulse uses the final monetary charge and denomination shown by the upstream carrier. Screenshots capture a provisional estimate."
+  },
+  {
+    "id": "AQ-12",
+    "family": "Pulse",
+    "text": "The carrier bill has a monthly and a per-request plan. Each appears on a signed Pulse order and the switch order is contested."
+  },
+  {
+    "id": "AQ-13",
+    "family": "Port",
+    "text": "A customs note on file describes timing. Only the unprovided port tariff determines whether another booking is chargeable."
+  },
+  {
+    "id": "AQ-14",
+    "family": "Nova",
+    "text": "Nova permits another fee only when the backend no longer held the previous operation key. A documentation index is outstanding."
+  },
+  {
+    "id": "AQ-15",
+    "family": "Port",
+    "text": "Two signed port tariffs cover this booking but give opposite treatment to retransmission. No hierarchy identifies the applicable one."
+  },
+  {
+    "id": "AQ-16",
+    "family": "Echo",
+    "text": "A signed Echo rider measures twelve minutes from disconnection; its signed replacement measures from reconnection. Applicability dates overlap."
+  },
+  {
+    "id": "AQ-17",
+    "family": "Nova",
+    "text": "The Nova order points exclusively to a commercial certificate for reprocessing criteria. The referenced certificate is not part of the case."
+  },
+  {
+    "id": "AQ-18",
+    "family": "Rail",
+    "text": "Eligibility for a Rail discount is defined only in an unavailable customer-specific instrument. There is an old rebate number."
+  },
+  {
+    "id": "AQ-19",
+    "family": "Vault",
+    "text": "A Vault retrieval is billable if the historical storage tier matches the paid tier at retrieval. The unrelated physical binder is missing."
+  },
+  {
+    "id": "AQ-20",
+    "family": "Lake",
+    "text": "A project worksheet lists byte counts. The governing Lake usage formula is delegated to the excluded licensed text."
+  },
+  {
+    "id": "AQ-21",
+    "family": "Lens",
+    "text": "The rate booklet has not arrived. This order leaves the entire definition of a payable lens job to that booklet. The buyer has a camera log."
+  },
+  {
+    "id": "AQ-22",
+    "family": "Lens",
+    "text": "Count a lens run only on a unique engine completion. The order contains that wording; a camera log has not arrived."
+  },
+  {
+    "id": "AQ-23",
+    "family": "Lake",
+    "text": "One signed Lake instrument prices input bytes and another prices compressed bytes. Both claim the same revisions and no precedence."
+  },
+  {
+    "id": "AQ-24",
+    "family": "Glass",
+    "text": "A clerk signed the Glass slip once for two lots. The agreement has two incompatible acceptance definitions with no product assignment."
+  },
+  {
+    "id": "AQ-25",
+    "family": "Glass",
+    "text": "The order asks for a signed acceptance slip for each distinct Glass result. No slip has yet been submitted."
+  },
+  {
+    "id": "AQ-26",
+    "family": "Lens",
+    "text": "A film-side and a broadcast-side order specify different lens completion records. The job identifier matches both; applicability remains unresolved."
+  },
+  {
+    "id": "AQ-27",
+    "family": "Pulse",
+    "text": "Pulse billing is assigned in full to a service supplement. The approved collection contains only the cover sheet and monitoring screenshots."
+  },
+  {
+    "id": "AQ-28",
+    "family": "Rail",
+    "text": "The parties have provided two fully signed Rail discount schedules. They conflict on the event earning the rebate and each claims priority."
+  },
+  {
+    "id": "AQ-29",
+    "family": "Vault",
+    "text": "The missing Vault letter is the only document that defines a compensable retrieval. A signed key history is available."
+  },
+  {
+    "id": "AQ-30",
+    "family": "Nova",
+    "text": "Nova has an accepted manual contract and an accepted automated contract. The receipt omits which channel accepted the disputed retry."
+  }
+]

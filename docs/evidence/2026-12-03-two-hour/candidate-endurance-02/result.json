@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "browser": null,
+  "endurance": {
+    "startedAt": "2026-12-02T23:03:48.043Z",
+    "at": "2026-12-03T00:10:08.012Z",
+    "runtime": "v22.23.5",
+    "secondsRequested": 3980,
+    "secondsObserved": 3980,
+    "rounds": 133,
+    "mutations": 34,
+    "receipts": 34,
+    "activeRevision": 36,
+    "expectedLines": 99,
+    "passed": true,
+    "scope": "Repeated synthetic correction lineage with two organizations and an unchanged payment journal"
+  },
+  "source": "synthetic buyer and vendor records",
+  "humanParticipants": 0,
+  "realFunds": false,
+  "model": null,
+  "originalLines": 100,
+  "originalBilled": "100000",
+  "effectiveLines": 99,
+  "effectiveBilled": "99000",
+  "amountUnit": "atomic USDC",
+  "caseEvent": "statement-corrected",
+  "originalReceipt": {
+    "verified": true,
+    "receiptSha256": "7e31becb4bd3cdb824ca266c51ec0c97e7bddc6cafa2774a876a3514a1b96971",
+    "externallyPinned": true,
+    "statement": "APR-TEST",
+    "requestId": "a4df018f-ebe8-456e-a1ec-af1937763508",
+    "originalAgreement": true,
+    "verifiedSourceRecords": 2,
+    "groundedObservations": 5,
+    "adviceStatus": "finished",
+    "scope": "One request from a captured review. Whole-statement and whole-review digests are parent references. Source identity, service quality and contractual entitlement require separate evidence."
+  },
+  "countsAtSecondRevision": {
+    "payments": 99,
+    "refunds": 0,
+    "revisions": 2
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "data": "synthetic",
+  "humanParticipants": 0,
+  "model": "qwen2.5:3b",
+  "browser": true,
+  "checks": {
+    "browserFileImport": true,
+    "uniqueOriginalImport": true,
+    "caseHandoff": true,
+    "browserSourceAndInquiry": true,
+    "browserTenantSwitch": true,
+    "actualShadowCanonicalUnchanged": true,
+    "browserErrors": [],
+    "coldRestore": true
+  },
+  "timing": {
+    "coldRestoreMs": 883
+  },
+  "totalMs": 19452,
+  "financial": {
+    "posted": "99000",
+    "billed": "101000",
+    "unit": "atomic-USDC",
+    "realFundsUsed": false
+  }
+}

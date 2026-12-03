@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { checkProcurementGrant } from './supplier-procurement.js';
 import { resolveReservation } from './budget.js';
 import { PaymentError, tokenDigest } from './payments.js';
 import type { GatewayNetworkName } from './gateway-x402.js';
@@ -18,9 +19,9 @@ export async function lockGatewayGrant(
       FROM research_tasks WHERE id = $1 FOR UPDATE`, [taskId]);
   const { rows: [grant] } = await client.query<{
     origin: string; payer: string; recipient: string; network: GatewayNetworkName; merchantId: string | null;
-    approvedRecipientVersion: number | null;
+    approvedRecipientVersion: number | null; organizationId:string;
   }>(`SELECT g.origin, g.payer, g.recipient, g.network, g.merchant_id AS "merchantId",
-            g.approved_recipient_version AS "approvedRecipientVersion"
+            g.approved_recipient_version AS "approvedRecipientVersion",a.organization_id AS "organizationId"
      FROM research_tasks t JOIN agents a ON a.id = t.agent_id JOIN gateway_task_grants g ON g.task_id = t.id
      WHERE t.id = $1 AND a.token_digest = $2 AND a.enabled FOR SHARE OF a, g`,
     [taskId, tokenDigest(agentToken)],
@@ -42,13 +43,14 @@ export async function lockGatewayGrant(
       throw new PaymentError(403, 'GATEWAY_RECIPIENT_SUPERSEDED');
     }
   }
+  await checkProcurementGrant(client,taskId,grant);
   const { rows: [clock] } = await client.query<{ day: string; active: boolean }>(
     `SELECT (statement_timestamp() AT TIME ZONE 'UTC')::date::text AS day,
             active_until > statement_timestamp() AS active
      FROM research_tasks WHERE id = $1`, [taskId],
   );
   if (!task.enabled || !clock?.active) throw new PaymentError(403, 'TASK_DISABLED_OR_EXPIRED');
-  return { ...task, day: clock.day };
+  return { ...task, day: clock.day, merchantId:grant.merchantId };
 }
 
 export async function checkGatewayBudget(

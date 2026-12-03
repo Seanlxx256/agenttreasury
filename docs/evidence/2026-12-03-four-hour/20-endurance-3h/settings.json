@@ -1,0 +1,17 @@
+{
+  "scope": "Disposable synthetic, no chain or model traffic",
+  "start": "2026-12-02T18:38:25.931Z",
+  "seconds": 10800,
+  "interval": 15000,
+  "node": "v25.2.1",
+  "compiledSha256": {
+    "supplier-billing": "f2a79a917b15e1e38251a413bd5d08f88d0e04699069aa7ab7c7cd7702ddb2ba",
+    "supplier-billing-store": "4599c2a9715f8e29ef357e5a21bc05b58ed6fc4511d6359221881db0050645dc",
+    "supplier-billing-api": "fc6f7bbdc7d9b61d4cf37d8dddc5355b51ba789d26c8de5e2d7ed093bbf84407",
+    "supplier-fee-investigation": "43b487b7b5b1a55d2a71a2b0b3772b8ffe50abc9406aa0280331c44ddffe5886",
+    "operator-advisory-runs": "d3a14942745aba553433cbbaf46dcdcdaf38e94a680114f634cd0d9418235833",
+    "operator-model-admission": "583c7a3dc924e2f781cffe771aafbf4d7221df18549a113314d09b0c249af1d5",
+    "operator-routes": "621dfb91d58fbc09faa11d737cdcedec104708114bd488069bb19a789330adff",
+    "migrate": "663ab10314c1b69c0057b8b938bc7b91b285984be0261feabb8a6f8231d1311c"
+  }
+}

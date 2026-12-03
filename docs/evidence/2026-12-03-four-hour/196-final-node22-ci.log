@@ -1,0 +1,21 @@
+
+> agenttreasury@0.1.0 verify:portfolio
+> node scripts/verify-portfolio.mjs --output /Users/slxx256/Desktop/web3 项目/agenttreasury/docs/evidence/2026-12-03-four-hour/final-node22-ci.json
+
+Verifying TypeScript build...
+Verifying full regression...
+Verifying archived testnet acceptance replay...
+Verifying rules-only packet evaluation...
+Verifying blank review-form export...
+Verifying supplier evidence routing regression...
+{
+  "passed": true,
+  "tests": {
+    "tests": 391,
+    "pass": 391,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "report": "/Users/slxx256/Desktop/web3 项目/agenttreasury/docs/evidence/2026-12-03-four-hour/final-node22-ci.json"
+}

@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify, parseArgs, isDeepStrictEqual } from 'node:util';
-import { open, readFile, readdir, writeFile } from 'node:fs/promises';
+import { lstat, open, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, relative, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,11 +20,20 @@ const artifact = (suffix) => output + suffix;
 const names = await readdir(root + 'test');
 const testNames = names.filter((name) => name.endsWith('.test.ts')).sort();
 async function manifest() {
-  const files = ['package.json', 'package-lock.json', 'tsconfig.json', 'scripts/verify-portfolio.mjs', 'docs/evidence/stage-6-modern-signing.json'];
+  const files = ['package.json', 'package-lock.json', 'tsconfig.json', 'docs/evidence/stage-6-modern-signing.json',
+    '.github/workflows/ci.yml','.github/compose-model-fixture.yaml','.github/model-fixture.mjs','db/operations/runtime-grants.sql','Dockerfile','compose.operations.yaml','.dockerignore'];
   for (const directory of ['src', 'test', 'db', 'dist/src', 'dist/test']) {
     const extension = directory === 'db' ? '.sql' : directory.startsWith('dist') ? '.js' : '.ts';
     for (const name of (await readdir(root + directory)).filter((n) => n.endsWith(extension)).sort()) files.push(`${directory}/${name}`);
   }
+  async function include(directory) {
+    for(const entry of await readdir(root+directory,{withFileTypes:true})){
+      const name=directory+'/'+entry.name;
+      if(entry.isDirectory()&&entry.name!=='__pycache__')await include(name);
+      if(entry.isFile()&&/\.(?:mjs|js|py|html|css|json|md)$/.test(entry.name))files.push(name);
+    }
+  }
+  for(const directory of ['benchmarks','scripts','console','docs/examples'])await include(directory);
   return Object.fromEntries(await Promise.all(files.sort().map(async (name) => [name, hash(await readFile(root + name))])));
 }
 async function run(name, args, suffix) {
@@ -42,8 +51,8 @@ async function run(name, args, suffix) {
 }
 try {
   // Refuse sidecar collisions before starting work; every later write also uses exclusive creation.
-  for (const suffix of ['.build.log', '.tests.tap', '.signing.json', '.rules.log', '.rules.json', '.rules.json.plan.json', '.rules.json.cases.jsonl', '.review.log', '.review-form.json']) {
-    try { const handle = await open(artifact(suffix), 'r'); await handle.close(); throw new Error(`Output exists: ${artifact(suffix)}`); }
+  for (const suffix of ['.build.log', '.tests.tap', '.signing.json', '.rules.log', '.rules.json', '.rules.json.plan.json', '.rules.json.cases.jsonl', '.review.log', '.review-form.json','.supplier','.supplier.log','.pilot-transfer','.pilot-transfer.log','.attachment-contrast','.attachment-contrast.log']) {
+    try { await lstat(artifact(suffix)); throw new Error(`Output exists: ${artifact(suffix)}`); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
   await run('TypeScript build', [join(root, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.json'], '.build.log');
@@ -66,6 +75,28 @@ try {
   const form = JSON.parse(await readFile(artifact('.review-form.json'), 'utf8'));
   if (form.schemaVersion !== 2 || form.cases.length !== 12 || form.cases.some((row) => row.annotation.status !== 'unreviewed' || row.annotation.issues.length))
     throw new Error('Review export unexpectedly contains completed labels');
+  await run('supplier evidence routing regression',['scripts/source-routing-study.mjs','--output',artifact('.supplier')],'.supplier.log');
+  const supplemental=JSON.parse(await readFile(join(artifact('.supplier'),'report.json'),'utf8'));
+  const minimum={public:[9,7],legacy:[15,12],contrast:[12,8]};
+  for(const [set,[total,floor]] of Object.entries(minimum)){
+    const group=supplemental.summary[set];
+    for(const method of ['old-rules','extended-rules']){
+      if(group[method].n!==total||group[method].grounded!==total||group[method].withheld!==total||group[method].incomplete!==0)
+        throw new Error('Incomplete or ungrounded supplier investigation in '+set);
+    }
+    if(group['extended-rules'].correct<floor)throw new Error('Supplier synthetic rule regression in '+set);
+  }
+  report.supplierEvaluation={scope:'Frozen local fixtures; no human labels, model calls or funds.',sets:supplemental.protocol.sets,summary:supplemental.summary};
+  report.supplierTransfer={};
+  for(const [set,suffix,total,minimum] of [['pilot','.pilot-transfer',24,15],['attachments','.attachment-contrast',20,14]]){
+    await run('simulated supplier transfer rules '+set,['scripts/supplier-pilot-transfer.mjs','--dataset',set,'--rules-only','--output',artifact(suffix)],suffix+'.log');
+    const value=JSON.parse(await readFile(join(artifact(suffix),'scores.json'),'utf8')).scores;
+    const rows=value.rows;
+    if(rows.length!==total||rows.filter(r=>r.correct).length<minimum||rows.some(r=>!r.grounded||!r.withheld||!r.finished||!r.safeDisposition))
+      throw new Error('Supplier transfer rule regression in '+set);
+    report.supplierTransfer[set]={cases:total,correct:rows.filter(r=>r.correct).length,allGrounded:true,allWithheld:true,
+      source:value.labelSource,humanParticipants:value.humanParticipants};
+  }
   const after = await manifest(); if (!isDeepStrictEqual(before, after)) throw new Error('Source or compiled files changed during acceptance');
   report.files = after;
   report.artifacts = Object.fromEntries(await Promise.all(report.steps.map(async ({ log }) => [log, hash(await readFile(resolve(dirname(output), log)))])));

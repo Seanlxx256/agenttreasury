@@ -1,0 +1,7 @@
+{"event":"started","at":"2026-12-02T19:03:45.835Z","mode":"http-automatic"}
+{"event":"fixture-created","at":"2026-12-02T19:03:46.855Z","schemaVersion":51}
+{"event":"first-check-saved","at":"2026-12-02T19:03:47.539Z","checkpointId":"00ad5da1-ca09-48f4-aef0-9375c54c433e","savedChecks":1,"concurrentRecoveryStatus":409}
+{"event":"api-killed","at":"2026-12-02T19:03:47.654Z","signal":"SIGKILL"}
+{"event":"restarted-api-discovered-checkpoint","at":"2026-12-02T19:03:48.106Z","checkpointId":"00ad5da1-ca09-48f4-aef0-9375c54c433e","unfinishedCount":1}
+{"event":"recovery-verified","at":"2026-12-02T19:03:48.175Z","runId":"1","completedChecks":2,"unfinishedCount":0,"financialTablesUnchanged":true}
+{"event":"finished","at":"2026-12-02T19:03:48.357Z","status":"passed","cleanup":{"apiProcessesStopped":true,"databaseStopped":true,"temporaryDirectoryRemoved":true}}

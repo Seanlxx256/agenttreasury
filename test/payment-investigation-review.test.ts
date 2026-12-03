@@ -124,3 +124,31 @@ test('simulated labels allow a paired rehearsal and cannot enter the human freez
   assert.equal(Object.hasOwn(report.review!,'frozenFileSha256'),false);
   assert.equal(report.comparison?.summary.unfinished,12);
 });
+
+test('independent PI reviewers can disagree on actions or citations and retain alternative paths without freezing an answer',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'pi-review-agreement-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const a=await mechanicalForm(),b=structuredClone(a);
+  const left=join(dir,'first.json'),right=join(dir,'second.json'),output=join(dir,'comparison.json');
+  b.reviewer.pseudonym='second-fixture';
+  b.cases[0]!.review.acceptable.push({outcome:'review-conflict',sources:[Object.keys(b.cases[0]!.observations)[0]!]});
+  const alternative=Object.keys(b.cases[1]!.observations).find(k=>k!==b.cases[1]!.review.acceptable[0]!.sources[0]);
+  assert.ok(alternative);b.cases[1]!.review.acceptable[0]!.sources=[alternative];
+  b.cases[2]!.review.acceptable[0]!.outcome='review-conflict';
+  b.cases.reverse();await Promise.all([writeFile(left,JSON.stringify(a)),writeFile(right,JSON.stringify(b))]);
+  await assert.rejects(paymentReviewCli(['compare','--review',left,'--second',left,'--output',output]),/distinct/);
+  await assert.rejects(paymentReviewCli(['compare','--simulated','--review',left,'--second',right,'--output',output]),/explicitly simulated/);
+  await paymentReviewCli(['compare','--review',left,'--second',right,'--output',output]);
+  const report=JSON.parse(await readFile(output,'utf8'));
+  assert.deepEqual(report.adjudicationQueue,['PI-01','PI-02','PI-03']);
+  assert.deepEqual(report.cases.slice(0,4).map((c:{category:string})=>c.category),
+    ['overlapping-path-sets','shared-outcome-different-evidence','different-outcomes','identical-path-sets']);
+  assert.equal(report.identicalPathSets,9);assert.equal(report.withSharedPath,10);assert.equal(report.frozen,false);
+  await assert.rejects(freezePaymentReview(output));await assert.rejects(paymentReviewCli(['compare','--review',left,'--second',right,'--output',output]),/EEXIST/);
+  a.reviewer.relationship='simulation';b.reviewer.relationship='simulation';
+  await Promise.all([writeFile(left,JSON.stringify(a)),writeFile(right,JSON.stringify(b))]);
+  await assert.rejects(paymentReviewCli(['compare','--review',left,'--second',right,'--output',join(dir,'formal.json')]),/human review/);
+  const simulation=join(dir,'practice.json');
+  await paymentReviewCli(['compare','--simulated','--review',left,'--second',right,'--output',simulation]);
+  assert.equal(JSON.parse(await readFile(simulation,'utf8')).mode,'simulated-rehearsal');
+});

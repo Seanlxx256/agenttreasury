@@ -10,7 +10,7 @@ const archived = new URL('docs/evidence/pre-redis-package-lock.json', root);
 const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex');
 
 // Preserve historical source/compiled hashes AND the exact original dependency
-// graph. Only the explicit Redis dependency addition is allowed in current CI.
+// graph. Current CI permits the Redis extension and the separately pinned ws security update.
 export async function assertFrozenSources(current: Record<string, string>, frozen: Record<string, string>) {
   const oldBytes = await readFile(archived);
   assert.equal(digest(oldBytes), frozen['package-lock.json']);
@@ -23,7 +23,20 @@ export async function assertFrozenSources(current: Record<string, string>, froze
     if (path) {
       const { peer: _oldPeer, ...previous } = metadata as Record<string, unknown>;
       const { peer: _newPeer, ...currentPackage } = live.packages[path];
-      assert.deepEqual(currentPackage, previous, `Frozen dependency changed: ${path}`);
+      if (path === 'node_modules/ws') {
+        // The old lock is itself hash-verified above. Keep all fields except the
+        // three authenticated upstream release fields subject to exact comparison.
+        const manifest = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
+        const installed = JSON.parse(await readFile(new URL('node_modules/ws/package.json', root), 'utf8'));
+        assert.equal(previous.version, '8.21.0');
+        assert.equal(manifest.overrides.ws, '8.23.0');
+        assert.equal(installed.version, '8.23.0');
+        assert.deepEqual(currentPackage, {...previous, version: '8.23.0',
+          resolved: 'https://registry.npmjs.org/ws/-/ws-8.23.0.tgz',
+          integrity: 'sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ=='});
+      } else {
+        assert.deepEqual(currentPackage, previous, `Frozen dependency changed: ${path}`);
+      }
     }
   }
   const { redis, ...dependencies } = live.packages[''].dependencies;
@@ -35,8 +48,8 @@ export async function assertFrozenSources(current: Record<string, string>, froze
   ]);
 }
 
-// Run historical entrypoints against their archived lock, without changing the
-// working tree or disabling the entrypoints' strict drift detection.
+// Replay historical rules and frozen source identities with their archived lock.
+// Imported runtime packages come from the checked, patched installation above.
 export async function withFrozenDependencies<T>(run: (root: URL) => Promise<T>): Promise<T> {
   const directory = await mkdtemp(join(tmpdir(), 'ag-frozen-'));
   const target = pathToFileURL(directory + '/');

@@ -1,0 +1,65 @@
+{
+  "evaluationMode": "simulated-labels",
+  "rules": {
+    "cases": 12,
+    "citations": {
+      "matched": 12,
+      "cited": 12,
+      "precision": 1
+    },
+    "supportedSuccesses": 12,
+    "correctOutcomes": 12,
+    "unsupportedOutcomes": 0,
+    "prematureFinishes": 0,
+    "acceptedOutcomes": 12,
+    "blockedOutcomes": 0,
+    "acceptedSupportedSuccesses": 12,
+    "acceptedUnsupportedOutcomes": 0,
+    "unfinished": 0,
+    "stopped": {
+      "finished": 12
+    },
+    "reads": 15,
+    "extraReadsOnSupportedCases": 3,
+    "unusableReads": 6,
+    "decisionCalls": 27,
+    "p50Ms": 0.1532500000012078,
+    "p95Ms": 0.7709999999999866,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "callsWithoutCompleteUsage": 27
+    }
+  },
+  "model": {
+    "cases": 12,
+    "citations": {
+      "matched": 12,
+      "cited": 12,
+      "precision": 1
+    },
+    "supportedSuccesses": 12,
+    "correctOutcomes": 12,
+    "unsupportedOutcomes": 0,
+    "prematureFinishes": 0,
+    "acceptedOutcomes": 12,
+    "blockedOutcomes": 0,
+    "acceptedSupportedSuccesses": 12,
+    "acceptedUnsupportedOutcomes": 0,
+    "unfinished": 0,
+    "stopped": {
+      "finished": 12
+    },
+    "reads": 16,
+    "extraReadsOnSupportedCases": 4,
+    "unusableReads": 6,
+    "decisionCalls": 28,
+    "p50Ms": 1785.1165839999994,
+    "p95Ms": 5765.830625,
+    "tokens": {
+      "input": 8150,
+      "output": 651,
+      "callsWithoutCompleteUsage": 0
+    }
+  }
+}

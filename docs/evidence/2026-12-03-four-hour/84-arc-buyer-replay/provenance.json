@@ -1,0 +1,41 @@
+{
+  "archive": {
+    "file": "docs/evidence/stage-6-modern-signing.json",
+    "digest": "a2f557a1410242b7672ab6e91efd8c3420a83064d5a9ba037874b3a94062f839",
+    "verified": {
+      "verified": true,
+      "requestId": "e9c47400-1789-4a3d-bbf3-e7d4ef8f5812",
+      "authorizationHash": "0xe1d7df89b13c2d442d1427ca7a4da978dfe1bb2aaade3d1bc2e9314d8404be7b",
+      "amountUnits": "1000",
+      "batchHash": "0x0be2e77561ba007ef136699627523756d19a55cd4f98559d3c30093b831a8b57",
+      "linkage": "corroborated",
+      "limitation": "Offline verification checks report integrity, authorization hash and batch linkage. Signature recovery is a recorded local check; no bearer signature or nonce inclusion proof is exported."
+    }
+  },
+  "copied": [
+    "authorization fields",
+    "Gateway observation",
+    "payment journal identifiers and amount",
+    "delivery presence and purchase commitment assessment from the archived signing report"
+  ],
+  "synthetic": [
+    "organization and staff",
+    "merchant endpoint",
+    "research task",
+    "contract terms",
+    "two invoice lines",
+    "review and escalation decisions"
+  ],
+  "approximated": [
+    "The archival capture timestamp is the upper bound used to place journal and observation rows in the isolated replay. Original row posting time is unavailable."
+  ],
+  "omitted": [
+    "bearer signature",
+    "private key",
+    "actual result payload",
+    "seller receipt roster",
+    "refund right",
+    "per-authorization cryptographic inclusion proof"
+  ],
+  "networkRequestsDuringReplay": 0
+}

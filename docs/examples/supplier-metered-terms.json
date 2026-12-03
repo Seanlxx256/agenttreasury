@@ -1,0 +1,16 @@
+{
+  "version": "translation-volume-r1",
+  "basis": "metered-usage",
+  "unitPrice": "7",
+  "effectiveFrom": "2025-03-01T00:00:00Z",
+  "meter": {
+    "unit": "source-code-point",
+    "perQuantity": "1000",
+    "rounding": "nearest-half-up-per-request"
+  },
+  "clause": "Charge seven atomic USDC per thousand source code points. Round half up once for each original request.",
+  "source": {
+    "reference": "finance/translation-volume-r1",
+    "text": "Translation service fee schedule\nCharge seven atomic USDC per thousand source code points. Round half up once for each original request."
+  }
+}

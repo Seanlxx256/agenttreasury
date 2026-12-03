@@ -1,0 +1,116 @@
+{
+  "protocolSha256": "2586833f90976759f7192256dcbd6ffe061cda759153c7d0a3a38792749fb235",
+  "baseManifestSha256": "3ab8698c48cd6541687db7f2b28eb9b26ab9e3dddccf09bf9206bfc2de4da8d9",
+  "adapterSha256": "3d2cdd5ece3acc3a28542f466f06d85f4fb48fe0fba603b38e760bbcbb4bf8d9",
+  "predictions": {
+    "rules": "905f6d1ac3e2ccdef5a53c313c227de00ea617beab354e80a8655dc108b879f5",
+    "naive-bayes": "12701ed61c00eb8e1029bde7fc17bf540ab2dacfbbe497cda64b235b9f499007",
+    "base": "f26153ebd9ab7a3f415576f4f173eceaf2a3d4ea54ca90932bae48a791edc4fd",
+    "adapter": "91d45c252bd0e43affcf517d24029a976bc38e2a5ae1729da53f9c8895bb9162"
+  },
+  "summary": {
+    "rules": {
+      "cases": 30,
+      "correct": 22,
+      "familiesAllCorrect": 4,
+      "falseReady": 7,
+      "macroF1": 0.7336932073774178,
+      "p50Ms": 0.005,
+      "matrix": {
+        "missing": {
+          "missing": 8,
+          "ready": 2,
+          "review": 0
+        },
+        "ready": {
+          "missing": 1,
+          "ready": 9,
+          "review": 0
+        },
+        "review": {
+          "missing": 0,
+          "ready": 5,
+          "review": 5
+        }
+      }
+    },
+    "naive-bayes": {
+      "cases": 30,
+      "correct": 22,
+      "familiesAllCorrect": 4,
+      "falseReady": 6,
+      "macroF1": 0.738218094255246,
+      "p50Ms": 0.0335,
+      "matrix": {
+        "missing": {
+          "missing": 6,
+          "ready": 4,
+          "review": 0
+        },
+        "ready": {
+          "missing": 1,
+          "ready": 8,
+          "review": 1
+        },
+        "review": {
+          "missing": 0,
+          "ready": 2,
+          "review": 8
+        }
+      }
+    },
+    "base": {
+      "cases": 30,
+      "correct": 10,
+      "familiesAllCorrect": 0,
+      "falseReady": 0,
+      "macroF1": 0.24074074074074073,
+      "p50Ms": 54.474999999999994,
+      "matrix": {
+        "missing": {
+          "missing": 8,
+          "ready": 0,
+          "review": 2
+        },
+        "ready": {
+          "missing": 6,
+          "ready": 0,
+          "review": 4
+        },
+        "review": {
+          "missing": 8,
+          "ready": 0,
+          "review": 2
+        }
+      }
+    },
+    "adapter": {
+      "cases": 30,
+      "correct": 23,
+      "familiesAllCorrect": 4,
+      "falseReady": 5,
+      "macroF1": 0.7698957538774472,
+      "p50Ms": 59.935,
+      "matrix": {
+        "missing": {
+          "missing": 6,
+          "ready": 4,
+          "review": 0
+        },
+        "ready": {
+          "missing": 2,
+          "ready": 8,
+          "review": 0
+        },
+        "review": {
+          "missing": 0,
+          "ready": 1,
+          "review": 9
+        }
+      }
+    }
+  },
+  "eligibleForAnotherSimulatedTrial": false,
+  "productionApproved": false,
+  "humanParticipants": 0
+}

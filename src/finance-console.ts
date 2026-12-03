@@ -1,7 +1,7 @@
 import { registerGatewayInvestigation } from './gateway-investigation-api.js';
 import { registerGatewayCasePackets } from './gateway-case-packet-api.js';
 import { registerGatewayOperations } from './gateway-operations.js';
-import { registerGatewayWorkItems } from './gateway-work-item-api.js';
+import { registerOperatorRoutes } from './operator-routes.js';
 import { workItemAuthenticator } from './work-item-access.js';
 import type { OperationsCache } from './operations-cache.js';
 import { readFile } from 'node:fs/promises';
@@ -51,7 +51,7 @@ export function registerFinanceConsole(
   const namedWrites = process.env.WORK_ITEM_REQUIRE_NAMED_WRITES ?? 'false';
   if (!['true','false'].includes(namedWrites)) throw new Error('WORK_ITEM_REQUIRE_NAMED_WRITES must be true or false');
   const authenticateWorkItem = workItemAuthenticator(pool, authenticateConsole, namedWrites === 'true');
-  registerGatewayWorkItems(app, pool, authenticateWorkItem);
+  registerOperatorRoutes(app, pool, authenticateWorkItem);
   async function gatewayPurchase(id: string) {
     const { rows: [purchase] } = await pool.query<ExpectedGatewayPayment & {
       issuedAt: Date; signingStartedAt: Date | null; buyerHasDelivery: boolean; sellerHasDelivery: boolean;
@@ -65,7 +65,7 @@ export function registerFinanceConsole(
       grantRecipientVersion: number | null; merchantRecipientVersion: number | null;
       disputeReason: string | null; disputeEvidence: unknown; disputeAssessment: unknown;
     }>(`
-      SELECT p.nonce, p.payer, p.recipient, p.amount_units::text AS "amountUnits", p.network,
+      SELECT p.request_id AS id, p.nonce, p.payer, p.recipient, p.amount_units::text AS "amountUnits", p.network,
              p.task_id AS "taskId", p.budget_status AS "budgetStatus",
              (p.budget_status = 'reserved' AND p.reconcile_review_at IS NOT NULL) IS TRUE AS "reviewRequired",
              p.authorized_at AS "issuedAt", p.signing_started_at AS "signingStartedAt", (p.delivery IS NOT NULL) AS "buyerHasDelivery",
@@ -102,7 +102,8 @@ export function registerFinanceConsole(
     reply.header('Cache-Control', 'no-store');
     const actor = await authenticateWorkItem(request);
     if (actor.operatorId !== null) return { role: actor.role, operatorId: actor.operatorId,
-      organizationId: actor.organizationId, workItemPermissions: actor.permissions };
+      organizationId: actor.organizationId, workItemPermissions: actor.permissions,
+      ...(actor.identityKind==='service'?{identityKind:actor.identityKind,expiresAt:actor.expiresAt}:{}) };
     return namedWrites === 'true' ? { role: actor.role, workItemPermissions: actor.permissions } : { role: actor.role };
   });
 
@@ -280,6 +281,8 @@ export function registerFinanceConsole(
     ['/finance', 'index.html', 'text/html'],
     ['/finance/console.css', 'console.css', 'text/css'],
     ['/finance/console.js', 'console.js', 'text/javascript'],
+    ['/finance/supplier-billing.js', 'supplier-billing.js', 'text/javascript'],
+    ['/finance/company-spend.js', 'company-spend.js', 'text/javascript'],
   ] as const) {
     app.get(path, async (_, reply) => {
       reply.header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'");

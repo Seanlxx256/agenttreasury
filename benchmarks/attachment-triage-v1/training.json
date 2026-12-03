@@ -1,0 +1,542 @@
+[
+  {
+    "family": "training-ready-04",
+    "text": "Billing operations received this packet. Use the amount and currency on the posted provider resource. The provider has not produced the completed resource yet.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-01",
+    "text": "Billing operations received this packet. The tariff addendum alone defines when to rebill a stalled request. That addendum was never attached. The dashboard lists both attempts.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-01",
+    "text": "Billing operations received this packet. Charge the next completed job when a distinct worker run exists. The appendix that lists contact details is unavailable.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-12",
+    "text": "Billing operations received this packet. The service ticket names two products governed by different signed schedules. Its owner cannot identify which service generated the charge.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-03",
+    "text": "The internal investigator reads the following extract. The record contains a draft rate change and an earlier signed order. The renewal date and amendment priority are disputed.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-05",
+    "text": "Billing operations received this packet. The accepted proof is defined elsewhere in the missing regional supplement. No local instruction fills that gap.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-01",
+    "text": "Case file: Charge the next completed job when a distinct worker run exists. The appendix that lists contact details is unavailable.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-09",
+    "text": "Billing operations received this packet. Two rate sheets disagree; neither sheet indicates which applies to this customer. Both files are available.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-10",
+    "text": "Case file: An executed exception and the master terms contradict one another on the charge trigger. Their priority clause was left blank.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-02",
+    "text": "Billing operations received this packet. The billed quantity is the input count reported for this execution. The buyer has not yet sent that count.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-12",
+    "text": "Billing operations received this packet. Whether a restart counts as another service is left entirely to the absent commercial schedule.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-05",
+    "text": "The internal investigator reads the following extract. The buyer calls the service a bundled order and the supplier calls it a separate plan. Both clauses are available and the order has no product code.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-12",
+    "text": "The internal investigator reads the following extract. Bill a retry when the operation key had expired at the retry. The logging manual for older clients is missing.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-11",
+    "text": "Case file: Each extra invocation is payable only when its separate completion is logged. A tax appendix has yet to arrive.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-02",
+    "text": "Case file: Only a separate rider specifies the evidence needed for a second fee. The file room contains no copy of the rider.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-05",
+    "text": "Billing operations received this packet. The buyer calls the service a bundled order and the supplier calls it a separate plan. Both clauses are available and the order has no product code.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-02",
+    "text": "The internal investigator reads the following extract. Only a separate rider specifies the evidence needed for a second fee. The file room contains no copy of the rider.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-09",
+    "text": "The internal investigator reads the following extract. Two rate sheets disagree; neither sheet indicates which applies to this customer. Both files are available.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-12",
+    "text": "Billing operations received this packet. Bill a retry when the operation key had expired at the retry. The logging manual for older clients is missing.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-03",
+    "text": "Billing operations received this packet. The record contains a draft rate change and an earlier signed order. The renewal date and amendment priority are disputed.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-06",
+    "text": "The internal investigator reads the following extract. The attachment is present but its approval is disputed. Operations cannot establish which revision was accepted.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-04",
+    "text": "The internal investigator reads the following extract. Both copies of the volume clause are signed with the same date but define different units. There is no controlling version on record.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-04",
+    "text": "Case file: Both copies of the volume clause are signed with the same date but define different units. There is no controlling version on record.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-07",
+    "text": "Billing operations received this packet. The incorporated rider is attached. Its signed paragraph says a second distinct execution is required.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-04",
+    "text": "Case file: Use the amount and currency on the posted provider resource. The provider has not produced the completed resource yet.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-06",
+    "text": "Case file: This clause defines the applicable plan as the one active at execution time. The plan record still needs to be collected.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-05",
+    "text": "Billing operations received this packet. The order allows a replay fee only after ten minutes have elapsed since the first connection failed. The calendar appendix is irrelevant to billing.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-10",
+    "text": "Case file: The merchant must issue a rebate memo before the discount can reduce the fee. Records of the memo remain outstanding.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-11",
+    "text": "The internal investigator reads the following extract. The add-on references a private agreement for its only invoice condition. The parties have provided neither the text nor a substitute.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-09",
+    "text": "Billing operations received this packet. An external tariff sets the contractual threshold for this item. The tariff was requested but never furnished.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-06",
+    "text": "Billing operations received this packet. This clause defines the applicable plan as the one active at execution time. The plan record still needs to be collected.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-08",
+    "text": "Case file: The schedule is enclosed and specifies use of independently measured input bytes. The latest usage export is not enclosed.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-11",
+    "text": "Billing operations received this packet. The add-on references a private agreement for its only invoice condition. The parties have provided neither the text nor a substitute.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-09",
+    "text": "Case file: Two rate sheets disagree; neither sheet indicates which applies to this customer. Both files are available.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-07",
+    "text": "Billing operations received this packet. The assignment page attributes the charge to either of two contracts with different tests. No matching order reference is available.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-10",
+    "text": "Billing operations received this packet. An executed exception and the master terms contradict one another on the charge trigger. Their priority clause was left blank.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-07",
+    "text": "Case file: The incorporated rider is attached. Its signed paragraph says a second distinct execution is required.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-09",
+    "text": "Case file: The governing contract identifies customer acknowledgement as the exact fee condition. The invoice has no acknowledgement number.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-12",
+    "text": "The internal investigator reads the following extract. Whether a restart counts as another service is left entirely to the absent commercial schedule.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-05",
+    "text": "Case file: The order allows a replay fee only after ten minutes have elapsed since the first connection failed. The calendar appendix is irrelevant to billing.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-07",
+    "text": "The internal investigator reads the following extract. The incorporated rider is attached. Its signed paragraph says a second distinct execution is required.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-03",
+    "text": "Case file: This signed text requires a separate delivery receipt for every additional file. A missing filing guide concerns document naming.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-09",
+    "text": "Case file: An external tariff sets the contractual threshold for this item. The tariff was requested but never furnished.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-08",
+    "text": "The internal investigator reads the following extract. The only binding volume definition is in an unsigned attachment that was not supplied. Totals in the control panel do not define the charge.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-08",
+    "text": "Case file: The only binding volume definition is in an unsigned attachment that was not supplied. Totals in the control panel do not define the charge.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-02",
+    "text": "Billing operations received this packet. Only a separate rider specifies the evidence needed for a second fee. The file room contains no copy of the rider.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-08",
+    "text": "Billing operations received this packet. The only binding volume definition is in an unsigned attachment that was not supplied. Totals in the control panel do not define the charge.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-07",
+    "text": "The internal investigator reads the following extract. The assignment page attributes the charge to either of two contracts with different tests. No matching order reference is available.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-02",
+    "text": "Case file: A replacement schedule was circulated, but the parties disagree whether it took effect before this purchase.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-07",
+    "text": "The internal investigator reads the following extract. No fee test is included here; it must be read in the referenced annex, which is absent from the approved packet.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-06",
+    "text": "Case file: The attachment is present but its approval is disputed. Operations cannot establish which revision was accepted.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-03",
+    "text": "Case file: The record contains a draft rate change and an earlier signed order. The renewal date and amendment priority are disputed.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-02",
+    "text": "Case file: The billed quantity is the input count reported for this execution. The buyer has not yet sent that count.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-02",
+    "text": "The internal investigator reads the following extract. A replacement schedule was circulated, but the parties disagree whether it took effect before this purchase.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-08",
+    "text": "Case file: The amended rule applies after conversion and the old rule before conversion. The conversion date cannot be established.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-11",
+    "text": "Billing operations received this packet. Each extra invocation is payable only when its separate completion is logged. A tax appendix has yet to arrive.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-04",
+    "text": "Billing operations received this packet. Both copies of the volume clause are signed with the same date but define different units. There is no controlling version on record.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-10",
+    "text": "The internal investigator reads the following extract. The merchant must issue a rebate memo before the discount can reduce the fee. Records of the memo remain outstanding.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-07",
+    "text": "Case file: No fee test is included here; it must be read in the referenced annex, which is absent from the approved packet.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-08",
+    "text": "Billing operations received this packet. The amended rule applies after conversion and the old rule before conversion. The conversion date cannot be established.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-05",
+    "text": "The internal investigator reads the following extract. The accepted proof is defined elsewhere in the missing regional supplement. No local instruction fills that gap.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-01",
+    "text": "Case file: The tariff addendum alone defines when to rebill a stalled request. That addendum was never attached. The dashboard lists both attempts.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-05",
+    "text": "Case file: The accepted proof is defined elsewhere in the missing regional supplement. No local instruction fills that gap.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-12",
+    "text": "The internal investigator reads the following extract. The service ticket names two products governed by different signed schedules. Its owner cannot identify which service generated the charge.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-01",
+    "text": "The internal investigator reads the following extract. The tariff addendum alone defines when to rebill a stalled request. That addendum was never attached. The dashboard lists both attempts.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-12",
+    "text": "Case file: Whether a restart counts as another service is left entirely to the absent commercial schedule.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-10",
+    "text": "Billing operations received this packet. The service order assigns pricing evidence entirely to Exhibit X. The supplied file ends before Exhibit X.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-09",
+    "text": "The internal investigator reads the following extract. The governing contract identifies customer acknowledgement as the exact fee condition. The invoice has no acknowledgement number.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-11",
+    "text": "Case file: The add-on references a private agreement for its only invoice condition. The parties have provided neither the text nor a substitute.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-03",
+    "text": "The internal investigator reads the following extract. This signed text requires a separate delivery receipt for every additional file. A missing filing guide concerns document naming.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-08",
+    "text": "Billing operations received this packet. The schedule is enclosed and specifies use of independently measured input bytes. The latest usage export is not enclosed.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-11",
+    "text": "Case file: Both parties provide incompatible executed copies of the same exhibit and there is no agreed authoritative copy.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-03",
+    "text": "Billing operations received this packet. This signed text requires a separate delivery receipt for every additional file. A missing filing guide concerns document naming.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-09",
+    "text": "The internal investigator reads the following extract. An external tariff sets the contractual threshold for this item. The tariff was requested but never furnished.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-02",
+    "text": "Billing operations received this packet. A replacement schedule was circulated, but the parties disagree whether it took effect before this purchase.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-03",
+    "text": "Case file: Our base document delegates the charging trigger to a schedule that has not arrived. A consumption figure appears on the invoice.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-10",
+    "text": "The internal investigator reads the following extract. An executed exception and the master terms contradict one another on the charge trigger. Their priority clause was left blank.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-11",
+    "text": "The internal investigator reads the following extract. Each extra invocation is payable only when its separate completion is logged. A tax appendix has yet to arrive.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-08",
+    "text": "The internal investigator reads the following extract. The amended rule applies after conversion and the old rule before conversion. The conversion date cannot be established.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-06",
+    "text": "The internal investigator reads the following extract. Article 8 says invoicing eligibility comes solely from a side letter. Both parties report they cannot locate the side letter.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-10",
+    "text": "Case file: The service order assigns pricing evidence entirely to Exhibit X. The supplied file ends before Exhibit X.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-10",
+    "text": "The internal investigator reads the following extract. The service order assigns pricing evidence entirely to Exhibit X. The supplied file ends before Exhibit X.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-01",
+    "text": "Billing operations received this packet. Two signed paragraphs both claim to govern the same retry; one bills every attempt and one bills only a delivery. Neither takes precedence.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-03",
+    "text": "The internal investigator reads the following extract. Our base document delegates the charging trigger to a schedule that has not arrived. A consumption figure appears on the invoice.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-08",
+    "text": "The internal investigator reads the following extract. The schedule is enclosed and specifies use of independently measured input bytes. The latest usage export is not enclosed.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-06",
+    "text": "Billing operations received this packet. The attachment is present but its approval is disputed. Operations cannot establish which revision was accepted.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-04",
+    "text": "Case file: Which adjustments qualify is set exclusively in the unavailable incentive letter. A technician nevertheless marked the job done.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-09",
+    "text": "Billing operations received this packet. The governing contract identifies customer acknowledgement as the exact fee condition. The invoice has no acknowledgement number.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-07",
+    "text": "Case file: The assignment page attributes the charge to either of two contracts with different tests. No matching order reference is available.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-12",
+    "text": "Case file: Bill a retry when the operation key had expired at the retry. The logging manual for older clients is missing.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-04",
+    "text": "Billing operations received this packet. Which adjustments qualify is set exclusively in the unavailable incentive letter. A technician nevertheless marked the job done.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-10",
+    "text": "Billing operations received this packet. The merchant must issue a rebate memo before the discount can reduce the fee. Records of the memo remain outstanding.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-12",
+    "text": "Case file: The service ticket names two products governed by different signed schedules. Its owner cannot identify which service generated the charge.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-06",
+    "text": "The internal investigator reads the following extract. This clause defines the applicable plan as the one active at execution time. The plan record still needs to be collected.",
+    "label": "ready"
+  },
+  {
+    "family": "training-ready-05",
+    "text": "The internal investigator reads the following extract. The order allows a replay fee only after ten minutes have elapsed since the first connection failed. The calendar appendix is irrelevant to billing.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-04",
+    "text": "The internal investigator reads the following extract. Which adjustments qualify is set exclusively in the unavailable incentive letter. A technician nevertheless marked the job done.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-01",
+    "text": "The internal investigator reads the following extract. Two signed paragraphs both claim to govern the same retry; one bills every attempt and one bills only a delivery. Neither takes precedence.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-05",
+    "text": "Case file: The buyer calls the service a bundled order and the supplier calls it a separate plan. Both clauses are available and the order has no product code.",
+    "label": "review"
+  },
+  {
+    "family": "training-ready-01",
+    "text": "The internal investigator reads the following extract. Charge the next completed job when a distinct worker run exists. The appendix that lists contact details is unavailable.",
+    "label": "ready"
+  },
+  {
+    "family": "training-missing-07",
+    "text": "Billing operations received this packet. No fee test is included here; it must be read in the referenced annex, which is absent from the approved packet.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-02",
+    "text": "The internal investigator reads the following extract. The billed quantity is the input count reported for this execution. The buyer has not yet sent that count.",
+    "label": "ready"
+  },
+  {
+    "family": "training-review-11",
+    "text": "The internal investigator reads the following extract. Both parties provide incompatible executed copies of the same exhibit and there is no agreed authoritative copy.",
+    "label": "review"
+  },
+  {
+    "family": "training-review-01",
+    "text": "Case file: Two signed paragraphs both claim to govern the same retry; one bills every attempt and one bills only a delivery. Neither takes precedence.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-06",
+    "text": "Billing operations received this packet. Article 8 says invoicing eligibility comes solely from a side letter. Both parties report they cannot locate the side letter.",
+    "label": "missing"
+  },
+  {
+    "family": "training-review-11",
+    "text": "Billing operations received this packet. Both parties provide incompatible executed copies of the same exhibit and there is no agreed authoritative copy.",
+    "label": "review"
+  },
+  {
+    "family": "training-missing-03",
+    "text": "Billing operations received this packet. Our base document delegates the charging trigger to a schedule that has not arrived. A consumption figure appears on the invoice.",
+    "label": "missing"
+  },
+  {
+    "family": "training-missing-06",
+    "text": "Case file: Article 8 says invoicing eligibility comes solely from a side letter. Both parties report they cannot locate the side letter.",
+    "label": "missing"
+  },
+  {
+    "family": "training-ready-04",
+    "text": "The internal investigator reads the following extract. Use the amount and currency on the posted provider resource. The provider has not produced the completed resource yet.",
+    "label": "ready"
+  }
+]

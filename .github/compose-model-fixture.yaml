@@ -1,0 +1,13 @@
+services:
+  ollama:
+    image: agenttreasury:ci
+    environment:
+      PILOT_FIXTURE_REPLY: ${PILOT_FIXTURE_REPLY:-ok}
+    command: [node, /fixture/model.mjs]
+    volumes:
+      - ./.github/model-fixture.mjs:/fixture/model.mjs:ro
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:11434/api/version').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 20

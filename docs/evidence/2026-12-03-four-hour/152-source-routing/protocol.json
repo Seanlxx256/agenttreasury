@@ -1,0 +1,35 @@
+{
+  "scope": "Author-labeled, no money, no participants. The public and the legacy set are known diagnostics. The synthetic contrast set was fixed before implementation.",
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  },
+  "sets": [
+    {
+      "name": "public",
+      "scope": "Public documentation summarized by the project author; buyers, invoices and disagreements are hypothetical. None of these companies participated, invoiced this project or accepted USDC in this exercise. Each row asks for the next useful original record, not a legal entitlement. No independent labels.",
+      "sha256": "d51dca359d81826cf0fc24be44c98c1b7b0b066c5e942e26442f8abe31cf3406",
+      "count": 9
+    },
+    {
+      "name": "legacy",
+      "scope": "Synthetic fixed regression",
+      "sha256": "cb86bf84b522aabaeba59dc7ab1f8d76e57723c09f98bcf11ce640089c3f97ff",
+      "count": 15
+    },
+    {
+      "name": "contrast",
+      "scope": "Project-authored synthetic contrast pairs. No human participants or production inference. Fixed before implementing the extended selector. Do not use for tuning.",
+      "sha256": "e32ae569ac2813f9a01f6f4e01714f990b159c3555e16f773aed0c3951b6e9c0",
+      "count": 12
+    }
+  ],
+  "methods": [
+    "old-rules",
+    "extended-rules",
+    "old-agent",
+    "extended-agent"
+  ],
+  "outcome": "Exact paragraph and expected record. Score a rule-relative win or loss on each same case. Withholding and evidence citations are independent checks."
+}

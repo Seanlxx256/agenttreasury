@@ -50,7 +50,7 @@ export type InvestigationView = InvestigationInput & {
 export type PolicyReply = {
   decision: unknown;
   usage?: { inputTokens: number | null; outputTokens: number | null };
-  rejection?: 'invalid-model-json' | 'invalid-model-envelope' | 'model-response-too-large';
+  rejection?: 'invalid-model-json' | 'invalid-model-envelope' | 'model-response-too-large' | 'outcome-not-offered' | 'citations-not-offered';
 };
 export class PolicyUnavailable extends Error {
   constructor(readonly reason: 'model-http-error' | 'model-transport-error') { super(reason); }
@@ -65,7 +65,7 @@ export type TraceEvent =
   | { type: 'verification'; result: RecommendationVerification };
 export type InvestigationTrace = {
   protocol: typeof investigationProtocol; input: InvestigationInput; events: TraceEvent[];
-  stop: 'finished' | 'unsupported-recommendation' | 'invalid-decision' | 'policy-unavailable' | 'policy-timeout';
+  stop: 'finished' | 'unsupported-recommendation' | 'invalid-decision' | 'policy-unavailable' | 'policy-timeout' | 'cancelled';
   acceptedRecommendation: Finish | null;
   durationMs: number;
 };
@@ -92,15 +92,19 @@ function validateDecision(value: unknown, view: InvestigationView): { decision: 
 
 const deadline = Symbol('deadline');
 const invalidRecord = Symbol('invalid-record');
-async function bounded<T>(ms: number, call: (signal: AbortSignal) => Promise<T>) {
+async function bounded<T>(ms: number, call: (signal: AbortSignal) => Promise<T>, parent?: AbortSignal) {
+  parent?.throwIfAborted();
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let cancel: (() => void) | undefined;
   try {
     const timeout = new Promise<never>((_, reject) => {
+      cancel = () => { reject(parent?.reason); controller.abort(); };
+      parent?.addEventListener('abort',cancel,{once:true});
       timer = setTimeout(() => { reject(deadline); controller.abort(); }, ms);
     });
     return await Promise.race([timeout, call(controller.signal)]);
-  } finally { clearTimeout(timer); }
+  } finally { clearTimeout(timer); if (cancel) parent?.removeEventListener('abort',cancel); }
 }
 
 function projectData(tool: Tool, data: unknown): ToolData[Tool] {
@@ -135,12 +139,12 @@ function projectData(tool: Tool, data: unknown): ToolData[Tool] {
   }
 }
 
-async function collect<T extends Tool>(tool: T, input: InvestigationInput, read: ReadEvidence, id: string, timeoutMs: number) {
+async function collect<T extends Tool>(tool: T, input: InvestigationInput, read: ReadEvidence, id: string, timeoutMs: number, parent?: AbortSignal) {
   const started = performance.now();
   let failure: Extract<TraceEvent, { type: 'read' }>['failure'] = null;
   let evidence: Evidence<T>;
   try {
-    const result = await bounded(timeoutMs, (signal) => read(tool, signal));
+    const result = await bounded(timeoutMs, (signal) => read(tool, signal),parent);
     if (!result || !['ok', 'missing', 'unavailable'].includes(result.status)
       || typeof result.subject !== 'string' || typeof result.revision !== 'string'
       || typeof result.sourceRef !== 'string' || result.sourceRef.length > 128
@@ -157,7 +161,7 @@ async function collect<T extends Tool>(tool: T, input: InvestigationInput, read:
 }
 
 export async function investigate(input: InvestigationInput, read: ReadEvidence, policy: Policy,
-  { policyMs = 45_000, readMs = 6_000 } = {}): Promise<InvestigationTrace> {
+  { policyMs = 45_000, readMs = 6_000, signal }: {policyMs?:number;readMs?:number;signal?:AbortSignal} = {}): Promise<InvestigationTrace> {
   const started = performance.now();
   const task: InvestigationInput = { incident: input.incident, subject: input.subject, revision: input.revision };
   const events: TraceEvent[] = [], evidence: EvidenceRecord[] = [];
@@ -166,14 +170,15 @@ export async function investigate(input: InvestigationInput, read: ReadEvidence,
   });
 
   for (;;) {
+    if (signal?.aborted) return done('cancelled');
     const availableTools: Tool[] = evidence.length < maxReads
       ? incidentTools[task.incident].filter((tool) => !evidence.some((row) => row.tool === tool)) : [];
     const view = { ...task, availableTools, remainingReads: maxReads - evidence.length, evidence };
     const turnStart = performance.now();
     let reply: PolicyReply;
-    try { reply = await bounded(policyMs, (signal) => policy(structuredClone(view), signal)); }
+    try { reply = await bounded(policyMs, (turnSignal) => policy(structuredClone(view), turnSignal),signal); }
     catch (error) {
-      const stop = error === deadline ? 'policy-timeout' : 'policy-unavailable';
+      const stop = signal?.aborted ? 'cancelled' : error === deadline ? 'policy-timeout' : 'policy-unavailable';
       const rejection = error instanceof PolicyUnavailable ? error.reason : stop;
       events.push({ type: 'decision', availableTools, decision: null, rejection,
         durationMs: performance.now() - turnStart, usage: null });
@@ -193,7 +198,7 @@ export async function investigate(input: InvestigationInput, read: ReadEvidence,
       return verification.status === 'accepted'
         ? done('finished', parsed.decision) : done('unsupported-recommendation');
     }
-    const event = await collect(parsed.decision.tool, task, read, `evidence-${evidence.length + 1}`, readMs);
+    const event = await collect(parsed.decision.tool, task, read, `evidence-${evidence.length + 1}`, readMs, signal);
     events.push(event);
     evidence.push(event.evidence);
   }

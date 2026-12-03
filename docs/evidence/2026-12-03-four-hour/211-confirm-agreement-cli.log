@@ -1,0 +1,17 @@
+
+> agenttreasury@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ the twelve reviewer inputs are bound by ID and evidence alternatives are explicitly checked (8.316541ms)
+✔ a blind form works offline and only eligible complete declarations freeze to a new file (12.032667ms)
+✔ paired runner gates inference, retains failed attempts and withholds labels from each model turn (33.801041ms)
+✔ simulated labels allow a paired rehearsal and cannot enter the human freeze path (8.164708ms)
+✔ independent PI reviewers can disagree on actions or citations and retain alternative paths without freezing an answer (8.643083ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.387292

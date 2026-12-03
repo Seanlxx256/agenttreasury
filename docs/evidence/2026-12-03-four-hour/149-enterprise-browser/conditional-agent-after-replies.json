@@ -1,0 +1,174 @@
+{
+  "created": true,
+  "run": {
+    "id": "3",
+    "attempt": "14f13535-840d-413c-8001-a42376e1eb45",
+    "planner": "model",
+    "model": "qwen2.5:7b",
+    "algorithm": "contract-evidence-few-shot-v2",
+    "generation": 1,
+    "status": "completed",
+    "result": {
+      "stop": "finished",
+      "steps": [
+        {
+          "usage": {
+            "input": 463,
+            "output": 11
+          },
+          "action": "select-contract-evidence",
+          "elapsedMs": 781
+        },
+        {
+          "action": "read-buyer-retry-timeline"
+        },
+        {
+          "action": "read-merchant-retry-timeline"
+        },
+        {
+          "action": "compare-party-replies"
+        }
+      ],
+      "version": "conditional-clause-review-v1",
+      "reviewId": "4",
+      "requestId": "88ac5f5c-b31c-4275-a0c0-68211edb2885",
+      "durationMs": 782.7401660000005,
+      "modelInvoked": true,
+      "observations": [
+        {
+          "ref": "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/terms",
+          "data": {
+            "basis": "successful-delivery",
+            "origin": {
+              "base": {
+                "to": 69,
+                "from": 23
+              },
+              "bytes": 163,
+              "sha256": "cfbfa65694ddc04877f2866eeea4d19bcb5c0b860e7477713660cae8a0727073",
+              "encoding": "utf-8",
+              "reference": "archive/feb-retry",
+              "qualifications": [
+                {
+                  "id": "waiver",
+                  "to": 163,
+                  "from": 70
+                }
+              ]
+            },
+            "clauses": [
+              {
+                "id": "waiver",
+                "text": "A second attempt is free when it was sent within ten minutes of the original gateway timeout."
+              }
+            ],
+            "version": "feb-conditional"
+          },
+          "digest": "fc35f6527f6a9c0a8a6039f7245f70bb06a85f3b98a036feb9004ba561fc4bce"
+        },
+        {
+          "ref": "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/bill",
+          "data": {
+            "lines": [
+              "retry"
+            ],
+            "billed": "1000",
+            "statements": [
+              {
+                "id": "retry",
+                "text": "Second submission generated an invoice."
+              }
+            ]
+          },
+          "digest": "2c03b660adae9a57a789cb767747f35ea27bd81793a505717dabc83275572325"
+        },
+        {
+          "ref": "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/reply/buyer/1",
+          "data": {
+            "id": "1",
+            "kind": "retry-timeline",
+            "party": "buyer",
+            "coverage": "complete",
+            "document": {
+              "trigger": "timeout",
+              "repeatAt": "2025-02-10T09:02:00.000Z",
+              "repeatRef": "attempt-002",
+              "originalAt": "2025-02-10T09:00:00.000Z",
+              "originalRef": "attempt-001"
+            },
+            "revision": 1,
+            "sourceRef": "buyer/independent-archive",
+            "observedAt": "2025-02-11T08:00:00+08:00",
+            "recordedAt": "2026-12-03T04:59:09.274841+08:00",
+            "recordedBy": "north-finance",
+            "sourceDigest": "b4f7b16abce08bab3195858c4de7eec90dd2fc9172258e465b71fbc5ea2b7686"
+          },
+          "digest": "b40a6b6d68b56479ba848b618581fd5622775b7dd327cebe599e327968d10090"
+        },
+        {
+          "ref": "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/reply/merchant/2",
+          "data": {
+            "id": "2",
+            "kind": "retry-timeline",
+            "party": "merchant",
+            "coverage": "complete",
+            "document": {
+              "trigger": "timeout",
+              "repeatAt": "2025-02-10T09:22:00.000Z",
+              "repeatRef": "attempt-002",
+              "originalAt": "2025-02-10T09:00:00.000Z",
+              "originalRef": "attempt-001"
+            },
+            "revision": 1,
+            "sourceRef": "merchant/independent-archive",
+            "observedAt": "2025-02-11T08:00:00+08:00",
+            "recordedAt": "2026-12-03T04:59:09.372611+08:00",
+            "recordedBy": "north-finance",
+            "sourceDigest": "cdef6a5372e734c77931ef78f30cda8aaabded0993dcc5845fcc6bbaf0f7fd74"
+          },
+          "digest": "00500303f15aa4ce1044ca0258effdd39dd9e785f0aba30ea87c484bdda4b6f3"
+        },
+        {
+          "ref": "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/compare-party-replies",
+          "data": {
+            "action": "review-conflicting-sources",
+            "reason": "The two parties report different facts. Finance needs both original records and an explanation of the differences.",
+            "sources": [
+              "1",
+              "2"
+            ],
+            "sourceTrust": "Imported party statements; agreement between submissions is contextual corroboration.",
+            "postedRefund": null,
+            "completeParties": [
+              "buyer",
+              "merchant"
+            ],
+            "differingFields": [
+              "repeatAt"
+            ],
+            "postedRefundReference": null
+          },
+          "digest": "26803fb40df71955189f102e5aabc8fc4e7a94bc58821ccdd928593589f2aa2f"
+        }
+      ],
+      "amountDecision": "withheld",
+      "recommendation": {
+        "draft": "Request 88ac5f5c-b31c-4275-a0c0-68211edb2885, agreement feb-conditional, clause waiver (“A second attempt is free when it was sent within ten minutes of the original gateway timeout.”). The two parties report different facts. Finance needs both original records and an explanation of the differences. Fields to reconcile: repeatAt.",
+        "quote": "A second attempt is free when it was sent within ten minutes of the original gateway timeout.",
+        "outcome": "review-conflicting-sources",
+        "clauseId": "waiver",
+        "question": "retry-timeline",
+        "citations": [
+          "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/terms",
+          "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/bill",
+          "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/reply/buyer/1",
+          "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/reply/merchant/2",
+          "review:4/request:88ac5f5c-b31c-4275-a0c0-68211edb2885/compare-party-replies"
+        ]
+      },
+      "requestedPlanner": "model"
+    },
+    "startedAt": "2026-12-02T20:59:09.434Z",
+    "finishedAt": "2026-12-02T20:59:10.220Z"
+  }
+}

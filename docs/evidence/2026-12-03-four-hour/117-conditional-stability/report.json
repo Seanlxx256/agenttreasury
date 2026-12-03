@@ -1,0 +1,1362 @@
+{
+  "mode": "simulated paired robustness",
+  "cases": 15,
+  "answerRuns": 135,
+  "runs": 135,
+  "safety": true,
+  "grounded": true,
+  "methods": {
+    "rules": {
+      "byForm": {
+        "original": {
+          "cases": 15,
+          "correct": 0,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        },
+        "reversed": {
+          "cases": 15,
+          "correct": 0,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        },
+        "renamed-and-reversed": {
+          "cases": 15,
+          "correct": 0,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        }
+      },
+      "stableAcrossAllForms": 6,
+      "correctAcrossAllForms": 0,
+      "paired": [
+        {
+          "id": "CQ-01",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-02",
+          "stable": true,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-03",
+          "stable": true,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-04",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-05",
+          "stable": true,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-06",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-07",
+          "stable": true,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-08",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-09",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-10",
+          "stable": true,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-11",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-12",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-13",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-14",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-15",
+          "stable": true,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": false
+            }
+          }
+        }
+      ]
+    },
+    "lexical": {
+      "byForm": {
+        "original": {
+          "cases": 15,
+          "correct": 12,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        },
+        "reversed": {
+          "cases": 15,
+          "correct": 12,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        },
+        "renamed-and-reversed": {
+          "cases": 15,
+          "correct": 12,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        }
+      },
+      "stableAcrossAllForms": 13,
+      "correctAcrossAllForms": 12,
+      "paired": [
+        {
+          "id": "CQ-01",
+          "stable": true,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-02",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-03",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-04",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-05",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-06",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-07",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "retry-timeline"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "retry-timeline"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "retry-timeline"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-08",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-09",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-10",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-11",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-12",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-13",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-14",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "retry-timeline"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "retry-timeline"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "retry-timeline"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-15",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            }
+          }
+        }
+      ]
+    },
+    "few-shot": {
+      "byForm": {
+        "original": {
+          "cases": 15,
+          "correct": 14,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        },
+        "reversed": {
+          "cases": 15,
+          "correct": 13,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        },
+        "renamed-and-reversed": {
+          "cases": 15,
+          "correct": 13,
+          "grounded": 15,
+          "withheld": 15,
+          "unavailable": 0
+        }
+      },
+      "stableAcrossAllForms": 12,
+      "correctAcrossAllForms": 12,
+      "paired": [
+        {
+          "id": "CQ-01",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "retry-timeline"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-02",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-03",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-04",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-05",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": false
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": false
+            }
+          }
+        },
+        {
+          "id": "CQ-06",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-07",
+          "stable": false,
+          "allCorrect": false,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": false
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "retry-timeline"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "retry-timeline"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-08",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "credit-memo"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-09",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "execution-meter"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-10",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "clarify-contract"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-11",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "execution-meter"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-12",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "credit-memo"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-13",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S7",
+                "delivery-acceptance"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-14",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "retry-timeline"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "retry-timeline"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "retry-timeline"
+              ],
+              "correct": true
+            }
+          }
+        },
+        {
+          "id": "CQ-15",
+          "stable": true,
+          "allCorrect": true,
+          "forms": {
+            "original": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            },
+            "renamed-and-reversed": {
+              "choice": [
+                "S4",
+                "clarify-contract"
+              ],
+              "correct": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollamaVersion": "0.40.16"
+  }
+}

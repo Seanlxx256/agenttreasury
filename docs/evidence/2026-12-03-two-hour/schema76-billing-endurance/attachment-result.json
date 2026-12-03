@@ -1,0 +1,12 @@
+{
+  "fixture": "one finance-declared governing attachment",
+  "humanParticipants": 0,
+  "missing": "clarify-contract",
+  "supplied": "provider-price",
+  "sha256": "34538b38453f10253ca2ca53ee14818f26c70caa80b79d1b3aece901837ab21d",
+  "priorReceiptVerified": true,
+  "afterReceiptVerified": true,
+  "financeIdentity": "north-pilot-finance",
+  "browser": false,
+  "model": null
+}

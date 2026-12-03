@@ -1,0 +1,20 @@
+{
+  "registry": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+  "observedAt": "2026-12-02T21:49:30.012Z",
+  "components": 85,
+  "uniqueNames": 84,
+  "inventorySha256": "380b2b9239ac02cb056616d0cac29826cf96a993e420b3cae1967130cfc38cdd",
+  "findings": [
+    {
+      "name": "ws",
+      "versions": [
+        "8.21.0"
+      ],
+      "severity": "high",
+      "id": 1251030,
+      "range": ">=8.0.0 <8.23.0",
+      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses"
+    }
+  ],
+  "scope": "Known registry advisories matched to installed public npm versions at query time. Application behavior, deployment and unpublished issues require other evidence."
+}
